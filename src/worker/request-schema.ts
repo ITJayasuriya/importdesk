@@ -47,8 +47,14 @@ export const requestSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     ...identity,
-    type: z.literal("COMMIT_FILL"),
+    type: z.literal("COMMIT_REPAIR"),
     previewId: z.string().min(1),
+  }),
+  z.object({
+    ...identity,
+    type: z.literal("PREVIEW_DATE"),
+    mapping,
+    format: z.enum(["DD/MM/YYYY", "MM/DD/YYYY"]),
   }),
   z.object({ ...identity, type: z.literal("CANCEL") }),
 ]);

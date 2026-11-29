@@ -11,9 +11,9 @@ export type Reply = Identity &
     | { type: "imported"; total: number; headers: string[]; rows: SourceRow[] }
     | { type: "page"; page: number; rows: SourceRow[] }
     | { type: "validated"; result: InventoryResult }
-    | { type: "fill_preview"; preview: RepairPreview }
+    | { type: "repair_preview"; preview: RepairPreview }
     | {
-        type: "fill_committed";
+        type: "repair_committed";
         newRevision: number;
         result: InventoryResult;
         stepCount: number;

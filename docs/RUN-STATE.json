@@ -4,8 +4,8 @@
   "state": "in_progress",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
-  "completed_unit_ids": ["pure-date-conversion"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": ["pure-date-conversion", "worker-date-preview-commit"],
+  "actual_commit_shas": ["10165887a75ec2c510bfb297630d9b772f76e994"],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
   "last_tested_sha": "aeadad60c5673178fcbb59f546fe9a7d17252368",
@@ -22,5 +22,5 @@
     "docs/RUN-STATE.json"
   ],
   "blocker": null,
-  "updated_at": "2026-11-29T09:48:14.090209+00:00"
+  "updated_at": "2026-11-29T09:48:26.308236+00:00"
 }

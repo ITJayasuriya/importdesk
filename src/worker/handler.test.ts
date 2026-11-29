@@ -163,26 +163,26 @@ it("requires a live preview, commits atomically once and rejects obsolete revisi
     field: "label",
     value: "Spare",
   };
-  await handle({ ...identity, type: "COMMIT_FILL", previewId: "preview" });
+  await handle({ ...identity, type: "COMMIT_REPAIR", previewId: "preview" });
   expect(replies.at(-1)?.type).toBe("error");
   await handle(preview);
   expect(replies.at(-1)).toMatchObject({
-    type: "fill_preview",
+    type: "repair_preview",
     preview: { affected: 1 },
   });
   await handle({
     ...identity,
     requestId: "commit",
-    type: "COMMIT_FILL",
+    type: "COMMIT_REPAIR",
     previewId: "preview",
   });
   expect(replies.at(-1)).toMatchObject({
-    type: "fill_committed",
+    type: "repair_committed",
     newRevision: 1,
     stepCount: 1,
     result: { valid: 1, rejected: 0 },
   });
-  await handle({ ...identity, type: "COMMIT_FILL", previewId: "preview" });
+  await handle({ ...identity, type: "COMMIT_REPAIR", previewId: "preview" });
   expect(replies.at(-1)?.type).toBe("error");
   await handle({ ...identity, revision: 1, type: "GET_ROWS", page: 0 });
   expect(replies.at(-1)).toMatchObject({
@@ -191,7 +191,7 @@ it("requires a live preview, commits atomically once and rejects obsolete revisi
   });
   await handle({ ...preview, revision: 1 });
   expect(replies.at(-1)).toMatchObject({
-    type: "fill_preview",
+    type: "repair_preview",
     preview: { affected: 0 },
   });
 });
@@ -222,16 +222,16 @@ it("cancelled previews/commits cannot mutate the repair revision", async () => {
   let pending = handle(preview);
   await handle({ ...identity, type: "CANCEL" });
   await pending;
-  expect(replies.some((r) => r.type === "fill_preview")).toBe(false);
+  expect(replies.some((r) => r.type === "repair_preview")).toBe(false);
   await handle(preview);
   pending = handle({
     ...identity,
-    type: "COMMIT_FILL",
+    type: "COMMIT_REPAIR",
     previewId: identity.requestId,
   });
   await handle({ ...identity, type: "CANCEL" });
   await pending;
-  expect(replies.some((r) => r.type === "fill_committed")).toBe(false);
+  expect(replies.some((r) => r.type === "repair_committed")).toBe(false);
   await handle({ ...identity, type: "VALIDATE_INVENTORY", mapping });
   expect(replies.at(-1)).toMatchObject({
     type: "validated",
@@ -266,11 +266,11 @@ it("revalidates global uniqueness after a missing-ID repair without mutating ori
   await handle({
     ...identity,
     requestId: "commit",
-    type: "COMMIT_FILL",
+    type: "COMMIT_REPAIR",
     previewId: "preview",
   });
   expect(replies.at(-1)).toMatchObject({
-    type: "fill_committed",
+    type: "repair_committed",
     newRevision: 1,
     result: {
       total: 2,
@@ -286,4 +286,77 @@ it("revalidates global uniqueness after a missing-ID repair without mutating ori
   await handle({ ...identity, revision: 1, type: "GET_ROWS", page: 0 });
   const last = replies.at(-1);
   expect(last?.type === "page" && last.rows[1]?.cells[0]).toBe("");
+});
+
+it("date repair uses confirmed mapping, invalidates stale previews, and rechecks the committed revision", async () => {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  await handle(
+    request(
+      "asset_id,label,category,location,inspection_date,quantity\n0001,A,x,x,01/02/2026,1\n0002,B,x,x,31/02/2026,1",
+    ),
+  );
+  const mapping = {
+    asset_id: 0,
+    label: 1,
+    category: 2,
+    location: 3,
+    inspection_date: 4,
+    quantity: 5,
+  };
+  const preview = {
+    ...identity,
+    requestId: "date",
+    type: "PREVIEW_DATE",
+    mapping,
+    format: "DD/MM/YYYY",
+  };
+  await handle({ ...preview, mapping: { ...mapping, inspection_date: 0 } });
+  expect(replies.at(-1)?.type).toBe("error");
+  const count = replies.length;
+  await handle({ ...preview, format: "guess" });
+  expect(replies).toHaveLength(count);
+  await handle(preview);
+  expect(replies.at(-1)).toMatchObject({
+    type: "repair_preview",
+    preview: {
+      affected: 1,
+      examples: [{ before: "01/02/2026", after: "2026-02-01" }],
+    },
+  });
+  await handle({ ...identity, type: "VALIDATE_INVENTORY", mapping });
+  await handle({ ...identity, type: "COMMIT_REPAIR", previewId: "date" });
+  expect(replies.at(-1)?.type).toBe("error");
+  await handle(preview);
+  const cancelled = handle({
+    ...identity,
+    type: "COMMIT_REPAIR",
+    previewId: "date",
+  });
+  await handle({ ...identity, type: "CANCEL" });
+  await cancelled;
+  await handle({ ...identity, type: "VALIDATE_INVENTORY", mapping });
+  expect(replies.at(-1)).toMatchObject({
+    type: "validated",
+    result: { rejected: 2 },
+  });
+  await handle(preview);
+  await handle({ ...identity, type: "COMMIT_REPAIR", previewId: "date" });
+  expect(replies.at(-1)).toMatchObject({
+    type: "repair_committed",
+    newRevision: 1,
+    result: {
+      valid: 1,
+      rejected: 1,
+      examples: [{ rowId: "row:2", code: "DATE_FORMAT" }],
+    },
+  });
+  await handle({ ...identity, revision: 1, type: "GET_ROWS", page: 0 });
+  expect(replies.at(-1)).toMatchObject({
+    type: "page",
+    rows: [
+      { cells: ["0001", "A", "x", "x", "01/02/2026", "1"] },
+      { cells: ["0002", "B", "x", "x", "31/02/2026", "1"] },
+    ],
+  });
 });

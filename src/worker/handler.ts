@@ -2,9 +2,9 @@ import { validateInventory } from "../domain/validation";
 import { mappingProblems, type Mapping } from "../domain/inventory";
 import {
   fillStep,
-  previewFill,
+  previewRepair,
   repairedRow,
-  type FillStep,
+  type RepairStep,
 } from "../domain/repair";
 import { parseCsv, type Source } from "../domain/csv";
 import { matchesReply, type Identity, type Reply } from "./protocol";
@@ -14,9 +14,9 @@ export function createHandler(send: (reply: Reply) => void) {
   let job = 0;
   let processing: Identity | undefined;
   let confirmed:
-    { identity: Identity; source: Source; steps: FillStep[] } | undefined;
+    { identity: Identity; source: Source; steps: RepairStep[] } | undefined;
   let preview:
-    | { id: string; step: FillStep; mapping: Mapping; affected: number }
+    | { id: string; step: RepairStep; mapping: Mapping; affected: number }
     | undefined;
   return async (input: unknown) => {
     const checked = requestSchema.safeParse(input);
@@ -80,18 +80,29 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         return;
       }
-      if (request.type === "PREVIEW_FILL") {
+      if (request.type === "PREVIEW_FILL" || request.type === "PREVIEW_DATE") {
         if (session.steps.length >= 100)
           throw new Error(
             "This alpha supports up to 100 repair steps. Reimport the original to start again.",
           );
-        const step = fillStep(
-          session.source,
+        const problems = mappingProblems(
           request.mapping,
-          request.field,
-          request.value,
+          session.source.headers,
         );
-        const result = await previewFill(
+        if (problems.length) throw new Error(problems.join(" "));
+        const step: RepairStep =
+          request.type === "PREVIEW_DATE"
+            ? {
+                column: request.mapping.inspection_date!,
+                format: request.format,
+              }
+            : fillStep(
+                session.source,
+                request.mapping,
+                request.field,
+                request.value,
+              );
+        const result = await previewRepair(
           session.source,
           session.steps,
           step,
@@ -104,17 +115,17 @@ export function createHandler(send: (reply: Reply) => void) {
           mapping: request.mapping,
           affected: result.affected,
         };
-        send({ ...identity, type: "fill_preview", preview: result });
+        send({ ...identity, type: "repair_preview", preview: result });
         return;
       }
       const mapping =
-        request.type === "COMMIT_FILL" ? pending?.mapping : request.mapping;
+        request.type === "COMMIT_REPAIR" ? pending?.mapping : request.mapping;
       if (!mapping)
         throw new Error("Preview this repair again before applying it.");
       const problems = mappingProblems(mapping, session.source.headers);
       if (problems.length) throw new Error(problems.join(" "));
       let steps = session.steps;
-      if (request.type === "COMMIT_FILL") {
+      if (request.type === "COMMIT_REPAIR") {
         if (
           !pending ||
           pending.id !== request.previewId ||
@@ -130,12 +141,12 @@ export function createHandler(send: (reply: Reply) => void) {
         (row) => repairedRow(row, steps),
       );
       if (!result || cancelled()) return;
-      if (request.type === "COMMIT_FILL") {
+      if (request.type === "COMMIT_REPAIR") {
         session.steps = steps;
         session.identity = { ...identity, revision: identity.revision + 1 };
         send({
           ...identity,
-          type: "fill_committed",
+          type: "repair_committed",
           newRevision: session.identity.revision,
           result,
           stepCount: steps.length,
