@@ -11,7 +11,8 @@
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
-    "971059a7289470d5b23781b284c009b963e2cac3"
+    "971059a7289470d5b23781b284c009b963e2cac3",
+    "a824f7ad093fd17e33dfe09fead2bc310665e50a"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
@@ -23,12 +24,12 @@
     "local_browsers": "16/16 Chromium/WebKit passed; affected4/4rerun after explanation text; offline/keyboard/focus/axe/mobile no overflow",
     "live_before_change": "aeadad60c567 sample validated4rejected"
   },
-  "next_action": "Commit pure date repair, worker lifecycle integration, UI/browser coverage; document review and open PR; await required CI before merge/deploy",
+  "next_action": "Push reviewed date-repair branch and create PR, inspect required Linux quality on current head; merge SHA-bound only after green, then build main/deploy once and verify live date journey",
   "dirty_files": [
     "docs/OPERATIONS.md",
     "docs/STATUS.md",
     "docs/RUN-STATE.json"
   ],
   "blocker": null,
-  "updated_at": "2026-11-29T09:48:56.298788+00:00"
+  "updated_at": "2026-11-29T09:49:29.414406+00:00"
 }
