@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MissingValueRepair } from "../features/review/MissingValueRepair";
+import { MappedValueRepair } from "../features/review/MappedValueRepair";
 import type { RepairPreview } from "../domain/repair";
 import { InventoryMapping } from "../features/import/InventoryMapping";
 import type { Mapping } from "../domain/inventory";
@@ -74,14 +74,14 @@ export function ImportWorkbench() {
         setStatus("Processing cancelled. No partial result was accepted.");
         return;
       }
-      if (reply.type === "fill_preview") {
+      if (reply.type === "repair_preview") {
         setPreview({ id: reply.requestId, result: reply.preview });
         setStatus(
           `Repair preview ready: ${reply.preview.affected} cells will change.`,
         );
         return;
       }
-      if (reply.type === "fill_committed") {
+      if (reply.type === "repair_committed") {
         setSource(
           (previous) =>
             previous && {
@@ -423,7 +423,7 @@ export function ImportWorkbench() {
         />
       )}
       {source && mapping && validation && (
-        <MissingValueRepair
+        <MappedValueRepair
           key={`repair:${source.identity.sessionId}`}
           busy={busy}
           stepCount={stepCount}
@@ -439,12 +439,21 @@ export function ImportWorkbench() {
               value,
             })
           }
+          onDatePreview={(format) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_DATE",
+              mapping,
+              format,
+            })
+          }
           onApply={() => {
             if (preview)
               send({
                 ...source.identity,
                 requestId: crypto.randomUUID(),
-                type: "COMMIT_FILL",
+                type: "COMMIT_REPAIR",
                 previewId: preview.id,
               });
           }}

@@ -4,16 +4,24 @@
   "state": "in_progress",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
-  "completed_unit_ids": ["pure-date-conversion", "worker-date-preview-commit"],
-  "actual_commit_shas": ["10165887a75ec2c510bfb297630d9b772f76e994"],
+  "completed_unit_ids": [
+    "pure-date-conversion",
+    "worker-date-preview-commit",
+    "accessible-date-controls"
+  ],
+  "actual_commit_shas": [
+    "10165887a75ec2c510bfb297630d9b772f76e994",
+    "971059a7289470d5b23781b284c009b963e2cac3"
+  ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
   "last_tested_sha": "aeadad60c5673178fcbb59f546fe9a7d17252368",
   "actual_test_results": {
     "unit": "35 passed",
     "check": "passed",
-    "build": "passed 74.23kB gzip main;120.98kB raw worker",
-    "local_browsers": "16/16 Chromium/WebKit passed before final explanatory text; desktop/360px screenshots inspected"
+    "build": "passed74.28kB gzip main120.98kB rawworker",
+    "local_browsers": "16/16 Chromium/WebKit passed; affected4/4rerun after explanation text; offline/keyboard/focus/axe/mobile no overflow",
+    "live_before_change": "aeadad60c567 sample validated4rejected"
   },
   "next_action": "Commit pure date repair, worker lifecycle integration, UI/browser coverage; document review and open PR; await required CI before merge/deploy",
   "dirty_files": [
@@ -22,5 +30,5 @@
     "docs/RUN-STATE.json"
   ],
   "blocker": null,
-  "updated_at": "2026-11-29T09:48:26.308236+00:00"
+  "updated_at": "2026-11-29T09:48:56.298788+00:00"
 }
