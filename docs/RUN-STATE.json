@@ -13,7 +13,8 @@
     "revision-bound-export-worker",
     "explicit-export-review-downloads",
     "export-contributor-walkthrough-week-one-audit",
-    "bounded-duplicate-domain-pages"
+    "bounded-duplicate-domain-pages",
+    "revision-bound-duplicate-worker-pages"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -23,27 +24,29 @@
     "9ccd1747f4fbcf7aa95d4e2e1b10e3ff78bbe51e",
     "031b5c8b05caca0028a38304bace2dfb0ef6ab37",
     "e4471a98c4ddc5acac4bdeea50448a17590f4317",
-    "eb56f36c597f27bcad4aa4f4112cce477b44185d"
+    "eb56f36c597f27bcad4aa4f4112cce477b44185d",
+    "76bc19bdadd658490622b6c7a4de56afe85d6652"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
   "last_tested_sha": "e4471a98c4ddc5acac4bdeea50448a17590f4317",
   "actual_test_results": {
-    "unit": "44/44 passed; domain/worker unchanged",
-    "check": "passed; final export product tree committed e4471a9",
-    "build": "passed; main75.57kB gzip,worker122.56kB raw",
-    "local_browsers": "18 existing Chromium/WebKit cases passed; four final export cases passed; no local Firefox/Linux CI",
+    "unit": "49/49 passed including canonical duplicate domain and worker cases",
+    "check": "passed before operational checkpoint formatting; final check next",
+    "build": "passed; main75.57kB gzip,worker123.58kB raw",
+    "local_browsers": "24/24 Chromium/WebKit passed including real-worker duplicate pages; no local Firefox/Linux CI",
     "live_before_change": "Fresh live Chromium verified aeadad60c567/sample4rejected; no deployment",
     "ci": "Not run: push rejected before execution; no PR created",
     "deployment": "Not deployed; live remains aeadad60c567",
     "recovery": "1Dec local implementation resumed;2new meaningful commits; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
-    "review": "Ponytail/Thermo self-review and week-one whole-project audit in docs/review-2026-12-01.md; UI desktop/360px/axe/keyboard inspected; no unresolved structural finding",
+    "review": "Ponytail/Thermo self-review recorded; shared exact-ID counter, bounded query, no unresolved structural finding; no UI/dependency/workflow changes",
     "tested_revision": "e4471a9 product tree:44units/check/build;18existing Chromium/WebKit cases and4final affected export cases; no subsequent product changes",
-    "duplicate_domain": "47 total unit cases and check passed; worker integration next"
+    "duplicate_domain": "47 total unit cases and check passed; worker integration next",
+    "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next"
   },
-  "next_action": "Commit shared duplicate domain/query and integrate revision-bound GET_DUPLICATES worker request with cancellation/replacement tests; then build and browser verification.",
+  "next_action": "Implement accessible duplicate-member navigation and explicit retained-row preview/commit using GET_DUPLICATES; preserve every original, account for excluded rows in reports/receipts, then recipe versioning/replay/undo. Remote integration still requires trusted owner authorization for git push -u origin feat/explicit-date-repair to https://github.com/ITJayasuriya/importdesk.git; no retry/workaround. Final reviewed head needs required Linux CI including Firefox, SHA-bound normal merge and one checked-main deployment. PR17 patch compatibility review remains; PR18 CI failed.",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Remote integration only: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/workaround. Local implementation can continue. M1 alpha incomplete and behind day-seven plan; deadline remains5Jan2027.",
-  "updated_at": "2026-12-01T17:51:43.959417+00:00"
+  "updated_at": "2026-12-01T17:54:24.507392+00:00"
 }

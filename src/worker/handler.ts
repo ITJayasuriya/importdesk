@@ -1,3 +1,4 @@
+import { duplicatePage } from "../domain/duplicates";
 import { exportInventory } from "../domain/export";
 import { validateInventory } from "../domain/validation";
 import { mappingProblems, type Mapping } from "../domain/inventory";
@@ -79,6 +80,23 @@ export function createHandler(send: (reply: Reply) => void) {
             (request.page + 1) * 50,
           ),
         });
+        return;
+      }
+      if (request.type === "GET_DUPLICATES") {
+        const problems = mappingProblems(
+          request.mapping,
+          session.source.headers,
+        );
+        if (problems.length) throw new Error(problems.join(" "));
+        const result = await duplicatePage(
+          session.source,
+          request.mapping.asset_id!,
+          request.page,
+          cancelled,
+          (row) => repairedRow(row, session.steps),
+        );
+        if (!result || cancelled()) return;
+        send({ ...identity, type: "duplicates", result });
         return;
       }
       if (request.type === "EXPORT") {

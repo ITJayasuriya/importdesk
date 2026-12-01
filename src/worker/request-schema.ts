@@ -33,6 +33,12 @@ export const requestSchema = z.discriminatedUnion("type", [
   z.object({ ...identity, type: z.literal("VALIDATE_INVENTORY"), mapping }),
   z.object({
     ...identity,
+    type: z.literal("GET_DUPLICATES"),
+    mapping,
+    page: z.number().int().min(0).max(1999),
+  }),
+  z.object({
+    ...identity,
     type: z.literal("PREVIEW_FILL"),
     mapping,
     field: z.enum([
