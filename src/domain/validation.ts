@@ -52,6 +52,11 @@ export async function validateInventory(
   mapping: Mapping,
   cancelled: () => boolean,
   viewRow: (row: SourceRow) => SourceRow = (row) => row,
+  visit?: (
+    row: SourceRow,
+    issues: readonly InventoryIssue[],
+    index: number,
+  ) => void,
 ): Promise<InventoryResult | null> {
   const problems = mappingProblems(mapping, source.headers);
   if (problems.length) throw new Error(problems.join(" "));
@@ -107,6 +112,7 @@ export async function validateInventory(
           rawValue: value,
         });
     }
+    visit?.(row, issues, index);
     if (issues.length) result.rejected++;
     else result.valid++;
     result.issueCount += issues.length;

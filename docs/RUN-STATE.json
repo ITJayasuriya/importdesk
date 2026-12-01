@@ -7,29 +7,36 @@
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
-    "accessible-date-controls"
+    "accessible-date-controls",
+    "contributor-walkthrough-review",
+    "bounded-export-domain"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
     "971059a7289470d5b23781b284c009b963e2cac3",
-    "a824f7ad093fd17e33dfe09fead2bc310665e50a"
+    "a824f7ad093fd17e33dfe09fead2bc310665e50a",
+    "1ff51b2c7c0a8f7befa3c6dbae69207682a4d8cc"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "aeadad60c5673178fcbb59f546fe9a7d17252368",
+  "last_tested_sha": "1ff51b2c7c0a8f7befa3c6dbae69207682a4d8cc",
   "actual_test_results": {
-    "unit": "35 passed",
-    "check": "passed",
-    "build": "passed74.28kB gzip main120.98kB rawworker",
-    "local_browsers": "16/16 Chromium/WebKit passed; affected4/4rerun after explanation text; offline/keyboard/focus/axe/mobile no overflow",
-    "live_before_change": "aeadad60c567 sample validated4rejected"
+    "unit": "35/35passed at1ff51b2",
+    "check": "passed at1ff51b2",
+    "build": "passed at1ff51b2;74.28kB gzipmain120.98kB rawworker",
+    "local_browsers": "16/16Chromium/WebKit plus4/4affected rerun after final explanatory copy; desktop/360px inspected including final mobile explanation",
+    "live_before_change": "aeadad60c567 sample validated4rejected",
+    "ci": "Not run: push rejected before execution; no PR created",
+    "deployment": "Not deployed; live remains aeadad60c567",
+    "recovery": "Read-only reconciliation 2026-11-30T19:39:48.179694+05:30: main remains aeadad60c567; open PR1/2/12 heads unchanged; PR3 closed unmerged. No date-repair PR. Product unchanged; no tests/build/browser/deploy rerun.",
+    "export_domain": "41/41 unit tests passed on working tree after 1ff51b2; check/build pending"
   },
-  "next_action": "Push reviewed date-repair branch and create PR, inspect required Linux quality on current head; merge SHA-bound only after green, then build main/deploy once and verify live date journey",
+  "next_action": "Commit tested bounded export domain, then integrate revision-bound worker EXPORT and regress cancellation/stale replies; no remote-write retry.",
   "dirty_files": [
-    "docs/OPERATIONS.md",
+    "docs/RUN-STATE.json",
     "docs/STATUS.md",
-    "docs/RUN-STATE.json"
+    "docs/DATE-REPAIR-PR.md"
   ],
-  "blocker": null,
-  "updated_at": "2026-11-29T09:49:29.414406+00:00"
+  "blocker": "Prior automatic approval review rejected exact git push for missing trusted user authorization. Still awaiting owner approval; no retry or alternate remote-write route attempted. Shell GitHub reads also fail network access; connected read-only GitHub tools work.",
+  "updated_at": "2026-12-01T11:07:58.548145+00:00"
 }
