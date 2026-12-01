@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { ExportReview } from "../features/export/ExportReview";
+import type { InventoryExport } from "../domain/export";
 import { MappedValueRepair } from "../features/review/MappedValueRepair";
 import type { RepairPreview } from "../domain/repair";
 import { InventoryMapping } from "../features/import/InventoryMapping";
@@ -46,6 +48,9 @@ export function ImportWorkbench() {
     id: string;
     result: RepairPreview;
   } | null>(null);
+  const [exportResult, setExportResult] = useState<InventoryExport | null>(
+    null,
+  );
   const [stepCount, setStepCount] = useState(0);
 
   useEffect(() => {
@@ -96,6 +101,11 @@ export function ImportWorkbench() {
         );
         return;
       }
+      if (reply.type === "exported") {
+        setExportResult(reply.result);
+        setStatus("Export ready for review. Choose each download below.");
+        return;
+      }
       if (reply.type === "validated") {
         setValidation(reply.result);
         setStatus(
@@ -142,6 +152,7 @@ export function ImportWorkbench() {
   }, [error]);
 
   function send(request: Request) {
+    setExportResult(null);
     active.current = request;
     setPreview(null);
     setError("");
@@ -405,6 +416,7 @@ export function ImportWorkbench() {
           busy={busy}
           result={validation}
           onChange={() => {
+            setExportResult(null);
             setValidation(null);
             setMapping(null);
             setPreview(null);
@@ -457,6 +469,25 @@ export function ImportWorkbench() {
                 previewId: preview.id,
               });
           }}
+        />
+      )}
+      {source && mapping && validation && (
+        <ExportReview
+          key={`export:${source.identity.sessionId}:${source.identity.revision}`}
+          busy={busy}
+          rejected={validation.rejected}
+          revision={source.identity.revision}
+          result={exportResult}
+          onChange={() => setExportResult(null)}
+          onPrepare={(options) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "EXPORT",
+              mapping,
+              options,
+            })
+          }
         />
       )}
       <footer>

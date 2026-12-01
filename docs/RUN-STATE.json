@@ -10,36 +10,41 @@
     "accessible-date-controls",
     "contributor-walkthrough-review",
     "bounded-export-domain",
-    "revision-bound-export-worker"
+    "revision-bound-export-worker",
+    "explicit-export-review-downloads"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
     "971059a7289470d5b23781b284c009b963e2cac3",
     "a824f7ad093fd17e33dfe09fead2bc310665e50a",
     "1ff51b2c7c0a8f7befa3c6dbae69207682a4d8cc",
-    "9ccd1747f4fbcf7aa95d4e2e1b10e3ff78bbe51e"
+    "9ccd1747f4fbcf7aa95d4e2e1b10e3ff78bbe51e",
+    "031b5c8b05caca0028a38304bace2dfb0ef6ab37"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "1ff51b2c7c0a8f7befa3c6dbae69207682a4d8cc",
+  "last_tested_sha": "031b5c8b05caca0028a38304bace2dfb0ef6ab37",
   "actual_test_results": {
-    "unit": "44/44 passed on working tree after9ccd174",
-    "check": "passed on working tree after9ccd174",
-    "build": "passed; main74.29kB gzip,worker122.56kB raw",
-    "local_browsers": "16/16 Chromium/WebKit existing journeys plus2/2 real-worker Blob cases passed; Firefox not run",
-    "live_before_change": "aeadad60c567 sample validated4rejected",
+    "unit": "44/44 passed; domain/worker unchanged",
+    "check": "passed on export UI working tree",
+    "build": "passed on export UI working tree",
+    "local_browsers": "18 existing Chromium/WebKit cases passed; four final export cases passed; no local Firefox/Linux CI",
+    "live_before_change": "Fresh live Chromium verified aeadad60c567/sample4rejected; no deployment",
     "ci": "Not run: push rejected before execution; no PR created",
     "deployment": "Not deployed; live remains aeadad60c567",
-    "recovery": "Read-only reconciliation 2026-11-30T19:39:48.179694+05:30: main remains aeadad60c567; open PR1/2/12 heads unchanged; PR3 closed unmerged. No date-repair PR. Product unchanged; no tests/build/browser/deploy rerun.",
-    "export_domain": "41/41 unit tests passed on working tree after 1ff51b2; check/build pending",
-    "review": "Ponytail/Thermo self-review docs/review-2026-12-01.md; no unresolved structural finding in domain/worker scope"
+    "recovery": "1Dec local implementation resumed;2new meaningful commits; no remote write/CI/merge/deployment",
+    "export_domain": "44 total tests passed including domain and worker export cases",
+    "review": "Ponytail/Thermo self-review docs/review-2026-12-01.md; no unresolved structural finding in domain/worker scope",
+    "tested_revision": "Product tree at 031b5c8b05caca0028a38304bace2dfb0ef6ab37 passed44units/check/build,16existing+2worker Chromium/WebKit cases before documentation commit; no subsequent product change"
   },
-  "next_action": "Commit worker export/tests/review and prepared PR description. Then owner must authorize exact current branch push; no remote retries. Next local slice: export review/confirmation/download controls then duplicate resolution/replay. Required Linux CI before normal SHA-bound merge and one checked deployment.",
+  "next_action": "Commit reviewed local export UI and offline download regressions; document contributor safety workflow and weekly audit; remote push remains blocked.",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
-    "docs/DATE-REPAIR-PR.md"
+    "src/app/ImportWorkbench.tsx",
+    "src/app/workbench.module.css",
+    "src/features/review/MappedValueRepair.tsx"
   ],
-  "blocker": "Prior automatic approval review rejected exact git push for missing trusted user authorization. Still awaiting owner approval; no retry or alternate remote-write route attempted. Shell GitHub reads also fail network access; connected read-only GitHub tools work.",
-  "updated_at": "2026-12-01T11:11:06.868228+00:00"
+  "blocker": "Remote integration only: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/workaround. Local implementation can continue. M1 alpha incomplete and behind day-seven plan; deadline remains5Jan2027.",
+  "updated_at": "2026-12-01T11:17:52.069937+00:00"
 }

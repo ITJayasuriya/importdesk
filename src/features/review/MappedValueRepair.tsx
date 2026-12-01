@@ -40,8 +40,8 @@ export function MappedValueRepair({
       </p>
       <p>
         {stepCount} repair steps applied. Originals remain available above. This
-        alpha keeps repairs in memory; undo, recipe download and export are
-        still in development.
+        alpha keeps repairs in memory; undo and recipe download are still in
+        development.
       </p>
       <form
         onSubmit={(event) => {
