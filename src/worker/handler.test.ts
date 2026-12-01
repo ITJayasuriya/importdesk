@@ -360,3 +360,141 @@ it("date repair uses confirmed mapping, invalidates stale previews, and rechecks
     ],
   });
 });
+
+it("exports only the current repaired revision with explicit partial/safety options", async () => {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  const mapping = {
+    asset_id: 0,
+    label: 1,
+    category: 2,
+    location: 3,
+    inspection_date: 4,
+    quantity: 5,
+  };
+  await handle(
+    request(
+      "asset_id,label,category,location,inspection_date,quantity\n0001,,x,Hall,2026-02-01,-1",
+    ),
+  );
+  const command = {
+    ...identity,
+    requestId: "export",
+    type: "EXPORT",
+    mapping,
+    options: { mode: "raw", allowPartial: false },
+  };
+  await handle(command);
+  expect(replies.at(-1)).toMatchObject({
+    type: "error",
+    message: expect.stringContaining("Blocking issues"),
+  });
+  await handle({
+    ...identity,
+    requestId: "fill",
+    type: "PREVIEW_FILL",
+    mapping,
+    field: "label",
+    value: "=1",
+  });
+  await handle({
+    ...identity,
+    requestId: "commit",
+    type: "COMMIT_REPAIR",
+    previewId: "fill",
+  });
+  await handle(command);
+  expect(replies.at(-1)?.type).toBe("error");
+  await handle({
+    ...command,
+    revision: 1,
+    options: { mode: "spreadsheet", allowPartial: false },
+  });
+  const last = replies.at(-1)!;
+  expect(last).toMatchObject({
+    type: "exported",
+    sessionId: "session",
+    revision: 1,
+    requestId: "export",
+    result: {
+      receipt: { total: 1, accepted: 1, rejected: 0, escapedCells: 2 },
+    },
+  });
+  if (last.type !== "exported") throw new Error("Expected export");
+  expect(await last.result.clean.text()).toContain(
+    '"0001","\'=1","x","Hall","2026-02-01","\'-1"',
+  );
+  expect(last).not.toHaveProperty("mapping");
+  expect(last).not.toHaveProperty("file");
+  await handle({ ...identity, revision: 1, type: "GET_ROWS", page: 0 });
+  expect(replies.at(-1)).toMatchObject({
+    type: "page",
+    rows: [{ cells: ["0001", "", "x", "Hall", "2026-02-01", "-1"] }],
+  });
+  const count = replies.length;
+  for (const options of [
+    { mode: "guess", allowPartial: true },
+    { mode: "raw" },
+    { mode: "raw", allowPartial: "yes" },
+  ])
+    await handle({ ...command, revision: 1, options });
+  expect(replies).toHaveLength(count);
+});
+
+it("cancelled and superseded exports publish no artifacts or stale receipt", async () => {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  const header = "asset_id,label,category,location,inspection_date,quantity\n";
+  await handle(
+    request(
+      header +
+        Array.from(
+          { length: 1100 },
+          (_, i) => `${i},A,x,Hall,2026-02-01,1`,
+        ).join("\n"),
+    ),
+  );
+  const command = {
+    ...identity,
+    requestId: "export",
+    type: "EXPORT",
+    mapping: {
+      asset_id: 0,
+      label: 1,
+      category: 2,
+      location: 3,
+      inspection_date: 4,
+      quantity: 5,
+    },
+    options: { mode: "raw", allowPartial: false },
+  };
+  let pending = handle(command);
+  await handle({ ...command, type: "CANCEL" });
+  await pending;
+  expect(replies.some((reply) => reply.type === "exported")).toBe(false);
+  pending = handle(command);
+  await handle({ ...identity, requestId: "page", type: "GET_ROWS", page: 0 });
+  await pending;
+  expect(replies.some((reply) => reply.type === "exported")).toBe(false);
+  let published = false;
+  const second = createHandler((reply) => {
+    if (reply.type === "exported") published = true;
+  });
+  await second(request(header + "1,A,x,Hall,2026-02-01,1\n".repeat(1100)));
+  pending = second({
+    ...command,
+    options: { mode: "raw", allowPartial: true },
+  });
+  await second({
+    ...request(header + "0002,B,x,Hall,2026-02-01,1"),
+    sessionId: "replacement",
+  });
+  await pending;
+  expect(published).toBe(false);
+  await handle(command);
+  const last = replies.at(-1);
+  expect(last).toMatchObject({
+    type: "exported",
+    result: { receipt: { accepted: 1100, rejected: 0 } },
+  });
+});

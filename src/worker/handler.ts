@@ -1,3 +1,4 @@
+import { exportInventory } from "../domain/export";
 import { validateInventory } from "../domain/validation";
 import { mappingProblems, type Mapping } from "../domain/inventory";
 import {
@@ -78,6 +79,18 @@ export function createHandler(send: (reply: Reply) => void) {
             (request.page + 1) * 50,
           ),
         });
+        return;
+      }
+      if (request.type === "EXPORT") {
+        const result = await exportInventory(
+          session.source,
+          request.mapping,
+          request.options,
+          cancelled,
+          (row) => repairedRow(row, session.steps),
+        );
+        if (!result || cancelled()) return;
+        send({ ...identity, type: "exported", result });
         return;
       }
       if (request.type === "PREVIEW_FILL" || request.type === "PREVIEW_DATE") {

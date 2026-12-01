@@ -56,5 +56,16 @@ export const requestSchema = z.discriminatedUnion("type", [
     mapping,
     format: z.enum(["DD/MM/YYYY", "MM/DD/YYYY"]),
   }),
+  z.object({
+    ...identity,
+    type: z.literal("EXPORT"),
+    mapping,
+    options: z
+      .object({
+        mode: z.enum(["spreadsheet", "raw"]),
+        allowPartial: z.boolean(),
+      })
+      .strict(),
+  }),
   z.object({ ...identity, type: z.literal("CANCEL") }),
 ]);

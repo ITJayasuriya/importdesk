@@ -9,34 +9,37 @@
     "worker-date-preview-commit",
     "accessible-date-controls",
     "contributor-walkthrough-review",
-    "bounded-export-domain"
+    "bounded-export-domain",
+    "revision-bound-export-worker"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
     "971059a7289470d5b23781b284c009b963e2cac3",
     "a824f7ad093fd17e33dfe09fead2bc310665e50a",
-    "1ff51b2c7c0a8f7befa3c6dbae69207682a4d8cc"
+    "1ff51b2c7c0a8f7befa3c6dbae69207682a4d8cc",
+    "9ccd1747f4fbcf7aa95d4e2e1b10e3ff78bbe51e"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
   "last_tested_sha": "1ff51b2c7c0a8f7befa3c6dbae69207682a4d8cc",
   "actual_test_results": {
-    "unit": "35/35passed at1ff51b2",
-    "check": "passed at1ff51b2",
-    "build": "passed at1ff51b2;74.28kB gzipmain120.98kB rawworker",
-    "local_browsers": "16/16Chromium/WebKit plus4/4affected rerun after final explanatory copy; desktop/360px inspected including final mobile explanation",
+    "unit": "44/44 passed on working tree after9ccd174",
+    "check": "passed on working tree after9ccd174",
+    "build": "passed; main74.29kB gzip,worker122.56kB raw",
+    "local_browsers": "16/16 Chromium/WebKit existing journeys plus2/2 real-worker Blob cases passed; Firefox not run",
     "live_before_change": "aeadad60c567 sample validated4rejected",
     "ci": "Not run: push rejected before execution; no PR created",
     "deployment": "Not deployed; live remains aeadad60c567",
     "recovery": "Read-only reconciliation 2026-11-30T19:39:48.179694+05:30: main remains aeadad60c567; open PR1/2/12 heads unchanged; PR3 closed unmerged. No date-repair PR. Product unchanged; no tests/build/browser/deploy rerun.",
-    "export_domain": "41/41 unit tests passed on working tree after 1ff51b2; check/build pending"
+    "export_domain": "41/41 unit tests passed on working tree after 1ff51b2; check/build pending",
+    "review": "Ponytail/Thermo self-review docs/review-2026-12-01.md; no unresolved structural finding in domain/worker scope"
   },
-  "next_action": "Commit tested bounded export domain, then integrate revision-bound worker EXPORT and regress cancellation/stale replies; no remote-write retry.",
+  "next_action": "Commit worker export/tests/review and prepared PR description. Then owner must authorize exact current branch push; no remote retries. Next local slice: export review/confirmation/download controls then duplicate resolution/replay. Required Linux CI before normal SHA-bound merge and one checked deployment.",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
     "docs/DATE-REPAIR-PR.md"
   ],
   "blocker": "Prior automatic approval review rejected exact git push for missing trusted user authorization. Still awaiting owner approval; no retry or alternate remote-write route attempted. Shell GitHub reads also fail network access; connected read-only GitHub tools work.",
-  "updated_at": "2026-12-01T11:07:58.548145+00:00"
+  "updated_at": "2026-12-01T11:11:06.868228+00:00"
 }

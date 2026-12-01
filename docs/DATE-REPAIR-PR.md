@@ -1,0 +1,9 @@
+# Preview explicit date repairs and prepare validated local CSV exports
+
+Inspection dates such as 01/02/2026 require an explicit DD/MM/YYYY or MM/DD/YYYY choice. Add previewed strict ISO conversion through the cancellable revision-bound repair pipeline, preserving originals and revalidating all inventory rules.
+
+Add the export domain and worker contract: validate the final repaired snapshot, block unresolved complete exports, explicitly partition accepted/rejected rows, preserve IDs/original rejected cells and produce matching local CSV Blobs plus a receipt. Raw mode preserves strings; spreadsheet mode prefixes formula/control triggers and exposes bounded change examples. Combined output is capped at 40 MiB. Export controls, confirmation/receipt review and downloads are still unfinished; this does not close #7.
+
+Self-review: docs/review-2026-11-29.md and docs/review-2026-12-01.md. No packages/workflows changed. Required Linux quality including Firefox must pass on the final reviewed head before normal SHA-bound merge. No independent approval claimed.
+
+Validation: 44 unit tests; check/build; 16 existing Chromium/WebKit journeys plus two actual-worker Blob cases. Date controls previously inspected at desktop/360px; no new layout in the export-domain continuation. Cancellation, stale revisions, counts, raw round trips, formulas and output limits covered. No 100k×20 performance or spreadsheet execution guarantee claimed.

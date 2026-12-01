@@ -118,7 +118,7 @@ export function ImportWorkbench() {
         setStatus(
           `${reply.total.toLocaleString()} source rows ready. Values have not been repaired.`,
         );
-      } else {
+      } else if (reply.type === "page") {
         setSource(
           (previous) =>
             previous && { ...previous, rows: reply.rows, page: reply.page },

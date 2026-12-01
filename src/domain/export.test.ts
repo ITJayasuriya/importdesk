@@ -201,3 +201,35 @@ it("rejects invalid mapping, cancellation and bounded-output overflow without pu
   ).rejects.toThrow("40 MiB");
   expect(EXPORT_BYTE_LIMIT).toBe(40 * 1024 * 1024);
 });
+it("discards a partly serialized export when cancelled and bounds safety examples", async () => {
+  const original = source(
+    Array.from({ length: 1100 }, (_, i) => [
+      String(i),
+      "=1",
+      ...valid.slice(2),
+    ]),
+  );
+  let visits = 0;
+  let cancelled = false;
+  const result = await exportInventory(
+    original,
+    mapping,
+    options,
+    () => cancelled,
+    (row) => {
+      visits++;
+      if (visits === 1600) cancelled = true;
+      return row;
+    },
+  );
+  expect(result).toBeNull();
+  expect(visits).toBe(1600);
+  const safe = await exportInventory(
+    original,
+    mapping,
+    { ...options, mode: "spreadsheet" },
+    () => false,
+  );
+  expect(safe!.receipt.escapedCells).toBe(1100);
+  expect(safe!.receipt.safetyExamples).toHaveLength(50);
+});

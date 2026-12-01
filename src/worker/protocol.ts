@@ -1,3 +1,4 @@
+import type { InventoryExport } from "../domain/export";
 import type { RepairPreview } from "../domain/repair";
 import type { InventoryResult } from "../domain/validation";
 import type { z } from "zod";
@@ -18,6 +19,7 @@ export type Reply = Identity &
         result: InventoryResult;
         stepCount: number;
       }
+    | { type: "exported"; result: InventoryExport }
     | { type: "cancelled" }
     | { type: "error"; message: string }
   );
