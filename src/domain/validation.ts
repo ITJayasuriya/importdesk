@@ -1,3 +1,4 @@
+import { countIdentifiers } from "./duplicates";
 import type { Source, SourceRow } from "./csv";
 import {
   mappingProblems,
@@ -60,17 +61,17 @@ export async function validateInventory(
 ): Promise<InventoryResult | null> {
   const problems = mappingProblems(mapping, source.headers);
   if (problems.length) throw new Error(problems.join(" "));
-  const counts = new Map<string, number>();
+  const counts = await countIdentifiers(
+    source,
+    mapping.asset_id!,
+    cancelled,
+    viewRow,
+  );
+  if (!counts) return null;
   const yieldCancelled = async () => {
     await new Promise<void>((resolve) => setTimeout(resolve, 0));
     return cancelled();
   };
-  for (let index = 0; index < source.rows.length; index++) {
-    if (index % 500 === 0 && (await yieldCancelled())) return null;
-    const value = viewRow(source.rows[index]!).cells[mapping.asset_id!];
-    if (value !== undefined && value.trim() !== "")
-      counts.set(value, (counts.get(value) ?? 0) + 1);
-  }
   const result: InventoryResult = {
     total: source.rows.length,
     valid: 0,

@@ -11,7 +11,9 @@
     "contributor-walkthrough-review",
     "bounded-export-domain",
     "revision-bound-export-worker",
-    "explicit-export-review-downloads"
+    "explicit-export-review-downloads",
+    "export-contributor-walkthrough-week-one-audit",
+    "bounded-duplicate-domain-pages"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -20,11 +22,12 @@
     "1ff51b2c7c0a8f7befa3c6dbae69207682a4d8cc",
     "9ccd1747f4fbcf7aa95d4e2e1b10e3ff78bbe51e",
     "031b5c8b05caca0028a38304bace2dfb0ef6ab37",
-    "e4471a9"
+    "e4471a98c4ddc5acac4bdeea50448a17590f4317",
+    "eb56f36c597f27bcad4aa4f4112cce477b44185d"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "e4471a9",
+  "last_tested_sha": "e4471a98c4ddc5acac4bdeea50448a17590f4317",
   "actual_test_results": {
     "unit": "44/44 passed; domain/worker unchanged",
     "check": "passed; final export product tree committed e4471a9",
@@ -36,10 +39,11 @@
     "recovery": "1Dec local implementation resumed;2new meaningful commits; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
     "review": "Ponytail/Thermo self-review and week-one whole-project audit in docs/review-2026-12-01.md; UI desktop/360px/axe/keyboard inspected; no unresolved structural finding",
-    "tested_revision": "e4471a9 product tree:44units/check/build;18existing Chromium/WebKit cases and4final affected export cases; no subsequent product changes"
+    "tested_revision": "e4471a9 product tree:44units/check/build;18existing Chromium/WebKit cases and4final affected export cases; no subsequent product changes",
+    "duplicate_domain": "47 total unit cases and check passed; worker integration next"
   },
-  "next_action": "Implement explicit duplicate review and retained-row resolution, then versioned recipes/replay/undo. Remote integration requires trusted owner authorization for git push -u origin feat/explicit-date-repair to https://github.com/ITJayasuriya/importdesk.git; no retry/workaround of prior rejection. Use docs/DATE-REPAIR-PR.md, require Linux quality/Firefox on final reviewed head, SHA-bound normal merge, one checked main deployment/live verification. Review PR17 patch compatibility and PR18 failed TypeScript-major group separately.",
+  "next_action": "Commit shared duplicate domain/query and integrate revision-bound GET_DUPLICATES worker request with cancellation/replacement tests; then build and browser verification.",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Remote integration only: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/workaround. Local implementation can continue. M1 alpha incomplete and behind day-seven plan; deadline remains5Jan2027.",
-  "updated_at": "2026-12-01T11:18:52.488833+00:00"
+  "updated_at": "2026-12-01T17:51:43.959417+00:00"
 }
