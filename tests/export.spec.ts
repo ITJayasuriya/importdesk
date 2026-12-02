@@ -91,12 +91,12 @@ test("offline export requires consent, downloads roundtrip strings and invalidat
   await expect(acceptedLink).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page
-    .getByRole("heading", { name: "5. Review export" })
+    .getByRole("heading", { name: "6. Review export" })
     .scrollIntoViewIfNeeded();
   await page.screenshot({ path: "test-results/export-desktop.png" });
   await page.setViewportSize({ width: 360, height: 800 });
   await page
-    .getByRole("heading", { name: "5. Review export" })
+    .getByRole("heading", { name: "6. Review export" })
     .scrollIntoViewIfNeeded();
   expect(
     await page.evaluate(

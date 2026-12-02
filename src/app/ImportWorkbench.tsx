@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { DuplicateReview } from "../features/review/DuplicateReview";
+import type { DuplicatePage, DuplicatePreview } from "../domain/duplicates";
 import { ExportReview } from "../features/export/ExportReview";
 import type { InventoryExport } from "../domain/export";
 import { MappedValueRepair } from "../features/review/MappedValueRepair";
@@ -51,6 +53,11 @@ export function ImportWorkbench() {
   const [exportResult, setExportResult] = useState<InventoryExport | null>(
     null,
   );
+  const [duplicates, setDuplicates] = useState<DuplicatePage | null>(null);
+  const [duplicatePreview, setDuplicatePreview] = useState<{
+    id: string;
+    result: DuplicatePreview;
+  } | null>(null);
   const [stepCount, setStepCount] = useState(0);
 
   useEffect(() => {
@@ -79,6 +86,20 @@ export function ImportWorkbench() {
         setStatus("Processing cancelled. No partial result was accepted.");
         return;
       }
+      if (reply.type === "duplicates") {
+        setDuplicates(reply.result);
+        setStatus(
+          `Duplicate review: ${reply.result.total} members across ${reply.result.groups} exact-ID groups.`,
+        );
+        return;
+      }
+      if (reply.type === "duplicate_preview") {
+        setDuplicatePreview({ id: reply.requestId, result: reply.preview });
+        setStatus(
+          `Duplicate preview ready: retain source line ${reply.preview.retained.sourceLine}; exclude ${reply.preview.affected} rows.`,
+        );
+        return;
+      }
       if (reply.type === "repair_preview") {
         setPreview({ id: reply.requestId, result: reply.preview });
         setStatus(
@@ -94,6 +115,7 @@ export function ImportWorkbench() {
               identity: { ...previous.identity, revision: reply.newRevision },
             },
         );
+        setDuplicates(null);
         setValidation(reply.result);
         setStepCount(reply.stepCount);
         setStatus(
@@ -117,6 +139,7 @@ export function ImportWorkbench() {
         setValidation(null);
         setMapping(null);
         setStepCount(0);
+        setDuplicates(null);
         setSource({
           identity: active.current,
           name: importingName.current,
@@ -155,6 +178,7 @@ export function ImportWorkbench() {
     setExportResult(null);
     active.current = request;
     setPreview(null);
+    setDuplicatePreview(null);
     setError("");
     setBusy(true);
     worker.current?.postMessage(request);
@@ -419,6 +443,8 @@ export function ImportWorkbench() {
             setExportResult(null);
             setValidation(null);
             setMapping(null);
+            setDuplicates(null);
+            setDuplicatePreview(null);
             setPreview(null);
           }}
           onValidate={(mapping: Mapping) => {
@@ -440,7 +466,10 @@ export function ImportWorkbench() {
           busy={busy}
           stepCount={stepCount}
           preview={preview?.result ?? null}
-          onChange={() => setPreview(null)}
+          onChange={() => {
+            setPreview(null);
+            setDuplicatePreview(null);
+          }}
           onPreview={(field, value) =>
             send({
               ...source.identity,
@@ -467,6 +496,43 @@ export function ImportWorkbench() {
                 requestId: crypto.randomUUID(),
                 type: "COMMIT_REPAIR",
                 previewId: preview.id,
+              });
+          }}
+        />
+      )}
+      {source && mapping && validation && (
+        <DuplicateReview
+          key={`duplicates:${source.identity.sessionId}:${source.identity.revision}`}
+          headers={source.headers}
+          busy={busy}
+          stepCount={stepCount}
+          result={duplicates}
+          preview={duplicatePreview?.result ?? null}
+          onPage={(page) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "GET_DUPLICATES",
+              mapping,
+              page,
+            })
+          }
+          onPreview={(retainedRowId) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_DUPLICATE",
+              mapping,
+              retainedRowId,
+            })
+          }
+          onApply={() => {
+            if (duplicatePreview)
+              send({
+                ...source.identity,
+                requestId: crypto.randomUUID(),
+                type: "COMMIT_REPAIR",
+                previewId: duplicatePreview.id,
               });
           }}
         />

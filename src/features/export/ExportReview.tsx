@@ -41,7 +41,8 @@ function ExportDownloads({
       <p>
         Revision {revision} · {receipt.total} source rows = {receipt.accepted}{" "}
         accepted + {receipt.rejected} rejected. {receipt.issueCount} issues.{" "}
-        {receipt.bytes.toLocaleString()} CSV bytes.
+        {receipt.bytes.toLocaleString()} CSV bytes. {receipt.excluded} rejected
+        rows were explicitly excluded during duplicate review.
       </p>
       <p>
         {receipt.mode === "spreadsheet"
@@ -131,7 +132,7 @@ export function ExportReview({
       className={`${styles.panel} ${styles.exportReview}`}
       aria-labelledby="export-heading"
     >
-      <h2 id="export-heading">5. Review export</h2>
+      <h2 id="export-heading">6. Review export</h2>
       <p>
         Exports are generated locally and revalidated before download. Complete
         export is blocked while issues remain. Nothing downloads until you

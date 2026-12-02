@@ -114,7 +114,8 @@ export function InventoryMapping({
           <p>
             {result.total} source rows = {result.valid} passing inventory rules
             + {result.rejected} needing attention. {result.issueCount} inventory
-            issues.
+            issues. {result.excluded} rejected rows were explicitly excluded
+            during duplicate review.
           </p>
           <p>
             Dates must be real YYYY-MM-DD calendar dates. Other formats need an

@@ -16,7 +16,8 @@
     "bounded-duplicate-domain-pages",
     "revision-bound-duplicate-worker-pages",
     "stable-duplicate-selection-domain",
-    "revision-bound-duplicate-selection-worker"
+    "revision-bound-duplicate-selection-worker",
+    "accessible-duplicate-review-export-journey"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -29,15 +30,16 @@
     "eb56f36c597f27bcad4aa4f4112cce477b44185d",
     "76bc19bdadd658490622b6c7a4de56afe85d6652",
     "4baba958bdc2b52e9bf8fc26394016801867a054",
-    "8c28917"
+    "8c28917bbe02bdc9e55bfd700abdb58b50309476",
+    "ac0e4cc0c8fba4c38395e41b17c8cd7da12e91bc"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "4baba958bdc2b52e9bf8fc26394016801867a054",
+  "last_tested_sha": "ac0e4cc0c8fba4c38395e41b17c8cd7da12e91bc",
   "actual_test_results": {
     "unit": "54/54 passed",
     "check": "passed",
-    "build": "passed; worker125.35kBraw/main75.57kBgzip",
+    "build": "passed; main76.52kBgzip/worker125.35kBraw",
     "local_browsers": "24/24 Chromium/WebKit passed incl real-worker retained-row selection/export; no Firefox/LinuxCI",
     "live_before_change": "Fresh installed Chromium verified live aeadad60c567 and five source rows; no deployment",
     "ci": "No implementation PR/CI: prior rejected push not retried; PR17green/18red unchanged",
@@ -45,13 +47,14 @@
     "recovery": "This continuation adds76bc19b and4baba95; ten pending local commits total since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
     "review": "Ponytail/Thermo self-review docs/review-2026-12-02.md; no unresolved structural finding; no UI/dependencies/workflows changed",
-    "tested_revision": "4baba95 product tree:49units/check/build and24ChromiumWebKit cases passed; final documentation/checkpoint changes only thereafter",
+    "tested_revision": "ac0e4cc0c8fba4c38395e41b17c8cd7da12e91bc product tree:54units/check/build;24ChromiumWebKit passed before exclusion-set construction moved after original-page early return, final check/54units/build passed after",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
-    "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys"
+    "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys",
+    "duplicate_ui": "28/28 Chromium/WebKit passed; final4/4 affected passed after singular label corrected; desktop/mobile preview/apply screenshots inspected; axe/offline/keyboard and sample4accepted+1excluded roundtrip passed"
   },
-  "next_action": "Implement accessible duplicate pages and explicit retained-row preview/apply controls using GET_DUPLICATES and PREVIEW_DUPLICATE/COMMIT_REPAIR. Explain excluded rows/reports/counts. Then versioned recipe/replay/undo. Prior rejected exact branch push needs trusted owner authorization; no retry/workaround. Required Linux CI/reviewed-head merge/checked-main deployment remain.",
+  "next_action": "Commit tested duplicate UI with status/review; finish contributor walkthrough and updated prepared PR. Then versioned recipe/replay/undo. Remote integration blocked by prior rejected push, not retried.",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Remote integration only: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/workaround. Local implementation can continue. M1 alpha incomplete and behind day-seven plan; deadline remains5Jan2027.",
-  "updated_at": "2026-12-02T16:20:54.329838+00:00"
+  "updated_at": "2026-12-02T17:46:29.148741+00:00"
 }
