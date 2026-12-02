@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-29",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -15,7 +15,8 @@
     "export-contributor-walkthrough-week-one-audit",
     "bounded-duplicate-domain-pages",
     "revision-bound-duplicate-worker-pages",
-    "stable-duplicate-selection-domain"
+    "stable-duplicate-selection-domain",
+    "revision-bound-duplicate-selection-worker"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -27,29 +28,30 @@
     "e4471a98c4ddc5acac4bdeea50448a17590f4317",
     "eb56f36c597f27bcad4aa4f4112cce477b44185d",
     "76bc19bdadd658490622b6c7a4de56afe85d6652",
-    "4baba958bdc2b52e9bf8fc26394016801867a054"
+    "4baba958bdc2b52e9bf8fc26394016801867a054",
+    "8c28917"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
   "last_tested_sha": "4baba958bdc2b52e9bf8fc26394016801867a054",
   "actual_test_results": {
-    "unit": "49/49 passed including canonical duplicate domain and worker cases",
-    "check": "passed after final documentation formatting",
-    "build": "passed; main75.57kB gzip,worker123.58kB raw",
-    "local_browsers": "24/24 Chromium/WebKit passed including real-worker duplicate pages; no local Firefox/Linux CI",
-    "live_before_change": "Fresh installed Chromium read-only live revision aeadad60c567; no live sample journey repeated",
-    "ci": "Not run: push rejected before execution; no PR created",
+    "unit": "54/54 passed",
+    "check": "passed",
+    "build": "passed; worker125.35kBraw/main75.57kBgzip",
+    "local_browsers": "24/24 Chromium/WebKit passed incl real-worker retained-row selection/export; no Firefox/LinuxCI",
+    "live_before_change": "Fresh installed Chromium verified live aeadad60c567 and five source rows; no deployment",
+    "ci": "No implementation PR/CI: prior rejected push not retried; PR17green/18red unchanged",
     "deployment": "Not deployed; live remains aeadad60c567",
     "recovery": "This continuation adds76bc19b and4baba95; ten pending local commits total since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
-    "review": "Ponytail/Thermo self-review recorded; shared exact-ID counter, bounded query, no unresolved structural finding; no UI/dependency/workflow changes",
+    "review": "Ponytail/Thermo self-review docs/review-2026-12-02.md; no unresolved structural finding; no UI/dependencies/workflows changed",
     "tested_revision": "4baba95 product tree:49units/check/build and24ChromiumWebKit cases passed; final documentation/checkpoint changes only thereafter",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
     "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys"
   },
-  "next_action": "Integrate PREVIEW_DUPLICATE into the existing single-use worker COMMIT_REPAIR path, then accessible review controls. Remote push blocker unchanged.",
+  "next_action": "Implement accessible duplicate pages and explicit retained-row preview/apply controls using GET_DUPLICATES and PREVIEW_DUPLICATE/COMMIT_REPAIR. Explain excluded rows/reports/counts. Then versioned recipe/replay/undo. Prior rejected exact branch push needs trusted owner authorization; no retry/workaround. Required Linux CI/reviewed-head merge/checked-main deployment remain.",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Remote integration only: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/workaround. Local implementation can continue. M1 alpha incomplete and behind day-seven plan; deadline remains5Jan2027.",
-  "updated_at": "2026-12-02T16:18:01.178851+00:00"
+  "updated_at": "2026-12-02T16:20:54.329838+00:00"
 }

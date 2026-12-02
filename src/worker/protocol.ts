@@ -1,4 +1,4 @@
-import type { DuplicatePage } from "../domain/duplicates";
+import type { DuplicatePage, DuplicatePreview } from "../domain/duplicates";
 import type { InventoryExport } from "../domain/export";
 import type { RepairPreview } from "../domain/repair";
 import type { InventoryResult } from "../domain/validation";
@@ -14,6 +14,7 @@ export type Reply = Identity &
     | { type: "page"; page: number; rows: SourceRow[] }
     | { type: "validated"; result: InventoryResult }
     | { type: "duplicates"; result: DuplicatePage }
+    | { type: "duplicate_preview"; preview: DuplicatePreview }
     | { type: "repair_preview"; preview: RepairPreview }
     | {
         type: "repair_committed";

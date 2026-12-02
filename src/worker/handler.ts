@@ -1,8 +1,9 @@
-import { duplicatePage } from "../domain/duplicates";
+import { duplicatePage, selectDuplicate } from "../domain/duplicates";
 import { exportInventory } from "../domain/export";
 import { validateInventory } from "../domain/validation";
 import { mappingProblems, type Mapping } from "../domain/inventory";
 import {
+  excludedRowIds,
   fillStep,
   previewRepair,
   repairedRow,
@@ -82,6 +83,7 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         return;
       }
+      const excluded = excludedRowIds(session.steps);
       if (request.type === "GET_DUPLICATES") {
         const problems = mappingProblems(
           request.mapping,
@@ -94,6 +96,7 @@ export function createHandler(send: (reply: Reply) => void) {
           request.page,
           cancelled,
           (row) => repairedRow(row, session.steps),
+          excluded,
         );
         if (!result || cancelled()) return;
         send({ ...identity, type: "duplicates", result });
@@ -106,12 +109,17 @@ export function createHandler(send: (reply: Reply) => void) {
           request.options,
           cancelled,
           (row) => repairedRow(row, session.steps),
+          excluded,
         );
         if (!result || cancelled()) return;
         send({ ...identity, type: "exported", result });
         return;
       }
-      if (request.type === "PREVIEW_FILL" || request.type === "PREVIEW_DATE") {
+      if (
+        request.type === "PREVIEW_FILL" ||
+        request.type === "PREVIEW_DATE" ||
+        request.type === "PREVIEW_DUPLICATE"
+      ) {
         if (session.steps.length >= 100)
           throw new Error(
             "This alpha supports up to 100 repair steps. Reimport the original to start again.",
@@ -121,6 +129,29 @@ export function createHandler(send: (reply: Reply) => void) {
           session.source.headers,
         );
         if (problems.length) throw new Error(problems.join(" "));
+        if (request.type === "PREVIEW_DUPLICATE") {
+          const selection = await selectDuplicate(
+            session.source,
+            request.mapping.asset_id!,
+            request.retainedRowId,
+            cancelled,
+            (row) => repairedRow(row, session.steps),
+            excluded,
+          );
+          if (!selection || cancelled()) return;
+          preview = {
+            id: request.requestId,
+            step: selection.step,
+            mapping: request.mapping,
+            affected: selection.preview.affected,
+          };
+          send({
+            ...identity,
+            type: "duplicate_preview",
+            preview: selection.preview,
+          });
+          return;
+        }
         const step: RepairStep =
           request.type === "PREVIEW_DATE"
             ? {
@@ -170,6 +201,8 @@ export function createHandler(send: (reply: Reply) => void) {
         mapping,
         cancelled,
         (row) => repairedRow(row, steps),
+        undefined,
+        excludedRowIds(steps),
       );
       if (!result || cancelled()) return;
       if (request.type === "COMMIT_REPAIR") {

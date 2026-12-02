@@ -64,7 +64,53 @@ test("real worker pages every duplicate member without altering source", async (
         type: "GET_ROWS",
         page: 2,
       });
-      return { pages, source };
+      const mapping = {
+        asset_id: 0,
+        label: 1,
+        category: 2,
+        location: 3,
+        inspection_date: 4,
+        quantity: 5,
+      };
+      const preview = await send({
+        ...identity,
+        requestId: "choice",
+        type: "PREVIEW_DUPLICATE",
+        mapping,
+        retainedRowId: "row:101",
+      });
+      const committed = await send({
+        ...identity,
+        requestId: "commit",
+        type: "COMMIT_REPAIR",
+        previewId: "choice",
+      });
+      const exported = await send({
+        ...identity,
+        revision: 1,
+        requestId: "export",
+        type: "EXPORT",
+        mapping,
+        options: { mode: "raw", allowPartial: true },
+      });
+      if (exported.type !== "exported") throw new Error("Expected export");
+      const after = await send({
+        ...identity,
+        revision: 1,
+        requestId: "after",
+        type: "GET_DUPLICATES",
+        mapping,
+        page: 0,
+      });
+      return {
+        pages,
+        source,
+        preview,
+        committed,
+        receipt: exported.result.receipt,
+        report: await exported.result.rejected.text(),
+        after,
+      };
     } finally {
       worker.terminate();
     }
@@ -94,6 +140,26 @@ test("real worker pages every duplicate member without altering source", async (
       },
       { rowId: "row:102", cells: ["1", "B", "x", "Hall", "2026-02-01", "1"] },
     ],
+  });
+  expect(result.preview).toMatchObject({
+    type: "duplicate_preview",
+    preview: { affected: 100, retained: { rowId: "row:101" } },
+  });
+  expect(result.committed).toMatchObject({
+    type: "repair_committed",
+    newRevision: 1,
+    result: { total: 102, valid: 2, rejected: 100, excluded: 100 },
+  });
+  expect(result.receipt).toMatchObject({
+    total: 102,
+    accepted: 2,
+    rejected: 100,
+    excluded: 100,
+  });
+  expect(result.report.match(/DUPLICATE_EXCLUDED/g)).toHaveLength(100);
+  expect(result.after).toMatchObject({
+    type: "duplicates",
+    result: { total: 0 },
   });
   expect(payloadRequests).toEqual([]);
 });

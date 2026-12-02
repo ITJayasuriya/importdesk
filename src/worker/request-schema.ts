@@ -39,6 +39,12 @@ export const requestSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     ...identity,
+    type: z.literal("PREVIEW_DUPLICATE"),
+    mapping,
+    retainedRowId: z.string().min(1).max(100),
+  }),
+  z.object({
+    ...identity,
     type: z.literal("PREVIEW_FILL"),
     mapping,
     field: z.enum([
