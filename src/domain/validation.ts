@@ -14,13 +14,15 @@ export type InventoryIssue = Omit<RequiredIssue, "code"> & {
     | "DATE_FORMAT"
     | "DATE_INVALID"
     | "INTEGER_FORMAT"
-    | "DUPLICATE_ID";
+    | "DUPLICATE_ID"
+    | "DUPLICATE_EXCLUDED";
 };
 export type InventoryResult = {
   total: number;
   valid: number;
   rejected: number;
   issueCount: number;
+  excluded: number;
   byField: Record<InventoryField, number>;
   examples: InventoryIssue[];
 };
@@ -58,6 +60,7 @@ export async function validateInventory(
     issues: readonly InventoryIssue[],
     index: number,
   ) => void,
+  excluded: ReadonlySet<string> = new Set(),
 ): Promise<InventoryResult | null> {
   const problems = mappingProblems(mapping, source.headers);
   if (problems.length) throw new Error(problems.join(" "));
@@ -66,6 +69,7 @@ export async function validateInventory(
     mapping.asset_id!,
     cancelled,
     viewRow,
+    excluded,
   );
   if (!counts) return null;
   const yieldCancelled = async () => {
@@ -77,6 +81,7 @@ export async function validateInventory(
     valid: 0,
     rejected: 0,
     issueCount: 0,
+    excluded: 0,
     byField: {
       asset_id: 0,
       label: 0,
@@ -90,8 +95,21 @@ export async function validateInventory(
   for (let index = 0; index < source.rows.length; index++) {
     if (index % 500 === 0 && (await yieldCancelled())) return null;
     const row = viewRow(source.rows[index]!);
-    const issues: InventoryIssue[] = requiredIssues(row, mapping);
+    const isExcluded = excluded.has(row.rowId);
+    if (isExcluded) result.excluded++;
+    const issues: InventoryIssue[] = isExcluded
+      ? [
+          {
+            rowId: row.rowId,
+            sourceLine: row.sourceLine,
+            field: "asset_id",
+            code: "DUPLICATE_EXCLUDED",
+            rawValue: row.cells[mapping.asset_id!] ?? null,
+          },
+        ]
+      : requiredIssues(row, mapping);
     for (const field of ["asset_id", "inspection_date", "quantity"] as const) {
+      if (isExcluded) break;
       const value = row.cells[mapping[field]!];
       if (value === undefined || value.trim() === "") continue;
       const code =

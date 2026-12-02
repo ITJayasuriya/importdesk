@@ -11,6 +11,7 @@ export type ExportReceipt = {
   total: number;
   accepted: number;
   rejected: number;
+  excluded: number;
   issueCount: number;
   mode: ExportOptions["mode"];
   escapedCells: number;
@@ -38,12 +39,14 @@ export async function exportInventory(
   options: ExportOptions,
   cancelled: () => boolean,
   viewRow: (row: SourceRow) => SourceRow = (row) => row,
+  excluded: ReadonlySet<string> = new Set(),
 ): Promise<InventoryExport | null> {
   const receipt: ExportReceipt = {
     version: 1,
     total: 0,
     accepted: 0,
     rejected: 0,
+    excluded: 0,
     issueCount: 0,
     mode: options.mode,
     escapedCells: 0,
@@ -102,6 +105,7 @@ export async function exportInventory(
           ]),
         );
     },
+    excluded,
   );
   if (!result || cancelled()) return null;
   if (result.rejected && !options.allowPartial)
@@ -112,6 +116,7 @@ export async function exportInventory(
   receipt.accepted = result.valid;
   receipt.rejected = result.rejected;
   receipt.issueCount = result.issueCount;
+  receipt.excluded = result.excluded;
   const type = "text/csv;charset=utf-8";
   return {
     clean: new Blob(clean, { type }),

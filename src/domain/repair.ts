@@ -1,3 +1,4 @@
+import type { DuplicateSelection } from "./duplicates";
 import { dateIssue } from "./validation";
 import { LIMITS, type Source, type SourceRow } from "./csv";
 import {
@@ -8,7 +9,16 @@ import {
 
 export type FillStep = { column: number; value: string };
 export type DateFormat = "DD/MM/YYYY" | "MM/DD/YYYY";
-export type RepairStep = FillStep | { column: number; format: DateFormat };
+export type RepairStep =
+  FillStep | { column: number; format: DateFormat } | DuplicateSelection;
+
+export function excludedRowIds(steps: readonly RepairStep[]): Set<string> {
+  return new Set(
+    steps.flatMap((step) =>
+      "excludedRowIds" in step ? step.excludedRowIds : [],
+    ),
+  );
+}
 
 export function convertedDate(
   value: string,
@@ -28,6 +38,7 @@ function replacement(
   before: string | undefined,
   step: RepairStep,
 ): string | null {
+  if ("excludedRowIds" in step) return null;
   if ("format" in step) return convertedDate(before ?? "", step.format);
   return (before ?? "").trim() === "" ? step.value : null;
 }

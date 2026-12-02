@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-29",
-  "state": "blocked_other",
+  "state": "in_progress",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -14,7 +14,8 @@
     "explicit-export-review-downloads",
     "export-contributor-walkthrough-week-one-audit",
     "bounded-duplicate-domain-pages",
-    "revision-bound-duplicate-worker-pages"
+    "revision-bound-duplicate-worker-pages",
+    "stable-duplicate-selection-domain"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -25,28 +26,30 @@
     "031b5c8b05caca0028a38304bace2dfb0ef6ab37",
     "e4471a98c4ddc5acac4bdeea50448a17590f4317",
     "eb56f36c597f27bcad4aa4f4112cce477b44185d",
-    "76bc19bdadd658490622b6c7a4de56afe85d6652"
+    "76bc19bdadd658490622b6c7a4de56afe85d6652",
+    "4baba958bdc2b52e9bf8fc26394016801867a054"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "e4471a98c4ddc5acac4bdeea50448a17590f4317",
+  "last_tested_sha": "4baba958bdc2b52e9bf8fc26394016801867a054",
   "actual_test_results": {
     "unit": "49/49 passed including canonical duplicate domain and worker cases",
-    "check": "passed before operational checkpoint formatting; final check next",
+    "check": "passed after final documentation formatting",
     "build": "passed; main75.57kB gzip,worker123.58kB raw",
     "local_browsers": "24/24 Chromium/WebKit passed including real-worker duplicate pages; no local Firefox/Linux CI",
-    "live_before_change": "Fresh live Chromium verified aeadad60c567/sample4rejected; no deployment",
+    "live_before_change": "Fresh installed Chromium read-only live revision aeadad60c567; no live sample journey repeated",
     "ci": "Not run: push rejected before execution; no PR created",
     "deployment": "Not deployed; live remains aeadad60c567",
-    "recovery": "1Dec local implementation resumed;2new meaningful commits; no remote write/CI/merge/deployment",
+    "recovery": "This continuation adds76bc19b and4baba95; ten pending local commits total since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
     "review": "Ponytail/Thermo self-review recorded; shared exact-ID counter, bounded query, no unresolved structural finding; no UI/dependency/workflow changes",
-    "tested_revision": "e4471a9 product tree:44units/check/build;18existing Chromium/WebKit cases and4final affected export cases; no subsequent product changes",
+    "tested_revision": "4baba95 product tree:49units/check/build and24ChromiumWebKit cases passed; final documentation/checkpoint changes only thereafter",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
-    "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next"
+    "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
+    "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys"
   },
-  "next_action": "Implement accessible duplicate-member navigation and explicit retained-row preview/commit using GET_DUPLICATES; preserve every original, account for excluded rows in reports/receipts, then recipe versioning/replay/undo. Remote integration still requires trusted owner authorization for git push -u origin feat/explicit-date-repair to https://github.com/ITJayasuriya/importdesk.git; no retry/workaround. Final reviewed head needs required Linux CI including Firefox, SHA-bound normal merge and one checked-main deployment. PR17 patch compatibility review remains; PR18 CI failed.",
+  "next_action": "Integrate PREVIEW_DUPLICATE into the existing single-use worker COMMIT_REPAIR path, then accessible review controls. Remote push blocker unchanged.",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Remote integration only: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/workaround. Local implementation can continue. M1 alpha incomplete and behind day-seven plan; deadline remains5Jan2027.",
-  "updated_at": "2026-12-01T17:54:24.507392+00:00"
+  "updated_at": "2026-12-02T16:18:01.178851+00:00"
 }
