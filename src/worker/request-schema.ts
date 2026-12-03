@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { RECIPE_BYTES } from "../domain/recipe";
 const identity = {
   requestId: z.string().min(1),
   sessionId: z.string().min(1),
@@ -78,6 +79,12 @@ export const requestSchema = z.discriminatedUnion("type", [
         allowPartial: z.boolean(),
       })
       .strict(),
+  }),
+  z.object({ ...identity, type: z.literal("DOWNLOAD_RECIPE"), mapping }),
+  z.object({
+    ...identity,
+    type: z.literal("PREVIEW_RECIPE"),
+    text: z.string().max(RECIPE_BYTES),
   }),
   z.object({ ...identity, type: z.literal("CANCEL") }),
 ]);

@@ -22,6 +22,17 @@ export type Reply = Identity &
         result: InventoryResult;
         stepCount: number;
       }
+    | { type: "recipe_downloaded"; file: Blob }
+    | {
+        type: "recipe_preview";
+        stepCount: number;
+        result: InventoryResult;
+        examples: {
+          original: SourceRow;
+          repaired: SourceRow;
+          excluded: boolean;
+        }[];
+      }
     | { type: "exported"; result: InventoryExport }
     | { type: "cancelled" }
     | { type: "error"; message: string }

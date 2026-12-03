@@ -1,3 +1,4 @@
+import { readRecipe, replayRecipe, sourceDigest } from "../domain/recipe";
 import { duplicatePage, selectDuplicate } from "../domain/duplicates";
 import { exportInventory } from "../domain/export";
 import { validateInventory } from "../domain/validation";
@@ -19,7 +20,7 @@ export function createHandler(send: (reply: Reply) => void) {
   let confirmed:
     { identity: Identity; source: Source; steps: RepairStep[] } | undefined;
   let preview:
-    | { id: string; step: RepairStep; mapping: Mapping; affected: number }
+    | { id: string; steps: RepairStep[]; mapping: Mapping; canCommit: boolean }
     | undefined;
   return async (input: unknown) => {
     const checked = requestSchema.safeParse(input);
@@ -83,6 +84,64 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         return;
       }
+      if (request.type === "DOWNLOAD_RECIPE") {
+        const text = JSON.stringify({
+          version: 1,
+          schema: "inventory-v1",
+          source: {
+            headers: session.source.headers,
+            digest: await sourceDigest(session.source),
+          },
+          mapping: request.mapping,
+          steps: session.steps,
+        });
+        const recipe = readRecipe(text);
+        if (
+          !(await replayRecipe(recipe, session.source, cancelled)) ||
+          cancelled()
+        )
+          return;
+        send({
+          ...identity,
+          type: "recipe_downloaded",
+          file: new Blob([text], { type: "application/json" }),
+        });
+        return;
+      }
+      if (request.type === "PREVIEW_RECIPE") {
+        const recipe = readRecipe(request.text);
+        const steps = await replayRecipe(recipe, session.source, cancelled);
+        if (!steps || cancelled()) return;
+        const result = await validateInventory(
+          session.source,
+          recipe.mapping,
+          cancelled,
+          (row) => repairedRow(row, steps),
+          undefined,
+          excludedRowIds(steps),
+        );
+        if (!result || cancelled()) return;
+        // A recipe replaces the entire repair list, including an explicit empty reset.
+        const excluded = excludedRowIds(steps);
+        preview = {
+          id: request.requestId,
+          steps,
+          mapping: recipe.mapping,
+          canCommit: JSON.stringify(steps) !== JSON.stringify(session.steps),
+        };
+        send({
+          ...identity,
+          type: "recipe_preview",
+          stepCount: steps.length,
+          result,
+          examples: session.source.rows.slice(0, 50).map((original) => ({
+            original,
+            repaired: repairedRow(original, steps),
+            excluded: excluded.has(original.rowId),
+          })),
+        });
+        return;
+      }
       const excluded = excludedRowIds(session.steps);
       if (request.type === "GET_DUPLICATES") {
         const problems = mappingProblems(
@@ -141,9 +200,9 @@ export function createHandler(send: (reply: Reply) => void) {
           if (!selection || cancelled()) return;
           preview = {
             id: request.requestId,
-            step: selection.step,
+            steps: [...session.steps, selection.step],
             mapping: request.mapping,
-            affected: selection.preview.affected,
+            canCommit: selection.preview.affected > 0,
           };
           send({
             ...identity,
@@ -173,9 +232,9 @@ export function createHandler(send: (reply: Reply) => void) {
         if (!result || cancelled()) return;
         preview = {
           id: request.requestId,
-          step,
+          steps: [...session.steps, step],
           mapping: request.mapping,
-          affected: result.affected,
+          canCommit: result.affected > 0,
         };
         send({ ...identity, type: "repair_preview", preview: result });
         return;
@@ -188,13 +247,9 @@ export function createHandler(send: (reply: Reply) => void) {
       if (problems.length) throw new Error(problems.join(" "));
       let steps = session.steps;
       if (request.type === "COMMIT_REPAIR") {
-        if (
-          !pending ||
-          pending.id !== request.previewId ||
-          pending.affected === 0
-        )
+        if (!pending || pending.id !== request.previewId || !pending.canCommit)
           throw new Error("Preview this repair again before applying it.");
-        steps = [...steps, pending.step];
+        steps = pending.steps;
       }
       const result = await validateInventory(
         session.source,
