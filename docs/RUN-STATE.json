@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-29",
-  "state": "blocked_other",
+  "state": "in_progress",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -33,7 +33,8 @@
     "4baba958bdc2b52e9bf8fc26394016801867a054",
     "8c28917bbe02bdc9e55bfd700abdb58b50309476",
     "ac0e4cc0c8fba4c38395e41b17c8cd7da12e91bc",
-    "f298e0c0ea98b831c6ccedae3b558dbb84a30b7c"
+    "f298e0c0ea98b831c6ccedae3b558dbb84a30b7c",
+    "4ac4d4ab0d3f7c8954b2f95d72b5a6041fd14259"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
@@ -55,8 +56,8 @@
     "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys",
     "duplicate_ui": "28/28 Chromium/WebKit passed; final4/4 affected passed after singular label corrected; desktop/mobile preview/apply screenshots inspected; axe/offline/keyboard and sample4accepted+1excluded roundtrip passed"
   },
-  "next_action": "Commit contributor walkthrough. Then versioned recipe import/download/replay and undo/redo. Prior rejected exact push requires trusted owner authorization; no retry/workaround. Required LinuxCI/current-head review/merge/checked-main deployment still pending.",
+  "next_action": "Commit tested recipe-domain contract; then integrate bounded recipe preview and single-use atomic replacement through existing worker commit.",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Remote integration only: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/workaround. Local implementation can continue. M1 alpha incomplete and behind day-seven plan; deadline remains5Jan2027.",
-  "updated_at": "2026-12-02T17:47:14.853081+00:00"
+  "updated_at": "2026-12-03T09:48:26.237012+00:00"
 }

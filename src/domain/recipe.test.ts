@@ -1,0 +1,118 @@
+import { expect, it } from "vitest";
+import { parseCsv } from "./csv";
+import { readRecipe, replayRecipe, sourceDigest, RECIPE_BYTES } from "./recipe";
+import { repairedRow, excludedRowIds } from "./repair";
+import { exportInventory } from "./export";
+const mapping = {
+  asset_id: 0,
+  label: 1,
+  category: 2,
+  location: 3,
+  inspection_date: 4,
+  quantity: 5,
+};
+const fixture =
+  "asset_id,label,category,location,inspection_date,quantity\n0001,,x,x,01/02/2026,1\n0001,B,x,x,2026-02-01,2\n1,C,x,x,2026-02-01,3";
+const source = () =>
+  parseCsv(new Blob([fixture]), { delimiter: ",", header: true });
+async function recipe() {
+  const original = await source();
+  return {
+    version: 1,
+    schema: "inventory-v1",
+    source: { headers: original.headers, digest: await sourceDigest(original) },
+    mapping,
+    steps: [
+      { column: 1, value: "Repaired" },
+      { column: 4, format: "DD/MM/YYYY" },
+      { column: 0, retainedRowId: "row:1", excludedRowIds: ["row:2"] },
+    ],
+  };
+}
+it("round-trips ordered recipes deterministically with all originals accounted for", async () => {
+  const original = await source();
+  const parsed = readRecipe(JSON.stringify(await recipe()));
+  const steps = await replayRecipe(parsed, original, () => false);
+  const again = await replayRecipe(
+    readRecipe(JSON.stringify(parsed)),
+    original,
+    () => false,
+  );
+  expect(steps).toEqual(again);
+  expect(repairedRow(original.rows[0]!, steps!)).toMatchObject({
+    rowId: "row:1",
+    cells: ["0001", "Repaired", "x", "x", "2026-02-01", "1"],
+  });
+  expect(original.rows[0]!.cells[1]).toBe("");
+  const result = await exportInventory(
+    original,
+    mapping,
+    { mode: "raw", allowPartial: true },
+    () => false,
+    (row) => repairedRow(row, steps!),
+    excludedRowIds(steps!),
+  );
+  expect(result?.receipt).toMatchObject({
+    total: 3,
+    accepted: 2,
+    rejected: 1,
+    excluded: 1,
+  });
+  expect(await result?.rejected.text()).toContain("DUPLICATE_EXCLUDED");
+});
+it("rejects unsupported versions, executable extras, invalid operations and oversized JSON with paths", async () => {
+  const valid = await recipe();
+  for (const bad of [
+    { ...valid, version: 2 },
+    { ...valid, code: "alert(1)" },
+    { ...valid, steps: [{ column: 1, regex: ".*" }] },
+    { ...valid, steps: Array(101).fill({ column: 1, value: "x" }) },
+  ])
+    expect(() => readRecipe(JSON.stringify(bad))).toThrow(/Recipe/);
+  expect(() => readRecipe("not json")).toThrow("valid JSON");
+  expect(() => readRecipe(" ".repeat(RECIPE_BYTES + 1))).toThrow("4 MiB");
+  expect(() =>
+    readRecipe(
+      JSON.stringify({ ...valid, steps: [{ column: -1, value: "x" }] }),
+    ),
+  ).toThrow("steps.0");
+});
+it("guards mapping, UTF-8 values, duplicate scope, source identity and cancellation", async () => {
+  const original = await source();
+  const valid = readRecipe(JSON.stringify(await recipe()));
+  for (const steps of [
+    [{ column: 1, value: " " }],
+    [{ column: 1, value: "界".repeat(30000) }],
+    [{ column: 1, format: "DD/MM/YYYY" }],
+    [{ column: 0, retainedRowId: "row:1", excludedRowIds: ["row:3"] }],
+  ])
+    await expect(
+      replayRecipe(
+        readRecipe(JSON.stringify({ ...valid, steps })),
+        original,
+        () => false,
+      ),
+    ).rejects.toThrow();
+  const changed = await source();
+  changed.rows[2]!.cells[1] = "Changed";
+  await expect(replayRecipe(valid, changed, () => false)).rejects.toThrow(
+    "identical original",
+  );
+  await expect(
+    replayRecipe(
+      { ...valid, mapping: { ...mapping, label: 0 } },
+      original,
+      () => false,
+    ),
+  ).rejects.toThrow("mapped more than once");
+  await expect(
+    replayRecipe(
+      { ...valid, source: { ...valid.source, headers: ["other"] } },
+      original,
+      () => false,
+    ),
+  ).rejects.toThrow("headers differ");
+  expect(await replayRecipe(valid, original, () => true)).toBeNull();
+  const reusable = { ...valid, steps: valid.steps.slice(0, 2) };
+  expect(await replayRecipe(reusable, changed, () => false)).toHaveLength(2);
+});
