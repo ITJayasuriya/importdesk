@@ -6,23 +6,31 @@ This slice fills one mapped column after an explicit before/after preview. It is
 
 1. Import the synthetic inventory and confirm its six destination mappings.
 2. Choose **Check inventory values**: five source rows, one passing and four needing attention (two duplicate-ID rows, one ambiguous date and one empty label).
-3. In **Fill missing values**, leave **Destination field** as Label and enter `Spare stool`.
+3. In **Repair mapped values**, choose **Fill missing values**, then leave **Destination field** as Label and enter `Spare stool`.
 4. Choose **Preview replacement**. Inspect source line 5: `(empty)` → `Spare stool`; one affected cell. Editing either parameter removes the preview and requires a new preview.
 5. Choose **Apply 1 replacements**. Focus moves to the repair heading. Inventory results now show two passing rows and three needing attention: the two duplicate-ID rows and ambiguous date. The source preview still contains the original empty label.
 6. Preview the same replacement again: zero affected cells; Apply is disabled. Refresh clears the session and all repairs.
 
-The sample's duplicate ID, ambiguous date and formula-like label remain unresolved. The validation result is not a spreadsheet-safety guarantee. Explicit date conversion, duplicate resolution and safe export remain follow-up work.
+The sample's duplicate ID, ambiguous date and formula-like label remain unresolved. The validation result is not a spreadsheet-safety guarantee. Explicit date conversion is available as described below; duplicate resolution and safe export remain follow-up work.
 
 ## Data and concurrency
 
 - A fill targets a confirmed source-column position. It affects only absent, empty or JavaScript `trim()` whitespace-only current values. Replacement text is preserved literally, including surrounding whitespace; an all-whitespace replacement is rejected.
-- Original arrays, stable row IDs and physical source lines never change. Short records retain absent intermediate columns. Each current row is derived by ordered fill steps; no second complete dataset is stored or sent to React.
+- Original arrays, stable row IDs and physical source lines never change. Short records retain absent intermediate columns. Each current row is derived by ordered repair steps; no second complete dataset is stored or sent to React.
 - The worker checks mapping and a 64 KiB UTF-8 replacement limit. This alpha caps in-memory steps at 100. UI only receives counts and at most 50 exact examples.
-- `PREVIEW_FILL` returns a request-bound preview. `COMMIT_FILL` consumes that preview ID once at the same session/revision. Any intervening worker command invalidates it. Stale revisions, zero-change previews and unmatched preview IDs cannot commit.
+- `PREVIEW_FILL` returns a request-bound preview. `COMMIT_REPAIR` consumes that preview ID once at the same session/revision. Any intervening worker command invalidates it. Stale revisions, zero-change previews and unmatched preview IDs cannot commit.
 - Apply recomputes all inventory rule counts against candidate steps, yielding every 500 rows. Cancellation or replacement before completion cannot publish a mutation. Only successful completion installs the steps and increments the source revision together.
 - `GET_ROWS` always returns original rows. Inventory validation includes applied steps, including global unique-ID checks. Mapping edits clear UI results and require confirmation/revalidation; prior fills remain attached to their original source positions.
-- Undo/redo, public versioned recipes, manual edits, configurable schemas, export and persistence are unfinished. Internal `FillStep` is not a recipe interchange format.
+- Undo/redo, public versioned recipes, manual edits, configurable schemas, export and persistence are unfinished. Internal `RepairStep` is not a recipe interchange format.
 
 ## Verification
 
 `src/domain/repair.test.ts` covers deterministic previews, unchanged originals and identifiers/dates, absent intermediate fields, UTF-8 limits, invalid mapping, cancellation and bounded examples. `src/worker/handler.test.ts` covers preview-required application, revision changes, repeated commits, immutable source pages and cancelled preview/commit jobs. `tests/repair.spec.ts` exercises the offline keyboard journey, parameter invalidation, post-apply focus, unchanged originals, zero-change handling, axe, console errors and desktop/360px screenshots. Linux CI must pass all three browser engines before merge. No measured 100k×20 performance or assistive-technology pass is claimed.
+
+## Explicit inspection-date conversion
+
+After checking mappings, choose **Convert inspection dates** in **Repair operation**. Choose **DD/MM/YYYY** for day first or **MM/DD/YYYY** for month first. The wrapping interpretation example shows exactly what `01/02/2026` means. Preview before applying: the inventory sample changes source line 3 to `2026-02-01` for day first, or `2026-01-02` for month first. Choosing another format invalidates the preview.
+
+Only exact two-digit slash dates with a real Gregorian date convert. No trimming, format guessing, timezone conversion or date rollover occurs. Existing ISO dates and invalid/missing values stay unchanged. The format applies to all matching inspection dates in the confirmed mapped source column; mixed date conventions require separate review and must not be assumed safe. Invalid values remain validation issues. A second identical preview has zero changes. Filling the sample label and converting its date leaves only the two duplicate-ID rows unresolved.
+
+`PREVIEW_DATE` validates the format at the worker boundary and shares `COMMIT_REPAIR`, cancellation, revision checks and bounded examples with missing-value fills. Step order matters: filling a missing date with slash text and then converting differs from converting before filling. Original values and source identities never change. Public recipe replay and undo/redo remain unfinished.

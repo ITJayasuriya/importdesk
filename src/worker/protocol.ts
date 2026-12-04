@@ -1,3 +1,5 @@
+import type { DuplicatePage, DuplicatePreview } from "../domain/duplicates";
+import type { InventoryExport } from "../domain/export";
 import type { RepairPreview } from "../domain/repair";
 import type { InventoryResult } from "../domain/validation";
 import type { z } from "zod";
@@ -11,13 +13,30 @@ export type Reply = Identity &
     | { type: "imported"; total: number; headers: string[]; rows: SourceRow[] }
     | { type: "page"; page: number; rows: SourceRow[] }
     | { type: "validated"; result: InventoryResult }
-    | { type: "fill_preview"; preview: RepairPreview }
+    | { type: "duplicates"; result: DuplicatePage }
+    | { type: "duplicate_preview"; preview: DuplicatePreview }
+    | { type: "repair_preview"; preview: RepairPreview }
     | {
-        type: "fill_committed";
+        type: "repair_committed";
         newRevision: number;
         result: InventoryResult;
         stepCount: number;
+        redoCount: number;
       }
+    | { type: "recipe_downloaded"; file: Blob }
+    | {
+        type: "recipe_preview";
+        mapping: import("../domain/recipe").Recipe["mapping"];
+        canCommit: boolean;
+        stepCount: number;
+        result: InventoryResult;
+        examples: {
+          original: SourceRow;
+          repaired: SourceRow;
+          excluded: boolean;
+        }[];
+      }
+    | { type: "exported"; result: InventoryExport }
     | { type: "cancelled" }
     | { type: "error"; message: string }
   );

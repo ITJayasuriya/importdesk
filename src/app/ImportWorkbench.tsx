@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { MissingValueRepair } from "../features/review/MissingValueRepair";
+import { RecipeHistory } from "../features/history/RecipeHistory";
+import { RecipeReview } from "../features/history/RecipeReview";
+import { DuplicateReview } from "../features/review/DuplicateReview";
+import type { DuplicatePage, DuplicatePreview } from "../domain/duplicates";
+import { ExportReview } from "../features/export/ExportReview";
+import type { InventoryExport } from "../domain/export";
+import { MappedValueRepair } from "../features/review/MappedValueRepair";
 import type { RepairPreview } from "../domain/repair";
 import { InventoryMapping } from "../features/import/InventoryMapping";
 import type { Mapping } from "../domain/inventory";
@@ -19,6 +25,7 @@ import styles from "./workbench.module.css";
 export function ImportWorkbench() {
   const worker = useRef<Worker | null>(null);
   const active = useRef<Identity | null>(null);
+  const commitFocus = useRef<string | null>(null);
   const errorFocus = useRef<HTMLParagraphElement>(null);
   const [file, setFile] = useState<{ blob: Blob; name: string } | null>(null);
   const [options, setOptions] = useState<ImportOptions>({
@@ -46,7 +53,22 @@ export function ImportWorkbench() {
     id: string;
     result: RepairPreview;
   } | null>(null);
+  const [exportResult, setExportResult] = useState<InventoryExport | null>(
+    null,
+  );
+  const [duplicates, setDuplicates] = useState<DuplicatePage | null>(null);
+  const [duplicatePreview, setDuplicatePreview] = useState<{
+    id: string;
+    result: DuplicatePreview;
+  } | null>(null);
+  const [recipeFile, setRecipeFile] = useState<Blob | null>(null);
+  const [recipePreview, setRecipePreview] = useState<Extract<
+    Reply,
+    { type: "recipe_preview" }
+  > | null>(null);
   const [stepCount, setStepCount] = useState(0);
+  const [redoCount, setRedoCount] = useState(0);
+  const [discardRedo, setDiscardRedo] = useState(false);
 
   useEffect(() => {
     const instance = new Worker(
@@ -55,6 +77,7 @@ export function ImportWorkbench() {
     );
     worker.current = instance;
     const fail = (message: string) => {
+      commitFocus.current = null;
       setBusy(false);
       setError(message);
     };
@@ -71,17 +94,46 @@ export function ImportWorkbench() {
         return;
       }
       if (reply.type === "cancelled") {
+        commitFocus.current = null;
         setStatus("Processing cancelled. No partial result was accepted.");
         return;
       }
-      if (reply.type === "fill_preview") {
+      if (reply.type === "recipe_downloaded") {
+        setRecipeFile(reply.file);
+        setStatus(
+          "Recipe ready. Choose Download recipe JSON to save it locally.",
+        );
+        return;
+      }
+      if (reply.type === "recipe_preview") {
+        setRecipePreview(reply);
+        setStatus(
+          `Recipe preview ready: ${reply.stepCount} steps; ${reply.result.rejected} rejected rows. Current repairs unchanged.`,
+        );
+        return;
+      }
+      if (reply.type === "duplicates") {
+        setDuplicates(reply.result);
+        setStatus(
+          `Duplicate review: ${reply.result.total} members across ${reply.result.groups} exact-ID groups.`,
+        );
+        return;
+      }
+      if (reply.type === "duplicate_preview") {
+        setDuplicatePreview({ id: reply.requestId, result: reply.preview });
+        setStatus(
+          `Duplicate preview ready: retain source line ${reply.preview.retained.sourceLine}; exclude ${reply.preview.affected} rows.`,
+        );
+        return;
+      }
+      if (reply.type === "repair_preview") {
         setPreview({ id: reply.requestId, result: reply.preview });
         setStatus(
           `Repair preview ready: ${reply.preview.affected} cells will change.`,
         );
         return;
       }
-      if (reply.type === "fill_committed") {
+      if (reply.type === "repair_committed") {
         setSource(
           (previous) =>
             previous && {
@@ -89,11 +141,21 @@ export function ImportWorkbench() {
               identity: { ...previous.identity, revision: reply.newRevision },
             },
         );
+        setDuplicates(null);
         setValidation(reply.result);
         setStepCount(reply.stepCount);
+        setRedoCount(reply.redoCount);
+        setDiscardRedo(false);
         setStatus(
-          `Repair applied. ${reply.result.rejected} rows still need attention. Original unchanged.`,
+          commitFocus.current === "history-heading"
+            ? `Recipe history updated. ${reply.stepCount} active steps; ${reply.redoCount} redo steps. ${reply.result.rejected} rows still need attention. Original unchanged.`
+            : `Repair applied. ${reply.result.rejected} rows still need attention. Original unchanged.`,
         );
+        return;
+      }
+      if (reply.type === "exported") {
+        setExportResult(reply.result);
+        setStatus("Export ready for review. Choose each download below.");
         return;
       }
       if (reply.type === "validated") {
@@ -107,6 +169,9 @@ export function ImportWorkbench() {
         setValidation(null);
         setMapping(null);
         setStepCount(0);
+        setRedoCount(0);
+        setDiscardRedo(false);
+        setDuplicates(null);
         setSource({
           identity: active.current,
           name: importingName.current,
@@ -118,7 +183,7 @@ export function ImportWorkbench() {
         setStatus(
           `${reply.total.toLocaleString()} source rows ready. Values have not been repaired.`,
         );
-      } else {
+      } else if (reply.type === "page") {
         setSource(
           (previous) =>
             previous && { ...previous, rows: reply.rows, page: reply.page },
@@ -141,9 +206,21 @@ export function ImportWorkbench() {
     if (error) errorFocus.current?.focus();
   }, [error]);
 
+  useEffect(() => {
+    if (commitFocus.current) {
+      document.getElementById(commitFocus.current)?.focus();
+      commitFocus.current = null;
+    }
+  }, [source?.identity.revision]);
+
   function send(request: Request) {
+    commitFocus.current = null;
+    setRecipeFile(null);
+    setRecipePreview(null);
+    setExportResult(null);
     active.current = request;
     setPreview(null);
+    setDuplicatePreview(null);
     setError("");
     setBusy(true);
     worker.current?.postMessage(request);
@@ -405,8 +482,14 @@ export function ImportWorkbench() {
           busy={busy}
           result={validation}
           onChange={() => {
+            setRecipeFile(null);
+            setRecipePreview(null);
+            setExportResult(null);
             setValidation(null);
             setMapping(null);
+            setDiscardRedo(false);
+            setDuplicates(null);
+            setDuplicatePreview(null);
             setPreview(null);
           }}
           onValidate={(mapping: Mapping) => {
@@ -423,12 +506,34 @@ export function ImportWorkbench() {
         />
       )}
       {source && mapping && validation && (
-        <MissingValueRepair
-          key={`repair:${source.identity.sessionId}`}
+        <RecipeHistory
           busy={busy}
           stepCount={stepCount}
+          redoCount={redoCount}
+          discardRedo={discardRedo}
+          onConsent={setDiscardRedo}
+          onMove={(direction) => {
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "MOVE_HISTORY",
+              direction,
+              mapping,
+            });
+            commitFocus.current = "history-heading";
+          }}
+        />
+      )}
+      {source && mapping && validation && (
+        <MappedValueRepair
+          key={`repair:${source.identity.sessionId}`}
+          busy={busy || (redoCount > 0 && !discardRedo)}
+          stepCount={stepCount}
           preview={preview?.result ?? null}
-          onChange={() => setPreview(null)}
+          onChange={() => {
+            setPreview(null);
+            setDuplicatePreview(null);
+          }}
           onPreview={(field, value) =>
             send({
               ...source.identity,
@@ -439,14 +544,125 @@ export function ImportWorkbench() {
               value,
             })
           }
+          onDatePreview={(format) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_DATE",
+              mapping,
+              format,
+            })
+          }
           onApply={() => {
             if (preview)
               send({
                 ...source.identity,
                 requestId: crypto.randomUUID(),
-                type: "COMMIT_FILL",
+                type: "COMMIT_REPAIR",
+                discardRedo,
                 previewId: preview.id,
               });
+          }}
+        />
+      )}
+      {source && mapping && validation && (
+        <DuplicateReview
+          key={`duplicates:${source.identity.sessionId}:${source.identity.revision}`}
+          headers={source.headers}
+          busy={busy || (redoCount > 0 && !discardRedo)}
+          stepCount={stepCount}
+          result={duplicates}
+          preview={duplicatePreview?.result ?? null}
+          onPage={(page) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "GET_DUPLICATES",
+              mapping,
+              page,
+            })
+          }
+          onPreview={(retainedRowId) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_DUPLICATE",
+              mapping,
+              retainedRowId,
+            })
+          }
+          onApply={() => {
+            if (duplicatePreview)
+              send({
+                ...source.identity,
+                requestId: crypto.randomUUID(),
+                type: "COMMIT_REPAIR",
+                discardRedo,
+                previewId: duplicatePreview.id,
+              });
+          }}
+        />
+      )}
+      {source && mapping && validation && (
+        <ExportReview
+          key={`export:${source.identity.sessionId}:${source.identity.revision}`}
+          busy={busy}
+          rejected={validation.rejected}
+          revision={source.identity.revision}
+          result={exportResult}
+          onChange={() => setExportResult(null)}
+          onPrepare={(options) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "EXPORT",
+              mapping,
+              options,
+            })
+          }
+        />
+      )}
+      {source && mapping && validation && (
+        <RecipeReview
+          discardBlocked={redoCount > 0 && !discardRedo}
+          key={`recipe:${source.identity.sessionId}:${source.identity.revision}:${JSON.stringify(mapping)}`}
+          busy={busy}
+          headers={source.headers}
+          mapping={mapping}
+          stepCount={stepCount}
+          file={recipeFile}
+          preview={recipePreview}
+          onChange={() => {
+            setRecipePreview(null);
+            setRecipeFile(null);
+          }}
+          onDownload={() =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "DOWNLOAD_RECIPE",
+              mapping,
+            })
+          }
+          onPreview={(text) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_RECIPE",
+              text,
+            })
+          }
+          onApply={() => {
+            if (recipePreview) {
+              send({
+                ...source.identity,
+                requestId: crypto.randomUUID(),
+                type: "COMMIT_REPAIR",
+                discardRedo,
+                previewId: recipePreview.requestId,
+              });
+              commitFocus.current = "recipe-heading";
+            }
           }}
         />
       )}

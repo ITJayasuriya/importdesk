@@ -1,10 +1,14 @@
+import { readRecipe, replayRecipe, sourceDigest } from "../domain/recipe";
+import { duplicatePage, selectDuplicate } from "../domain/duplicates";
+import { exportInventory } from "../domain/export";
 import { validateInventory } from "../domain/validation";
 import { mappingProblems, type Mapping } from "../domain/inventory";
 import {
+  excludedRowIds,
   fillStep,
-  previewFill,
+  previewRepair,
   repairedRow,
-  type FillStep,
+  type RepairStep,
 } from "../domain/repair";
 import { parseCsv, type Source } from "../domain/csv";
 import { matchesReply, type Identity, type Reply } from "./protocol";
@@ -14,9 +18,15 @@ export function createHandler(send: (reply: Reply) => void) {
   let job = 0;
   let processing: Identity | undefined;
   let confirmed:
-    { identity: Identity; source: Source; steps: FillStep[] } | undefined;
+    | {
+        identity: Identity;
+        source: Source;
+        steps: RepairStep[];
+        cursor: number;
+      }
+    | undefined;
   let preview:
-    | { id: string; step: FillStep; mapping: Mapping; affected: number }
+    | { id: string; steps: RepairStep[]; mapping: Mapping; canCommit: boolean }
     | undefined;
   return async (input: unknown) => {
     const checked = requestSchema.safeParse(input);
@@ -49,7 +59,7 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         if (cancelled()) return;
         // Replace original and repairs together only after the import succeeds.
-        confirmed = { identity, source, steps: [] };
+        confirmed = { identity, source, steps: [], cursor: 0 };
         send({
           ...identity,
           type: "imported",
@@ -68,6 +78,7 @@ export function createHandler(send: (reply: Reply) => void) {
           "Source session is unavailable. Import the file again.",
         );
       const session = confirmed;
+      const activeSteps = session.steps.slice(0, session.cursor);
       if (request.type === "GET_ROWS") {
         send({
           ...identity,
@@ -80,65 +91,207 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         return;
       }
-      if (request.type === "PREVIEW_FILL") {
-        if (session.steps.length >= 100)
+      if (request.type === "DOWNLOAD_RECIPE") {
+        const text = JSON.stringify({
+          version: 1,
+          schema: "inventory-v1",
+          source: {
+            headers: session.source.headers,
+            digest: await sourceDigest(session.source),
+          },
+          mapping: request.mapping,
+          steps: activeSteps,
+        });
+        const recipe = readRecipe(text);
+        if (
+          !(await replayRecipe(recipe, session.source, cancelled)) ||
+          cancelled()
+        )
+          return;
+        send({
+          ...identity,
+          type: "recipe_downloaded",
+          file: new Blob([text], { type: "application/json" }),
+        });
+        return;
+      }
+      if (request.type === "PREVIEW_RECIPE") {
+        const recipe = readRecipe(request.text);
+        const steps = await replayRecipe(recipe, session.source, cancelled);
+        if (!steps || cancelled()) return;
+        const result = await validateInventory(
+          session.source,
+          recipe.mapping,
+          cancelled,
+          (row) => repairedRow(row, steps),
+          undefined,
+          excludedRowIds(steps),
+        );
+        if (!result || cancelled()) return;
+        // A recipe replaces the entire repair list, including an explicit empty reset.
+        const excluded = excludedRowIds(steps);
+        preview = {
+          id: request.requestId,
+          steps,
+          mapping: recipe.mapping,
+          canCommit: JSON.stringify(steps) !== JSON.stringify(activeSteps),
+        };
+        send({
+          ...identity,
+          type: "recipe_preview",
+          mapping: recipe.mapping,
+          canCommit: preview.canCommit,
+          stepCount: steps.length,
+          result,
+          examples: session.source.rows.slice(0, 50).map((original) => ({
+            original,
+            repaired: repairedRow(original, steps),
+            excluded: excluded.has(original.rowId),
+          })),
+        });
+        return;
+      }
+      const excluded = excludedRowIds(activeSteps);
+      if (request.type === "GET_DUPLICATES") {
+        const problems = mappingProblems(
+          request.mapping,
+          session.source.headers,
+        );
+        if (problems.length) throw new Error(problems.join(" "));
+        const result = await duplicatePage(
+          session.source,
+          request.mapping.asset_id!,
+          request.page,
+          cancelled,
+          (row) => repairedRow(row, activeSteps),
+          excluded,
+        );
+        if (!result || cancelled()) return;
+        send({ ...identity, type: "duplicates", result });
+        return;
+      }
+      if (request.type === "EXPORT") {
+        const result = await exportInventory(
+          session.source,
+          request.mapping,
+          request.options,
+          cancelled,
+          (row) => repairedRow(row, activeSteps),
+          excluded,
+        );
+        if (!result || cancelled()) return;
+        send({ ...identity, type: "exported", result });
+        return;
+      }
+      if (
+        request.type === "PREVIEW_FILL" ||
+        request.type === "PREVIEW_DATE" ||
+        request.type === "PREVIEW_DUPLICATE"
+      ) {
+        if (activeSteps.length >= 100)
           throw new Error(
             "This alpha supports up to 100 repair steps. Reimport the original to start again.",
           );
-        const step = fillStep(
-          session.source,
+        const problems = mappingProblems(
           request.mapping,
-          request.field,
-          request.value,
+          session.source.headers,
         );
-        const result = await previewFill(
+        if (problems.length) throw new Error(problems.join(" "));
+        if (request.type === "PREVIEW_DUPLICATE") {
+          const selection = await selectDuplicate(
+            session.source,
+            request.mapping.asset_id!,
+            request.retainedRowId,
+            cancelled,
+            (row) => repairedRow(row, activeSteps),
+            excluded,
+          );
+          if (!selection || cancelled()) return;
+          preview = {
+            id: request.requestId,
+            steps: [...activeSteps, selection.step],
+            mapping: request.mapping,
+            canCommit: selection.preview.affected > 0,
+          };
+          send({
+            ...identity,
+            type: "duplicate_preview",
+            preview: selection.preview,
+          });
+          return;
+        }
+        const step: RepairStep =
+          request.type === "PREVIEW_DATE"
+            ? {
+                column: request.mapping.inspection_date!,
+                format: request.format,
+              }
+            : fillStep(
+                session.source,
+                request.mapping,
+                request.field,
+                request.value,
+              );
+        const result = await previewRepair(
           session.source,
-          session.steps,
+          activeSteps,
           step,
           cancelled,
         );
         if (!result || cancelled()) return;
         preview = {
           id: request.requestId,
-          step,
+          steps: [...activeSteps, step],
           mapping: request.mapping,
-          affected: result.affected,
+          canCommit: result.affected > 0,
         };
-        send({ ...identity, type: "fill_preview", preview: result });
+        send({ ...identity, type: "repair_preview", preview: result });
         return;
       }
       const mapping =
-        request.type === "COMMIT_FILL" ? pending?.mapping : request.mapping;
+        request.type === "COMMIT_REPAIR" ? pending?.mapping : request.mapping;
       if (!mapping)
         throw new Error("Preview this repair again before applying it.");
       const problems = mappingProblems(mapping, session.source.headers);
       if (problems.length) throw new Error(problems.join(" "));
-      let steps = session.steps;
-      if (request.type === "COMMIT_FILL") {
-        if (
-          !pending ||
-          pending.id !== request.previewId ||
-          pending.affected === 0
-        )
+      let steps = activeSteps;
+      let cursor = session.cursor;
+      if (request.type === "MOVE_HISTORY") {
+        cursor += request.direction === "undo" ? -1 : 1;
+        if (cursor < 0 || cursor > session.steps.length)
+          throw new Error("No recipe step to " + request.direction + ".");
+        steps = session.steps.slice(0, cursor);
+      }
+      if (request.type === "COMMIT_REPAIR") {
+        if (!pending || pending.id !== request.previewId || !pending.canCommit)
           throw new Error("Preview this repair again before applying it.");
-        steps = [...steps, pending.step];
+        if (session.cursor < session.steps.length && !request.discardRedo)
+          throw new Error(
+            "Confirm discarding redo steps before applying a new repair.",
+          );
+        steps = pending.steps;
+        cursor = steps.length;
       }
       const result = await validateInventory(
         session.source,
         mapping,
         cancelled,
         (row) => repairedRow(row, steps),
+        undefined,
+        excludedRowIds(steps),
       );
       if (!result || cancelled()) return;
-      if (request.type === "COMMIT_FILL") {
-        session.steps = steps;
+      if (request.type === "COMMIT_REPAIR" || request.type === "MOVE_HISTORY") {
+        if (request.type === "COMMIT_REPAIR") session.steps = steps;
+        session.cursor = cursor;
         session.identity = { ...identity, revision: identity.revision + 1 };
         send({
           ...identity,
-          type: "fill_committed",
+          type: "repair_committed",
           newRevision: session.identity.revision,
           result,
-          stepCount: steps.length,
+          stepCount: cursor,
+          redoCount: session.steps.length - cursor,
         });
       } else send({ ...identity, type: "validated", result });
     } catch (error) {

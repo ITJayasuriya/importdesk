@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { RECIPE_BYTES } from "../domain/recipe";
 const identity = {
   requestId: z.string().min(1),
   sessionId: z.string().min(1),
@@ -33,6 +34,18 @@ export const requestSchema = z.discriminatedUnion("type", [
   z.object({ ...identity, type: z.literal("VALIDATE_INVENTORY"), mapping }),
   z.object({
     ...identity,
+    type: z.literal("GET_DUPLICATES"),
+    mapping,
+    page: z.number().int().min(0).max(1999),
+  }),
+  z.object({
+    ...identity,
+    type: z.literal("PREVIEW_DUPLICATE"),
+    mapping,
+    retainedRowId: z.string().min(1).max(100),
+  }),
+  z.object({
+    ...identity,
     type: z.literal("PREVIEW_FILL"),
     mapping,
     field: z.enum([
@@ -47,8 +60,38 @@ export const requestSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     ...identity,
-    type: z.literal("COMMIT_FILL"),
+    type: z.literal("COMMIT_REPAIR"),
     previewId: z.string().min(1),
+    discardRedo: z.boolean().optional(),
+  }),
+  z.object({
+    ...identity,
+    type: z.literal("PREVIEW_DATE"),
+    mapping,
+    format: z.enum(["DD/MM/YYYY", "MM/DD/YYYY"]),
+  }),
+  z.object({
+    ...identity,
+    type: z.literal("EXPORT"),
+    mapping,
+    options: z
+      .object({
+        mode: z.enum(["spreadsheet", "raw"]),
+        allowPartial: z.boolean(),
+      })
+      .strict(),
+  }),
+  z.object({ ...identity, type: z.literal("DOWNLOAD_RECIPE"), mapping }),
+  z.object({
+    ...identity,
+    type: z.literal("PREVIEW_RECIPE"),
+    text: z.string().max(RECIPE_BYTES),
+  }),
+  z.object({
+    ...identity,
+    type: z.literal("MOVE_HISTORY"),
+    mapping,
+    direction: z.enum(["undo", "redo"]),
   }),
   z.object({ ...identity, type: z.literal("CANCEL") }),
 ]);

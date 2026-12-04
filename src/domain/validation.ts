@@ -1,3 +1,4 @@
+import { countIdentifiers } from "./duplicates";
 import type { Source, SourceRow } from "./csv";
 import {
   mappingProblems,
@@ -13,13 +14,15 @@ export type InventoryIssue = Omit<RequiredIssue, "code"> & {
     | "DATE_FORMAT"
     | "DATE_INVALID"
     | "INTEGER_FORMAT"
-    | "DUPLICATE_ID";
+    | "DUPLICATE_ID"
+    | "DUPLICATE_EXCLUDED";
 };
 export type InventoryResult = {
   total: number;
   valid: number;
   rejected: number;
   issueCount: number;
+  excluded: number;
   byField: Record<InventoryField, number>;
   examples: InventoryIssue[];
 };
@@ -52,25 +55,33 @@ export async function validateInventory(
   mapping: Mapping,
   cancelled: () => boolean,
   viewRow: (row: SourceRow) => SourceRow = (row) => row,
+  visit?: (
+    row: SourceRow,
+    issues: readonly InventoryIssue[],
+    index: number,
+  ) => void,
+  excluded: ReadonlySet<string> = new Set(),
 ): Promise<InventoryResult | null> {
   const problems = mappingProblems(mapping, source.headers);
   if (problems.length) throw new Error(problems.join(" "));
-  const counts = new Map<string, number>();
+  const counts = await countIdentifiers(
+    source,
+    mapping.asset_id!,
+    cancelled,
+    viewRow,
+    excluded,
+  );
+  if (!counts) return null;
   const yieldCancelled = async () => {
     await new Promise<void>((resolve) => setTimeout(resolve, 0));
     return cancelled();
   };
-  for (let index = 0; index < source.rows.length; index++) {
-    if (index % 500 === 0 && (await yieldCancelled())) return null;
-    const value = viewRow(source.rows[index]!).cells[mapping.asset_id!];
-    if (value !== undefined && value.trim() !== "")
-      counts.set(value, (counts.get(value) ?? 0) + 1);
-  }
   const result: InventoryResult = {
     total: source.rows.length,
     valid: 0,
     rejected: 0,
     issueCount: 0,
+    excluded: 0,
     byField: {
       asset_id: 0,
       label: 0,
@@ -84,8 +95,21 @@ export async function validateInventory(
   for (let index = 0; index < source.rows.length; index++) {
     if (index % 500 === 0 && (await yieldCancelled())) return null;
     const row = viewRow(source.rows[index]!);
-    const issues: InventoryIssue[] = requiredIssues(row, mapping);
+    const isExcluded = excluded.has(row.rowId);
+    if (isExcluded) result.excluded++;
+    const issues: InventoryIssue[] = isExcluded
+      ? [
+          {
+            rowId: row.rowId,
+            sourceLine: row.sourceLine,
+            field: "asset_id",
+            code: "DUPLICATE_EXCLUDED",
+            rawValue: row.cells[mapping.asset_id!] ?? null,
+          },
+        ]
+      : requiredIssues(row, mapping);
     for (const field of ["asset_id", "inspection_date", "quantity"] as const) {
+      if (isExcluded) break;
       const value = row.cells[mapping[field]!];
       if (value === undefined || value.trim() === "") continue;
       const code =
@@ -107,6 +131,7 @@ export async function validateInventory(
           rawValue: value,
         });
     }
+    visit?.(row, issues, index);
     if (issues.length) result.rejected++;
     else result.valid++;
     result.issueCount += issues.length;
