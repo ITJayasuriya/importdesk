@@ -41,11 +41,12 @@
     "f298e0c0ea98b831c6ccedae3b558dbb84a30b7c",
     "4ac4d4ab0d3f7c8954b2f95d72b5a6041fd14259",
     "c5ea3d1a5ec04c950654c2cce0e65f12d73ca0eb",
-    "9e4f7692135709fdda3c8602a5e854b3a14aef20"
+    "9e4f7692135709fdda3c8602a5e854b3a14aef20",
+    "8f18b15fc0e940fb8e232a20d4a88044d55d6354"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "9e4f7692135709fdda3c8602a5e854b3a14aef20",
+  "last_tested_sha": "8f18b15fc0e940fb8e232a20d4a88044d55d6354",
   "actual_test_results": {
     "unit": "59/59 passed",
     "check": "passed including recipe UI",
@@ -57,25 +58,22 @@
     "recovery": "This continuation adds76bc19b and4baba95; ten pending local commits total since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
     "review": "docs/review-2026-12-04.md; no unresolved structural finding",
-    "tested_revision": "9e4f7692135709fdda3c8602a5e854b3a14aef20 product tree:59units/check/build,30ChromiumWebKit",
+    "tested_revision": "8f18b15fc0e940fb8e232a20d4a88044d55d6354 product tree;59units/check/build;34browser cases then4affected after focus fix",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
     "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys",
     "duplicate_ui": "28/28 Chromium/WebKit passed; final4/4 affected passed after singular label corrected; desktop/mobile preview/apply screenshots inspected; axe/offline/keyboard and sample4accepted+1excluded roundtrip passed",
     "recipe": "strict domain and real-worker download/reimport/preview/atomic replacement;101source=1accepted+100preservedexcluded"
   },
-  "next_action": "Commit tested recipe controls and contributor replay guide; next implement undo/redo cursor with explicit redo-discard consent. Remote push requires owner authorization after prior automatic review rejection.",
+  "next_action": "Commit contributor recipe replay walkthrough; then implement undo/redo cursor with explicit redo-discard consent. Remote integration requires owner authorization for prior rejected push.",
   "dirty_files": [
-    "docs/RUN-STATE.json",
+    "README.md",
+    "docs/recipes.md",
+    "docs/testing.md",
+    "docs/DATE-REPAIR-PR.md",
     "docs/STATUS.md",
-    "docs/review-2026-12-04.md",
-    "src/app/ImportWorkbench.tsx",
-    "src/features/history/RecipeReview.tsx",
-    "src/features/review/MappedValueRepair.tsx",
-    "src/worker/handler.ts",
-    "src/worker/protocol.ts",
-    "tests/recipe-review.spec.ts"
+    "docs/RUN-STATE.json"
   ],
   "blocker": "Remote integration only: earlier automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/alternate remote write. Local work may continue. Approximately4calendar days integration lost since29Nov; deadline5Jan2027 unchanged.",
-  "updated_at": "2026-12-04T01:14:51.377141+00:00"
+  "updated_at": "2026-12-04T01:17:55.218351+00:00"
 }

@@ -1,6 +1,6 @@
 # Inventory recipe contract — version 1
 
-This is the tested domain/worker contract. Recipe download/import controls and undo/redo are still pending; the current browser UI does not expose these commands. No full recipe workflow completion is claimed.
+The current branch exposes recipe download, import, bounded preview and explicit replacement in the browser. Undo/redo remains pending. These changes are local and not yet deployed.
 
 Recipes are UTF-8 JSON, at most 4 MiB, with exactly these properties:
 
@@ -40,16 +40,28 @@ Columns are zero-based positions in the exact ordered source headers, including 
 
 A duplicate step contains `column`, `retainedRowId` and `excludedRowIds`, for example `{ "column": 0, "retainedRowId": "row:1", "excludedRowIds": ["row:2"] }`. It must address mapped Asset ID. All duplicate steps require an identical original-source digest. The worker recomputes each exact-key selection against preceding effective steps and compares the complete ordered exclusion list. Imported JSON cannot select arbitrary unrelated rows for exclusion. Exclusions remain in rejected reports with full original cells and `DUPLICATE_EXCLUDED`; they are never deleted.
 
-Fill/date-only recipes can replay on another file with exactly matching ordered headers and valid mapping. Duplicate selections are deliberately source-bound because row IDs describe logical positions, not persistent business entities across files. A changed source requires fresh duplicate review. This limit must be explained by the future import controls.
+Fill/date-only recipes can replay on another file with exactly matching ordered headers and valid mapping. Duplicate selections are deliberately source-bound because row IDs describe logical positions, not persistent business entities across files. A changed source requires fresh duplicate review. The import controls explain this limit before preview.
 
 ## Worker sequence
 
 1. Import/confirm the original through `IMPORT`.
 2. `DOWNLOAD_RECIPE` with the current confirmed mapping returns a JSON Blob. Generation validates the whole current recipe and can be cancelled. It can reject mappings incompatible with existing steps.
-3. On the target session, `PREVIEW_RECIPE` with JSON text validates the entire recipe and computes canonical validation counts. It returns the step count, bounded validation examples and before/after/excluded views for the first 50 original rows. These are the first source page, not an exhaustive change list. No active repair changes yet.
+3. On the target session, `PREVIEW_RECIPE` with JSON text validates the entire recipe and computes canonical validation counts. It returns the mapping, whether the recipe changes the current steps, the step count, bounded validation examples and before/after/excluded views for the first 50 original rows. These are the first source page, not an exhaustive change list. No active repair changes yet.
 4. `COMMIT_REPAIR` with that preview's request ID revalidates and atomically **replaces** all active repairs, advancing the revision once. It does not append a second copy. An empty recipe can explicitly reset existing repairs. An identical step list cannot be committed as a new revision.
 5. Export through the normal validated/safety-confirmed export path. Total accepted plus rejected remains the original source total.
 
 Any intervening command invalidates a preview. Preview and commit cancellation, superseding commands, replaced sources, wrong sessions and obsolete revisions cannot partially install recipes. Commit/download/import failures leave the original and current repairs available. Hashing and JSON decoding run inside the worker, but the 100k×20 latency/cancellation budget has not yet been measured; these tests do not establish that performance gate.
 
-`src/domain/recipe.test.ts`, `src/worker/recipe.test.ts` and `tests/recipe-worker.spec.ts` cover the contract. Linux Firefox CI, accessible recipe controls, undo/redo, constrained custom schemas and later transform variants remain pending.
+`src/domain/recipe.test.ts`, `src/worker/recipe.test.ts` and `tests/recipe-worker.spec.ts` cover the contract. The operator journey is covered by `tests/recipe-review.spec.ts`. Linux Firefox CI, undo/redo, constrained custom schemas and later transform variants remain pending.
+
+## Repair the sample and replay without assistance
+
+1. Choose **Try inventory sample**, confirm comma/headers and import. Confirm the six suggested inventory mappings and choose **Check inventory values**. Four rows need attention.
+2. Fill missing Label with **Spare stool**, preview and apply. Choose **Convert inspection dates**, explicitly choose **DD/MM/YYYY**, preview and apply.
+3. Choose **Review duplicate rows**. Preview retaining line2, inspect the retained/excluded originals, then explicitly retain it. One row remains rejected because its original is preserved as an excluded duplicate.
+4. Under **Save or replay a recipe**, choose **Prepare recipe download**, then **Download recipe JSON**. Save the file locally. It contains three ordered steps and the confirmed mapping, not a CSV backup.
+5. Reopen the same sample as a fresh source and confirm/check its mappings again. Choose the downloaded JSON under **Choose recipe JSON**. Read and check **I understand this replaces all current repair steps**, then choose **Preview recipe replacement**.
+6. Inspect the three proposed steps' combined effects in the first-five-row original/proposed table, the six positional mappings and totals:5source=4accepted+1rejected, including1excluded. Scroll the table horizontally on mobile to inspect all columns. No repairs have changed yet. The counts cover every source row; only the first50row examples are shown for larger files.
+7. Choose **Replace with3recipe steps**. Focus returns to the recipe heading. Export through **Review export** with explicit accepted/rejected report consent. Spreadsheet mode is the default; raw mode requires a separate formula-risk acknowledgment. Accepted and rejected downloads together preserve all5source rows.
+
+A mismatched mapping disables replacement: confirm the recipe's displayed columns in inventory mapping, recheck values and preview the JSON again. Any intervening worker command invalidates the preview; preview again to apply. A different file, consent edit or mapping edit also clears it. Recipes with identical current steps cannot be reapplied to manufacture a revision. An empty recipe explicitly resets repairs after the same consent and preview. Malformed/unsupported recipes and duplicate choices on a changed original fail without changing existing repairs. Keep the original CSV separately: refreshing clears all in-memory work, and the recipe alone cannot restore the source.
