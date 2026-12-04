@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-29",
-  "state": "awaiting_ci",
+  "state": "in_progress",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -53,23 +53,24 @@
     "93d8b34d8a1a447538a00cec39c90d8214bb1bbc",
     "befb4e88786b315e142f7b48900dda62dcb4d6f8",
     "d8ba158d7572ce0e63559b10d4544843584fc1b0",
-    "ccf364ff89bf6463244b1acd207245cb2b218f27"
+    "ccf364ff89bf6463244b1acd207245cb2b218f27",
+    "7da4a3464cd53487a18c7e7dc86ab23467c3d42c"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/19",
-  "last_tested_sha": "d8ba158d7572ce0e63559b10d4544843584fc1b0",
+  "last_tested_sha": "7da4a3464cd53487a18c7e7dc86ab23467c3d42c",
   "actual_test_results": {
     "unit": "65/65 passed",
     "check": "passed",
     "build": "passed; main78.15kBgzip/worker129.79kBraw",
-    "local_browsers": "34/36 initial full Chromium/WebKit plus2/2 corrected affected; no remaining failure",
+    "local_browsers": "Prior34+2 plus final10affected Chromium/WebKit passed; desktop/mobile screenshots inspected",
     "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/exactID/date/four same-originGETs/no bodies/no page errors",
-    "ci": "PR19 LinuxCI47363433761 pending atccf364f; copy correction will require new-head CI",
+    "ci": "LinuxCI47363755856:65units/check/build passed;52/54 browsers;2Firefox axe process crashes in recipe/history",
     "deployment": "Not deployed; live verified aeadad60c567",
     "recovery": "Two commits this continuation:befb4e8,d8ba158;22local commits pending since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
     "review": "docs/review-2026-12-04.md transform self-review; closed operations in canonical replacement/replay, no unresolved finding",
-    "tested_revision": "d8ba158d7572ce0e63559b10d4544843584fc1b0 same tested product and test tree; final checkpoint-only update excluded",
+    "tested_revision": "7da4a3464cd53487a18c7e7dc86ab23467c3d42c final guidance product tree;check/build and10affected browsers passed;65units unchanged",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
     "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys",
@@ -78,8 +79,8 @@
     "history": "atomic cursor and original preservation, cancellation/supersession/stale/reset/consent; real offline keyboard controls/active-only download/axe/mobile",
     "transforms": "65units/check/build passed;34/36 full Chromium/WebKit initially passed; corrected invalid quantity test expectation and2/2 affected passed"
   },
-  "next_action": "Test and commit premerge copy corrections, push same PR19, verify current-head Linuxquality inclFirefox then SHA-bound squash merge/build-main/deploy once.",
+  "next_action": "Test and push precise native recipe-file selectors for documented Firefox ARIA-reflection crash; require fresh exact-head LinuxCI all54browsercases, then merge normally/build-main/deploy once.",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": null,
-  "updated_at": "2026-12-04T15:19:44.054770+00:00"
+  "updated_at": "2026-12-04T15:54:08.859598+00:00"
 }

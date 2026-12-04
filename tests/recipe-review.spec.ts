@@ -50,7 +50,9 @@ test("operator downloads, reopens and explicitly replaces recipe offline without
       }
     }, oldUrl),
   ).toBe(true);
-  const file = page.getByLabel("Choose recipe JSON");
+  const file = page.locator(
+    'input[type="file"][accept=".json,application/json"]',
+  );
   await file.setInputFiles({
     name: "recipe.json",
     mimeType: "application/json",
@@ -126,7 +128,9 @@ test("recipe input rejects oversized and malformed files and blocks mapping mism
 }) => {
   await page.goto("/");
   await openSample(page);
-  const file = page.getByLabel("Choose recipe JSON");
+  const file = page.locator(
+    'input[type="file"][accept=".json,application/json"]',
+  );
   const preview = page.getByRole("button", {
     name: "Preview recipe replacement",
   });
