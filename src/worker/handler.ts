@@ -132,6 +132,8 @@ export function createHandler(send: (reply: Reply) => void) {
         send({
           ...identity,
           type: "recipe_preview",
+          mapping: recipe.mapping,
+          canCommit: preview.canCommit,
           stepCount: steps.length,
           result,
           examples: session.source.rows.slice(0, 50).map((original) => ({

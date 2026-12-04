@@ -25,6 +25,8 @@ export type Reply = Identity &
     | { type: "recipe_downloaded"; file: Blob }
     | {
         type: "recipe_preview";
+        mapping: import("../domain/recipe").Recipe["mapping"];
+        canCommit: boolean;
         stepCount: number;
         result: InventoryResult;
         examples: {

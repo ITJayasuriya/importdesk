@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-29",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -20,7 +20,10 @@
     "accessible-duplicate-review-export-journey",
     "duplicate-contributor-sample-walkthrough",
     "strict-versioned-inventory-recipe",
-    "canonical-recipe-replay-domain"
+    "canonical-recipe-replay-domain",
+    "revision-bound-recipe-worker",
+    "recipe-roundtrip-browser-contract",
+    "accessible-recipe-download-import-replacement"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -37,36 +40,42 @@
     "ac0e4cc0c8fba4c38395e41b17c8cd7da12e91bc",
     "f298e0c0ea98b831c6ccedae3b558dbb84a30b7c",
     "4ac4d4ab0d3f7c8954b2f95d72b5a6041fd14259",
-    "c5ea3d1a5ec04c950654c2cce0e65f12d73ca0eb"
+    "c5ea3d1a5ec04c950654c2cce0e65f12d73ca0eb",
+    "9e4f7692135709fdda3c8602a5e854b3a14aef20"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "f298e0c0ea98b831c6ccedae3b558dbb84a30b7c",
+  "last_tested_sha": "9e4f7692135709fdda3c8602a5e854b3a14aef20",
   "actual_test_results": {
     "unit": "59/59 passed",
-    "check": "passed before final docs; final check next",
-    "build": "passed; main76.52kBgzip/worker128.54kBraw",
-    "local_browsers": "30/30 Chromium/WebKit passed; no local Firefox",
-    "live_before_change": "Fresh Chromium verified aeadad60c567/sample5rows/IDs/date;4same-originGETs/no payload",
-    "ci": "No implementation PR/CI: prior rejected push not retried; PR17green/18red unchanged",
-    "deployment": "Not deployed; live remains aeadad60c567",
+    "check": "passed including recipe UI",
+    "build": "passed; main77.71kBgzip/worker128.58kBraw",
+    "local_browsers": "34/34 Chromium/WebKit; final4/4affected after focus fix",
+    "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/4GETs/no bodies",
+    "ci": "No implementation PR/current-head LinuxCI; remote integration blocked by prior automatic-review push rejection",
+    "deployment": "Not deployed; live verified aeadad60c567",
     "recovery": "This continuation adds76bc19b and4baba95; ten pending local commits total since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
-    "review": "Ponytail/Thermo self-review docs/review-2026-12-03.md; no unresolved structural finding",
-    "tested_revision": "f298e0c0ea98b831c6ccedae3b558dbb84a30b7c product tree:54units/check/build;28ChromiumWebKit before final singular label correction, final4affected passed after; desktop/mobile inspected",
+    "review": "docs/review-2026-12-04.md; no unresolved structural finding",
+    "tested_revision": "9e4f7692135709fdda3c8602a5e854b3a14aef20 product tree:59units/check/build,30ChromiumWebKit",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
     "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys",
     "duplicate_ui": "28/28 Chromium/WebKit passed; final4/4 affected passed after singular label corrected; desktop/mobile preview/apply screenshots inspected; axe/offline/keyboard and sample4accepted+1excluded roundtrip passed",
     "recipe": "strict domain and real-worker download/reimport/preview/atomic replacement;101source=1accepted+100preservedexcluded"
   },
-  "next_action": "Commit tested recipe worker preview/download/replacement, tests and guide. Next accessible recipe controls, then ordered undo/redo. Remote push remains blocked by prior approval rejection.",
+  "next_action": "Commit tested recipe controls and contributor replay guide; next implement undo/redo cursor with explicit redo-discard consent. Remote push requires owner authorization after prior automatic review rejection.",
   "dirty_files": [
+    "docs/RUN-STATE.json",
     "docs/STATUS.md",
+    "docs/review-2026-12-04.md",
+    "src/app/ImportWorkbench.tsx",
+    "src/features/history/RecipeReview.tsx",
+    "src/features/review/MappedValueRepair.tsx",
     "src/worker/handler.ts",
     "src/worker/protocol.ts",
-    "src/worker/request-schema.ts"
+    "tests/recipe-review.spec.ts"
   ],
-  "blocker": "Remote integration only: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/workaround. Local implementation can continue. M1 alpha incomplete and behind day-seven plan; deadline remains5Jan2027.",
-  "updated_at": "2026-12-03T09:52:25.698554+00:00"
+  "blocker": "Remote integration only: earlier automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/alternate remote write. Local work may continue. Approximately4calendar days integration lost since29Nov; deadline5Jan2027 unchanged.",
+  "updated_at": "2026-12-04T01:14:51.377141+00:00"
 }

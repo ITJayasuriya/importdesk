@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { RecipeReview } from "../features/history/RecipeReview";
 import { DuplicateReview } from "../features/review/DuplicateReview";
 import type { DuplicatePage, DuplicatePreview } from "../domain/duplicates";
 import { ExportReview } from "../features/export/ExportReview";
@@ -23,6 +24,7 @@ import styles from "./workbench.module.css";
 export function ImportWorkbench() {
   const worker = useRef<Worker | null>(null);
   const active = useRef<Identity | null>(null);
+  const recipeCommit = useRef(false);
   const errorFocus = useRef<HTMLParagraphElement>(null);
   const [file, setFile] = useState<{ blob: Blob; name: string } | null>(null);
   const [options, setOptions] = useState<ImportOptions>({
@@ -58,6 +60,11 @@ export function ImportWorkbench() {
     id: string;
     result: DuplicatePreview;
   } | null>(null);
+  const [recipeFile, setRecipeFile] = useState<Blob | null>(null);
+  const [recipePreview, setRecipePreview] = useState<Extract<
+    Reply,
+    { type: "recipe_preview" }
+  > | null>(null);
   const [stepCount, setStepCount] = useState(0);
 
   useEffect(() => {
@@ -67,6 +74,7 @@ export function ImportWorkbench() {
     );
     worker.current = instance;
     const fail = (message: string) => {
+      recipeCommit.current = false;
       setBusy(false);
       setError(message);
     };
@@ -83,7 +91,22 @@ export function ImportWorkbench() {
         return;
       }
       if (reply.type === "cancelled") {
+        recipeCommit.current = false;
         setStatus("Processing cancelled. No partial result was accepted.");
+        return;
+      }
+      if (reply.type === "recipe_downloaded") {
+        setRecipeFile(reply.file);
+        setStatus(
+          "Recipe ready. Choose Download recipe JSON to save it locally.",
+        );
+        return;
+      }
+      if (reply.type === "recipe_preview") {
+        setRecipePreview(reply);
+        setStatus(
+          `Recipe preview ready: ${reply.stepCount} steps; ${reply.result.rejected} rejected rows. Current repairs unchanged.`,
+        );
         return;
       }
       if (reply.type === "duplicates") {
@@ -174,7 +197,17 @@ export function ImportWorkbench() {
     if (error) errorFocus.current?.focus();
   }, [error]);
 
+  useEffect(() => {
+    if (recipeCommit.current) {
+      document.getElementById("recipe-heading")?.focus();
+      recipeCommit.current = false;
+    }
+  }, [source?.identity.revision]);
+
   function send(request: Request) {
+    recipeCommit.current = false;
+    setRecipeFile(null);
+    setRecipePreview(null);
     setExportResult(null);
     active.current = request;
     setPreview(null);
@@ -440,6 +473,8 @@ export function ImportWorkbench() {
           busy={busy}
           result={validation}
           onChange={() => {
+            setRecipeFile(null);
+            setRecipePreview(null);
             setExportResult(null);
             setValidation(null);
             setMapping(null);
@@ -554,6 +589,48 @@ export function ImportWorkbench() {
               options,
             })
           }
+        />
+      )}
+      {source && mapping && validation && (
+        <RecipeReview
+          key={`recipe:${source.identity.sessionId}:${source.identity.revision}:${JSON.stringify(mapping)}`}
+          busy={busy}
+          headers={source.headers}
+          mapping={mapping}
+          stepCount={stepCount}
+          file={recipeFile}
+          preview={recipePreview}
+          onChange={() => {
+            setRecipePreview(null);
+            setRecipeFile(null);
+          }}
+          onDownload={() =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "DOWNLOAD_RECIPE",
+              mapping,
+            })
+          }
+          onPreview={(text) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_RECIPE",
+              text,
+            })
+          }
+          onApply={() => {
+            if (recipePreview) {
+              send({
+                ...source.identity,
+                requestId: crypto.randomUUID(),
+                type: "COMMIT_REPAIR",
+                previewId: recipePreview.requestId,
+              });
+              recipeCommit.current = true;
+            }
+          }}
         />
       )}
       <footer>
