@@ -230,3 +230,21 @@ Prior automatic approval rejection still blocks the exact branch push; no retry 
 alternate remote mutation. Deadline5January2027 unchanged, ~5calendar days lost to
 remote integration. Next verify recipe roundtrip/history/export in worker/browsers,
 then dedicated transform controls, constrained schemas/issues and persistence/recovery.
+
+String-transform contract committed as befb4e8. Final65units/check/build pass;
+full browser run34/36 passed and both affected Chromium/WebKit cases then passed
+after correcting an invalid test quantity (`0009` is intentionally invalid under
+inventory integer rules; final fixture uses`9`). Real worker replay now verifies
+six ordered steps, bounded50 examples,101source=1accepted+100preserved exclusions,
+explicit manual edit, exact map/trim and unchanged source identifiers/dates. Worker
+regression additionally verifies active recipe download, undo/redo revalidation and
+clean export with original source pages intact. No UI/dependency/workflow change.
+Main78.15kBgzip/worker129.79kBraw. Self-review resolved only the incorrect fixture
+expectation; canonical validation was retained.
+
+Fresh live Chromium verifies aeadad60c567/sample5rows/exact identifier/date,
+four same-originGETs without bodies and zero page errors. No deployment, LinuxCI
+or Firefox run; branch remains local. Fullv1,100k×20performance and pilot gates
+remain incomplete. Next: dedicated trim/value-map/manual-cell controls with explicit
+scope/preview and browser accessibility verification, then constrained schemas,
+complete issue navigation and opt-in IndexedDB quota/corruption recovery.

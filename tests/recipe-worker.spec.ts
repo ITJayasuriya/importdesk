@@ -76,7 +76,13 @@ test("real worker downloads and replays a recipe with bounded preview and conser
       });
       if (downloaded.type !== "recipe_downloaded")
         throw new Error("Expected recipe");
-      const text = await downloaded.file.text();
+      const recipe = JSON.parse(await downloaded.file.text());
+      recipe.steps.push(
+        { operation: "map-value", column: 1, from: "A", to: "  Spare  " },
+        { operation: "trim", column: 1 },
+        { operation: "set-cell", column: 5, rowId: "row:101", value: "9" },
+      );
+      const text = JSON.stringify(recipe);
       await send({ ...original, sessionId: "reopened" });
       const reopened = { ...identity, sessionId: "reopened" };
       const preview = await send({
@@ -117,10 +123,10 @@ test("real worker downloads and replays a recipe with bounded preview and conser
       worker.terminate();
     }
   });
-  expect(result.steps).toBe(3);
+  expect(result.steps).toBe(6);
   expect(result.preview).toMatchObject({
     type: "recipe_preview",
-    stepCount: 3,
+    stepCount: 6,
     result: { total: 101, valid: 1, rejected: 100, excluded: 100 },
   });
   if (result.preview.type !== "recipe_preview")
@@ -129,7 +135,7 @@ test("real worker downloads and replays a recipe with bounded preview and conser
   expect(result.committed).toMatchObject({
     type: "repair_committed",
     newRevision: 1,
-    stepCount: 3,
+    stepCount: 6,
   });
   expect(result.receipt).toMatchObject({
     total: 101,
@@ -137,7 +143,7 @@ test("real worker downloads and replays a recipe with bounded preview and conser
     rejected: 100,
     excluded: 100,
   });
-  expect(result.clean).toContain('"0001","A","x","Hall","2026-02-01","1"');
+  expect(result.clean).toContain('"0001","Spare","x","Hall","2026-02-01","9"');
   expect(result.report.match(/DUPLICATE_EXCLUDED/g)).toHaveLength(100);
   expect(result.source).toMatchObject({
     type: "page",

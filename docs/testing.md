@@ -19,3 +19,16 @@ Duplicate contract continuation: 49 domain/worker cases and all 24 local Chromiu
 4 December recipe controls:59units/check/build pass. Full34Chromium/WebKit cases pass; final4affected recipe cases pass again after reset/apply focus correction. Actual downloaded JSON is reopened in a fresh sample session offline, consent/preview/apply preserves originals, and an empty recipe restores original validation counts. Tests verify mapping mismatch prevents application, file/command invalidation, revoked old download URLs, oversize error focus and unsupported versions. Desktop/360px screenshots (including horizontally scrollable exact-cell table/apply) actually inspected; axe and keyboard pass. Main77.71kBgzip/worker128.58kBraw. Earlier recipe worker test covers3steps/101source rows=1accepted+100preserved exclusions and bounded50examples. This is correctness evidence, not measured100k×20performance. LinuxFirefoxCI/assistive technology/persistence remain pending.
 
 4December history continuation:62unit cases/check/build pass;36Chromium/WebKit cases passed, then6affected recipe/history cases after final fixes. History tests exercise real offline worker undo/redo, active-prefix JSON download, recipe branch consent, keyboard focus, preserved originals, axe and360px overflow. Unit tests cover cancelled history moves/new branches, supersession, stale revisions, source replacement, duplicate exclusions and active-prefix export counts. LinuxFirefoxCI remains pending remote integration.
+
+## Explicit string transforms — 4 December continuation
+
+65 unit/worker cases pass. Canonical tests cover absent versus empty cells,
+case-sensitive ordered mapping, trim, stable-row edits, immutable originals,
+UTF-8 limits, closed JSON, mapping/source/row scope, recipe roundtrip and
+undo/redo/export revalidation. Existing cancellation/supersession tests remain.
+The extended real-worker recipe browser test replays six operations over101rows,
+retains1/reports100 exclusions, caps preview at50 and preserves original cells.
+Full local run passed34/36; both new browser assertions initially expected invalid
+quantity `0009` to be accepted. Inventory validation correctly rejected it. After
+changing the fixture to`9`, both affected Chromium/WebKit cases passed. No local
+Firefox/LinuxCI, new UI screenshot or measured performance claim.

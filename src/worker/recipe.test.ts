@@ -132,3 +132,88 @@ it("rejects bad or stale recipes and suppresses cancelled, superseded and replac
   expect(replies.at(-1)?.type).toBe("error");
   expect(replies.some((r) => r.type === "repair_committed")).toBe(false);
 });
+
+it("applies explicit transforms through atomic recipe history and revalidates exports", async () => {
+  const { replies, handle, empty, preview, commit } = await setup();
+  const steps = [
+    { operation: "set-cell", column: 1, rowId: "row:1", value: "  Spare  " },
+    { operation: "trim", column: 1 },
+    { operation: "map-value", column: 2, from: "x", to: "Equipment" },
+    { operation: "set-cell", column: 0, rowId: "row:2", value: "0002" },
+    { column: 4, format: "DD/MM/YYYY" },
+  ];
+  await handle({ ...preview, text: JSON.stringify({ ...empty, steps }) });
+  expect(replies.at(-1)).toMatchObject({
+    type: "recipe_preview",
+    result: { total: 3, valid: 3, rejected: 0 },
+    examples: [
+      {
+        repaired: {
+          cells: ["0001", "Spare", "Equipment", "x", "2026-02-01", "1"],
+        },
+      },
+      {},
+      {},
+    ],
+  });
+  await handle(commit);
+  expect(replies.at(-1)).toMatchObject({
+    type: "repair_committed",
+    newRevision: 1,
+  });
+  await handle({
+    ...identity,
+    revision: 1,
+    type: "MOVE_HISTORY",
+    mapping,
+    direction: "undo",
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "repair_committed",
+    newRevision: 2,
+    result: { rejected: 1 },
+  });
+  await handle({
+    ...identity,
+    revision: 2,
+    type: "MOVE_HISTORY",
+    mapping,
+    direction: "redo",
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "repair_committed",
+    newRevision: 3,
+    result: { rejected: 0 },
+  });
+  await handle({ ...identity, revision: 3, type: "DOWNLOAD_RECIPE", mapping });
+  const downloaded = replies.at(-1);
+  if (downloaded?.type !== "recipe_downloaded")
+    throw new Error("Expected recipe");
+  expect(JSON.parse(await downloaded.file.text()).steps).toEqual(steps);
+  await handle({
+    ...identity,
+    revision: 3,
+    type: "EXPORT",
+    mapping,
+    options: { mode: "raw", allowPartial: false },
+  });
+  const exported = replies.at(-1);
+  if (exported?.type !== "exported") throw new Error("Expected export");
+  expect(exported.result.receipt).toMatchObject({
+    total: 3,
+    accepted: 3,
+    rejected: 0,
+  });
+  expect(await exported.result.clean.text()).toContain(
+    '"0001","Spare","Equipment"',
+  );
+  await handle({ ...identity, revision: 3, type: "GET_ROWS", page: 0 });
+  expect(replies.at(-1)).toMatchObject({
+    type: "page",
+    rows: [
+      { cells: ["0001", "", "x", "x", "01/02/2026", "1"] },
+      { cells: ["0001", "B", "x", "x", "2026-02-01", "1"] },
+      {},
+    ],
+  });
+});
