@@ -141,8 +141,8 @@ export function DuplicateReview({
             {preview.affected === 1 ? "row will" : "rows will"} be excluded from
             the clean CSV. Showing up to 50 examples; the choice applies to
             every other active member of this exact identifier group, including
-            other pages. Originals remain unchanged. Undo is still in
-            development; reimport the source to start over.
+            other pages. Originals remain unchanged. Use Recipe history to undo
+            or redo this choice.
           </p>
           {table(preview.examples, "Rows to exclude")}
           <button

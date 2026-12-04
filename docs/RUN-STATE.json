@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-29",
-  "state": "in_progress",
+  "state": "awaiting_ci",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -52,10 +52,11 @@
     "6b209c8a3d0d71bd8f3272a19e3ff2dc83716b77",
     "93d8b34d8a1a447538a00cec39c90d8214bb1bbc",
     "befb4e88786b315e142f7b48900dda62dcb4d6f8",
-    "d8ba158d7572ce0e63559b10d4544843584fc1b0"
+    "d8ba158d7572ce0e63559b10d4544843584fc1b0",
+    "ccf364ff89bf6463244b1acd207245cb2b218f27"
   ],
   "branch": "feat/explicit-date-repair",
-  "open_pr": null,
+  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/19",
   "last_tested_sha": "d8ba158d7572ce0e63559b10d4544843584fc1b0",
   "actual_test_results": {
     "unit": "65/65 passed",
@@ -63,7 +64,7 @@
     "build": "passed; main78.15kBgzip/worker129.79kBraw",
     "local_browsers": "34/36 initial full Chromium/WebKit plus2/2 corrected affected; no remaining failure",
     "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/exactID/date/four same-originGETs/no bodies/no page errors",
-    "ci": "No implementation PR/current-head LinuxCI; remote integration blocked by prior automatic-review push rejection",
+    "ci": "PR19 LinuxCI47363433761 pending atccf364f; copy correction will require new-head CI",
     "deployment": "Not deployed; live verified aeadad60c567",
     "recovery": "Two commits this continuation:befb4e8,d8ba158;22local commits pending since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
@@ -77,8 +78,8 @@
     "history": "atomic cursor and original preservation, cancellation/supersession/stale/reset/consent; real offline keyboard controls/active-only download/axe/mobile",
     "transforms": "65units/check/build passed;34/36 full Chromium/WebKit initially passed; corrected invalid quantity test expectation and2/2 affected passed"
   },
-  "next_action": "Owner explicitly confirmed approval in this chat. Push feat/explicit-date-repair to origin, create one implementation PR, review/test exact head, require green LinuxCI, normal SHA-bound squash merge, build main and deploy existing Pages project once.",
+  "next_action": "Test and commit premerge copy corrections, push same PR19, verify current-head Linuxquality inclFirefox then SHA-bound squash merge/build-main/deploy once.",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": null,
-  "updated_at": "2026-12-04T15:18:21.051625+00:00"
+  "updated_at": "2026-12-04T15:19:44.054770+00:00"
 }

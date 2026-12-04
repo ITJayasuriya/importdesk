@@ -131,7 +131,7 @@ export function RecipeReview({
             Preview starts from original values and replaces all current steps,
             including duplicate selections. An empty recipe resets repairs. Fill
             and date steps can replay on matching headers; duplicate selections
-            require the identical original file.
+            and manual cell edits require the identical original file.
           </p>
           <label className={styles.check}>
             <input
