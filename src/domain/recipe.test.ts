@@ -116,3 +116,67 @@ it("guards mapping, UTF-8 values, duplicate scope, source identity and cancellat
   const reusable = { ...valid, steps: valid.steps.slice(0, 2) };
   expect(await replayRecipe(reusable, changed, () => false)).toHaveLength(2);
 });
+
+it("round-trips explicit trim, exact-value mapping and source-bound manual cell edits", async () => {
+  const original = await source();
+  const valid = readRecipe(
+    JSON.stringify({
+      ...(await recipe()),
+      steps: [
+        {
+          operation: "set-cell",
+          column: 1,
+          rowId: "row:1",
+          value: "  Spare  ",
+        },
+        { operation: "trim", column: 1 },
+        { operation: "map-value", column: 2, from: "x", to: "Equipment" },
+        { operation: "set-cell", column: 5, rowId: "row:3", value: "0009" },
+      ],
+    }),
+  );
+  const steps = await replayRecipe(valid, original, () => false);
+  expect(steps).toEqual(valid.steps);
+  expect(repairedRow(original.rows[0]!, steps!).cells).toEqual([
+    "0001",
+    "Spare",
+    "Equipment",
+    "x",
+    "01/02/2026",
+    "1",
+  ]);
+  expect(repairedRow(original.rows[2]!, steps!).cells[5]).toBe("0009");
+  expect(original.rows[0]!.cells[1]).toBe("");
+  const changed = structuredClone(original);
+  changed.rows[0]!.cells[0] = "0002";
+  await expect(replayRecipe(valid, changed, () => false)).rejects.toThrow(
+    "identical original",
+  );
+  const reusable = { ...valid, steps: valid.steps.slice(1, 3) };
+  expect(await replayRecipe(reusable, changed, () => false)).toHaveLength(2);
+  for (const step of [
+    { operation: "set-cell", column: 1, rowId: "row:9", value: "" },
+    { operation: "trim", column: 9 },
+  ])
+    await expect(
+      replayRecipe(
+        readRecipe(JSON.stringify({ ...valid, steps: [step] })),
+        original,
+        () => false,
+      ),
+    ).rejects.toThrow("steps.0");
+  for (const step of [
+    { operation: "map-value", column: 1, from: "x", to: "界".repeat(30000) },
+    {
+      operation: "set-cell",
+      column: 1,
+      rowId: "row:1",
+      value: "界".repeat(30000),
+    },
+    { operation: "trim", column: 1, regex: ".*" },
+    { operation: "evaluate", column: 1, code: "alert(1)" },
+  ])
+    expect(() =>
+      readRecipe(JSON.stringify({ ...valid, steps: [step] })),
+    ).toThrow("Recipe");
+});

@@ -210,3 +210,23 @@ Delivered worker cursor commit6b209c8 plus operator controls and contributor wal
 Fresh live Chromium verified aeadad60c567/sample5rows/four same-originGETs/no payloads. No new deployment or remote PR. Read-only triage: PR1/2/12 unchanged;17green145d8f9 still needs compatibility review;18red813ffdf. Prior automatic-review rejection of exact branch push remains unresolved; no retry/alternate remote mutation attempted. Integration has lost roughly5calendar days, deadline5January2027 unchanged. Requires trusted owner authorization for `git push -u origin feat/explicit-date-repair`, then current-head LinuxCI, review/normal merge and checked-main deployment.
 
 Next concrete implementation: canonical deterministic trim/enum/manual-cell transforms with versioned recipe validation, explicit scope and preview; constrained destination schemas and complete issue navigation remain required. Opt-in IndexedDB/session backup/quota/corruption recovery,100k×20performance/accessibility/cross-browser evidence, clean-checkout/pilot disclosure and release gates also remain. Undo/redo software is local only; no fullv1/completed-day claim. Retained unfinished29November target4; two actual commits this continuation, no reroll/padding.
+
+## Explicit string transform engine — 4 December continuation
+
+Canonical repair/replay now supports explicit trim, exact-value mapping and targeted
+manual cell edits through recipe JSON. Trim preserves absent cells, mapping is exact
+and ordered, and manual selections require the identical original source digest and
+an existing stable row ID. All columns must be confirmed mapped fields; UTF-8 bounds
+and closed schemas reject oversized/executable parameters. No automatic coercion,
+new mutation pipeline, dependencies, workflow or UI changes. Dedicated operation
+controls and configurable schema enum validation remain next; JSON import uses the
+existing preview/confirm UI. Original rows remain immutable.
+
+Domain check/build/64 units passed before worker regression addition. Final worker
+and browser integration checks follow. Retain unfinished29November target4; no new
+random target or completed-day claim. Read-only GitHub triage confirms PR1/2/12
+unchanged,17green145d8f9 pending compatibility review,18red813ffdf; issues4–9open.
+Prior automatic approval rejection still blocks the exact branch push; no retry or
+alternate remote mutation. Deadline5January2027 unchanged, ~5calendar days lost to
+remote integration. Next verify recipe roundtrip/history/export in worker/browsers,
+then dedicated transform controls, constrained schemas/issues and persistence/recovery.

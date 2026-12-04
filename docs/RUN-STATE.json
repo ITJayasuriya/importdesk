@@ -47,15 +47,16 @@
     "9e4f7692135709fdda3c8602a5e854b3a14aef20",
     "8f18b15fc0e940fb8e232a20d4a88044d55d6354",
     "c721a48f5bb4391d82b7d313f5f6513a16c07482",
-    "6b209c8a3d0d71bd8f3272a19e3ff2dc83716b77"
+    "6b209c8a3d0d71bd8f3272a19e3ff2dc83716b77",
+    "93d8b34d8a1a447538a00cec39c90d8214bb1bbc"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "8f18b15fc0e940fb8e232a20d4a88044d55d6354",
+  "last_tested_sha": "93d8b34d8a1a447538a00cec39c90d8214bb1bbc",
   "actual_test_results": {
     "unit": "62/62 passed",
-    "check": "passed; final documentation formatting check pending",
-    "build": "passed; main78.14kBgzip/worker129.03kBraw",
+    "check": "passed after final wording/docs",
+    "build": "passed; main78.15kBgzip/worker129.03kBraw",
     "local_browsers": "36/36 Chromium/WebKit; final6affected and2history after replacement-consent assertions passed",
     "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/4same-originGETs/no bodies",
     "ci": "No implementation PR/current-head LinuxCI; remote integration blocked by prior automatic-review push rejection",
@@ -63,29 +64,17 @@
     "recovery": "This continuation adds76bc19b and4baba95; ten pending local commits total since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
     "review": "docs/review-2026-12-04.md; history cursor/consent/focus self-review, no unresolved finding",
-    "tested_revision": "6b209c8 plus pending UI product tree; no Firefox/LinuxCI",
+    "tested_revision": "93d8b34d8a1a447538a00cec39c90d8214bb1bbc product tree;62units,36browser suite plus6affected and2history final; final singular wording check/build only",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
     "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys",
     "duplicate_ui": "28/28 Chromium/WebKit passed; final4/4 affected passed after singular label corrected; desktop/mobile preview/apply screenshots inspected; axe/offline/keyboard and sample4accepted+1excluded roundtrip passed",
     "recipe": "strict domain and real-worker download/reimport/preview/atomic replacement;101source=1accepted+100preservedexcluded",
-    "history": "atomic cursor and original preservation, cancellation/supersession/stale/reset/consent; real offline keyboard controls/active-only download/axe/mobile"
+    "history": "atomic cursor and original preservation, cancellation/supersession/stale/reset/consent; real offline keyboard controls/active-only download/axe/mobile",
+    "transforms": "65units/check/build passed; first36browser run34passed,2newcases failed because test expected quantity0009 valid; corrected fixture to9, rerun pending"
   },
-  "next_action": "Commit verified history controls/docs, then canonical trim/enum/manual-cell transforms with versioned recipe validation; remote integration still requires trusted owner authorization for previously rejected exact branch push.",
-  "dirty_files": [
-    "src/app/ImportWorkbench.tsx",
-    "src/features/history/RecipeHistory.tsx",
-    "src/features/history/RecipeReview.tsx",
-    "src/features/review/MappedValueRepair.tsx",
-    "tests/history.spec.ts",
-    "README.md",
-    "docs/recipes.md",
-    "docs/STATUS.md",
-    "docs/RUN-STATE.json",
-    "docs/review-2026-12-04.md",
-    "docs/testing.md",
-    "docs/DATE-REPAIR-PR.md"
-  ],
+  "next_action": "Commit tested canonical string-transform contract; rerun affected real-worker browsers after fixing invalid quantity fixture expectation, then record integration evidence.",
+  "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Remote integration: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry or alternate remote write. Approximately5calendar days integration lost since29Nov; deadline5Jan2027 unchanged. Local implementation can continue.",
-  "updated_at": "2026-12-04T09:55:49.644447+00:00"
+  "updated_at": "2026-12-04T14:57:35.809725+00:00"
 }

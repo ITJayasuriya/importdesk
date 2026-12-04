@@ -11,7 +11,31 @@ const column = z
   .min(0)
   .max(LIMITS.columns - 1);
 const rowId = z.string().regex(/^row:[1-9]\d{0,5}$/);
+const cellValue = z
+  .string()
+  .max(LIMITS.cellBytes)
+  .refine(
+    (value) => new TextEncoder().encode(value).length <= LIMITS.cellBytes,
+    "Value exceeds 64 KiB UTF-8.",
+  );
 const stepSchema = z.union([
+  z.object({ operation: z.literal("trim"), column }).strict(),
+  z
+    .object({
+      operation: z.literal("map-value"),
+      column,
+      from: cellValue,
+      to: cellValue,
+    })
+    .strict(),
+  z
+    .object({
+      operation: z.literal("set-cell"),
+      column,
+      rowId,
+      value: cellValue,
+    })
+    .strict(),
   z.object({ column, value: z.string().min(1).max(LIMITS.cellBytes) }).strict(),
   z.object({ column, format: z.enum(["DD/MM/YYYY", "MM/DD/YYYY"]) }).strict(),
   z
@@ -90,16 +114,23 @@ export async function replayRecipe(
     );
   const problems = mappingProblems(recipe.mapping, source.headers);
   if (problems.length) throw new Error(problems.join(" "));
-  if (recipe.steps.some((step) => "excludedRowIds" in step)) {
+  if (
+    recipe.steps.some(
+      (step) =>
+        "excludedRowIds" in step ||
+        ("operation" in step && step.operation === "set-cell"),
+    )
+  ) {
     const digest = await sourceDigest(source);
     if (cancelled()) return null;
     if (digest !== recipe.source.digest)
       throw new Error(
-        "Duplicate selections require the identical original source. Review duplicates on this file instead.",
+        "Row selections require the identical original source. Review selected rows on this file instead.",
       );
   }
   const steps: RepairStep[] = [];
   const encoder = new TextEncoder();
+  const sourceRowIds = new Set(source.rows.map((row) => row.rowId));
   for (const [index, step] of recipe.steps.entries()) {
     await new Promise<void>((resolve) => setTimeout(resolve, 0));
     if (cancelled()) return null;
@@ -123,6 +154,13 @@ export async function replayRecipe(
         JSON.stringify(step.excludedRowIds)
       )
         fail("excluded rows do not match the explicit retained member.");
+    } else if ("operation" in step) {
+      if (
+        !INVENTORY_FIELDS.some(({ id }) => recipe.mapping[id] === step.column)
+      )
+        fail("transform column is not mapped.");
+      if (step.operation === "set-cell" && !sourceRowIds.has(step.rowId))
+        fail("selected row does not exist in the original source.");
     } else if ("format" in step) {
       if (step.column !== recipe.mapping.inspection_date)
         fail("date column must map Inspection date.");

@@ -75,3 +75,36 @@ Downloads contain only active recipe steps, never undone steps. To try this on t
 Imported recipe replacement also requires this extra consent when redo steps exist. It replaces the full ordered list and starts a new history; undo then walks backward through the imported steps. To retain the earlier recipe before replacement, download it first. No history survives refresh until opt-in session persistence is implemented.
 
 `src/worker/history.test.ts` covers cursor bounds, stale revisions, cancellation, supersession, original preservation, duplicate counts and failed/successful branching. `tests/history.spec.ts` runs the actual worker through keyboard controls offline, verifies active-only downloads, accessible focus, recipe replacement consent, a new branch and 360px layout.
+
+## Explicit string operations (inventory recipe version 1)
+
+Recipe import also accepts these closed operations, applied in array order to
+current effective values. Dedicated editor controls are still planned; for now
+use the existing local JSON import, bounded before/after preview and explicit
+replacement confirmation. Download a recipe first to obtain the original source
+digest and confirmed mapping. Do not change those fields to force a replay.
+
+```json
+[
+  { "operation": "trim", "column": 1 },
+  { "operation": "map-value", "column": 2, "from": "equip", "to": "Equipment" },
+  { "operation": "set-cell", "column": 1, "rowId": "row:3", "value": "Spare" }
+]
+```
+
+`column` is a zero-based source position and must be mapped to an inventory field.
+Trim uses JavaScript `String.trim()` (including Unicode whitespace) and never
+creates absent cells. Exact-value mapping is case-sensitive and does not trim,
+coerce identifiers, guess enum membership or evaluate expressions. Use one step
+per declared value pair; mappings can deliberately chain in array order. An empty
+string matches an existing empty cell, never an absent field. Replacement strings
+may be empty; all parameters are bounded to 64 KiB UTF-8 per cell.
+
+Manual cell edits target one existing stable row ID and require an identical
+original source digest, just like duplicate selections. Changing a filename alone
+does not change that digest; changing original cell content does. Trim and value
+mapping alone can replay on another source with the same headers and valid mapping.
+Every operation leaves the original intact, revalidates inventory rules, participates
+in undo/redo and uses the existing spreadsheet-safe export choices. A mapping can
+introduce new errors or duplicates; inspect the preview counts before applying.
+Older builds reject these new operations rather than silently skipping them.

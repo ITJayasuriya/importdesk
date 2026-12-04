@@ -10,7 +10,12 @@ import {
 export type FillStep = { column: number; value: string };
 export type DateFormat = "DD/MM/YYYY" | "MM/DD/YYYY";
 export type RepairStep =
-  FillStep | { column: number; format: DateFormat } | DuplicateSelection;
+  | FillStep
+  | { column: number; format: DateFormat }
+  | { operation: "trim"; column: number }
+  | { operation: "map-value"; column: number; from: string; to: string }
+  | { operation: "set-cell"; column: number; rowId: string; value: string }
+  | DuplicateSelection;
 
 export function excludedRowIds(steps: readonly RepairStep[]): Set<string> {
   return new Set(
@@ -37,8 +42,19 @@ export function convertedDate(
 function replacement(
   before: string | undefined,
   step: RepairStep,
+  rowId: string,
 ): string | null {
   if ("excludedRowIds" in step) return null;
+  if ("operation" in step) {
+    switch (step.operation) {
+      case "trim":
+        return before === undefined ? null : before.trim();
+      case "map-value":
+        return before === step.from ? step.to : null;
+      case "set-cell":
+        return rowId === step.rowId ? step.value : null;
+    }
+  }
   if ("format" in step) return convertedDate(before ?? "", step.format);
   return (before ?? "").trim() === "" ? step.value : null;
 }
@@ -57,7 +73,7 @@ export function repairedRow(
 ): SourceRow {
   let cells = row.cells;
   for (const step of steps) {
-    const after = replacement(cells[step.column], step);
+    const after = replacement(cells[step.column], step, row.rowId);
     if (after === null || after === cells[step.column]) continue;
     if (cells === row.cells) cells = [...cells];
     // Sparse slots preserve absent intermediate fields in short source records.
@@ -92,7 +108,7 @@ export async function previewRepair(
     }
     const row = repairedRow(source.rows[index]!, steps);
     const before = row.cells[step.column] ?? null;
-    const after = replacement(before ?? undefined, step);
+    const after = replacement(before ?? undefined, step, row.rowId);
     if (after === null || after === before) continue;
     preview.affected++;
     if (preview.examples.length < 50)

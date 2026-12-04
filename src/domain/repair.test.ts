@@ -131,3 +131,40 @@ it("date preview and ordered application agree, preserve originals and remain id
   );
   expect(source).toEqual(original);
 });
+
+it("previews ordered explicit transforms without coercion, missing-cell creation or source mutation", async () => {
+  const original = structuredClone(source);
+  const trim = { operation: "trim" as const, column: 1 };
+  const map = {
+    operation: "map-value" as const,
+    column: 1,
+    from: "",
+    to: "0007",
+  };
+  const edit = {
+    operation: "set-cell" as const,
+    column: 1,
+    rowId: "b",
+    value: "",
+  };
+  expect(await previewRepair(source, [], trim, () => false)).toMatchObject({
+    affected: 1,
+    examples: [{ rowId: "a", before: "  ", after: "" }],
+  });
+  expect(await previewRepair(source, [trim], map, () => false)).toMatchObject({
+    affected: 1,
+    examples: [{ rowId: "a", before: "", after: "0007" }],
+  });
+  expect(
+    await previewRepair(source, [trim, map], edit, () => false),
+  ).toMatchObject({
+    affected: 1,
+    examples: [{ rowId: "b", before: "Chair", after: "" }],
+  });
+  expect(repairedRow(source.rows[0]!, [trim, map, edit]).cells[1]).toBe("0007");
+  expect(repairedRow(source.rows[1]!, [trim, map, edit]).cells[1]).toBe("");
+  expect(repairedRow(source.rows[2]!, [trim, map, edit])).toBe(source.rows[2]);
+  expect(repairedRow(source.rows[0]!, [map, trim]).cells[1]).toBe("");
+  expect(await previewRepair(source, [], edit, () => true)).toBeNull();
+  expect(source).toEqual(original);
+});
