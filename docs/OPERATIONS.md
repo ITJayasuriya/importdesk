@@ -13,3 +13,13 @@ The public page now implements bounded private CSV import and paginated source p
 27 November 2026: PR #15 merged df2599d7d100d62d2fb3eafcf616d038d621e7d6 after required Linux CI46031380099 passed (26 units/18 browser cases). Main rebuilt and deployed once to https://a34ce99b.isuru-importdesk.pages.dev. Live alias revision/repair verified offline; original IDs/date intact,360px screenshots inspected,no errors,4same-origin GETs/no bodies,no persistence. Missing-value fill is available; full validation/export alpha remains unfinished. Rollback candidate: checked day-2 07cf1b0. No storage migration.
 
 28 November 2026: PR16 merged aeadad60c567 after required Linux CI46132107529 (32 units/21 browsers). Deployed ONCE https://9f9878cf.isuru-importdesk.pages.dev; live alias revision verified with offline strict date/integer/unique-ID validation and label repair, originals preserved, desktop/360px screenshots, zero errors and only four same-origin GETs/no bodies/no persistence. Rollback candidate: checked df2599d. No storage migration. Explicit date repair, duplicate resolution and safe export remain unfinished.
+
+4 December2026: Owner explicitly confirmed branch integration authorization.
+PR19 merged5ca54a6 after exact-head Linuxquality47372453266passed65units and54browser
+cases across all3engines. Rebuilt main and deployed ONCE to
+https://b219568a.isuru-importdesk.pages.dev; alias https://isuru-importdesk.pages.dev
+verified5ca54a6a9eae and5live Chromium journeys (repair/export/recipe/history),
+offline/keyboard/axe,desktop/mobile screenshots and four same-originGETs/no bodies,
+no page errors/no storage writes. Only operational checkpoint was dirty at deployment;
+product tree matched reviewed head. Inventory alpha is live; fullv1is incomplete.
+Rollback candidate: checked aeadad60c567. No persistence/storage migration exists.
