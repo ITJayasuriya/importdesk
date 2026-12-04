@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { RecipeHistory } from "../features/history/RecipeHistory";
 import { RecipeReview } from "../features/history/RecipeReview";
 import { DuplicateReview } from "../features/review/DuplicateReview";
 import type { DuplicatePage, DuplicatePreview } from "../domain/duplicates";
@@ -24,7 +25,7 @@ import styles from "./workbench.module.css";
 export function ImportWorkbench() {
   const worker = useRef<Worker | null>(null);
   const active = useRef<Identity | null>(null);
-  const recipeCommit = useRef(false);
+  const commitFocus = useRef<string | null>(null);
   const errorFocus = useRef<HTMLParagraphElement>(null);
   const [file, setFile] = useState<{ blob: Blob; name: string } | null>(null);
   const [options, setOptions] = useState<ImportOptions>({
@@ -66,6 +67,8 @@ export function ImportWorkbench() {
     { type: "recipe_preview" }
   > | null>(null);
   const [stepCount, setStepCount] = useState(0);
+  const [redoCount, setRedoCount] = useState(0);
+  const [discardRedo, setDiscardRedo] = useState(false);
 
   useEffect(() => {
     const instance = new Worker(
@@ -74,7 +77,7 @@ export function ImportWorkbench() {
     );
     worker.current = instance;
     const fail = (message: string) => {
-      recipeCommit.current = false;
+      commitFocus.current = null;
       setBusy(false);
       setError(message);
     };
@@ -91,7 +94,7 @@ export function ImportWorkbench() {
         return;
       }
       if (reply.type === "cancelled") {
-        recipeCommit.current = false;
+        commitFocus.current = null;
         setStatus("Processing cancelled. No partial result was accepted.");
         return;
       }
@@ -141,8 +144,12 @@ export function ImportWorkbench() {
         setDuplicates(null);
         setValidation(reply.result);
         setStepCount(reply.stepCount);
+        setRedoCount(reply.redoCount);
+        setDiscardRedo(false);
         setStatus(
-          `Repair applied. ${reply.result.rejected} rows still need attention. Original unchanged.`,
+          commitFocus.current === "history-heading"
+            ? `Recipe history updated. ${reply.stepCount} active steps; ${reply.redoCount} redo steps. ${reply.result.rejected} rows still need attention. Original unchanged.`
+            : `Repair applied. ${reply.result.rejected} rows still need attention. Original unchanged.`,
         );
         return;
       }
@@ -162,6 +169,8 @@ export function ImportWorkbench() {
         setValidation(null);
         setMapping(null);
         setStepCount(0);
+        setRedoCount(0);
+        setDiscardRedo(false);
         setDuplicates(null);
         setSource({
           identity: active.current,
@@ -198,14 +207,14 @@ export function ImportWorkbench() {
   }, [error]);
 
   useEffect(() => {
-    if (recipeCommit.current) {
-      document.getElementById("recipe-heading")?.focus();
-      recipeCommit.current = false;
+    if (commitFocus.current) {
+      document.getElementById(commitFocus.current)?.focus();
+      commitFocus.current = null;
     }
   }, [source?.identity.revision]);
 
   function send(request: Request) {
-    recipeCommit.current = false;
+    commitFocus.current = null;
     setRecipeFile(null);
     setRecipePreview(null);
     setExportResult(null);
@@ -478,6 +487,7 @@ export function ImportWorkbench() {
             setExportResult(null);
             setValidation(null);
             setMapping(null);
+            setDiscardRedo(false);
             setDuplicates(null);
             setDuplicatePreview(null);
             setPreview(null);
@@ -496,9 +506,28 @@ export function ImportWorkbench() {
         />
       )}
       {source && mapping && validation && (
+        <RecipeHistory
+          busy={busy}
+          stepCount={stepCount}
+          redoCount={redoCount}
+          discardRedo={discardRedo}
+          onConsent={setDiscardRedo}
+          onMove={(direction) => {
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "MOVE_HISTORY",
+              direction,
+              mapping,
+            });
+            commitFocus.current = "history-heading";
+          }}
+        />
+      )}
+      {source && mapping && validation && (
         <MappedValueRepair
           key={`repair:${source.identity.sessionId}`}
-          busy={busy}
+          busy={busy || (redoCount > 0 && !discardRedo)}
           stepCount={stepCount}
           preview={preview?.result ?? null}
           onChange={() => {
@@ -530,6 +559,7 @@ export function ImportWorkbench() {
                 ...source.identity,
                 requestId: crypto.randomUUID(),
                 type: "COMMIT_REPAIR",
+                discardRedo,
                 previewId: preview.id,
               });
           }}
@@ -539,7 +569,7 @@ export function ImportWorkbench() {
         <DuplicateReview
           key={`duplicates:${source.identity.sessionId}:${source.identity.revision}`}
           headers={source.headers}
-          busy={busy}
+          busy={busy || (redoCount > 0 && !discardRedo)}
           stepCount={stepCount}
           result={duplicates}
           preview={duplicatePreview?.result ?? null}
@@ -567,6 +597,7 @@ export function ImportWorkbench() {
                 ...source.identity,
                 requestId: crypto.randomUUID(),
                 type: "COMMIT_REPAIR",
+                discardRedo,
                 previewId: duplicatePreview.id,
               });
           }}
@@ -593,6 +624,7 @@ export function ImportWorkbench() {
       )}
       {source && mapping && validation && (
         <RecipeReview
+          discardBlocked={redoCount > 0 && !discardRedo}
           key={`recipe:${source.identity.sessionId}:${source.identity.revision}:${JSON.stringify(mapping)}`}
           busy={busy}
           headers={source.headers}
@@ -626,9 +658,10 @@ export function ImportWorkbench() {
                 ...source.identity,
                 requestId: crypto.randomUUID(),
                 type: "COMMIT_REPAIR",
+                discardRedo,
                 previewId: recipePreview.requestId,
               });
-              recipeCommit.current = true;
+              commitFocus.current = "recipe-heading";
             }
           }}
         />

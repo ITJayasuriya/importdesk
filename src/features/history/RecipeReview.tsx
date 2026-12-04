@@ -5,6 +5,7 @@ import styles from "../../app/workbench.module.css";
 
 type Props = {
   busy: boolean;
+  discardBlocked: boolean;
   headers: string[];
   mapping: Mapping;
   stepCount: number;
@@ -18,6 +19,7 @@ type Props = {
 
 export function RecipeReview({
   busy,
+  discardBlocked,
   headers,
   mapping,
   stepCount,
@@ -221,9 +223,21 @@ export function RecipeReview({
               replace.
             </p>
           )}
+          {discardBlocked && (
+            <p>
+              Confirm discarding redo steps in Recipe history before replacing
+              this recipe.
+            </p>
+          )}
           <button
             className={styles.primary}
-            disabled={busy || !confirmed || !matches || !preview.canCommit}
+            disabled={
+              busy ||
+              discardBlocked ||
+              !confirmed ||
+              !matches ||
+              !preview.canCommit
+            }
             onClick={onApply}
           >
             Replace with {preview.stepCount} recipe steps

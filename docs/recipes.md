@@ -1,6 +1,6 @@
 # Inventory recipe contract — version 1
 
-The current branch exposes recipe download, import, bounded preview and explicit replacement in the browser. Undo/redo remains pending. These changes are local and not yet deployed.
+The current branch exposes recipe download, import, bounded preview and explicit replacement in the browser. Ordered recipe undo/redo is available in Recipe history. These changes are local and not yet deployed.
 
 Recipes are UTF-8 JSON, at most 4 MiB, with exactly these properties:
 
@@ -52,7 +52,7 @@ Fill/date-only recipes can replay on another file with exactly matching ordered 
 
 Any intervening command invalidates a preview. Preview and commit cancellation, superseding commands, replaced sources, wrong sessions and obsolete revisions cannot partially install recipes. Commit/download/import failures leave the original and current repairs available. Hashing and JSON decoding run inside the worker, but the 100k×20 latency/cancellation budget has not yet been measured; these tests do not establish that performance gate.
 
-`src/domain/recipe.test.ts`, `src/worker/recipe.test.ts` and `tests/recipe-worker.spec.ts` cover the contract. The operator journey is covered by `tests/recipe-review.spec.ts`. Linux Firefox CI, undo/redo, constrained custom schemas and later transform variants remain pending.
+`src/domain/recipe.test.ts`, `src/worker/recipe.test.ts` and `tests/recipe-worker.spec.ts` cover the contract. The operator journey is covered by `tests/recipe-review.spec.ts`. Linux Firefox CI, constrained custom schemas and later transform variants remain pending.
 
 ## Repair the sample and replay without assistance
 
@@ -65,3 +65,13 @@ Any intervening command invalidates a preview. Preview and commit cancellation, 
 7. Choose **Replace with3recipe steps**. Focus returns to the recipe heading. Export through **Review export** with explicit accepted/rejected report consent. Spreadsheet mode is the default; raw mode requires a separate formula-risk acknowledgment. Accepted and rejected downloads together preserve all5source rows.
 
 A mismatched mapping disables replacement: confirm the recipe's displayed columns in inventory mapping, recheck values and preview the JSON again. Any intervening worker command invalidates the preview; preview again to apply. A different file, consent edit or mapping edit also clears it. Recipes with identical current steps cannot be reapplied to manufacture a revision. An empty recipe explicitly resets repairs after the same consent and preview. Malformed/unsupported recipes and duplicate choices on a changed original fail without changing existing repairs. Keep the original CSV separately: refreshing clears all in-memory work, and the recipe alone cannot restore the source.
+
+## Undo, redo and a new repair branch
+
+After applying a repair, use **Undo last step** in Recipe history. It removes the last active recipe step and recomputes all validation rules; **Redo next step** restores it. Original cells never change. Duplicate exclusions undo and redo with their recipe step, so excluded originals rejoin validation and export counts when undone. Cancelling processing leaves the cursor and revision unchanged.
+
+Downloads contain only active recipe steps, never undone steps. To try this on the sample, fill the missing label, undo it (four rejected rows again), then redo it (three). Undo once more, confirm the checkbox explaining how many redo steps will be discarded, preview a different replacement and apply. Redo is now unavailable; undoing the new repair requires new consent before another branch. You can still prepare recipe and CSV downloads without consenting to discard redo.
+
+Imported recipe replacement also requires this extra consent when redo steps exist. It replaces the full ordered list and starts a new history; undo then walks backward through the imported steps. To retain the earlier recipe before replacement, download it first. No history survives refresh until opt-in session persistence is implemented.
+
+`src/worker/history.test.ts` covers cursor bounds, stale revisions, cancellation, supersession, original preservation, duplicate counts and failed/successful branching. `tests/history.spec.ts` runs the actual worker through keyboard controls offline, verifies active-only downloads, accessible focus, recipe replacement consent, a new branch and 360px layout.

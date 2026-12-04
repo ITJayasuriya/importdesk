@@ -24,7 +24,9 @@
     "revision-bound-recipe-worker",
     "recipe-roundtrip-browser-contract",
     "accessible-recipe-download-import-replacement",
-    "operator-recipe-replay-walkthrough"
+    "operator-recipe-replay-walkthrough",
+    "atomic-recipe-history-cursor",
+    "accessible-undo-redo-discard-consent"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -44,31 +46,46 @@
     "c5ea3d1a5ec04c950654c2cce0e65f12d73ca0eb",
     "9e4f7692135709fdda3c8602a5e854b3a14aef20",
     "8f18b15fc0e940fb8e232a20d4a88044d55d6354",
-    "c721a48f5bb4391d82b7d313f5f6513a16c07482"
+    "c721a48f5bb4391d82b7d313f5f6513a16c07482",
+    "6b209c8a3d0d71bd8f3272a19e3ff2dc83716b77"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
   "last_tested_sha": "8f18b15fc0e940fb8e232a20d4a88044d55d6354",
   "actual_test_results": {
-    "unit": "59/59 passed",
-    "check": "passed including recipe UI",
-    "build": "passed; main77.71kBgzip/worker128.58kBraw",
-    "local_browsers": "34/34 Chromium/WebKit; final4/4affected after focus fix",
-    "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/4GETs/no bodies",
+    "unit": "62/62 passed",
+    "check": "passed; final documentation formatting check pending",
+    "build": "passed; main78.14kBgzip/worker129.03kBraw",
+    "local_browsers": "36/36 Chromium/WebKit; final6affected and2history after replacement-consent assertions passed",
+    "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/4same-originGETs/no bodies",
     "ci": "No implementation PR/current-head LinuxCI; remote integration blocked by prior automatic-review push rejection",
     "deployment": "Not deployed; live verified aeadad60c567",
     "recovery": "This continuation adds76bc19b and4baba95; ten pending local commits total since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
-    "review": "docs/review-2026-12-04.md; no unresolved structural finding",
-    "tested_revision": "8f18b15fc0e940fb8e232a20d4a88044d55d6354 product tree;59units/check/build;34browser cases then4affected after focus fix",
+    "review": "docs/review-2026-12-04.md; history cursor/consent/focus self-review, no unresolved finding",
+    "tested_revision": "6b209c8 plus pending UI product tree; no Firefox/LinuxCI",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
     "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys",
     "duplicate_ui": "28/28 Chromium/WebKit passed; final4/4 affected passed after singular label corrected; desktop/mobile preview/apply screenshots inspected; axe/offline/keyboard and sample4accepted+1excluded roundtrip passed",
-    "recipe": "strict domain and real-worker download/reimport/preview/atomic replacement;101source=1accepted+100preservedexcluded"
+    "recipe": "strict domain and real-worker download/reimport/preview/atomic replacement;101source=1accepted+100preservedexcluded",
+    "history": "atomic cursor and original preservation, cancellation/supersession/stale/reset/consent; real offline keyboard controls/active-only download/axe/mobile"
   },
-  "next_action": "Implement and test worker-owned ordered recipe cursor, atomic undo/redo validation, active-prefix download/export and explicit redo-discard boundary before new commits.",
-  "dirty_files": ["docs/RUN-STATE.json"],
+  "next_action": "Commit verified history controls/docs, then canonical trim/enum/manual-cell transforms with versioned recipe validation; remote integration still requires trusted owner authorization for previously rejected exact branch push.",
+  "dirty_files": [
+    "src/app/ImportWorkbench.tsx",
+    "src/features/history/RecipeHistory.tsx",
+    "src/features/history/RecipeReview.tsx",
+    "src/features/review/MappedValueRepair.tsx",
+    "tests/history.spec.ts",
+    "README.md",
+    "docs/recipes.md",
+    "docs/STATUS.md",
+    "docs/RUN-STATE.json",
+    "docs/review-2026-12-04.md",
+    "docs/testing.md",
+    "docs/DATE-REPAIR-PR.md"
+  ],
   "blocker": "Remote integration: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry or alternate remote write. Approximately5calendar days integration lost since29Nov; deadline5Jan2027 unchanged. Local implementation can continue.",
-  "updated_at": "2026-12-04T09:49:59.291125+00:00"
+  "updated_at": "2026-12-04T09:55:49.644447+00:00"
 }
