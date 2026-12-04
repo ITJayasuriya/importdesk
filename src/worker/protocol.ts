@@ -21,6 +21,7 @@ export type Reply = Identity &
         newRevision: number;
         result: InventoryResult;
         stepCount: number;
+        redoCount: number;
       }
     | { type: "recipe_downloaded"; file: Blob }
     | {

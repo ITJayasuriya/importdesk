@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-11-29",
-  "state": "blocked_other",
+  "state": "in_progress",
   "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
   "commit_target": 4,
   "completed_unit_ids": [
@@ -23,7 +23,8 @@
     "canonical-recipe-replay-domain",
     "revision-bound-recipe-worker",
     "recipe-roundtrip-browser-contract",
-    "accessible-recipe-download-import-replacement"
+    "accessible-recipe-download-import-replacement",
+    "operator-recipe-replay-walkthrough"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -42,7 +43,8 @@
     "4ac4d4ab0d3f7c8954b2f95d72b5a6041fd14259",
     "c5ea3d1a5ec04c950654c2cce0e65f12d73ca0eb",
     "9e4f7692135709fdda3c8602a5e854b3a14aef20",
-    "8f18b15fc0e940fb8e232a20d4a88044d55d6354"
+    "8f18b15fc0e940fb8e232a20d4a88044d55d6354",
+    "c721a48f5bb4391d82b7d313f5f6513a16c07482"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
@@ -65,15 +67,8 @@
     "duplicate_ui": "28/28 Chromium/WebKit passed; final4/4 affected passed after singular label corrected; desktop/mobile preview/apply screenshots inspected; axe/offline/keyboard and sample4accepted+1excluded roundtrip passed",
     "recipe": "strict domain and real-worker download/reimport/preview/atomic replacement;101source=1accepted+100preservedexcluded"
   },
-  "next_action": "Commit contributor recipe replay walkthrough; then implement undo/redo cursor with explicit redo-discard consent. Remote integration requires owner authorization for prior rejected push.",
-  "dirty_files": [
-    "README.md",
-    "docs/recipes.md",
-    "docs/testing.md",
-    "docs/DATE-REPAIR-PR.md",
-    "docs/STATUS.md",
-    "docs/RUN-STATE.json"
-  ],
-  "blocker": "Remote integration only: earlier automatic approval review rejected exact branch push for missing trusted owner authorization. No retry/alternate remote write. Local work may continue. Approximately4calendar days integration lost since29Nov; deadline5Jan2027 unchanged.",
-  "updated_at": "2026-12-04T01:17:55.218351+00:00"
+  "next_action": "Implement and test worker-owned ordered recipe cursor, atomic undo/redo validation, active-prefix download/export and explicit redo-discard boundary before new commits.",
+  "dirty_files": ["docs/RUN-STATE.json"],
+  "blocker": "Remote integration: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry or alternate remote write. Approximately5calendar days integration lost since29Nov; deadline5Jan2027 unchanged. Local implementation can continue.",
+  "updated_at": "2026-12-04T09:49:59.291125+00:00"
 }

@@ -62,6 +62,7 @@ export const requestSchema = z.discriminatedUnion("type", [
     ...identity,
     type: z.literal("COMMIT_REPAIR"),
     previewId: z.string().min(1),
+    discardRedo: z.boolean().optional(),
   }),
   z.object({
     ...identity,
@@ -85,6 +86,12 @@ export const requestSchema = z.discriminatedUnion("type", [
     ...identity,
     type: z.literal("PREVIEW_RECIPE"),
     text: z.string().max(RECIPE_BYTES),
+  }),
+  z.object({
+    ...identity,
+    type: z.literal("MOVE_HISTORY"),
+    mapping,
+    direction: z.enum(["undo", "redo"]),
   }),
   z.object({ ...identity, type: z.literal("CANCEL") }),
 ]);

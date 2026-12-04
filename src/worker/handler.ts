@@ -18,7 +18,13 @@ export function createHandler(send: (reply: Reply) => void) {
   let job = 0;
   let processing: Identity | undefined;
   let confirmed:
-    { identity: Identity; source: Source; steps: RepairStep[] } | undefined;
+    | {
+        identity: Identity;
+        source: Source;
+        steps: RepairStep[];
+        cursor: number;
+      }
+    | undefined;
   let preview:
     | { id: string; steps: RepairStep[]; mapping: Mapping; canCommit: boolean }
     | undefined;
@@ -53,7 +59,7 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         if (cancelled()) return;
         // Replace original and repairs together only after the import succeeds.
-        confirmed = { identity, source, steps: [] };
+        confirmed = { identity, source, steps: [], cursor: 0 };
         send({
           ...identity,
           type: "imported",
@@ -72,6 +78,7 @@ export function createHandler(send: (reply: Reply) => void) {
           "Source session is unavailable. Import the file again.",
         );
       const session = confirmed;
+      const activeSteps = session.steps.slice(0, session.cursor);
       if (request.type === "GET_ROWS") {
         send({
           ...identity,
@@ -93,7 +100,7 @@ export function createHandler(send: (reply: Reply) => void) {
             digest: await sourceDigest(session.source),
           },
           mapping: request.mapping,
-          steps: session.steps,
+          steps: activeSteps,
         });
         const recipe = readRecipe(text);
         if (
@@ -127,7 +134,7 @@ export function createHandler(send: (reply: Reply) => void) {
           id: request.requestId,
           steps,
           mapping: recipe.mapping,
-          canCommit: JSON.stringify(steps) !== JSON.stringify(session.steps),
+          canCommit: JSON.stringify(steps) !== JSON.stringify(activeSteps),
         };
         send({
           ...identity,
@@ -144,7 +151,7 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         return;
       }
-      const excluded = excludedRowIds(session.steps);
+      const excluded = excludedRowIds(activeSteps);
       if (request.type === "GET_DUPLICATES") {
         const problems = mappingProblems(
           request.mapping,
@@ -156,7 +163,7 @@ export function createHandler(send: (reply: Reply) => void) {
           request.mapping.asset_id!,
           request.page,
           cancelled,
-          (row) => repairedRow(row, session.steps),
+          (row) => repairedRow(row, activeSteps),
           excluded,
         );
         if (!result || cancelled()) return;
@@ -169,7 +176,7 @@ export function createHandler(send: (reply: Reply) => void) {
           request.mapping,
           request.options,
           cancelled,
-          (row) => repairedRow(row, session.steps),
+          (row) => repairedRow(row, activeSteps),
           excluded,
         );
         if (!result || cancelled()) return;
@@ -181,7 +188,7 @@ export function createHandler(send: (reply: Reply) => void) {
         request.type === "PREVIEW_DATE" ||
         request.type === "PREVIEW_DUPLICATE"
       ) {
-        if (session.steps.length >= 100)
+        if (activeSteps.length >= 100)
           throw new Error(
             "This alpha supports up to 100 repair steps. Reimport the original to start again.",
           );
@@ -196,13 +203,13 @@ export function createHandler(send: (reply: Reply) => void) {
             request.mapping.asset_id!,
             request.retainedRowId,
             cancelled,
-            (row) => repairedRow(row, session.steps),
+            (row) => repairedRow(row, activeSteps),
             excluded,
           );
           if (!selection || cancelled()) return;
           preview = {
             id: request.requestId,
-            steps: [...session.steps, selection.step],
+            steps: [...activeSteps, selection.step],
             mapping: request.mapping,
             canCommit: selection.preview.affected > 0,
           };
@@ -227,14 +234,14 @@ export function createHandler(send: (reply: Reply) => void) {
               );
         const result = await previewRepair(
           session.source,
-          session.steps,
+          activeSteps,
           step,
           cancelled,
         );
         if (!result || cancelled()) return;
         preview = {
           id: request.requestId,
-          steps: [...session.steps, step],
+          steps: [...activeSteps, step],
           mapping: request.mapping,
           canCommit: result.affected > 0,
         };
@@ -247,11 +254,23 @@ export function createHandler(send: (reply: Reply) => void) {
         throw new Error("Preview this repair again before applying it.");
       const problems = mappingProblems(mapping, session.source.headers);
       if (problems.length) throw new Error(problems.join(" "));
-      let steps = session.steps;
+      let steps = activeSteps;
+      let cursor = session.cursor;
+      if (request.type === "MOVE_HISTORY") {
+        cursor += request.direction === "undo" ? -1 : 1;
+        if (cursor < 0 || cursor > session.steps.length)
+          throw new Error("No recipe step to " + request.direction + ".");
+        steps = session.steps.slice(0, cursor);
+      }
       if (request.type === "COMMIT_REPAIR") {
         if (!pending || pending.id !== request.previewId || !pending.canCommit)
           throw new Error("Preview this repair again before applying it.");
+        if (session.cursor < session.steps.length && !request.discardRedo)
+          throw new Error(
+            "Confirm discarding redo steps before applying a new repair.",
+          );
         steps = pending.steps;
+        cursor = steps.length;
       }
       const result = await validateInventory(
         session.source,
@@ -262,15 +281,17 @@ export function createHandler(send: (reply: Reply) => void) {
         excludedRowIds(steps),
       );
       if (!result || cancelled()) return;
-      if (request.type === "COMMIT_REPAIR") {
-        session.steps = steps;
+      if (request.type === "COMMIT_REPAIR" || request.type === "MOVE_HISTORY") {
+        if (request.type === "COMMIT_REPAIR") session.steps = steps;
+        session.cursor = cursor;
         session.identity = { ...identity, revision: identity.revision + 1 };
         send({
           ...identity,
           type: "repair_committed",
           newRevision: session.identity.revision,
           result,
-          stepCount: steps.length,
+          stepCount: cursor,
+          redoCount: session.steps.length - cursor,
         });
       } else send({ ...identity, type: "validated", result });
     } catch (error) {
