@@ -27,7 +27,8 @@
     "operator-recipe-replay-walkthrough",
     "atomic-recipe-history-cursor",
     "accessible-undo-redo-discard-consent",
-    "explicit-string-transform-contract"
+    "explicit-string-transform-contract",
+    "transform-worker-history-browser-roundtrip"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -50,23 +51,24 @@
     "c721a48f5bb4391d82b7d313f5f6513a16c07482",
     "6b209c8a3d0d71bd8f3272a19e3ff2dc83716b77",
     "93d8b34d8a1a447538a00cec39c90d8214bb1bbc",
-    "befb4e88786b315e142f7b48900dda62dcb4d6f8"
+    "befb4e88786b315e142f7b48900dda62dcb4d6f8",
+    "d8ba158d7572ce0e63559b10d4544843584fc1b0"
   ],
   "branch": "feat/explicit-date-repair",
   "open_pr": null,
-  "last_tested_sha": "befb4e88786b315e142f7b48900dda62dcb4d6f8",
+  "last_tested_sha": "d8ba158d7572ce0e63559b10d4544843584fc1b0",
   "actual_test_results": {
     "unit": "65/65 passed",
-    "check": "passed after final wording/docs",
+    "check": "passed",
     "build": "passed; main78.15kBgzip/worker129.79kBraw",
-    "local_browsers": "36/36 Chromium/WebKit; final6affected and2history after replacement-consent assertions passed",
+    "local_browsers": "34/36 initial full Chromium/WebKit plus2/2 corrected affected; no remaining failure",
     "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/exactID/date/four same-originGETs/no bodies/no page errors",
     "ci": "No implementation PR/current-head LinuxCI; remote integration blocked by prior automatic-review push rejection",
     "deployment": "Not deployed; live verified aeadad60c567",
-    "recovery": "This continuation adds76bc19b and4baba95; ten pending local commits total since main; no remote write/CI/merge/deployment",
+    "recovery": "Two commits this continuation:befb4e8,d8ba158;22local commits pending since main; no remote write/CI/merge/deployment",
     "export_domain": "44 total tests passed including domain and worker export cases",
-    "review": "docs/review-2026-12-04.md; history cursor/consent/focus self-review, no unresolved finding",
-    "tested_revision": "befb4e88786b315e142f7b48900dda62dcb4d6f8 product tree; final integration tests/docs pending commit",
+    "review": "docs/review-2026-12-04.md transform self-review; closed operations in canonical replacement/replay, no unresolved finding",
+    "tested_revision": "d8ba158d7572ce0e63559b10d4544843584fc1b0 same tested product and test tree; final checkpoint-only update excluded",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
     "duplicate_selection": "52 units/check/build passed; canonical exclusion counts, report roundtrip, cancellation and exact keys",
@@ -75,15 +77,8 @@
     "history": "atomic cursor and original preservation, cancellation/supersession/stale/reset/consent; real offline keyboard controls/active-only download/axe/mobile",
     "transforms": "65units/check/build passed;34/36 full Chromium/WebKit initially passed; corrected invalid quantity test expectation and2/2 affected passed"
   },
-  "next_action": "Commit worker/browser transform regressions and evidence, then implement dedicated trim/exact-value-map/manual-cell controls with explicit scope and preview. Prior exactpush rejection still blocks remote integration; needs trusted owner authorization, current-head LinuxCI/review/normal merge/deploy.",
-  "dirty_files": [
-    "src/worker/recipe.test.ts",
-    "tests/recipe-worker.spec.ts",
-    "docs/STATUS.md",
-    "docs/testing.md",
-    "docs/review-2026-12-04.md",
-    "docs/RUN-STATE.json"
-  ],
-  "blocker": "Remote integration: prior automatic approval review rejected exact branch push for missing trusted owner authorization. No retry or alternate remote write. Approximately5calendar days integration lost since29Nov; deadline5Jan2027 unchanged. Local implementation can continue.",
-  "updated_at": "2026-12-04T14:58:25.052345+00:00"
+  "next_action": "Owner explicitly confirmed approval in this chat. Push feat/explicit-date-repair to origin, create one implementation PR, review/test exact head, require green LinuxCI, normal SHA-bound squash merge, build main and deploy existing Pages project once.",
+  "dirty_files": ["docs/RUN-STATE.json"],
+  "blocker": null,
+  "updated_at": "2026-12-04T15:18:21.051625+00:00"
 }

@@ -248,3 +248,16 @@ or Firefox run; branch remains local. Fullv1,100k×20performance and pilot gates
 remain incomplete. Next: dedicated trim/value-map/manual-cell controls with explicit
 scope/preview and browser accessibility verification, then constrained schemas,
 complete issue navigation and opt-in IndexedDB quota/corruption recovery.
+
+## Owner-authorized integration — 4 December 2026
+
+The owner explicitly confirmed approval in the current chat for this scheduled
+task. The prior missing-authorization blocker is resolved. Resume the existing
+feat/explicit-date-repair branch, preserving all22implementation commits. Fetch
+confirmed origin/main remainsaeadad60c567. No implementation PR exists yet.
+Reviewed current canonical transform/replay, duplicate selection, bounded exports,
+worker revision/cancellation/atomic history and download consent/URL lifetime;
+prior feature self-reviews remain applicable. No dependency/lockfile/workflow changes,
+no new structural finding or independent approval claimed. Push this branch and
+create one PR for exact-head LinuxCI, then merge normally and deploy checked main.
+The five days of integration delay and remainingv1scope are unchanged.
