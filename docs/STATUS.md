@@ -1,6 +1,6 @@
 # Status
 
-Stage: inventory repair/export/recipe alpha is deployed at5ca54a6. PR20 test-tool fix is mergedfb71204; mapped trim is tested on PR23. Fullv1 remains incomplete: value-map/manual controls, configurable schemas, issue navigation and persistence/recovery remain on the critical path.
+Stage: mapped trim is deployed at 0408e76; security-only minimatch merge d4b9d2e is checked locally. Full v1 remains incomplete: value-map/manual controls, configurable schemas, issue navigation and persistence/recovery remain on the critical path.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -382,3 +382,52 @@ version/resolved/integrity changes, registry hashes match, Node24compatible;
 upstream Windows quoting/security fixes and null-prototype matcher-cache fix
 inspected. Required checks pending; neither merged prematurely. Windows runtime
 not manually verified. ws/miniflare/wrangler advisories still need remediation.
+
+Run checkpoint 2026-12-05T10:01:53.464230+00:00: PR21cross-spawn merged5c10a03 after exactheadgreenCI;
+critical advisory removed, audit now4(1low3high). PR22merge refused normal
+required-quality rule after base change; no bypass, requested normal branch update
+for freshCI. PR23finalheadf666bd4 integrates securitymain without rewriting shared
+history; check/66units/build pass on this exacthead. Product38localbrowsers passed
+before lock-only security integration. Push finalhead for requiredLinux57cases;
+awaiting_ci, not completed_day. Four coherent localcommits against retainedtarget4:
+76f3b0d,2cd5c6a,1ec5c14,f666bd4(necessary normal main/security integration).
+No deployment; live5ca54a6verified. Next run prioritize PR23/PR22 exactheadchecks
+and normal merge, checkedmain build/deployment once, then remainingv1criticalpath.
+No fullv1/pilot/performance/assistive-technology claim;5January2027deadline unchanged.
+Own lock released at exit; final operational docs intentionally remain local.
+
+## 5 December recovery — mapped trim delivered
+
+PR #23 reviewed at f666bd4 and normally SHA-bound squash-merged as
+0408e764fa34291b1adeb211d9e6e923f2358e70. Direct GitHub verification tied the
+required quality success to that exact head (CI47507207470); initial automated
+merge review refused insufficient head/check evidence, resolved by verification.
+Post-merge main CI47549943312 passed. No rule bypass or independent approval.
+
+Clean npm ci, check, 66 units, build and all38 local Chromium/WebKit cases passed
+at0408e76. Deployed ONCE: https://f2dd3adf.isuru-importdesk.pages.dev. Live alias
+https://isuru-importdesk.pages.dev verified0408e764fa34;4 Chromium trim/duplicate/
+history journeys passed with offline/keyboard/focus/axe assertions. Actual
+desktop/mobile trim screenshots inspected. Fresh sample preserved5rows, exact
+identifiers/ambiguous dates: four same-originGETs/no bodies,0pageerrors, no
+localStorage/IndexedDB writes. No second deployment for lockfile-only work.
+
+PR #22 refreshed against0408e76: reviewed unchanged three-line minimatch lock
+patch at0cf368d, required quality CI47550026216 green; normally SHA-bound merged
+d4b9d2e489d4de9cb5418e24ed91919f62e25c91. Clean install/66units/build pass;
+check initially caught formatting in this run's operational JSON, corrected below.
+Audit now3high (ws/miniflare/wrangler), down from4; no critical/low advisories.
+Final security-main CI47550295664 pending at this checkpoint.
+
+Retained daily target4; primary4 commits76f3b0d/2cd5c6a/1ec5c14/f666bd4,
+plus this necessary contributor/deployment evidence correction. Squash merges
+are integration SHAs, not extra implementation units. No reroll or duplicate day.
+New grouped PR24 includes TypeScript7 and13tooling updates: needs scoped
+compatibility/security review; not merged merely to clear queue. PR17 router
+patch needs compatibility review; PR1/2 major actions deferred; PR12 unchanged
+and lacks implementation.
+
+Next: finish evidence PR checks/normal merge, then value-map/manual controls,
+configurable schemas/issue navigation and opt-in IndexedDB recovery; remediate
+remaining tooling advisories. Performance100k×20, assistive technology, human
+pilot and release gates remain unverified. FiveJanuary2027 deadline unchanged.
