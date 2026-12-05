@@ -1,6 +1,6 @@
 # Status
 
-Stage: private CSV import, source preview, explicit inventory mapping, required-field checks and previewed missing-value repair implemented; full validation/export alpha remains unfinished.
+Stage: inventory repair/export/recipe alpha is deployed at5ca54a6. Fullv1 remains incomplete; dedicated string-transform controls, configurable schemas, complete issue navigation and persistence/recovery remain on the critical path.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -261,3 +261,72 @@ prior feature self-reviews remain applicable. No dependency/lockfile/workflow ch
 no new structural finding or independent approval claimed. Push this branch and
 create one PR for exact-head LinuxCI, then merge normally and deploy checked main.
 The five days of integration delay and remainingv1scope are unchanged.
+
+## Integration delivered — 4 December 2026
+
+Owner approval resolved the former branch-push blocker. PR19
+https://github.com/ITJayasuriya/importdesk/pull/19 merged normally with expected-head
+binding after reviewed154b48781ac16ddb551db295102e8f9c88acdf5b passed required LinuxCI
+https://github.com/ITJayasuriya/importdesk/actions/runs/47372453266:
+65unit tests/check/build and54browser cases across Chromium/Firefox/WebKit.
+Squash merge5ca54a6a9eaefb221f4b95e6302d47599cffeb07 has an identical tree.
+No independent approval, bypass, force-push, dependency or workflow change.
+Integration commitsccf364f,7da4a34,154b487 record owner authorization, correct stale
+undo/manual-scope explanations and fix the documented Firefox label-reflection
+crash in tests without removing any axe rules. Initial CI52/54browser cases is
+superseded by the complete green54/54run. MainCI47373085226is pending below.
+
+Built merged main successfully (main78.15kBgzip/deferred worker129.79kBraw) and
+deployed ONCE tohttps://b219568a.isuru-importdesk.pages.dev. Live alias
+https://isuru-importdesk.pages.dev verified revision5ca54a6a9eae. Five deployed
+Chromium journeys passed: full sample repair/export4accepted+1preserved rejection,
+101member paging/invalidation, recipe download/reopen/replace/reset/errors/mapping
+mismatch, and undo/redo/discard consent. Offline, keyboard/focus/axe assertions pass.
+Actual desktop/360px screenshots inspected. Fresh live sample has no page errors,
+four same-originGETs without bodies, localStorage0andIndexedDBempty.
+
+This closes the accumulated inventory alpha integration from29November, not five
+extra completed delivery days. Retained target4 was not rerolled; accumulated
+25branch commits integrated through one squash, not counted again as26.
+Fivecalendar days of integration delay occurred; deadline5January2027unchanged.
+Current main matches tested/deployed product; final operational docs/checkpoint
+remain local for the next implementation PR, preserving the deployment receipt.
+
+Next: explicit trim/value-map/manual-cell controls, constrained destination schemas
+and complete issue navigation; opt-in IndexedDB sessions with quota/corruption
+recovery; measured100k×20performance, accessibility/clean-checkout and release gates.
+No fullv1, human pilot, assistive-technology or measured performance claim.
+No current credential or authorization blocker. PR1/2/12unchanged,17patch compatibility
+review pending,18red; none was merged merely to clear the queue. No additional
+schedule or deployment was created.
+
+Postmerge mainCI47373085226passed65units/check/build and53/54browser cases but
+Firefox history again crashed inside axe. Required PRCI was genuinely green; the
+followup file-selector correction was insufficient for stable mainCI. Native/text/ID
+selectors now avoid all isolated ARIA reflection in the history journey, following
+upstreamPlaywright#44135. All axe rules and behavior assertions remain;2affected
+local Chromium/WebKit cases andcheck passed. Followup test/document-only PR requires
+exact-head green LinuxCI before merge; runtime remains deployed5ca54a6and must not
+be redeployed just for this test fix. No claim that mainCI was green yet.
+
+Final integration checkpoint 2026-12-04T16:29:00.266809+00:00: PR20currentreviewedhead10c5cd167ec747462c5dd89d4d12d7fb6899e2ca includes both history and recipe native/text selector corrections. Final6affectedlocalChromium/WebKitcases/check pass. LinuxCI47375467126passedcheck/65units/build and is stillinstallingbrowserdependencies; await full54browsercases before normalSHA-bound merge. No missing owner permission or credential. Next scheduled opportunity must prioritize this necessary PR before new implementation. Live remains verified5ca54a6; no seconddeployment for test/docs. OperationalSTATUS/RUN-STATEleftlocal for next coherent commit.
+
+## 5 December — unfinished integration recovery
+
+PR20 head10c5cd1 CI47375467126 failed 53/54: Firefox crashed in history axe
+runPartial despite native selectors. Upstream Playwright44135 documents engine
+regression in1.65.0/1.65.1 and known-good1.63.0; latest stable1.65.2 release notes
+only list advisory dependency bumps, not the engine fix. Temporarily test stable
+1.64.1 (Firefox1555) rather than disabling axe rules/engines or further selector
+experiments. Keep all existing tests/fixes. Revisit when a stable fixed engine ships.
+Minimal lockfile changes only the three Playwright packages; clean npm ci succeeded.
+Audit reports5 existing toolchain advisories (cross-spawn, minimatch, ws/miniflare/
+wrangler); none names Playwright. These need separate scoped remediation and no
+claim of an advisory-free toolchain is made. No product dependency changed.
+Thermo/Ponytail review: direct dependency pin, no new abstraction/runtime branch,
+no rule suppression, no test or workflow deletion. Existing test fixes preserved.
+The initial1.63.0 candidate passed18Chromium but failed3WebKit offline worker/file
+journeys (33/36local). It is superseded, not merged or claimed passing.
+65units/build pass; initial check found checkpoint formatting only, fixed before commit.
+Local full Chromium/WebKit and exact-head LinuxCI pending. Retain unfinished target4;
+no extra completed day or duplicate deployment. Fullv1 scope and5Jan deadline unchanged.

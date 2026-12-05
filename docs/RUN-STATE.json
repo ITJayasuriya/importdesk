@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "local_date": "2026-11-29",
+  "local_date": "2026-12-04",
   "state": "in_progress",
-  "planned_daily_goal": "Preview and apply explicit slash-date conversion through the canonical repair pipeline",
+  "planned_daily_goal": "Integrate accumulated inventory repair/export/recipe/history alpha after explicit owner authorization",
   "commit_target": 4,
   "completed_unit_ids": [
     "pure-date-conversion",
@@ -54,22 +54,23 @@
     "befb4e88786b315e142f7b48900dda62dcb4d6f8",
     "d8ba158d7572ce0e63559b10d4544843584fc1b0",
     "ccf364ff89bf6463244b1acd207245cb2b218f27",
-    "7da4a3464cd53487a18c7e7dc86ab23467c3d42c"
+    "7da4a3464cd53487a18c7e7dc86ab23467c3d42c",
+    "154b48781ac16ddb551db295102e8f9c88acdf5b"
   ],
-  "branch": "feat/explicit-date-repair",
-  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/19",
-  "last_tested_sha": "7da4a3464cd53487a18c7e7dc86ab23467c3d42c",
+  "branch": "fix/history-firefox-reflection",
+  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/20",
+  "last_tested_sha": "10c5cd167ec747462c5dd89d4d12d7fb6899e2ca",
   "actual_test_results": {
     "unit": "65/65 passed",
     "check": "passed",
     "build": "passed; main78.15kBgzip/worker129.79kBraw",
-    "local_browsers": "Prior34+2 plus final10affected Chromium/WebKit passed; desktop/mobile screenshots inspected",
+    "local_browsers": "Final6affectedChromium/WebKitcasespassedwith1worker;5liveChromiumjourneys passed",
     "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/exactID/date/four same-originGETs/no bodies/no page errors",
-    "ci": "LinuxCI47363755856:65units/check/build passed;52/54 browsers;2Firefox axe process crashes in recipe/history",
-    "deployment": "Not deployed; live verified aeadad60c567",
-    "recovery": "Two commits this continuation:befb4e8,d8ba158;22local commits pending since main; no remote write/CI/merge/deployment",
+    "ci": "PR19green65units/54browsers all3engines;postmain53/54Firefoxaxe;PR20first53/54fixedhistorythenrecipe;final10c5cd1CI47375467126pendingbrowserinstall,check65unitsbuildgreen",
+    "deployment": "DeployedONCE https://b219568a.isuru-importdesk.pages.dev; live5ca54a6a9eae verified sample4accepted+1preservedreject,recipe/history/privacy/screenshots. No seconddeploy.",
+    "recovery": "Former blocker resolved by explicit owner message;25branchcommits integrated once through squash5ca54a6; no duplicate deployment/day claim",
     "export_domain": "44 total tests passed including domain and worker export cases",
-    "review": "docs/review-2026-12-04.md transform self-review; closed operations in canonical replacement/replay, no unresolved finding",
+    "review": "Canonical/consent/export/replay review no structural finding;staleundo/manualscopewordingfixed;upstreamFirefoxARIA issue44135 addressed in twojourney testselectors;allaxe rules retained. PR20currentdiff reviewed,mergeawaitsCI.",
     "tested_revision": "7da4a3464cd53487a18c7e7dc86ab23467c3d42c final guidance product tree;check/build and10affected browsers passed;65units unchanged",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
@@ -77,10 +78,12 @@
     "duplicate_ui": "28/28 Chromium/WebKit passed; final4/4 affected passed after singular label corrected; desktop/mobile preview/apply screenshots inspected; axe/offline/keyboard and sample4accepted+1excluded roundtrip passed",
     "recipe": "strict domain and real-worker download/reimport/preview/atomic replacement;101source=1accepted+100preservedexcluded",
     "history": "atomic cursor and original preservation, cancellation/supersession/stale/reset/consent; real offline keyboard controls/active-only download/axe/mobile",
-    "transforms": "65units/check/build passed;34/36 full Chromium/WebKit initially passed; corrected invalid quantity test expectation and2/2 affected passed"
+    "transforms": "65units/check/build passed;34/36 full Chromium/WebKit initially passed; corrected invalid quantity test expectation and2/2 affected passed",
+    "live": "5/5Chromium live sample/export/recipe/history and error/mapping/paging journeys passed;4same-originGETs/no bodies/no pageerrors/localStorage0/IndexedDBempty"
   },
-  "next_action": "Test and push precise native recipe-file selectors for documented Firefox ARIA-reflection crash; require fresh exact-head LinuxCI all54browsercases, then merge normally/build-main/deploy once.",
-  "dirty_files": ["docs/RUN-STATE.json"],
+  "next_action": "Temporarily pin known-good stable Playwright1.63.0 for Firefox ARIA engine regression; inspect lockfile/audit, retain all54cases/axe rules, run local and required LinuxCI before merge.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-04T15:54:08.859598+00:00"
+  "updated_at": "2026-12-05T09:47:38.170090+00:00",
+  "merge_sha": "5ca54a6a9eaefb221f4b95e6302d47599cffeb07"
 }
