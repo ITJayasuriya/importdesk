@@ -544,6 +544,15 @@ export function ImportWorkbench() {
               value,
             })
           }
+          onTrimPreview={(field) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_TRIM",
+              mapping,
+              field,
+            })
+          }
           onDatePreview={(format) =>
             send({
               ...source.identity,
