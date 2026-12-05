@@ -34,3 +34,20 @@ After checking mappings, choose **Convert inspection dates** in **Repair operati
 Only exact two-digit slash dates with a real Gregorian date convert. No trimming, format guessing, timezone conversion or date rollover occurs. Existing ISO dates and invalid/missing values stay unchanged. The format applies to all matching inspection dates in the confirmed mapped source column; mixed date conventions require separate review and must not be assumed safe. Invalid values remain validation issues. A second identical preview has zero changes. Filling the sample label and converting its date leaves only the two duplicate-ID rows unresolved.
 
 `PREVIEW_DATE` validates the format at the worker boundary and shares `COMMIT_REPAIR`, cancellation, revision checks and bounded examples with missing-value fills. Step order matters: filling a missing date with slash text and then converting differs from converting before filling. Original values and source identities never change. Public recipe replay and undo/redo remain unfinished.
+
+## Trim a confirmed mapped field
+
+After validation, select **Trim surrounding whitespace** in **Repair operation**.
+Choose one **Destination field** and **Preview trimming**. Inspect the affected
+count and up to 50 exact before/after examples. Only choose **Apply N replacements**
+when the scope is correct. Changing the field or operation invalidates that preview.
+
+Trimming uses JavaScript `String.trim()`, including Unicode whitespace. It leaves
+internal spaces, leading zeroes and absent cells intact. Every matching current
+value in the selected mapped source column is considered. For example, `0001`
+becomes `0001`; if another row already has `0001`, both now fail uniqueness.
+Apply rechecks every inventory rule; it never resolves new duplicates silently.
+Original source pages remain unchanged. **Undo last step** restores the prior
+validation state; redo and fresh redo-discard consent follow the history contract.
+Downloaded recipes record `{ "operation": "trim", "column": N }` using the confirmed
+zero-based source position and replay through the same deterministic transform.

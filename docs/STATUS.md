@@ -1,6 +1,6 @@
 # Status
 
-Stage: inventory repair/export/recipe alpha is deployed at5ca54a6. Fullv1 remains incomplete; dedicated string-transform controls, configurable schemas, complete issue navigation and persistence/recovery remain on the critical path.
+Stage: inventory repair/export/recipe alpha is deployed at5ca54a6. PR20 test-tool fix is mergedfb71204; mapped trim is tested on PR23. Fullv1 remains incomplete: value-map/manual controls, configurable schemas, issue navigation and persistence/recovery remain on the critical path.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -330,3 +330,55 @@ journeys (33/36local). It is superseded, not merged or claimed passing.
 65units/build pass; initial check found checkpoint formatting only, fixed before commit.
 Local full Chromium/WebKit and exact-head LinuxCI pending. Retain unfinished target4;
 no extra completed day or duplicate deployment. Fullv1 scope and5Jan deadline unchanged.
+
+## Mapped trim work — 5 December 2026 (separate branch)
+
+Dedicated trim operation selects one confirmed destination field and previews exact
+before/after cells before the existing single-use commit. Shared canonical trim,
+revalidation, history and recipe models are reused; no second transform engine.
+Changing field/operation clears the displayed preview. Warn that trimming keys can
+create duplicates. Original strings, internal spaces and zeroes are preserved.
+Worker regression verifies invalid field rejection, intervening-command preview
+invalidation, duplicate revalidation, original pages, active recipe and undo.
+66unit tests pass; check/build pass. Browser/screenshot/CI evidence follows below.
+
+Interface/typography intent: an inventory operator inspecting source, mapping,
+exception, recipe and receipt. Preserve paper/graphite/blue-pen/amber/green palette,
+border-led panels, existing system sans and monospace raw cells,12px density/4px
+spacing grid. The before/after inspector is the focal point; native select and
+field labels reuse existing controls and16px mobile text. No dashboard cards,
+inline editable spreadsheet or extra color system. Thermo review keeps transform
+logic canonical, shares the request-field enum, adds no wrapper/store or dependency.
+No file payload leaves browser. New feature is local only until its own CI/review.
+
+Fresh live Chromium sample verified5ca54a6a9eae:5source rows,0pageerrors,
+four same-origin GETs/no request bodies. No deployment this run so far.
+
+PR20 is now normally squash-merged asfb7120454b462b706d151dd56206f18278155782.
+Reviewed exact head76f3b0d6695f31fcc593eef6b167d3182ceaa052 passed Linux
+CI47506395007:65units/check/build and54/54browser cases all3engines. Main
+CI47506734109pending. No runtime deployment needed for this test-tool fix.
+
+Trim local verification:66units/check/build passed. Initial full38browser run
+passed35; two new cases had an incorrect fixture selector and one existing
+WebKit case detached during development reload. Corrected selector and stopped
+edits:4duplicate cases passed, then both trim cases passed (offline/axe/keyboard/
+focus/preview invalidation/undo/no payloads). Initial trim rerun exposed an
+ambiguous status selector, corrected without changing product behavior.
+Desktop/360px Chromium and mobile WebKit control screenshots inspected; added
+specific mobile before/after preview screenshots. No mobile document overflow.
+No unresolved structural review finding; shared enum removes new duplication,
+canonical trim remains unchanged; app684lines/worker312lines, no1kline crossing.
+Next: own exact-head LinuxCI, then normal merge/deploy checked main once;
+value-map/manual controls,customschemas/issues,persistence/recovery,advisory
+remediation and measured performance/accessibility/release gates still remain.
+
+Final local trim tree passed38/38Chromium/WebKit journeys with edits stopped,
+66units/check/build. Mobile before/after screenshots actually inspected in both
+engines. PR23 head2cd5c6a pendingLinuxCI47506881431; contributor walkthrough updated
+in a necessary followup commit, so require fresh exact-headCI after this change.
+New security PR21(cross-spawn7.1.2) and22(minimatch11.0.10) reviewed: only lockfile
+version/resolved/integrity changes, registry hashes match, Node24compatible;
+upstream Windows quoting/security fixes and null-prototype matcher-cache fix
+inspected. Required checks pending; neither merged prematurely. Windows runtime
+not manually verified. ws/miniflare/wrangler advisories still need remediation.

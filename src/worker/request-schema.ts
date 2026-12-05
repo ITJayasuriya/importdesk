@@ -5,6 +5,14 @@ const identity = {
   sessionId: z.string().min(1),
   revision: z.number().int().nonnegative(),
 };
+const inventoryField = z.enum([
+  "asset_id",
+  "label",
+  "category",
+  "location",
+  "inspection_date",
+  "quantity",
+]);
 const column = z.number().int().min(0).max(49).nullable();
 const mapping = z
   .object({
@@ -48,15 +56,14 @@ export const requestSchema = z.discriminatedUnion("type", [
     ...identity,
     type: z.literal("PREVIEW_FILL"),
     mapping,
-    field: z.enum([
-      "asset_id",
-      "label",
-      "category",
-      "location",
-      "inspection_date",
-      "quantity",
-    ]),
+    field: inventoryField,
     value: z.string().max(65536),
+  }),
+  z.object({
+    ...identity,
+    type: z.literal("PREVIEW_TRIM"),
+    mapping,
+    field: inventoryField,
   }),
   z.object({
     ...identity,
