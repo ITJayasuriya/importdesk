@@ -308,3 +308,25 @@ upstreamPlaywright#44135. All axe rules and behavior assertions remain;2affected
 local Chromium/WebKit cases andcheck passed. Followup test/document-only PR requires
 exact-head green LinuxCI before merge; runtime remains deployed5ca54a6and must not
 be redeployed just for this test fix. No claim that mainCI was green yet.
+
+Final integration checkpoint 2026-12-04T16:29:00.266809+00:00: PR20currentreviewedhead10c5cd167ec747462c5dd89d4d12d7fb6899e2ca includes both history and recipe native/text selector corrections. Final6affectedlocalChromium/WebKitcases/check pass. LinuxCI47375467126passedcheck/65units/build and is stillinstallingbrowserdependencies; await full54browsercases before normalSHA-bound merge. No missing owner permission or credential. Next scheduled opportunity must prioritize this necessary PR before new implementation. Live remains verified5ca54a6; no seconddeployment for test/docs. OperationalSTATUS/RUN-STATEleftlocal for next coherent commit.
+
+## 5 December — unfinished integration recovery
+
+PR20 head10c5cd1 CI47375467126 failed 53/54: Firefox crashed in history axe
+runPartial despite native selectors. Upstream Playwright44135 documents engine
+regression in1.65.0/1.65.1 and known-good1.63.0; latest stable1.65.2 release notes
+only list advisory dependency bumps, not the engine fix. Temporarily test stable
+1.64.1 (Firefox1555) rather than disabling axe rules/engines or further selector
+experiments. Keep all existing tests/fixes. Revisit when a stable fixed engine ships.
+Minimal lockfile changes only the three Playwright packages; clean npm ci succeeded.
+Audit reports5 existing toolchain advisories (cross-spawn, minimatch, ws/miniflare/
+wrangler); none names Playwright. These need separate scoped remediation and no
+claim of an advisory-free toolchain is made. No product dependency changed.
+Thermo/Ponytail review: direct dependency pin, no new abstraction/runtime branch,
+no rule suppression, no test or workflow deletion. Existing test fixes preserved.
+The initial1.63.0 candidate passed18Chromium but failed3WebKit offline worker/file
+journeys (33/36local). It is superseded, not merged or claimed passing.
+65units/build pass; initial check found checkpoint formatting only, fixed before commit.
+Local full Chromium/WebKit and exact-head LinuxCI pending. Retain unfinished target4;
+no extra completed day or duplicate deployment. Fullv1 scope and5Jan deadline unchanged.
