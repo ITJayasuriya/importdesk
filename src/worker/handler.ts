@@ -185,6 +185,7 @@ export function createHandler(send: (reply: Reply) => void) {
       }
       if (
         request.type === "PREVIEW_FILL" ||
+        request.type === "PREVIEW_TRIM" ||
         request.type === "PREVIEW_DATE" ||
         request.type === "PREVIEW_DUPLICATE"
       ) {
@@ -226,12 +227,14 @@ export function createHandler(send: (reply: Reply) => void) {
                 column: request.mapping.inspection_date!,
                 format: request.format,
               }
-            : fillStep(
-                session.source,
-                request.mapping,
-                request.field,
-                request.value,
-              );
+            : request.type === "PREVIEW_TRIM"
+              ? { operation: "trim", column: request.mapping[request.field]! }
+              : fillStep(
+                  session.source,
+                  request.mapping,
+                  request.field,
+                  request.value,
+                );
         const result = await previewRepair(
           session.source,
           activeSteps,
