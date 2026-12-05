@@ -9,6 +9,7 @@ type Props = {
   stepCount: number;
   onChange: () => void;
   onPreview: (field: InventoryField, value: string) => void;
+  onTrimPreview: (field: InventoryField) => void;
   onDatePreview: (format: DateFormat) => void;
   onApply: () => void;
 };
@@ -19,6 +20,7 @@ export function MappedValueRepair({
   onChange,
   onPreview,
   onDatePreview,
+  onTrimPreview,
   onApply,
 }: Props) {
   const [operation, setOperation] = useState("fill");
@@ -35,8 +37,9 @@ export function MappedValueRepair({
         4. Repair mapped values
       </h2>
       <p>
-        Fill missing cells or convert inspection dates using a source format you
-        explicitly choose. Preview exact changes before applying.
+        Fill missing cells, trim surrounding whitespace or convert inspection
+        dates using a source format you explicitly choose. Preview exact changes
+        before applying.
       </p>
       <p>
         {stepCount} repair steps applied. Originals remain available above. This
@@ -47,6 +50,7 @@ export function MappedValueRepair({
         onSubmit={(event) => {
           event.preventDefault();
           if (operation === "fill") onPreview(field, value);
+          else if (operation === "trim") onTrimPreview(field);
           else onDatePreview(format);
         }}
       >
@@ -62,6 +66,7 @@ export function MappedValueRepair({
             }}
           >
             <option value="fill">Fill missing values</option>
+            <option value="trim">Trim surrounding whitespace</option>
             <option value="date">Convert inspection dates</option>
           </select>
           {operation === "date" && (
@@ -103,7 +108,7 @@ export function MappedValueRepair({
               <button type="submit">Preview date conversion</button>
             </>
           )}
-          {operation === "fill" && (
+          {operation !== "date" && (
             <div className={styles.actions}>
               <div>
                 <label htmlFor="repair-field">Destination field</label>
@@ -125,22 +130,37 @@ export function MappedValueRepair({
                   ))}
                 </select>
               </div>
-              <div>
-                <label htmlFor="repair-value">Replacement value</label>
-                <input
-                  id="repair-value"
-                  type="text"
-                  value={value}
-                  maxLength={65536}
-                  onChange={(event) => {
-                    setValue(event.target.value);
-                    onChange();
-                  }}
-                  required
-                />
-              </div>
-              <button type="submit" disabled={!value.trim()}>
-                Preview replacement
+              {operation === "fill" && (
+                <div>
+                  <label htmlFor="repair-value">Replacement value</label>
+                  <input
+                    id="repair-value"
+                    type="text"
+                    value={value}
+                    maxLength={65536}
+                    onChange={(event) => {
+                      setValue(event.target.value);
+                      onChange();
+                    }}
+                    required
+                  />
+                </div>
+              )}
+              {operation === "trim" && (
+                <p>
+                  Trim leading and trailing whitespace in every cell of this
+                  mapped field. Internal spaces and leading zeroes stay intact.
+                  Trimming keys may create duplicates; apply rechecks all
+                  inventory rules.
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={operation === "fill" && !value.trim()}
+              >
+                {operation === "trim"
+                  ? "Preview trimming"
+                  : "Preview replacement"}
               </button>
             </div>
           )}
