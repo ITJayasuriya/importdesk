@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-04",
-  "state": "in_progress",
-  "planned_daily_goal": "Integrate accumulated inventory repair/export/recipe/history alpha after explicit owner authorization",
+  "local_date": "2026-12-05",
+  "state": "awaiting_ci",
+  "planned_daily_goal": "Finish prior integration CI and deliver previewed mapped trim with preserved originals and undo",
   "commit_target": 4,
   "completed_unit_ids": [
     "pure-date-conversion",
@@ -28,7 +28,8 @@
     "atomic-recipe-history-cursor",
     "accessible-undo-redo-discard-consent",
     "explicit-string-transform-contract",
-    "transform-worker-history-browser-roundtrip"
+    "transform-worker-history-browser-roundtrip",
+    "mapped-trim-preview-history-controls"
   ],
   "actual_commit_shas": [
     "10165887a75ec2c510bfb297630d9b772f76e994",
@@ -56,18 +57,19 @@
     "ccf364ff89bf6463244b1acd207245cb2b218f27",
     "7da4a3464cd53487a18c7e7dc86ab23467c3d42c",
     "154b48781ac16ddb551db295102e8f9c88acdf5b",
-    "76f3b0d6695f31fcc593eef6b167d3182ceaa052"
+    "76f3b0d6695f31fcc593eef6b167d3182ceaa052",
+    "2cd5c6a17cf9098b543fa34d13bd8f9bf37c3215"
   ],
   "branch": "feat/preview-mapped-trim",
-  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/20",
-  "last_tested_sha": "10c5cd167ec747462c5dd89d4d12d7fb6899e2ca",
+  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/23",
+  "last_tested_sha": "2cd5c6a17cf9098b543fa34d13bd8f9bf37c3215",
   "actual_test_results": {
     "unit": "66/66 passed",
     "check": "passed",
     "build": "passed;main78.29kBgzip/worker130.01kBraw",
     "local_browsers": "35/38initial;fixture/statusselectorsfixed;4duplicate+2trimaffectedpassed;actual desktop/mobile screenshots inspected",
     "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/exactID/date/four same-originGETs/no bodies/no page errors",
-    "ci": "PR20head76f3b0d CI47506395007 green65units/54browsers;mergedfb71204,main47506734109pending",
+    "ci": "PR20head76f3b0d CI47506395007green65units/54browsers;mergedfb71204,postmain47506734109green65units/54browsers;PR23pending",
     "deployment": "DeployedONCE https://b219568a.isuru-importdesk.pages.dev; live5ca54a6a9eae verified sample4accepted+1preservedreject,recipe/history/privacy/screenshots. No seconddeploy.",
     "recovery": "Former blocker resolved by explicit owner message;25branchcommits integrated once through squash5ca54a6; no duplicate deployment/day claim",
     "export_domain": "44 total tests passed including domain and worker export cases",
@@ -82,9 +84,9 @@
     "transforms": "65units/check/build passed;34/36 full Chromium/WebKit initially passed; corrected invalid quantity test expectation and2/2 affected passed",
     "live": "5/5Chromium live sample/export/recipe/history and error/mapping/paging journeys passed;4same-originGETs/no bodies/no pageerrors/localStorage0/IndexedDBempty"
   },
-  "next_action": "Commit mapped trim and tests, rebase local unpublished feature commit onto merged mainfb71204, push single feature PR; require own exact-head LinuxCI before normal merge/deploy.",
+  "next_action": "PR23 reviewed head2cd5c6a: await required LinuxCI/all57browser cases and final local38. If green recheckhead/normalSHA-bound squashmerge/build checkedmain/deploy once/verify live trim. Mainfb71204 CI47506734109passed. Then prioritize existing toolchain advisories, value-map/manual controls,schemas/issues,persistence/recovery.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-05T09:56:46.292298+00:00",
+  "updated_at": "2026-12-05T09:57:46.671332+00:00",
   "merge_sha": "fb7120454b462b706d151dd56206f18278155782"
 }

@@ -1,6 +1,6 @@
 # Status
 
-Stage: inventory repair/export/recipe alpha is deployed at5ca54a6. Fullv1 remains incomplete; dedicated string-transform controls, configurable schemas, complete issue navigation and persistence/recovery remain on the critical path.
+Stage: inventory repair/export/recipe alpha is deployed at5ca54a6. PR20 test-tool fix is mergedfb71204; mapped trim is tested on PR23. Fullv1 remains incomplete: value-map/manual controls, configurable schemas, issue navigation and persistence/recovery remain on the critical path.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -372,3 +372,13 @@ canonical trim remains unchanged; app684lines/worker312lines, no1kline crossing.
 Next: own exact-head LinuxCI, then normal merge/deploy checked main once;
 value-map/manual controls,customschemas/issues,persistence/recovery,advisory
 remediation and measured performance/accessibility/release gates still remain.
+
+Final local trim tree passed38/38Chromium/WebKit journeys with edits stopped,
+66units/check/build. Mobile before/after screenshots actually inspected in both
+engines. PR23 head2cd5c6a pendingLinuxCI47506881431; contributor walkthrough updated
+in a necessary followup commit, so require fresh exact-headCI after this change.
+New security PR21(cross-spawn7.1.2) and22(minimatch11.0.10) reviewed: only lockfile
+version/resolved/integrity changes, registry hashes match, Node24compatible;
+upstream Windows quoting/security fixes and null-prototype matcher-cache fix
+inspected. Required checks pending; neither merged prematurely. Windows runtime
+not manually verified. ws/miniflare/wrangler advisories still need remediation.
