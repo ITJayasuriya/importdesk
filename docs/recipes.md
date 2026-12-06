@@ -1,6 +1,6 @@
 # Inventory recipe contract — version 1
 
-The current branch exposes recipe download, import, bounded preview and explicit replacement in the browser. Ordered recipe undo/redo is available in Recipe history. These changes are local and not yet deployed.
+The current branch exposes recipe download, import, bounded preview and explicit replacement in the browser. Ordered recipe undo/redo is available in Recipe history. The deployed inventory alpha includes recipe download/replay/history; consult STATUS.md for the current revision.
 
 Recipes are UTF-8 JSON, at most 4 MiB, with exactly these properties:
 
@@ -79,9 +79,9 @@ Imported recipe replacement also requires this extra consent when redo steps exi
 ## Explicit string operations (inventory recipe version 1)
 
 Recipe import also accepts these closed operations, applied in array order to
-current effective values. Dedicated editor controls are still planned; for now
-use the existing local JSON import, bounded before/after preview and explicit
-replacement confirmation. Download a recipe first to obtain the original source
+current effective values. Trim and exact-value mapping have dedicated mapped
+controls. Manual cell edits currently use local JSON import, bounded before/after
+preview and explicit replacement confirmation. Download a recipe first to obtain the original source
 digest and confirmed mapping. Do not change those fields to force a replay.
 
 ```json

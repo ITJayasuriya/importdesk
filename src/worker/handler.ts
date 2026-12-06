@@ -186,6 +186,7 @@ export function createHandler(send: (reply: Reply) => void) {
       if (
         request.type === "PREVIEW_FILL" ||
         request.type === "PREVIEW_TRIM" ||
+        request.type === "PREVIEW_VALUE_MAP" ||
         request.type === "PREVIEW_DATE" ||
         request.type === "PREVIEW_DUPLICATE"
       ) {
@@ -221,20 +222,36 @@ export function createHandler(send: (reply: Reply) => void) {
           });
           return;
         }
-        const step: RepairStep =
-          request.type === "PREVIEW_DATE"
-            ? {
-                column: request.mapping.inspection_date!,
-                format: request.format,
-              }
-            : request.type === "PREVIEW_TRIM"
-              ? { operation: "trim", column: request.mapping[request.field]! }
-              : fillStep(
-                  session.source,
-                  request.mapping,
-                  request.field,
-                  request.value,
-                );
+        let step: RepairStep;
+        switch (request.type) {
+          case "PREVIEW_DATE":
+            step = {
+              column: request.mapping.inspection_date!,
+              format: request.format,
+            };
+            break;
+          case "PREVIEW_TRIM":
+            step = {
+              operation: "trim",
+              column: request.mapping[request.field]!,
+            };
+            break;
+          case "PREVIEW_VALUE_MAP":
+            step = {
+              operation: "map-value",
+              column: request.mapping[request.field]!,
+              from: request.from,
+              to: request.to,
+            };
+            break;
+          case "PREVIEW_FILL":
+            step = fillStep(
+              session.source,
+              request.mapping,
+              request.field,
+              request.value,
+            );
+        }
         const result = await previewRepair(
           session.source,
           activeSteps,

@@ -431,3 +431,45 @@ Next: finish evidence PR checks/normal merge, then value-map/manual controls,
 configurable schemas/issue navigation and opt-in IndexedDB recovery; remediate
 remaining tooling advisories. Performance100k×20, assistive technology, human
 pilot and release gates remain unverified. FiveJanuary2027 deadline unchanged.
+
+Final recovery checkpoint 2026-12-05T17:54:36.022455+00:00: evidence commit2530811 pushed as PR25
+https://github.com/ITJayasuriya/importdesk/pull/25; quality47550473472 pending.
+Final security-main CI47550295664 also pending. Check now passes after JSON
+format correction. Next existing run reviews exacthead/green checks and normally
+merges evidence without redeployment. Only final operational records remain dirty.
+No active authorization blocker; initial review rejection resolved with direct
+exact-head check evidence. codex/codex-automation labels unavailable; docs used.
+
+## 6 December — exact-value mapping in progress
+
+Yesterday's documentation PR25 exact head2530811 passed required CI47550473472
+and normally SHA-bound merged f11ecbb. Security main CI47550295664 passed.
+Today's target5 selected once. Branch feat/exact-value-mapping extends the existing
+map-value recipe operation through a bounded worker preview. Shared recipe cell
+validation rejects UTF-8 values over64KiB. Single-use revision-bound preview,
+exact case/whitespace matching, current strings, empty replacement, original
+preservation, undo and recipe replay pass67units; check/build passed. Dedicated
+UI/browser verification remains pending. No deployment or fullv1 claim today.
+Existing PR17/24 failCI; PR1/2 major actions remain deferred, PR12 unchanged.
+Next: finish mapped controls and actual browser/export/replay verification.
+
+Mapped exact-value UI and real worker journey:68units and all40 local
+Chromium/WebKit tests passed. Offline keyboard apply/focus, strict key matching,
+new duplicate validation, unchanged originals, undo/redo, downloaded recipe and
+explicit replacement, rejected-report preservation and axe passed. Actual
+1280px/360px screenshots inspected. Final empty-replacement marker and matching
+parameter invalidation tests rerun separately before PR. Review simplified the
+worker's growing preview ternary to an exhaustive switch; shared recipe UTF-8
+validation prevents boundary divergence. No new dependency or dataset in React.
+Live before change:0408e764fa34 sample5rows/four same-originGET/no bodies/0errors.
+
+Final affected2Chromium/WebKit cases passed after explicit `(empty)` after-cell
+rendering and parameter invalidation coverage. Check/build passed on final product
+tree7be2ddd (78.50kB gzip main,130.19kB raw worker). Thermo review and operator
+walkthrough in review-2026-12-06.md/missing-value-repair.md.68units/full40local
+plus final2affected passed; no localFirefox/AT/performance/pilot claim. Three
+coherent commits planned against retainedtarget5; no padding for a count. Next:
+push featurePR, required exact-headLinuxCI then normal merge/deploy once.
+Remaining v1: manual controls, configurable schemas, complete issue navigation,
+opt-in persistence/quota/corruption recovery and measured/release gates. Deadline
+5January2027 unchanged; no usage blocker or completed-day claim before integration.
