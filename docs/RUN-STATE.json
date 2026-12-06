@@ -34,12 +34,13 @@
     "minimatch-security-integration",
     "trim-deployment-evidence-guide-corrections",
     "bounded-exact-value-worker-preview",
-    "accessible-exact-value-mapping-controls"
+    "accessible-exact-value-mapping-controls",
+    "exact-value-operator-walkthrough-review"
   ],
-  "actual_commit_shas": ["af2d9d9"],
+  "actual_commit_shas": ["af2d9d9", "7be2ddd"],
   "branch": "feat/exact-value-mapping",
   "open_pr": null,
-  "last_tested_sha": "d4b9d2e489d4de9cb5418e24ed91919f62e25c91",
+  "last_tested_sha": "7be2ddd",
   "actual_test_results": {
     "unit": "66/66passed atf666bd4",
     "check": "passed atf666bd4",
@@ -65,11 +66,11 @@
     "final_security_tree": "d4b9d2e: clean npm ci/66units/build passed; check passed after operational JSON prettier formatting; no new browser rerun for lock-only change",
     "evidence_pr": "2530811 docs-only; check and diff-check passed; required CI47550473472 running. Labels codex/codex-automation unavailable; docs applied.",
     "prior_evidence_pr": "PR25 exact2530811 quality47550473472 green, merged f11ecbb; main security47550295664 green",
-    "value_map": "68 units passed; full 40 Chromium/WebKit passed; final empty replacement display affected rerun pending; check/build rerun pending"
+    "value_map": "68 units/check/build passed;40/40 Chromium/WebKit passed; final2/2 affected empty display+match invalidation passed; screenshots inspected; no localFirefox claim"
   },
-  "next_action": "Commit mapped UI and cancellation/export/history regressions; document exact-value workflow and Thermo review; open PR for required three-engine CI",
+  "next_action": "Push reviewed branch and create feature PR; require exact-head quality/all60Linuxbrowsercases, normal SHA-bound merge and checked main deployment once",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-06T13:10:36.778283+00:00",
+  "updated_at": "2026-12-06T13:11:41.574572+00:00",
   "merge_sha": "0408e764fa34291b1adeb211d9e6e923f2358e70"
 }

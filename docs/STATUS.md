@@ -462,3 +462,14 @@ parameter invalidation tests rerun separately before PR. Review simplified the
 worker's growing preview ternary to an exhaustive switch; shared recipe UTF-8
 validation prevents boundary divergence. No new dependency or dataset in React.
 Live before change:0408e764fa34 sample5rows/four same-originGET/no bodies/0errors.
+
+Final affected2Chromium/WebKit cases passed after explicit `(empty)` after-cell
+rendering and parameter invalidation coverage. Check/build passed on final product
+tree7be2ddd (78.50kB gzip main,130.19kB raw worker). Thermo review and operator
+walkthrough in review-2026-12-06.md/missing-value-repair.md.68units/full40local
+plus final2affected passed; no localFirefox/AT/performance/pilot claim. Three
+coherent commits planned against retainedtarget5; no padding for a count. Next:
+push featurePR, required exact-headLinuxCI then normal merge/deploy once.
+Remaining v1: manual controls, configurable schemas, complete issue navigation,
+opt-in persistence/quota/corruption recovery and measured/release gates. Deadline
+5January2027 unchanged; no usage blocker or completed-day claim before integration.
