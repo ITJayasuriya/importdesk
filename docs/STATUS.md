@@ -452,3 +452,13 @@ preservation, undo and recipe replay pass67units; check/build passed. Dedicated
 UI/browser verification remains pending. No deployment or fullv1 claim today.
 Existing PR17/24 failCI; PR1/2 major actions remain deferred, PR12 unchanged.
 Next: finish mapped controls and actual browser/export/replay verification.
+
+Mapped exact-value UI and real worker journey:68units and all40 local
+Chromium/WebKit tests passed. Offline keyboard apply/focus, strict key matching,
+new duplicate validation, unchanged originals, undo/redo, downloaded recipe and
+explicit replacement, rejected-report preservation and axe passed. Actual
+1280px/360px screenshots inspected. Final empty-replacement marker and matching
+parameter invalidation tests rerun separately before PR. Review simplified the
+worker's growing preview ternary to an exhaustive switch; shared recipe UTF-8
+validation prevents boundary divergence. No new dependency or dataset in React.
+Live before change:0408e764fa34 sample5rows/four same-originGET/no bodies/0errors.

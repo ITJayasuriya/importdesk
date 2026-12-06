@@ -9,6 +9,7 @@ type Props = {
   stepCount: number;
   onChange: () => void;
   onPreview: (field: InventoryField, value: string) => void;
+  onValueMapPreview: (field: InventoryField, from: string, to: string) => void;
   onTrimPreview: (field: InventoryField) => void;
   onDatePreview: (format: DateFormat) => void;
   onApply: () => void;
@@ -21,11 +22,13 @@ export function MappedValueRepair({
   onPreview,
   onDatePreview,
   onTrimPreview,
+  onValueMapPreview,
   onApply,
 }: Props) {
   const [operation, setOperation] = useState("fill");
   const [format, setFormat] = useState<DateFormat>("DD/MM/YYYY");
   const [field, setField] = useState<InventoryField>("label");
+  const [from, setFrom] = useState("");
   const [value, setValue] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -37,9 +40,9 @@ export function MappedValueRepair({
         4. Repair mapped values
       </h2>
       <p>
-        Fill missing cells, trim surrounding whitespace or convert inspection
-        dates using a source format you explicitly choose. Preview exact changes
-        before applying.
+        Fill missing cells, map exact values, trim whitespace or convert
+        inspection dates using a source format you explicitly choose. Preview
+        exact changes before applying.
       </p>
       <p>
         {stepCount} repair steps applied. Originals remain available above. This
@@ -51,6 +54,8 @@ export function MappedValueRepair({
           event.preventDefault();
           if (operation === "fill") onPreview(field, value);
           else if (operation === "trim") onTrimPreview(field);
+          else if (operation === "map-value")
+            onValueMapPreview(field, from, value);
           else onDatePreview(format);
         }}
       >
@@ -67,6 +72,7 @@ export function MappedValueRepair({
           >
             <option value="fill">Fill missing values</option>
             <option value="trim">Trim surrounding whitespace</option>
+            <option value="map-value">Map exact value</option>
             <option value="date">Convert inspection dates</option>
           </select>
           {operation === "date" && (
@@ -130,7 +136,22 @@ export function MappedValueRepair({
                   ))}
                 </select>
               </div>
-              {operation === "fill" && (
+              {operation === "map-value" && (
+                <div>
+                  <label htmlFor="repair-from">Exact current value</label>
+                  <input
+                    id="repair-from"
+                    type="text"
+                    value={from}
+                    maxLength={65536}
+                    onChange={(event) => {
+                      setFrom(event.target.value);
+                      onChange();
+                    }}
+                  />
+                </div>
+              )}
+              {(operation === "fill" || operation === "map-value") && (
                 <div>
                   <label htmlFor="repair-value">Replacement value</label>
                   <input
@@ -142,9 +163,18 @@ export function MappedValueRepair({
                       setValue(event.target.value);
                       onChange();
                     }}
-                    required
+                    required={operation === "fill"}
                   />
                 </div>
+              )}
+              {operation === "map-value" && (
+                <p>
+                  Replace every exact current match in this mapped field. Case
+                  and whitespace matter; empty matches include present empty
+                  cells, not absent cells. An empty replacement clears matching
+                  values. Apply rechecks all inventory rules, including
+                  duplicate keys.
+                </p>
               )}
               {operation === "trim" && (
                 <p>
@@ -160,7 +190,9 @@ export function MappedValueRepair({
               >
                 {operation === "trim"
                   ? "Preview trimming"
-                  : "Preview replacement"}
+                  : operation === "map-value"
+                    ? "Preview value mapping"
+                    : "Preview replacement"}
               </button>
             </div>
           )}
@@ -204,7 +236,9 @@ export function MappedValueRepair({
                         </bdi>
                       </td>
                       <td>
-                        <bdi>{example.after}</bdi>
+                        <bdi>
+                          {example.after === "" ? "(empty)" : example.after}
+                        </bdi>
                       </td>
                     </tr>
                   ))}

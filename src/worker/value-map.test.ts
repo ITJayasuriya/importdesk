@@ -93,3 +93,72 @@ it("maps exact current strings with bounded inputs, single-use previews, history
   if (page?.type !== "page") throw new Error("Expected page");
   expect(page.rows.map((row) => row.cells[2])).toEqual(["old", " old ", "OLD"]);
 });
+
+it("cancelled and superseded value-map previews cannot publish stale repairs", async () => {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  const identity = {
+    sessionId: "cancel-map",
+    requestId: "source",
+    revision: 0,
+  };
+  const mapping = {
+    asset_id: 0,
+    label: 1,
+    category: 2,
+    location: 3,
+    inspection_date: 4,
+    quantity: 5,
+  };
+  await handle({
+    ...identity,
+    type: "IMPORT",
+    file: new Blob([
+      "asset_id,label,category,location,inspection_date,quantity\n" +
+        Array.from(
+          { length: 1001 },
+          (_, i) => `${i},A,old,x,2026-02-01,1`,
+        ).join("\n"),
+    ]),
+    options: { delimiter: ",", header: true },
+  });
+  const preview = {
+    ...identity,
+    requestId: "preview",
+    type: "PREVIEW_VALUE_MAP",
+    mapping,
+    field: "category",
+    from: "old",
+    to: "new",
+  };
+  let pending = handle(preview);
+  await handle({ ...preview, type: "CANCEL" });
+  await pending;
+  expect(replies.some((reply) => reply.type === "repair_preview")).toBe(false);
+  pending = handle(preview);
+  await handle({ ...identity, requestId: "page", type: "GET_ROWS", page: 0 });
+  await pending;
+  expect(replies.some((reply) => reply.type === "repair_preview")).toBe(false);
+  await handle(preview);
+  pending = handle({
+    ...identity,
+    requestId: "commit",
+    type: "COMMIT_REPAIR",
+    previewId: "preview",
+  });
+  await handle({ ...identity, requestId: "commit", type: "CANCEL" });
+  await pending;
+  expect(replies.some((reply) => reply.type === "repair_committed")).toBe(
+    false,
+  );
+  await handle({
+    ...identity,
+    requestId: "download",
+    type: "DOWNLOAD_RECIPE",
+    mapping,
+  });
+  const download = replies.at(-1);
+  if (download?.type !== "recipe_downloaded")
+    throw new Error("Expected recipe");
+  expect(JSON.parse(await download.file.text()).steps).toEqual([]);
+});

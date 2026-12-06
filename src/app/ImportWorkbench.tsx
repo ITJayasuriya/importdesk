@@ -544,6 +544,17 @@ export function ImportWorkbench() {
               value,
             })
           }
+          onValueMapPreview={(field, from, to) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_VALUE_MAP",
+              mapping,
+              field,
+              from,
+              to,
+            })
+          }
           onTrimPreview={(field) =>
             send({
               ...source.identity,

@@ -33,9 +33,10 @@
     "mapped-trim-live-integration",
     "minimatch-security-integration",
     "trim-deployment-evidence-guide-corrections",
-    "bounded-exact-value-worker-preview"
+    "bounded-exact-value-worker-preview",
+    "accessible-exact-value-mapping-controls"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["af2d9d9"],
   "branch": "feat/exact-value-mapping",
   "open_pr": null,
   "last_tested_sha": "d4b9d2e489d4de9cb5418e24ed91919f62e25c91",
@@ -44,7 +45,7 @@
     "check": "passed atf666bd4",
     "build": "passed atf666bd4;main78.29kBgzip/worker129.94kBraw",
     "local_browsers": "38/38ChromiumWebKit at2cd5c6a;final4affectedtrim screenshotcases passed;no localFirefox claim;f666bd4 adds reviewedcross-spawnlockonly",
-    "live_before_change": "Fresh Chromium aeadad60c567/sample5rows/exactID/date/four same-originGETs/no bodies/no page errors",
+    "live_before_change": "0408e764fa34 fresh Chromium sample5rows/four same-originGET/no bodies/0pageerrors",
     "ci": "PR23f666bd4 quality47507207470 green; main0408e76 quality47549943312 green. PR22 refreshed0cf368d quality47550026216 green; merged d4b9d2e, main47550295664 pending.",
     "deployment": "Deployed once recovery0408e76: https://f2dd3adf.isuru-importdesk.pages.dev; alias live verification running",
     "recovery": "Former blocker resolved by explicit owner message;25branchcommits integrated once through squash5ca54a6; no duplicate deployment/day claim",
@@ -64,11 +65,11 @@
     "final_security_tree": "d4b9d2e: clean npm ci/66units/build passed; check passed after operational JSON prettier formatting; no new browser rerun for lock-only change",
     "evidence_pr": "2530811 docs-only; check and diff-check passed; required CI47550473472 running. Labels codex/codex-automation unavailable; docs applied.",
     "prior_evidence_pr": "PR25 exact2530811 quality47550473472 green, merged f11ecbb; main security47550295664 green",
-    "value_map": "67 units/check/build pass; dedicated UI browser verification pending"
+    "value_map": "68 units passed; full 40 Chromium/WebKit passed; final empty replacement display affected rerun pending; check/build rerun pending"
   },
-  "next_action": "Commit tested worker boundary, then run dedicated exact-value mapping UI/export/recipe browser journey",
+  "next_action": "Commit mapped UI and cancellation/export/history regressions; document exact-value workflow and Thermo review; open PR for required three-engine CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-06T13:07:39.263972+00:00",
+  "updated_at": "2026-12-06T13:10:36.778283+00:00",
   "merge_sha": "0408e764fa34291b1adeb211d9e6e923f2358e70"
 }
