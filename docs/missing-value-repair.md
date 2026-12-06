@@ -1,6 +1,6 @@
 # Missing-value repair contract
 
-This slice fills one mapped column after an explicit before/after preview. It is not yet the complete repair/export alpha.
+Mapped repairs use an explicit before/after preview. The inventory alpha also supports duplicate review, clean/rejected export and versioned recipe replay; full v1 is unfinished.
 
 ## Try the sample
 
@@ -11,7 +11,7 @@ This slice fills one mapped column after an explicit before/after preview. It is
 5. Choose **Apply 1 replacements**. Focus moves to the repair heading. Inventory results now show two passing rows and three needing attention: the two duplicate-ID rows and ambiguous date. The source preview still contains the original empty label.
 6. Preview the same replacement again: zero affected cells; Apply is disabled. Refresh clears the session and all repairs.
 
-The sample's duplicate ID, ambiguous date and formula-like label remain unresolved. The validation result is not a spreadsheet-safety guarantee. Explicit date conversion is available as described below; duplicate resolution and safe export remain follow-up work.
+The sample's duplicate ID, ambiguous date and formula-like label remain unresolved at this point. The validation result is not a spreadsheet-safety guarantee. Continue with explicit date conversion below, then the duplicate-review and export controls; see [the recipe walkthrough](recipes.md) for the complete sample journey.
 
 ## Data and concurrency
 
@@ -21,7 +21,7 @@ The sample's duplicate ID, ambiguous date and formula-like label remain unresolv
 - `PREVIEW_FILL` returns a request-bound preview. `COMMIT_REPAIR` consumes that preview ID once at the same session/revision. Any intervening worker command invalidates it. Stale revisions, zero-change previews and unmatched preview IDs cannot commit.
 - Apply recomputes all inventory rule counts against candidate steps, yielding every 500 rows. Cancellation or replacement before completion cannot publish a mutation. Only successful completion installs the steps and increments the source revision together.
 - `GET_ROWS` always returns original rows. Inventory validation includes applied steps, including global unique-ID checks. Mapping edits clear UI results and require confirmation/revalidation; prior fills remain attached to their original source positions.
-- Undo/redo, public versioned recipes, manual edits, configurable schemas, export and persistence are unfinished. Internal `RepairStep` is not a recipe interchange format.
+- Undo/redo, versioned inventory recipes and validated clean/rejected export are available. Manual-cell operations are supported in imported recipes; dedicated manual controls, configurable schemas and opt-in persistence remain unfinished.
 
 ## Verification
 
@@ -33,7 +33,7 @@ After checking mappings, choose **Convert inspection dates** in **Repair operati
 
 Only exact two-digit slash dates with a real Gregorian date convert. No trimming, format guessing, timezone conversion or date rollover occurs. Existing ISO dates and invalid/missing values stay unchanged. The format applies to all matching inspection dates in the confirmed mapped source column; mixed date conventions require separate review and must not be assumed safe. Invalid values remain validation issues. A second identical preview has zero changes. Filling the sample label and converting its date leaves only the two duplicate-ID rows unresolved.
 
-`PREVIEW_DATE` validates the format at the worker boundary and shares `COMMIT_REPAIR`, cancellation, revision checks and bounded examples with missing-value fills. Step order matters: filling a missing date with slash text and then converting differs from converting before filling. Original values and source identities never change. Public recipe replay and undo/redo remain unfinished.
+`PREVIEW_DATE` validates the format at the worker boundary and shares `COMMIT_REPAIR`, cancellation, revision checks and bounded examples with missing-value fills. Step order matters: filling a missing date with slash text and then converting differs from converting before filling. Original values and source identities never change. Public recipe replay and undo/redo preserve the same ordered-step semantics.
 
 ## Trim a confirmed mapped field
 
@@ -44,7 +44,7 @@ when the scope is correct. Changing the field or operation invalidates that prev
 
 Trimming uses JavaScript `String.trim()`, including Unicode whitespace. It leaves
 internal spaces, leading zeroes and absent cells intact. Every matching current
-value in the selected mapped source column is considered. For example, `0001`
+value in the selected mapped source column is considered. For example, an asset ID with surrounding spaces, `" 0001 "`,
 becomes `0001`; if another row already has `0001`, both now fail uniqueness.
 Apply rechecks every inventory rule; it never resolves new duplicates silently.
 Original source pages remain unchanged. **Undo last step** restores the prior

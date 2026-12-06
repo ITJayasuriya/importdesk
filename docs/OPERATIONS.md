@@ -23,3 +23,11 @@ offline/keyboard/axe,desktop/mobile screenshots and four same-originGETs/no bodi
 no page errors/no storage writes. Only operational checkpoint was dirty at deployment;
 product tree matched reviewed head. Inventory alpha is live; fullv1is incomplete.
 Rollback candidate: checked aeadad60c567. No persistence/storage migration exists.
+
+5 December 2026 recovery: mapped-trim PR23 normally merged0408e76 after exact-head
+quality47507207470; main47549943312 green. Checked build deployed ONCE to
+https://f2dd3adf.isuru-importdesk.pages.dev; live alias0408e764fa34 verified with
+4Chromium trim/duplicate/history journeys, desktop/mobile screenshots, sample
+strings/privacy/storage checks. Rollback: checked5ca54a6. No storage migration.
+Security-only PR22 mergedd4b9d2e after refreshed-head quality47550026216; no
+second deployment. Fullv1 remains incomplete; see STATUS.md for remaining gates.
