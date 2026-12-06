@@ -1,6 +1,6 @@
 # Status
 
-Stage: mapped trim is deployed at 0408e76; security-only minimatch merge d4b9d2e is checked locally. Full v1 remains incomplete: value-map/manual controls, configurable schemas, issue navigation and persistence/recovery remain on the critical path.
+Stage: exact-value mapping is deployed at aa5fa66. Full v1 remains incomplete: manual controls, configurable schemas, issue navigation and opt-in persistence/recovery remain on the critical path.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -473,3 +473,48 @@ push featurePR, required exact-headLinuxCI then normal merge/deploy once.
 Remaining v1: manual controls, configurable schemas, complete issue navigation,
 opt-in persistence/quota/corruption recovery and measured/release gates. Deadline
 5January2027 unchanged; no usage blocker or completed-day claim before integration.
+
+Final checkpoint 2026-12-06T13:13:42.882751+00:00: PR26 https://github.com/ITJayasuriya/importdesk/pull/26
+reviewed exact57c51c9e8f6a1343147d9f74c794697c6e515bb4; required quality
+CI47653580838 is still running. State awaiting_ci; no premature merge/deployment
+or completed-day claim. Three actual commits af2d9d9,7be2ddd,57c51c9 against
+retainedtarget5. codex/codex-automation labels absent; enhancement applied.
+Next existing run: prioritize exact-headCI, normal SHA-bound squashmerge, safely
+synchronize/build main, deploy once and verify live mapping/trim/history journey.
+Current mainf11ecbb CI47637338677 green; previous security-main also green.
+Audit still3high; compatible remediation candidate wrangler4.171.0 requires
+focused review. Local operational docs intentionally dirty, preserve them.
+No additional schedule, quota failure or policy blocker. Own lock released on exit.
+
+## 6 December recovery — exact-value workflow deployed
+
+PR #26 reviewed at exact57c51c9e8f6a1343147d9f74c794697c6e515bb4 and
+normally SHA-bound squash-merged aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c.
+Required quality47653580838 passed check,68units/build and60 browser cases across
+Chromium/Firefox/WebKit. Recovery re-review found no new structural blockers:
+canonical repair/history/recipe and shared UTF-8 boundary remain the single path.
+No independent approval or rule bypass claimed.
+
+Merged main check,68units,build and all40local Chromium/WebKit cases passed.
+Main JS78.50kB gzip; deferred worker130.19kB raw. Deployed ONCE to
+https://511871c9.isuru-importdesk.pages.dev; alias https://isuru-importdesk.pages.dev
+verified aa5fa66729fb. All5live Chromium value-map/trim/history/duplicate journeys
+passed offline, keyboard/focus, axe, downloaded recipe/rejected report and count
+assertions. Fresh sample:5rows, exact000123 and ambiguous01/02/2026 preserved,
+four same-originGETs/no bodies,zero pageerrors and no localStorage/IndexedDB.
+Desktop/mobile screenshots inspected. An ad-hoc fresh-sample probe initially used
+an incorrect button name; corrected to the repository test selector and passed.
+No product change or extra deployment was needed.
+
+Retained target5; three feature commits af2d9d9/7be2ddd/57c51c9 plus this
+necessary deployment/checkpoint evidence commit; no padding. Product goal is
+fulfilled; post-main CI47681400127 passed. Evidence integration remains.
+Open PR17/24 failCI, PR1/2 deferred major actions, PR12 unchanged/no application
+implementation; none merged blindly. Three high tooling advisories remain.
+
+Next product work: targeted manual-cell controls, configurable schema contracts
+and all rule types, complete issue navigation, opt-in IndexedDB sessions with
+quota/corruption recovery. Measured100k×20, assistive technology, human pilot and
+release gates remain unverified. No fullv1 claim; deadline stays5January2027.
+Operational checkpoint carries the exact next integration action; never redeploy
+for this evidence-only change. No quota or authorization blocker.

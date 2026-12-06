@@ -31,3 +31,11 @@ https://f2dd3adf.isuru-importdesk.pages.dev; live alias0408e764fa34 verified wit
 strings/privacy/storage checks. Rollback: checked5ca54a6. No storage migration.
 Security-only PR22 mergedd4b9d2e after refreshed-head quality47550026216; no
 second deployment. Fullv1 remains incomplete; see STATUS.md for remaining gates.
+
+6 December 2026 recovery: exact-value mapping PR26 normally merged aa5fa66
+following exact-head quality47653580838 (68units/60browsers/all3engines).
+Merged main check/68units/build/40local Chromium-WebKit passed. Deployed ONCE
+https://511871c9.isuru-importdesk.pages.dev; live alias aa5fa66729fb verified with
+5Chromium value-map/trim/history/duplicate journeys and fresh sample privacy,
+originals and desktop/mobile screenshots. Rollback: checked0408e76. No storage
+migration. No additional deployment for evidence documentation. Fullv1 unfinished.
