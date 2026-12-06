@@ -431,3 +431,24 @@ Next: finish evidence PR checks/normal merge, then value-map/manual controls,
 configurable schemas/issue navigation and opt-in IndexedDB recovery; remediate
 remaining tooling advisories. Performance100k×20, assistive technology, human
 pilot and release gates remain unverified. FiveJanuary2027 deadline unchanged.
+
+Final recovery checkpoint 2026-12-05T17:54:36.022455+00:00: evidence commit2530811 pushed as PR25
+https://github.com/ITJayasuriya/importdesk/pull/25; quality47550473472 pending.
+Final security-main CI47550295664 also pending. Check now passes after JSON
+format correction. Next existing run reviews exacthead/green checks and normally
+merges evidence without redeployment. Only final operational records remain dirty.
+No active authorization blocker; initial review rejection resolved with direct
+exact-head check evidence. codex/codex-automation labels unavailable; docs used.
+
+## 6 December — exact-value mapping in progress
+
+Yesterday's documentation PR25 exact head2530811 passed required CI47550473472
+and normally SHA-bound merged f11ecbb. Security main CI47550295664 passed.
+Today's target5 selected once. Branch feat/exact-value-mapping extends the existing
+map-value recipe operation through a bounded worker preview. Shared recipe cell
+validation rejects UTF-8 values over64KiB. Single-use revision-bound preview,
+exact case/whitespace matching, current strings, empty replacement, original
+preservation, undo and recipe replay pass67units; check/build passed. Dedicated
+UI/browser verification remains pending. No deployment or fullv1 claim today.
+Existing PR17/24 failCI; PR1/2 major actions remain deferred, PR12 unchanged.
+Next: finish mapped controls and actual browser/export/replay verification.

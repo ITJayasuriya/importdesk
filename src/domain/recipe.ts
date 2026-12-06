@@ -11,7 +11,7 @@ const column = z
   .min(0)
   .max(LIMITS.columns - 1);
 const rowId = z.string().regex(/^row:[1-9]\d{0,5}$/);
-const cellValue = z
+export const cellValue = z
   .string()
   .max(LIMITS.cellBytes)
   .refine(
