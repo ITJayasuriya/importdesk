@@ -51,3 +51,28 @@ Original source pages remain unchanged. **Undo last step** restores the prior
 validation state; redo and fresh redo-discard consent follow the history contract.
 Downloaded recipes record `{ "operation": "trim", "column": N }` using the confirmed
 zero-based source position and replay through the same deterministic transform.
+
+## Map an exact current value
+
+After confirming mappings and checking inventory values, choose **Map exact value**
+and a **Destination field**. Enter **Exact current value** and **Replacement value**,
+then choose **Preview value mapping**. Review the affected count and before/after
+examples; **Apply N replacements** revalidates all inventory rules. Editing the
+field, either string or operation clears the preview. A zero-change preview cannot
+apply. Each command uses the current mapped source position, not a guessed header.
+
+For example, in the inventory sample map Category from `equipment` to `Equipment`
+only if those are the exact source and destination values you intend. Case and
+surrounding whitespace are significant; no fuzzy match, trimming, identifier
+coercion or enum-membership inference occurs. Empty source text matches present
+empty cells, never absent fields. Empty replacement deliberately clears every
+matching value; preview marks it `(empty)` and required-field errors may increase.
+Both strings are limited to 64 KiB UTF-8 by the same validator as recipe import.
+
+Use one step per declared pair. Steps operate on preceding repairs, so mappings
+can chain. Mapping keys can create duplicates: no row is silently retained or
+removed. Preview lists at most 50 changed cells, while apply revalidates all rows.
+Original pages remain unchanged; undo/redo and versioned recipe download/replay
+use the same canonical `map-value` operation. Mapping alone can replay against
+another file with matching headers/mapping; any manual or duplicate row selections
+in the same recipe still require the identical original-source digest.

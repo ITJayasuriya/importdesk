@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { RECIPE_BYTES } from "../domain/recipe";
+import { cellValue, RECIPE_BYTES } from "../domain/recipe";
 const identity = {
   requestId: z.string().min(1),
   sessionId: z.string().min(1),
@@ -58,6 +58,14 @@ export const requestSchema = z.discriminatedUnion("type", [
     mapping,
     field: inventoryField,
     value: z.string().max(65536),
+  }),
+  z.object({
+    ...identity,
+    type: z.literal("PREVIEW_VALUE_MAP"),
+    mapping,
+    field: inventoryField,
+    from: cellValue,
+    to: cellValue,
   }),
   z.object({
     ...identity,
