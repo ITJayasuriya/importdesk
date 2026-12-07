@@ -38,12 +38,13 @@
     "exact-value-operator-walkthrough-review",
     "exact-value-live-integration-evidence",
     "revision-bound-manual-cell-worker",
-    "accessible-targeted-cell-controls"
+    "accessible-targeted-cell-controls",
+    "manual-cell-operator-review"
   ],
-  "actual_commit_shas": ["c032ae5"],
+  "actual_commit_shas": ["c032ae5", "d854d4985a1c4bacea669d564f607c1f864f1cf2"],
   "branch": "feat/targeted-cell-repair",
   "open_pr": null,
-  "last_tested_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c",
+  "last_tested_sha": "d854d4985a1c4bacea669d564f607c1f864f1cf2",
   "actual_test_results": {
     "unit": "68/68 passed at aa5fa66",
     "check": "passed at aa5fa66",
@@ -74,11 +75,12 @@
     "deployment_today": "Deployed ONCE https://511871c9.isuru-importdesk.pages.dev; livealias verified aa5fa66729fb; no redeployment for evidence docs",
     "recovery_today": "aa5fa66: check/68 units/build/40 Chromium-WebKit passed",
     "manual_cell": "71 units passed: bounded exact record edits, missing/empty, exclusions, preview invalidation, cancellation, history and recipe",
-    "manual_cell_ui": "40/42 local cases passed; two new cases failed only test expectations, corrected and2/2 Chromium/WebKit passed. Actual desktop/mobile screenshots inspected, axe/offline/keyboard/focus/recipe/rejected-report/counts/no payloads passed. Final UTF-8 native validity regression next."
+    "manual_cell_ui": "40/42 local cases passed; two new cases failed only test expectations, corrected and2/2 Chromium/WebKit passed. Actual desktop/mobile screenshots inspected, axe/offline/keyboard/focus/recipe/rejected-report/counts/no payloads passed. Final UTF-8 native validity regression next.",
+    "manual_cell_final": "check/71units/build pass; existing40localbrowsercases plus final2targeted Chromium/WebKit passed (UTF8validity,keyboard/offline/axe/undo/recipe/report/counts/no pageerrors or payloads). Live prechange value-map journey passed."
   },
-  "next_action": "Run final targeted browser validity case and check, commit UI, complete contributor review/docs, push PR requiring exact-head Linux CI before merge/deploy.",
+  "next_action": "Push three coherent commits, create/update one feature PR. Require exact-head Linux quality(all63browsercases), normal SHA-bound merge, then checked main deployment ONCE/live verification.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-07T13:50:17.275938+00:00",
+  "updated_at": "2026-12-07T13:50:59.612316+00:00",
   "merge_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c"
 }
