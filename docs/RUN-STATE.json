@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-06",
-  "state": "in_progress",
+  "state": "awaiting_ci",
   "planned_daily_goal": "Preview, apply, undo and replay explicit exact-value mapping in confirmed mapped fields",
   "commit_target": 5,
   "completed_unit_ids": [
@@ -37,21 +37,21 @@
     "accessible-exact-value-mapping-controls",
     "exact-value-operator-walkthrough-review"
   ],
-  "actual_commit_shas": ["af2d9d9", "7be2ddd"],
-  "branch": "feat/exact-value-mapping",
-  "open_pr": null,
-  "last_tested_sha": "7be2ddd",
+  "actual_commit_shas": ["af2d9d9", "7be2ddd", "57c51c9"],
+  "branch": "docs/exact-value-delivery-evidence",
+  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/26",
+  "last_tested_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c",
   "actual_test_results": {
-    "unit": "66/66passed atf666bd4",
-    "check": "passed atf666bd4",
-    "build": "passed atf666bd4;main78.29kBgzip/worker129.94kBraw",
-    "local_browsers": "38/38ChromiumWebKit at2cd5c6a;final4affectedtrim screenshotcases passed;no localFirefox claim;f666bd4 adds reviewedcross-spawnlockonly",
+    "unit": "68/68 passed at aa5fa66",
+    "check": "passed at aa5fa66",
+    "build": "passed at aa5fa66; main78.50kB gzip/worker130.19kB raw",
+    "local_browsers": "40/40 Chromium/WebKit passed at aa5fa66; no localFirefox claim",
     "live_before_change": "0408e764fa34 fresh Chromium sample5rows/four same-originGET/no bodies/0pageerrors",
-    "ci": "PR23f666bd4 quality47507207470 green; main0408e76 quality47549943312 green. PR22 refreshed0cf368d quality47550026216 green; merged d4b9d2e, main47550295664 pending.",
+    "ci": "PR26 exact57c51c9 quality47653580838 success/60browsers/all3engines; postmerge aa5fa66 quality47681400127 success",
     "deployment": "Deployed once recovery0408e76: https://f2dd3adf.isuru-importdesk.pages.dev; alias live verification running",
     "recovery": "Former blocker resolved by explicit owner message;25branchcommits integrated once through squash5ca54a6; no duplicate deployment/day claim",
     "export_domain": "44 total tests passed including domain and worker export cases",
-    "review": "Thermo/Ponytail canonicaltrim reused/sharedrequestenum/no newstructuralfinding;InterfaceTypography actualdesktop/mobilecontrol+preview screenshots inspected;securityPR21upstream/registry/Nodecompat reviewed",
+    "review": "Recovery re-reviewed actual PR26 diff: canonical repair/schema/history reused; exhaustive dispatcher; no new dependency/workflow/storage or structural finding; live desktop/mobile screenshots inspected",
     "tested_revision": "7da4a3464cd53487a18c7e7dc86ab23467c3d42c final guidance product tree;check/build and10affected browsers passed;65units unchanged",
     "duplicate_domain": "47 total unit cases and check passed; worker integration next",
     "duplicate_worker": "49 units/check/build passed; real browser worker and existing journeys next",
@@ -60,17 +60,24 @@
     "recipe": "strict domain and real-worker download/reimport/preview/atomic replacement;101source=1accepted+100preservedexcluded",
     "history": "atomic cursor and original preservation, cancellation/supersession/stale/reset/consent; real offline keyboard controls/active-only download/axe/mobile",
     "transforms": "65units/check/build passed;34/36 full Chromium/WebKit initially passed; corrected invalid quantity test expectation and2/2 affected passed",
-    "live": "0408e764fa34:4 Chromium trim/duplicate/history passed; sample5rows/exact identifiers/date/4same-originGET/no bodies/0errors/no storage; desktop/mobile screenshots inspected",
-    "audit": "3 high: ws/miniflare/wrangler; minimatch low removed by reviewed PR22",
+    "live": "aa5fa66729fb:5liveChromium value-map/trim/history/duplicate journeys pass; freshsample5rows/exactID/date/four same-originGET/no bodies/0pageerrors/no storage; desktop/mobile screenshots inspected",
+    "audit": "3 high ws/miniflare/wrangler; npm identifies compatible wrangler4.171.0 remediation; not yet compatibility-reviewed/applied",
     "recovery_main": "0408e76: clean npm ci/check/66 units/build and38/38 local ChromiumWebKit passed",
     "final_security_tree": "d4b9d2e: clean npm ci/66units/build passed; check passed after operational JSON prettier formatting; no new browser rerun for lock-only change",
     "evidence_pr": "2530811 docs-only; check and diff-check passed; required CI47550473472 running. Labels codex/codex-automation unavailable; docs applied.",
     "prior_evidence_pr": "PR25 exact2530811 quality47550473472 green, merged f11ecbb; main security47550295664 green",
-    "value_map": "68 units/check/build passed;40/40 Chromium/WebKit passed; final2/2 affected empty display+match invalidation passed; screenshots inspected; no localFirefox claim"
+    "value_map": "68 units/check/build passed;40/40 Chromium/WebKit passed; final2/2 affected empty display+match invalidation passed; screenshots inspected; no localFirefox claim",
+    "labels": "codex and codex-automation absent; enhancement applied",
+    "deployment_today": "Deployed ONCE https://511871c9.isuru-importdesk.pages.dev; livealias verified aa5fa66729fb; no redeployment for evidence docs",
+    "recovery_today": "aa5fa66: check/68 units/build/40 Chromium-WebKit passed"
   },
-  "next_action": "Push reviewed branch and create feature PR; require exact-head quality/all60Linuxbrowsercases, normal SHA-bound merge and checked main deployment once",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Product delivery verified. Push docs-only evidence PR, exact-head green CI/review/normal merge, then completed_day. No redeploy. Next product: manual controls/schema/issues/persistence.",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/OPERATIONS.md"
+  ],
   "blocker": null,
-  "updated_at": "2026-12-06T13:11:41.574572+00:00",
-  "merge_sha": "0408e764fa34291b1adeb211d9e6e923f2358e70"
+  "updated_at": "2026-12-06T17:52:35.952160+00:00",
+  "merge_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c"
 }
