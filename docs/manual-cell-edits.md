@@ -27,6 +27,6 @@ local downloads. No cell data is transmitted or saved automatically.
 
 Try with the inventory sample: check values, choose **Edit one cell**, field
 **Label**, record **3**, replacement **Spare stool**. Preview shows physical line
-4, missing label to Spare stool. Apply, undo, redo, and download the recipe. The
+5, empty label to Spare stool. Apply, undo, redo, and download the recipe. The
 source table still shows the original empty label. Remaining date and duplicate
 issues still need explicit repair; see recipes.md for the full sample journey.
