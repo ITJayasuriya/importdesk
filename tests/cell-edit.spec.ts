@@ -46,6 +46,13 @@ test("manual cell edit preserves other matching values and roundtrips history an
       .locator("#repair-value")
       .evaluate((el: HTMLInputElement) => el.checkValidity()),
   ).toBe(false);
+  await page.locator("#repair-operation").selectOption("trim");
+  await page.locator("#repair-operation").selectOption("set-cell");
+  expect(
+    await page
+      .locator("#repair-value")
+      .evaluate((el: HTMLInputElement) => el.checkValidity()),
+  ).toBe(false);
   await page.locator("#repair-value").fill("0001");
   expect(
     await page

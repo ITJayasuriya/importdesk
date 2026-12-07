@@ -36,6 +36,14 @@ export function MappedValueRepair({
   const [from, setFrom] = useState("");
   const [value, setValue] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const valueInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    valueInput.current?.setCustomValidity(
+      new TextEncoder().encode(value).length > 65536
+        ? "Replacement exceeds 64 KiB UTF-8."
+        : "",
+    );
+  }, [value, operation]);
   useEffect(() => {
     if (stepCount > 0) heading.current?.focus();
   }, [stepCount]);
@@ -188,16 +196,11 @@ export function MappedValueRepair({
                   <label htmlFor="repair-value">Replacement value</label>
                   <input
                     id="repair-value"
+                    ref={valueInput}
                     type="text"
                     value={value}
                     maxLength={65536}
                     onChange={(event) => {
-                      event.currentTarget.setCustomValidity(
-                        new TextEncoder().encode(event.target.value).length >
-                          65536
-                          ? "Replacement exceeds 64 KiB UTF-8."
-                          : "",
-                      );
                       setValue(event.target.value);
                       onChange();
                     }}
