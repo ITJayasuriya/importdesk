@@ -187,6 +187,7 @@ export function createHandler(send: (reply: Reply) => void) {
         request.type === "PREVIEW_FILL" ||
         request.type === "PREVIEW_TRIM" ||
         request.type === "PREVIEW_VALUE_MAP" ||
+        request.type === "PREVIEW_CELL" ||
         request.type === "PREVIEW_DATE" ||
         request.type === "PREVIEW_DUPLICATE"
       ) {
@@ -242,6 +243,20 @@ export function createHandler(send: (reply: Reply) => void) {
               column: request.mapping[request.field]!,
               from: request.from,
               to: request.to,
+            };
+            break;
+          case "PREVIEW_CELL":
+            if (!session.source.rows.some((row) => row.rowId === request.rowId))
+              throw new Error("Choose an existing source record number.");
+            if (excluded.has(request.rowId))
+              throw new Error(
+                "This record is excluded by duplicate review. Undo that selection before editing it.",
+              );
+            step = {
+              operation: "set-cell",
+              column: request.mapping[request.field]!,
+              rowId: request.rowId,
+              value: request.value,
             };
             break;
           case "PREVIEW_FILL":

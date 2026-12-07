@@ -69,6 +69,14 @@ export const requestSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     ...identity,
+    type: z.literal("PREVIEW_CELL"),
+    mapping,
+    field: inventoryField,
+    rowId: z.string().regex(/^row:[1-9]\d{0,5}$/),
+    value: cellValue,
+  }),
+  z.object({
+    ...identity,
     type: z.literal("PREVIEW_TRIM"),
     mapping,
     field: inventoryField,
