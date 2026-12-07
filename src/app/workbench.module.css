@@ -124,6 +124,7 @@
   line-height: 1.5;
 }
 
-.exportReview p {
+.exportReview p,
+.repairReview p {
   max-width: 70ch;
 }

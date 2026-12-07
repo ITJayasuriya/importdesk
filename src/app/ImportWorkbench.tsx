@@ -417,6 +417,7 @@ export function ImportWorkbench() {
               </caption>
               <thead>
                 <tr>
+                  <th scope="col">Record</th>
                   <th scope="col">Source line</th>
                   {Array.from(
                     {
@@ -434,7 +435,8 @@ export function ImportWorkbench() {
               <tbody>
                 {source.rows.map((row) => (
                   <tr key={row.rowId}>
-                    <th scope="row">{row.sourceLine}</th>
+                    <th scope="row">{row.rowId.slice(4)}</th>
+                    <td>{row.sourceLine}</td>
                     {Array.from(
                       {
                         length: sourceWidth,
@@ -529,6 +531,18 @@ export function ImportWorkbench() {
           key={`repair:${source.identity.sessionId}`}
           busy={busy || (redoCount > 0 && !discardRedo)}
           stepCount={stepCount}
+          totalRows={source.total}
+          onCellPreview={(field, rowId, value) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_CELL",
+              mapping,
+              field,
+              rowId,
+              value,
+            })
+          }
           preview={preview?.result ?? null}
           onChange={() => {
             setPreview(null);

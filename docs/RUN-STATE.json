@@ -37,9 +37,10 @@
     "accessible-exact-value-mapping-controls",
     "exact-value-operator-walkthrough-review",
     "exact-value-live-integration-evidence",
-    "revision-bound-manual-cell-worker"
+    "revision-bound-manual-cell-worker",
+    "accessible-targeted-cell-controls"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["c032ae5"],
   "branch": "feat/targeted-cell-repair",
   "open_pr": null,
   "last_tested_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c",
@@ -72,11 +73,12 @@
     "labels": "codex and codex-automation absent; enhancement applied",
     "deployment_today": "Deployed ONCE https://511871c9.isuru-importdesk.pages.dev; livealias verified aa5fa66729fb; no redeployment for evidence docs",
     "recovery_today": "aa5fa66: check/68 units/build/40 Chromium-WebKit passed",
-    "manual_cell": "71 units passed: bounded exact record edits, missing/empty, exclusions, preview invalidation, cancellation, history and recipe"
+    "manual_cell": "71 units passed: bounded exact record edits, missing/empty, exclusions, preview invalidation, cancellation, history and recipe",
+    "manual_cell_ui": "40/42 local cases passed; two new cases failed only test expectations, corrected and2/2 Chromium/WebKit passed. Actual desktop/mobile screenshots inspected, axe/offline/keyboard/focus/recipe/rejected-report/counts/no payloads passed. Final UTF-8 native validity regression next."
   },
-  "next_action": "Complete record-number UI and real-browser edit/undo/replay/export journey, inspect desktop/mobile screenshots, then review and run full checks.",
+  "next_action": "Run final targeted browser validity case and check, commit UI, complete contributor review/docs, push PR requiring exact-head Linux CI before merge/deploy.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-07T13:47:23.999588+00:00",
+  "updated_at": "2026-12-07T13:50:17.275938+00:00",
   "merge_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c"
 }
