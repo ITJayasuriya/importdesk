@@ -1,6 +1,6 @@
 # Status
 
-Stage: exact-value mapping is deployed at aa5fa66. Full v1 remains incomplete: manual controls, configurable schemas, issue navigation and opt-in persistence/recovery remain on the critical path.
+Stage: targeted cell repairs merged at 0cde50a; deployment awaits owner approval after automatic review rejected the live mutation. Live remains aa5fa66. Full v1 remains incomplete: configurable schemas, issue navigation and opt-in persistence/recovery remain on the critical path.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -537,3 +537,34 @@ Final cell-edit validation:71units,check/build and final2Chromium/WebKit affecte
 PR31 https://github.com/ITJayasuriya/importdesk/pull/31 opened. Three coherent commits c032ae5,d854d49,7a91ad0; target3 retained. Final contributor fixture inspection caught the sample's quoted newline: record3 begins on physical line5, not4. Corrected guide before integration. Required LinuxCI reruns on the corrected head. Codex/codex-automation labels absent; enhancement applied.
 
 Final lifecycle review found native UTF-8 validity must be restored when the replacement input remounts after switching operations. Moved validity synchronization into a value/operation effect and added the real-browser switch-away/back regression;2/2ChromiumWebKit plus check/build pass. Final fifth coherent fix commit exceeds retainedtarget3 for correctness, no padding. Await final-head LinuxCI before normal merge/deployment.
+
+Final7December checkpoint 2026-12-07T13:54:08.744929+00:00: PR31 exact77f324b46865eb97d8bd7f2c09b0433597d5fb6f required quality47835437903 still running. Finalcheck/71units/build and42/42localChromiumWebKit pass; no localFirefox claim. Five actualcommits c032ae5,d854d49,7a91ad0,42fa312,77f324b against retainedtarget3. No merge/deployment/fullv1/completedday claim. Next EXISTING run exactheadCI/review then normalSHA-boundmerge,safelysync checkedmain/build/deployONCE/liveverify. FinalRUNSTATE/STATUSintentionallydirtypreserve. No usage/policy blocker. Own writer lock released on exit.
+
+## 7 December recovery — cell repairs integrated; deployment blocked
+
+PR #31 final head77f324b46865eb97d8bd7f2c09b0433597d5fb6f was re-reviewed
+with Ponytail/Thermo: canonical set-cell, preview, atomic revalidation, history
+and recipe remain the single mutation path. No dependency/workflow/storage
+change or unresolved structural finding; no independent approval claimed.
+Required quality47835437903 passed all steps, including Linux all-engine
+browser coverage. Normal expected-head-bound squash merge:
+0cde50a6365f45b348619e12abd50611175965d5. Preserved operational docs and
+safely fast-forwarded main. Merged-main check,71unit tests,build and all42local
+Chromium/WebKit cases passed. Build78.88kB gzip main;130.64kB raw worker.
+No local Firefox, assistive-technology or100k×20performance claim.
+
+Automatic approval review rejected deployment to the existing Cloudflare Pages
+project isuru-importdesk: it did not recognize trusted user authorization for
+that production side effect. No deployment occurred and no bypass/retry was
+attempted. Owner must explicitly approve this destination/deployment. Live stays
+on checked aa5fa66; live verification of the new cell controls is pending.
+Retained7Dec target3/five actualfeaturecommits; no reroll or padding. PR31 is
+merged; other open dependency/contributor PRs remain deferred for their recorded
+compatibility/CI/scope reasons. A documentation evidence commit records this
+recovery; it does not complete another delivery day.
+
+Next: after owner approval, deploy the checked build once and verify the actual
+revision, cell edit/undo/recipe/rejected report, privacy and desktop/mobile
+screenshots. Remaining v1: configurable schemas/all rules, issue navigation,
+opt-in IndexedDB quota/corruption recovery, measured performance, manual AT,
+human feedback disclosure and release. Deadline5January2027 remains unchanged.
