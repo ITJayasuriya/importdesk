@@ -518,3 +518,22 @@ quota/corruption recovery. Measured100k×20, assistive technology, human pilot a
 release gates remain unverified. No fullv1 claim; deadline stays5January2027.
 Operational checkpoint carries the exact next integration action; never redeploy
 for this evidence-only change. No quota or authorization blocker.
+
+Final recovery handoff 2026-12-06T17:53:16.298934+00:00: evidence commit9221a4e pushed as PR27
+https://github.com/ITJayasuriya/importdesk/pull/27; exact-head quality47681775112
+running. State awaiting_ci until normal reviewed evidence integration; product
+aa5fa66 is deployed and verified, main47681400127 green. Next existing run
+merges evidence after checks, marks completed_day and does not redeploy. Four
+meaningful daily commits against retainedtarget5. Own lock released on exit.
+
+## 7 December — targeted cell edits in progress
+
+Prior evidence PR27 reviewed at exact9221a4e with required quality47681775112 green, normally SHA-bound squash-merged695bf337a3cd0afd60ddf0a000b39d75ab683f39. No documentation redeploy. New daily target3 selected once. Added bounded PREVIEW_CELL worker contract, using canonical set-cell/history/recipe and global revalidation. Reject nonexistent and excluded records; preserve originals, absent cells, exact strings and stable record IDs. All71units pass including cancellation/supersession, single-use previews, undo/replay and multiline-source identity. UI/browser integration next; full v1 remains incomplete.
+
+Cell-edit UI integrated using native record-number input with logical record and physical line visible in originals and previews. Existing40browser cases pass; new2cases pass after correcting expected recipe/status assertions. Desktop/mobile screenshots actually inspected; axe, offline keyboard apply/focus, undo/redo, recipe replay, rejected-original report/counts and no payloads pass. Added UTF-8 native replacement validity to prevent silent worker rejection of multibyte values; final affected rerun next. No localFirefox,100kx20or assistive-technology claim.
+
+Final cell-edit validation:71units,check/build and final2Chromium/WebKit affected cases passed, including native UTF-8 validity. Prior full run passed40existing cases; all42localcases now covered. Live prechange value-map journey passed. Structural review docs/review-2026-12-07.md resolves input styling, prose measure and UTF-8 boundary; no new dependencies/storage/workflows or unresolved structural blockers. Target3; LinuxCI/merge/deployment still pending. PR30 tooling group red,PR17 router red;PR29 component minor andPR28 major action green but compatibility not reviewed,PR1 major action deferred,PR12 no implementation. No blind merges. Remaining schemas/allrules,issue navigation,persistencequota/corruption,performance,AT,pilot/release;5January2027 deadline unchanged.
+
+PR31 https://github.com/ITJayasuriya/importdesk/pull/31 opened. Three coherent commits c032ae5,d854d49,7a91ad0; target3 retained. Final contributor fixture inspection caught the sample's quoted newline: record3 begins on physical line5, not4. Corrected guide before integration. Required LinuxCI reruns on the corrected head. Codex/codex-automation labels absent; enhancement applied.
+
+Final lifecycle review found native UTF-8 validity must be restored when the replacement input remounts after switching operations. Moved validity synchronization into a value/operation effect and added the real-browser switch-away/back regression;2/2ChromiumWebKit plus check/build pass. Final fifth coherent fix commit exceeds retainedtarget3 for correctness, no padding. Await final-head LinuxCI before normal merge/deployment.

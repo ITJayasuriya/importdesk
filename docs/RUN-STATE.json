@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-06",
+  "local_date": "2026-12-07",
   "state": "awaiting_ci",
-  "planned_daily_goal": "Preview, apply, undo and replay explicit exact-value mapping in confirmed mapped fields",
-  "commit_target": 5,
+  "planned_daily_goal": "Preview, apply, undo and replay targeted manual cell edits with stable row identity",
+  "commit_target": 3,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -35,12 +35,16 @@
     "trim-deployment-evidence-guide-corrections",
     "bounded-exact-value-worker-preview",
     "accessible-exact-value-mapping-controls",
-    "exact-value-operator-walkthrough-review"
+    "exact-value-operator-walkthrough-review",
+    "exact-value-live-integration-evidence",
+    "revision-bound-manual-cell-worker",
+    "accessible-targeted-cell-controls",
+    "manual-cell-operator-review"
   ],
-  "actual_commit_shas": ["af2d9d9", "7be2ddd", "57c51c9"],
-  "branch": "docs/exact-value-delivery-evidence",
-  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/26",
-  "last_tested_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c",
+  "actual_commit_shas": ["c032ae5", "d854d49", "7a91ad0", "42fa312"],
+  "branch": "feat/targeted-cell-repair",
+  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/31",
+  "last_tested_sha": "7a91ad0",
   "actual_test_results": {
     "unit": "68/68 passed at aa5fa66",
     "check": "passed at aa5fa66",
@@ -64,20 +68,19 @@
     "audit": "3 high ws/miniflare/wrangler; npm identifies compatible wrangler4.171.0 remediation; not yet compatibility-reviewed/applied",
     "recovery_main": "0408e76: clean npm ci/check/66 units/build and38/38 local ChromiumWebKit passed",
     "final_security_tree": "d4b9d2e: clean npm ci/66units/build passed; check passed after operational JSON prettier formatting; no new browser rerun for lock-only change",
-    "evidence_pr": "2530811 docs-only; check and diff-check passed; required CI47550473472 running. Labels codex/codex-automation unavailable; docs applied.",
-    "prior_evidence_pr": "PR25 exact2530811 quality47550473472 green, merged f11ecbb; main security47550295664 green",
+    "evidence_pr": "PR27 docs-only9221a4e; check/diff-check passed; quality47681775112 running. Labels codex/codex-automation previously absent; documentation applied.",
+    "prior_evidence_pr": "PR27 reviewed exact9221a4e quality47681775112 success; normal SHA-bound squash merge695bf337a3cd0afd60ddf0a000b39d75ab683f39; no redeployment",
     "value_map": "68 units/check/build passed;40/40 Chromium/WebKit passed; final2/2 affected empty display+match invalidation passed; screenshots inspected; no localFirefox claim",
     "labels": "codex and codex-automation absent; enhancement applied",
     "deployment_today": "Deployed ONCE https://511871c9.isuru-importdesk.pages.dev; livealias verified aa5fa66729fb; no redeployment for evidence docs",
-    "recovery_today": "aa5fa66: check/68 units/build/40 Chromium-WebKit passed"
+    "recovery_today": "aa5fa66: check/68 units/build/40 Chromium-WebKit passed",
+    "manual_cell": "71 units passed: bounded exact record edits, missing/empty, exclusions, preview invalidation, cancellation, history and recipe",
+    "manual_cell_ui": "40/42 local cases passed; two new cases failed only test expectations, corrected and2/2 Chromium/WebKit passed. Actual desktop/mobile screenshots inspected, axe/offline/keyboard/focus/recipe/rejected-report/counts/no payloads passed. Final UTF-8 native validity regression next.",
+    "manual_cell_final": "check/71units/build pass;40existing plus final2affected Chromium/WebKit pass; final UTF8 validity survives operation switch/remount. Screenshots inspected, axe/offline/keyboard/focus/recipe/report/no payloads or errors. Current live prechange value-map journey passed."
   },
-  "next_action": "Product delivery verified. Push docs-only evidence PR, exact-head green CI/review/normal merge, then completed_day. No redeploy. Next product: manual controls/schema/issues/persistence.",
-  "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "docs/OPERATIONS.md"
-  ],
+  "next_action": "Push final native-validity lifecycle fix to existing PR31; require final exact-head Linux quality, then SHA-bound normal merge/check main/deploy once/live cell edit verification.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": null,
-  "updated_at": "2026-12-06T17:52:35.952160+00:00",
+  "updated_at": "2026-12-07T13:52:56.491829+00:00",
   "merge_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c"
 }

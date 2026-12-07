@@ -52,7 +52,8 @@ select {
 button,
 select,
 input[type="file"],
-input[type="text"] {
+input[type="text"],
+input[type="number"] {
   min-height: 2.75rem;
   max-width: 100%;
 }
@@ -121,7 +122,8 @@ footer {
   }
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="number"] {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: 0.25rem;

@@ -40,7 +40,7 @@ Columns are zero-based positions in the exact ordered source headers, including 
 
 A duplicate step contains `column`, `retainedRowId` and `excludedRowIds`, for example `{ "column": 0, "retainedRowId": "row:1", "excludedRowIds": ["row:2"] }`. It must address mapped Asset ID. All duplicate steps require an identical original-source digest. The worker recomputes each exact-key selection against preceding effective steps and compares the complete ordered exclusion list. Imported JSON cannot select arbitrary unrelated rows for exclusion. Exclusions remain in rejected reports with full original cells and `DUPLICATE_EXCLUDED`; they are never deleted.
 
-Fill/date-only recipes can replay on another file with exactly matching ordered headers and valid mapping. Duplicate selections are deliberately source-bound because row IDs describe logical positions, not persistent business entities across files. A changed source requires fresh duplicate review. The import controls explain this limit before preview.
+Fill/date-only recipes can replay on another file with exactly matching ordered headers and valid mapping. Duplicate selections and targeted manual edits are deliberately source-bound because row IDs describe logical positions, not persistent business entities across files. A changed source requires fresh duplicate review. The import controls explain this limit before preview.
 
 ## Worker sequence
 
@@ -108,3 +108,5 @@ Every operation leaves the original intact, revalidates inventory rules, partici
 in undo/redo and uses the existing spreadsheet-safe export choices. A mapping can
 introduce new errors or duplicates; inspect the preview counts before applying.
 Older builds reject these new operations rather than silently skipping them.
+
+Manual cell editing controls are described in [manual-cell-edits.md](manual-cell-edits.md). They emit the existing version-1 `set-cell` step and retain source-bound replay.

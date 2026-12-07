@@ -7,6 +7,8 @@ type Props = {
   busy: boolean;
   preview: RepairPreview | null;
   stepCount: number;
+  totalRows: number;
+  onCellPreview: (field: InventoryField, rowId: string, value: string) => void;
   onChange: () => void;
   onPreview: (field: InventoryField, value: string) => void;
   onValueMapPreview: (field: InventoryField, from: string, to: string) => void;
@@ -18,6 +20,8 @@ export function MappedValueRepair({
   busy,
   preview,
   stepCount,
+  totalRows,
+  onCellPreview,
   onChange,
   onPreview,
   onDatePreview,
@@ -28,21 +32,33 @@ export function MappedValueRepair({
   const [operation, setOperation] = useState("fill");
   const [format, setFormat] = useState<DateFormat>("DD/MM/YYYY");
   const [field, setField] = useState<InventoryField>("label");
+  const [record, setRecord] = useState("1");
   const [from, setFrom] = useState("");
   const [value, setValue] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const valueInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    valueInput.current?.setCustomValidity(
+      new TextEncoder().encode(value).length > 65536
+        ? "Replacement exceeds 64 KiB UTF-8."
+        : "",
+    );
+  }, [value, operation]);
   useEffect(() => {
     if (stepCount > 0) heading.current?.focus();
   }, [stepCount]);
   return (
-    <section aria-labelledby="repair-heading" className={styles.panel}>
+    <section
+      aria-labelledby="repair-heading"
+      className={`${styles.panel} ${styles.repairReview}`}
+    >
       <h2 id="repair-heading" ref={heading} tabIndex={-1}>
         4. Repair mapped values
       </h2>
       <p>
-        Fill missing cells, map exact values, trim whitespace or convert
-        inspection dates using a source format you explicitly choose. Preview
-        exact changes before applying.
+        Edit one cell, fill missing cells, map exact values, trim whitespace or
+        convert inspection dates using a source format you explicitly choose.
+        Preview exact changes before applying.
       </p>
       <p>
         {stepCount} repair steps applied. Originals remain available above. This
@@ -56,6 +72,8 @@ export function MappedValueRepair({
           else if (operation === "trim") onTrimPreview(field);
           else if (operation === "map-value")
             onValueMapPreview(field, from, value);
+          else if (operation === "set-cell")
+            onCellPreview(field, `row:${Number(record)}`, value);
           else onDatePreview(format);
         }}
       >
@@ -73,6 +91,7 @@ export function MappedValueRepair({
             <option value="fill">Fill missing values</option>
             <option value="trim">Trim surrounding whitespace</option>
             <option value="map-value">Map exact value</option>
+            <option value="set-cell">Edit one cell</option>
             <option value="date">Convert inspection dates</option>
           </select>
           {operation === "date" && (
@@ -136,6 +155,25 @@ export function MappedValueRepair({
                   ))}
                 </select>
               </div>
+              {operation === "set-cell" && (
+                <div>
+                  <label htmlFor="repair-record">Source record number</label>
+                  <input
+                    id="repair-record"
+                    type="number"
+                    min={1}
+                    max={totalRows}
+                    step={1}
+                    required
+                    value={record}
+                    aria-describedby="cell-edit-help"
+                    onChange={(event) => {
+                      setRecord(event.target.value);
+                      onChange();
+                    }}
+                  />
+                </div>
+              )}
               {operation === "map-value" && (
                 <div>
                   <label htmlFor="repair-from">Exact current value</label>
@@ -151,11 +189,14 @@ export function MappedValueRepair({
                   />
                 </div>
               )}
-              {(operation === "fill" || operation === "map-value") && (
+              {(operation === "fill" ||
+                operation === "map-value" ||
+                operation === "set-cell") && (
                 <div>
                   <label htmlFor="repair-value">Replacement value</label>
                   <input
                     id="repair-value"
+                    ref={valueInput}
                     type="text"
                     value={value}
                     maxLength={65536}
@@ -176,6 +217,16 @@ export function MappedValueRepair({
                   duplicate keys.
                 </p>
               )}
+              {operation === "set-cell" && (
+                <p id="cell-edit-help">
+                  Choose the record number shown in the original source table,
+                  not its physical line number. Only this mapped cell changes;
+                  whitespace and leading zeroes are preserved. An empty
+                  replacement clears it. Excluded records must be restored with
+                  undo before editing. Preview shows the current value and
+                  original source line; apply rechecks all rules.
+                </p>
+              )}
               {operation === "trim" && (
                 <p>
                   Trim leading and trailing whitespace in every cell of this
@@ -192,7 +243,9 @@ export function MappedValueRepair({
                   ? "Preview trimming"
                   : operation === "map-value"
                     ? "Preview value mapping"
-                    : "Preview replacement"}
+                    : operation === "set-cell"
+                      ? "Preview cell edit"
+                      : "Preview replacement"}
               </button>
             </div>
           )}
@@ -217,6 +270,7 @@ export function MappedValueRepair({
                 <caption>Proposed replacement · original source lines</caption>
                 <thead>
                   <tr>
+                    <th scope="col">Record</th>
                     <th scope="col">Source line</th>
                     <th scope="col">Before</th>
                     <th scope="col">After</th>
@@ -225,7 +279,8 @@ export function MappedValueRepair({
                 <tbody>
                   {preview.examples.map((example) => (
                     <tr key={example.rowId}>
-                      <th scope="row">{example.sourceLine}</th>
+                      <th scope="row">{example.rowId.slice(4)}</th>
+                      <td>{example.sourceLine}</td>
                       <td>
                         <bdi>
                           {example.before === null
