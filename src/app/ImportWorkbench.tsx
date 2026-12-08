@@ -1,3 +1,5 @@
+import { IssueReview } from "../features/review/IssueReview";
+import type { IssuePage } from "../domain/issues";
 import { useEffect, useRef, useState } from "react";
 import { RecipeHistory } from "../features/history/RecipeHistory";
 import { RecipeReview } from "../features/history/RecipeReview";
@@ -46,6 +48,7 @@ export function ImportWorkbench() {
     rows: SourceRow[];
     page: number;
   } | null>(null);
+  const [issues, setIssues] = useState<IssuePage | null>(null);
   const [validation, setValidation] = useState<InventoryResult | null>(null);
   const importingName = useRef("");
   const [mapping, setMapping] = useState<Mapping | null>(null);
@@ -109,6 +112,13 @@ export function ImportWorkbench() {
         setRecipePreview(reply);
         setStatus(
           `Recipe preview ready: ${reply.stepCount} steps; ${reply.result.rejected} rejected rows. Current repairs unchanged.`,
+        );
+        return;
+      }
+      if (reply.type === "issues") {
+        setIssues(reply.result);
+        setStatus(
+          `Issue page ${reply.result.page + 1} ready: ${reply.result.total} matching issues.`,
         );
         return;
       }
@@ -215,6 +225,7 @@ export function ImportWorkbench() {
 
   function send(request: Request) {
     commitFocus.current = null;
+    if (request.type !== "GET_ISSUES") setIssues(null);
     setRecipeFile(null);
     setRecipePreview(null);
     setExportResult(null);
@@ -487,6 +498,7 @@ export function ImportWorkbench() {
             setRecipeFile(null);
             setRecipePreview(null);
             setExportResult(null);
+            setIssues(null);
             setValidation(null);
             setMapping(null);
             setDiscardRedo(false);
@@ -496,6 +508,7 @@ export function ImportWorkbench() {
           }}
           onValidate={(mapping: Mapping) => {
             setMapping(mapping);
+            setIssues(null);
             setValidation(null);
             setStatus("Checking inventory values…");
             send({
@@ -505,6 +518,24 @@ export function ImportWorkbench() {
               mapping,
             });
           }}
+        />
+      )}
+      {source && mapping && validation && (
+        <IssueReview
+          key={`issues:${source.identity.sessionId}:${source.identity.revision}`}
+          busy={busy}
+          result={issues}
+          onChange={() => setIssues(null)}
+          onPage={(page, filter) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "GET_ISSUES",
+              mapping,
+              page,
+              filter,
+            })
+          }
         />
       )}
       {source && mapping && validation && (

@@ -568,3 +568,52 @@ revision, cell edit/undo/recipe/rejected report, privacy and desktop/mobile
 screenshots. Remaining v1: configurable schemas/all rules, issue navigation,
 opt-in IndexedDB quota/corruption recovery, measured performance, manual AT,
 human feedback disclosure and release. Deadline5January2027 remains unchanged.
+
+## 8 December — complete issue navigation in progress
+
+Target 2 selected once. Prior evidence PR32 exact e7a292c passed required
+quality47882953088; reviewed documentation-only diff and normally SHA-bound
+squash merged310bbef. Preserved prior local checkpoint in git stash and
+.git/dec08-checkpoint-backup.json; safely synced main. Other PRs:30/17 red,
+29/28 green but compatibility review pending,1 major deferred,12 has no product
+implementation. No unrelated merge. Production deployment remains blocked by
+previous automatic approval rejection; no retry or deployment today.
+
+Added bounded issue pages through the canonical validation visitor, complete
+reason counts, combined destination/reason filtering, exact original/current
+values and stable record IDs. Worker validates inputs and binds every request
+to source revision; cancellation/supersession publish no partial page. Local
+75 unit tests, check and build pass. Browser integration next. Remaining v1:
+configurable schemas/remaining rules, opt-in IndexedDB quota/corruption recovery,
+100k×20 performance, manual AT, pilot disclosure and release by 5 January 2027.
+
+Issue integration:44/44localChromium/WebKit passed; final2affected cases passed
+again after mobile wrapping/spacing adjustment. Screenshots inspected at1280and360,
+axe/offline/keyboard/focus/no payloads passed. Fixed WebKit focus loss by focusing
+the issue heading after each result. Provenance regression reaches record101 on
+physical line202, repairs it and checks original/current values and undo
+invalidation. Local Firefox/AT/100k×20 remain unverified. Final build79.68kB gzip
+main/131.57kB rawworker. Live read-only sample verified aa5fa66729fb,5rows,
+four same-origin GETs/no bodies/zero page errors; initial ad-hoc wrong label fixed.
+No deployment attempted. Thermo review resolved focus and mobile truncation;
+no outstanding structural regression or new dependency/storage/network path.
+See review-2026-12-08.md and issue-navigation.md. First commit d1c18f5;
+UI/evidence commit follows. Exact-head Linux CI/merge remains next.
+
+Day14 pace assessment: inventory repair/export/recipe/history workflows work;
+issue navigation now reaches all current exceptions. Configurable schemas and
+opt-in persistence remain mandatory and behind the first-half milestone. Prior
+integration delay plus the current deployment block have cost live delivery time;
+no failed/skipped attempt is counted as completion. Prioritize configurable
+schema contracts/rules next, then persistence/recovery before performance/release.
+Keep5January deadline and disclose unresolved human pilot/AT gates.
+
+Weekly whole-project Thermo audit completed8December: parser/domain/worker/UI/CI
+boundaries inspected; no new high-confidence structural regression warrants a
+passing-code rewrite. Largest production file740lines; canonical validation and
+repair/export/history remain shared. No source upload/implicit persistence/unsafe
+HTML/evaluation found. Bounded sourceDigest/export memory still needs100k×20
+measurement. Three previously recorded high tooling advisories remain; isolate
+compatible Wrangler remediation from the red TypeScript7group. See the weekly
+section in review-2026-12-08.md. This required audit evidence is a third coherent
+commit beyond retainedtarget2, not a new delivery day.

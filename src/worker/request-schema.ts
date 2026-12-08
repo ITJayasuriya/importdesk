@@ -1,3 +1,4 @@
+import { ISSUE_CODES } from "../domain/issues";
 import { z } from "zod";
 import { cellValue, RECIPE_BYTES } from "../domain/recipe";
 const identity = {
@@ -40,6 +41,18 @@ export const requestSchema = z.discriminatedUnion("type", [
     page: z.number().int().min(0).max(1999),
   }),
   z.object({ ...identity, type: z.literal("VALIDATE_INVENTORY"), mapping }),
+  z.object({
+    ...identity,
+    type: z.literal("GET_ISSUES"),
+    mapping,
+    page: z.number().int().min(0).max(11999),
+    filter: z
+      .object({
+        field: inventoryField.nullable(),
+        code: z.enum(ISSUE_CODES).nullable(),
+      })
+      .strict(),
+  }),
   z.object({
     ...identity,
     type: z.literal("GET_DUPLICATES"),
