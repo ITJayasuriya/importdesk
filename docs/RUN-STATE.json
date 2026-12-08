@@ -41,12 +41,14 @@
     "accessible-targeted-cell-controls",
     "manual-cell-operator-review",
     "bounded-canonical-issue-pages",
-    "revision-bound-issue-worker"
+    "revision-bound-issue-worker",
+    "accessible-filtered-issue-browser",
+    "issue-operator-walkthrough"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["d1c18f5"],
   "branch": "feat/bounded-issue-navigation",
   "open_pr": null,
-  "last_tested_sha": "0cde50a6365f45b348619e12abd50611175965d5",
+  "last_tested_sha": "d1c18f5 plus issue UI working tree",
   "actual_test_results": {
     "unit": "68/68 passed at aa5fa66",
     "check": "passed at aa5fa66",
@@ -82,11 +84,14 @@
     "ci_today": "PR31 exact77f324b CI47835437903 success",
     "recovery_review": "PR31 exact77f324b reviewed current diff: canonical set-cell/preview/history/recipe reused; no dependency/workflow/storage changes or new structural blockers. Normal SHA-bound squash0cde50a after quality47835437903 success.",
     "prior_evidence_pr32": "Reviewed documentation-only exact e7a292c; quality47882953088 passed; normally SHA-bound squash merged310bbef",
-    "issue_domain_worker": "75 units/check/build passed; page bounds, exact filters, provenance, exclusions, cancellation/supersession and stale revision covered"
+    "issue_domain_worker": "75 units/check/build passed; page bounds, exact filters, provenance, exclusions, cancellation/supersession and stale revision covered",
+    "issue_ui": "44/44 Chromium/WebKit passed; final affected2/2 passed; screenshots inspected; axe/offline/keyboard/focus/repair undo/provenance/no payloads",
+    "live_today": "aa5fa66729fb synthetic5rows/four same-originGET/no bodies/zero page errors; initial adhoc wrong button selector corrected",
+    "issue_build": "79.68kB gzip main/131.57kB raw worker"
   },
-  "next_action": "Run real-worker browser issue navigation, keyboard focus, offline, axe and repair/undo invalidation; inspect desktop/mobile screenshots then commit domain/worker and UI units",
+  "next_action": "Push reviewed issue navigation branch, open one PR, require exact-head Linux quality before normal SHA-bound merge; deployment blocker persists",
   "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-08T16:02:54.823277+00:00",
+  "updated_at": "2026-12-08T16:06:09.330089+00:00",
   "merge_sha": "0cde50a6365f45b348619e12abd50611175965d5"
 }

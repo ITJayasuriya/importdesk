@@ -1,0 +1,175 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  ISSUE_CODES,
+  type IssueFilter,
+  type IssuePage,
+} from "../../domain/issues";
+import { INVENTORY_FIELDS } from "../../domain/inventory";
+import styles from "../../app/workbench.module.css";
+
+type Props = {
+  busy: boolean;
+  result: IssuePage | null;
+  onPage: (page: number, filter: IssueFilter) => void;
+  onChange: () => void;
+};
+const value = (text: string | null) =>
+  text === null ? "(missing)" : text === "" ? "(empty)" : text;
+export function IssueReview({ busy, result, onPage, onChange }: Props) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (result) heading.current?.focus();
+  }, [result]);
+  const [filter, setFilter] = useState<IssueFilter>({
+    field: null,
+    code: null,
+  });
+  const pages = result ? Math.max(1, Math.ceil(result.total / 50)) : 1;
+  return (
+    <section
+      aria-labelledby="issues-heading"
+      className={`${styles.panel} ${styles.repairReview}`}
+    >
+      <h2 id="issues-heading" ref={heading} tabIndex={-1}>
+        Browse every inventory issue
+      </h2>
+      <p>
+        Inspect current values in source order, 50 issues per page. Record IDs
+        identify logical CSV records; source lines include quoted newlines. Use
+        the record number and destination field in Repair mapped values for a
+        targeted edit.
+      </p>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          onPage(0, filter);
+        }}
+      >
+        <fieldset disabled={busy}>
+          <legend>Filter issues</legend>
+          <div className={styles.mappingGrid}>
+            <div>
+              <label htmlFor="issue-field">Issue destination</label>
+              <select
+                id="issue-field"
+                value={filter.field ?? ""}
+                onChange={(event) => {
+                  const field =
+                    INVENTORY_FIELDS.find(({ id }) => id === event.target.value)
+                      ?.id ?? null;
+                  setFilter({ ...filter, field });
+                  onChange();
+                }}
+              >
+                <option value="">All destinations</option>
+                {INVENTORY_FIELDS.map(({ id, label }) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="issue-code">Issue reason</label>
+              <select
+                id="issue-code"
+                value={filter.code ?? ""}
+                onChange={(event) => {
+                  const code =
+                    ISSUE_CODES.find((code) => code === event.target.value) ??
+                    null;
+                  setFilter({ ...filter, code });
+                  onChange();
+                }}
+              >
+                <option value="">All reasons</option>
+                {ISSUE_CODES.map((code) => (
+                  <option key={code} value={code}>
+                    {code}
+                    {result ? ` (${result.byCode[code]} overall)` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div className={styles.actions}>
+            <button type="submit">Browse matching issues</button>
+          </div>
+        </fieldset>
+      </form>
+      {filter.code && (
+        <p>
+          Selected reason: {filter.code}
+          {result ? ` · ${result.byCode[filter.code]} overall` : ""}.
+        </p>
+      )}
+      {result && (
+        <>
+          <p>
+            {result.total} matching issues. Counts beside reasons cover all
+            destinations and rows, including explicit duplicate exclusions.
+          </p>
+          {result.total === 0 ? (
+            <p>No issues match these filters.</p>
+          ) : (
+            <>
+              <div
+                className={styles.tableScroll}
+                role="region"
+                aria-label="All inventory issues"
+                tabIndex={0}
+              >
+                <table>
+                  <caption>Inventory issues · original → current</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Record ID</th>
+                      <th scope="col">Source line</th>
+                      <th scope="col">Destination</th>
+                      <th scope="col">Reason</th>
+                      <th scope="col">Original value</th>
+                      <th scope="col">Current value</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.issues.map((issue) => (
+                      <tr key={`${issue.rowId}:${issue.field}`}>
+                        <th scope="row">{issue.rowId}</th>
+                        <td>{issue.sourceLine}</td>
+                        <td>{issue.field}</td>
+                        <td>{issue.code}</td>
+                        <td>
+                          <bdi>{value(issue.originalValue)}</bdi>
+                        </td>
+                        <td>
+                          <bdi>{value(issue.rawValue)}</bdi>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <nav aria-label="Issue pages" className={styles.actions}>
+                <button
+                  disabled={busy || result.page === 0}
+                  onClick={() => onPage(result.page - 1, filter)}
+                >
+                  Previous issue page
+                </button>
+                <span>
+                  Page {result.page + 1} of {pages}
+                </span>
+                <button
+                  disabled={busy || result.page + 1 >= pages}
+                  onClick={() => onPage(result.page + 1, filter)}
+                >
+                  Next issue page
+                </button>
+              </nav>
+            </>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
