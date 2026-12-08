@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-07",
-  "state": "awaiting_ci",
+  "state": "blocked_other",
   "planned_daily_goal": "Preview, apply, undo and replay targeted manual cell edits with stable row identity",
   "commit_target": 3,
   "completed_unit_ids": [
@@ -41,10 +41,10 @@
     "accessible-targeted-cell-controls",
     "manual-cell-operator-review"
   ],
-  "actual_commit_shas": ["c032ae5", "d854d49", "7a91ad0", "42fa312"],
-  "branch": "feat/targeted-cell-repair",
-  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/31",
-  "last_tested_sha": "7a91ad0",
+  "actual_commit_shas": ["c032ae5", "d854d49", "7a91ad0", "42fa312", "77f324b"],
+  "branch": "main",
+  "open_pr": null,
+  "last_tested_sha": "0cde50a6365f45b348619e12abd50611175965d5",
   "actual_test_results": {
     "unit": "68/68 passed at aa5fa66",
     "check": "passed at aa5fa66",
@@ -71,16 +71,18 @@
     "evidence_pr": "PR27 docs-only9221a4e; check/diff-check passed; quality47681775112 running. Labels codex/codex-automation previously absent; documentation applied.",
     "prior_evidence_pr": "PR27 reviewed exact9221a4e quality47681775112 success; normal SHA-bound squash merge695bf337a3cd0afd60ddf0a000b39d75ab683f39; no redeployment",
     "value_map": "68 units/check/build passed;40/40 Chromium/WebKit passed; final2/2 affected empty display+match invalidation passed; screenshots inspected; no localFirefox claim",
-    "labels": "codex and codex-automation absent; enhancement applied",
-    "deployment_today": "Deployed ONCE https://511871c9.isuru-importdesk.pages.dev; livealias verified aa5fa66729fb; no redeployment for evidence docs",
-    "recovery_today": "aa5fa66: check/68 units/build/40 Chromium-WebKit passed",
+    "labels": "codex/codex-automation unavailable;enhancementapplied",
+    "deployment_today": "No7Decdeployment. Auto-review rejected npm run deploy to existing isuru-importdesk destination: trusted user authorization for shared production side effect not recognized. Do not bypass.",
+    "recovery_today": "0cde50a:check/71units/build/42localChromiumWebKit passed; gzip78.88kB main/130.64kB raw worker",
     "manual_cell": "71 units passed: bounded exact record edits, missing/empty, exclusions, preview invalidation, cancellation, history and recipe",
     "manual_cell_ui": "40/42 local cases passed; two new cases failed only test expectations, corrected and2/2 Chromium/WebKit passed. Actual desktop/mobile screenshots inspected, axe/offline/keyboard/focus/recipe/rejected-report/counts/no payloads passed. Final UTF-8 native validity regression next.",
-    "manual_cell_final": "check/71units/build pass;40existing plus final2affected Chromium/WebKit pass; final UTF8 validity survives operation switch/remount. Screenshots inspected, axe/offline/keyboard/focus/recipe/report/no payloads or errors. Current live prechange value-map journey passed."
+    "manual_cell_final": "77f324b:check/71units/build and42/42ChromiumWebKit passed; finalUTF8nativevalidity survives remount; offlinekeyboard/focus/axe/recipe/report/counts/noerrorsorpayloads. Desktop/mobileactualscreenshotsinspected. No localFirefox/AT/100kx20 claim.",
+    "ci_today": "PR31 exact77f324b CI47835437903 success",
+    "recovery_review": "PR31 exact77f324b reviewed current diff: canonical set-cell/preview/history/recipe reused; no dependency/workflow/storage changes or new structural blockers. Normal SHA-bound squash0cde50a after quality47835437903 success."
   },
-  "next_action": "Push final native-validity lifecycle fix to existing PR31; require final exact-head Linux quality, then SHA-bound normal merge/check main/deploy once/live cell edit verification.",
+  "next_action": "Owner approval required for deployment to existing Cloudflare Pages isuru-importdesk. Then build checked main0cde50a (or evidence-only descendant), deploy ONCE, verify live revision and cell-edit/history/recipe/privacy journey and screenshots. Continue configurable schemas/rules, issue navigation and persistence next delivery day.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": null,
-  "updated_at": "2026-12-07T13:52:56.491829+00:00",
-  "merge_sha": "aa5fa66729fb285ca63a0e96b707a1a7df0fcb4c"
+  "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
+  "updated_at": "2026-12-07T17:46:54.137363+00:00",
+  "merge_sha": "0cde50a6365f45b348619e12abd50611175965d5"
 }
