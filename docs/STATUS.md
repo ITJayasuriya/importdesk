@@ -607,3 +607,13 @@ integration delay plus the current deployment block have cost live delivery time
 no failed/skipped attempt is counted as completion. Prioritize configurable
 schema contracts/rules next, then persistence/recovery before performance/release.
 Keep5January deadline and disclose unresolved human pilot/AT gates.
+
+Weekly whole-project Thermo audit completed8December: parser/domain/worker/UI/CI
+boundaries inspected; no new high-confidence structural regression warrants a
+passing-code rewrite. Largest production file740lines; canonical validation and
+repair/export/history remain shared. No source upload/implicit persistence/unsafe
+HTML/evaluation found. Bounded sourceDigest/export memory still needs100k×20
+measurement. Three previously recorded high tooling advisories remain; isolate
+compatible Wrangler remediation from the red TypeScript7group. See the weekly
+section in review-2026-12-08.md. This required audit evidence is a third coherent
+commit beyond retainedtarget2, not a new delivery day.
