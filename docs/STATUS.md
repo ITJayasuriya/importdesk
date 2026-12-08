@@ -568,3 +568,21 @@ revision, cell edit/undo/recipe/rejected report, privacy and desktop/mobile
 screenshots. Remaining v1: configurable schemas/all rules, issue navigation,
 opt-in IndexedDB quota/corruption recovery, measured performance, manual AT,
 human feedback disclosure and release. Deadline5January2027 remains unchanged.
+
+## 8 December — complete issue navigation in progress
+
+Target 2 selected once. Prior evidence PR32 exact e7a292c passed required
+quality47882953088; reviewed documentation-only diff and normally SHA-bound
+squash merged310bbef. Preserved prior local checkpoint in git stash and
+.git/dec08-checkpoint-backup.json; safely synced main. Other PRs:30/17 red,
+29/28 green but compatibility review pending,1 major deferred,12 has no product
+implementation. No unrelated merge. Production deployment remains blocked by
+previous automatic approval rejection; no retry or deployment today.
+
+Added bounded issue pages through the canonical validation visitor, complete
+reason counts, combined destination/reason filtering, exact original/current
+values and stable record IDs. Worker validates inputs and binds every request
+to source revision; cancellation/supersession publish no partial page. Local
+75 unit tests, check and build pass. Browser integration next. Remaining v1:
+configurable schemas/remaining rules, opt-in IndexedDB quota/corruption recovery,
+100k×20 performance, manual AT, pilot disclosure and release by 5 January 2027.

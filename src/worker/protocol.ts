@@ -13,6 +13,7 @@ export type Reply = Identity &
     | { type: "imported"; total: number; headers: string[]; rows: SourceRow[] }
     | { type: "page"; page: number; rows: SourceRow[] }
     | { type: "validated"; result: InventoryResult }
+    | { type: "issues"; result: import("../domain/issues").IssuePage }
     | { type: "duplicates"; result: DuplicatePage }
     | { type: "duplicate_preview"; preview: DuplicatePreview }
     | { type: "repair_preview"; preview: RepairPreview }

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-07",
-  "state": "blocked_other",
-  "planned_daily_goal": "Preview, apply, undo and replay targeted manual cell edits with stable row identity",
-  "commit_target": 3,
+  "local_date": "2026-12-08",
+  "state": "in_progress",
+  "planned_daily_goal": "Bounded paginated issue navigation with column/rule filters and stable record identity",
+  "commit_target": 2,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -39,10 +39,12 @@
     "exact-value-live-integration-evidence",
     "revision-bound-manual-cell-worker",
     "accessible-targeted-cell-controls",
-    "manual-cell-operator-review"
+    "manual-cell-operator-review",
+    "bounded-canonical-issue-pages",
+    "revision-bound-issue-worker"
   ],
-  "actual_commit_shas": ["c032ae5", "d854d49", "7a91ad0", "42fa312", "77f324b"],
-  "branch": "main",
+  "actual_commit_shas": [],
+  "branch": "feat/bounded-issue-navigation",
   "open_pr": null,
   "last_tested_sha": "0cde50a6365f45b348619e12abd50611175965d5",
   "actual_test_results": {
@@ -78,11 +80,13 @@
     "manual_cell_ui": "40/42 local cases passed; two new cases failed only test expectations, corrected and2/2 Chromium/WebKit passed. Actual desktop/mobile screenshots inspected, axe/offline/keyboard/focus/recipe/rejected-report/counts/no payloads passed. Final UTF-8 native validity regression next.",
     "manual_cell_final": "77f324b:check/71units/build and42/42ChromiumWebKit passed; finalUTF8nativevalidity survives remount; offlinekeyboard/focus/axe/recipe/report/counts/noerrorsorpayloads. Desktop/mobileactualscreenshotsinspected. No localFirefox/AT/100kx20 claim.",
     "ci_today": "PR31 exact77f324b CI47835437903 success",
-    "recovery_review": "PR31 exact77f324b reviewed current diff: canonical set-cell/preview/history/recipe reused; no dependency/workflow/storage changes or new structural blockers. Normal SHA-bound squash0cde50a after quality47835437903 success."
+    "recovery_review": "PR31 exact77f324b reviewed current diff: canonical set-cell/preview/history/recipe reused; no dependency/workflow/storage changes or new structural blockers. Normal SHA-bound squash0cde50a after quality47835437903 success.",
+    "prior_evidence_pr32": "Reviewed documentation-only exact e7a292c; quality47882953088 passed; normally SHA-bound squash merged310bbef",
+    "issue_domain_worker": "75 units/check/build passed; page bounds, exact filters, provenance, exclusions, cancellation/supersession and stale revision covered"
   },
-  "next_action": "Owner approval required for deployment to existing Cloudflare Pages isuru-importdesk. Then build checked main0cde50a (or evidence-only descendant), deploy ONCE, verify live revision and cell-edit/history/recipe/privacy journey and screenshots. Continue configurable schemas/rules, issue navigation and persistence next delivery day.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Run real-worker browser issue navigation, keyboard focus, offline, axe and repair/undo invalidation; inspect desktop/mobile screenshots then commit domain/worker and UI units",
+  "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-07T17:46:54.137363+00:00",
+  "updated_at": "2026-12-08T16:02:54.823277+00:00",
   "merge_sha": "0cde50a6365f45b348619e12abd50611175965d5"
 }

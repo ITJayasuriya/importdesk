@@ -1,3 +1,4 @@
+import { issuePage } from "../domain/issues";
 import { readRecipe, replayRecipe, sourceDigest } from "../domain/recipe";
 import { duplicatePage, selectDuplicate } from "../domain/duplicates";
 import { exportInventory } from "../domain/export";
@@ -152,6 +153,20 @@ export function createHandler(send: (reply: Reply) => void) {
         return;
       }
       const excluded = excludedRowIds(activeSteps);
+      if (request.type === "GET_ISSUES") {
+        const result = await issuePage(
+          session.source,
+          request.mapping,
+          request.page,
+          request.filter,
+          cancelled,
+          (row) => repairedRow(row, activeSteps),
+          excluded,
+        );
+        if (!result || cancelled()) return;
+        send({ ...identity, type: "issues", result });
+        return;
+      }
       if (request.type === "GET_DUPLICATES") {
         const problems = mappingProblems(
           request.mapping,
