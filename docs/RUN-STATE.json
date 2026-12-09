@@ -47,10 +47,10 @@
     "isolated-wrangler-security-lockfile",
     "real-worker-envelope-harness"
   ],
-  "actual_commit_shas": ["7843995"],
+  "actual_commit_shas": ["7843995", "b2da187"],
   "branch": "fix/wrangler-security-dec09",
   "open_pr": null,
-  "last_tested_sha": "9392cffe5f26d4e241a959ce72d4f4ff4459c818",
+  "last_tested_sha": "b2da187",
   "actual_test_results": {
     "unit": "68/68 passed at aa5fa66",
     "check": "passed at aa5fa66",
@@ -95,9 +95,12 @@
     "recovery_8dec": "9392cff check/75units/build/44ChromiumWebKit passed; desktop/mobile screenshots inspected;79.68kB gzip main/131.57kB raw worker",
     "evidence_pr34": "c38dc6c docs-only2files; prettier/diff-check passed; required quality48122435355 running; documentation label applied; codex/codex-automation absent",
     "main_ci_8dec": "9392cff quality48122087868 still in progress at final triage; no success claim",
-    "security_dec09": "clean npm ci --ignore-scripts327packages/0vulnerabilities; exactWrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; check75unitsbuildpass"
+    "security_dec09": "clean npm ci --ignore-scripts327packages/0vulnerabilities; exactWrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; check75unitsbuildpass",
+    "local_dec09": "check75unitsbuildpass;44/44ChromiumWebKit pass; unchangedproduction79.68kBgzip/worker131.57kBraw",
+    "envelope_dec09": "Initial2/2 ChromiumWebKit correctness passed at10k\u00d720/100k\u00d720 threeworkerspersize; raw timing attachments not retained by listreporter. Fixed JSONreporter; Chromium repeat in progress. No timing claim yet.",
+    "wrangler_cli": "4.172.1 pages deploy --help succeeds with existing directory/project-name/branch flags; no auth or deployment mutation"
   },
-  "next_action": "Run opt-in real-worker benchmark already queued after44browser suite; persist raw evidence and assess budgets",
+  "next_action": "Collect currentChromium JSONreporter output, extract raw timing arrays to docs/evidence, assess budgets, live read-only smoke then commit evidence and push PR",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -111,6 +114,6 @@
     "playwright.performance.config.ts"
   ],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-09T16:10:47.236274+00:00",
+  "updated_at": "2026-12-09T16:17:31.542025+00:00",
   "merge_sha": "312c94bdc772cb676c6502fd53b9fda95f614d07"
 }
