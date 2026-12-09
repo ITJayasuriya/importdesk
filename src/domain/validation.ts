@@ -93,7 +93,7 @@ export async function validateInventory(
     examples: [],
   };
   for (let index = 0; index < source.rows.length; index++) {
-    if (index % 500 === 0 && (await yieldCancelled())) return null;
+    if (index % 1000 === 0 && (await yieldCancelled())) return null;
     const row = viewRow(source.rows[index]!);
     const isExcluded = excluded.has(row.rowId);
     if (isExcluded) result.excluded++;

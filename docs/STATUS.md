@@ -666,3 +666,9 @@ The security and measurement work consumes today's feature time; delivery remain
 behind the original schema/persistence milestone. No deadline extension or scope
 removal. Deployment remains blocked by the previous automatic approval rejection;
 no retry or destination change.
+
+Measured baseline found a real10k issue-page budget miss:203.2ms p95 versus150ms.
+Retained raw Chromium evidence and adjusted only the canonical counting/validation
+scan batches to1000rows.75units/check/build pass. Extended real-worker coverage
+will verify cancellation during validation, in addition to cancelled replacement
+imports. Final local-browser/measurement results pending; no timing pass claimed.

@@ -47,7 +47,7 @@
     "isolated-wrangler-security-lockfile",
     "real-worker-envelope-harness"
   ],
-  "actual_commit_shas": ["7843995", "b2da187"],
+  "actual_commit_shas": ["7843995", "b2da187", "efd20f2"],
   "branch": "fix/wrangler-security-dec09",
   "open_pr": null,
   "last_tested_sha": "b2da187",
@@ -97,10 +97,10 @@
     "main_ci_8dec": "9392cff quality48122087868 still in progress at final triage; no success claim",
     "security_dec09": "clean npm ci --ignore-scripts327packages/0vulnerabilities; exactWrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; check75unitsbuildpass",
     "local_dec09": "check75unitsbuildpass;44/44ChromiumWebKit pass; unchangedproduction79.68kBgzip/worker131.57kBraw",
-    "envelope_dec09": "Initial2/2 ChromiumWebKit correctness passed at10k\u00d720/100k\u00d720 threeworkerspersize; raw timing attachments not retained by listreporter. Fixed JSONreporter; Chromium repeat in progress. No timing claim yet.",
+    "envelope_dec09": "RawChromium baseline retained:10k issuep95 203.2ms FAIL150ms target;import222-255ms pass;100k cancel14.8-26.6ms pass;no observedlongtasks. Bothengines correctnesspass. Nextreduce1000-row scan yieldoverhead and remeasure.",
     "wrangler_cli": "4.172.1 pages deploy --help succeeds with existing directory/project-name/branch flags; no auth or deployment mutation"
   },
-  "next_action": "Collect currentChromium JSONreporter output, extract raw timing arrays to docs/evidence, assess budgets, live read-only smoke then commit evidence and push PR",
+  "next_action": "Verify1000-row validation/duplicate scan batches with allunit/browser regressions and repeatChromium benchmark; preserve failingbaseline",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -114,6 +114,6 @@
     "playwright.performance.config.ts"
   ],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-09T16:17:31.542025+00:00",
+  "updated_at": "2026-12-09T16:20:53.110646+00:00",
   "merge_sha": "312c94bdc772cb676c6502fd53b9fda95f614d07"
 }

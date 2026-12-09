@@ -60,23 +60,38 @@ test("measure bounded real-worker envelope", async ({
                 })
               : null;
             const progress: number[] = [];
-            const send = (request: Request, cancelOnProgress = false) =>
+            const send = (
+              request: Request,
+              cancelOnProgress = false,
+              cancelAfterMs?: number,
+            ) =>
               new Promise<Reply>((resolve, reject) => {
-                worker.onerror = () => reject(new Error("Worker failed"));
+                let cancelTimer: ReturnType<typeof setTimeout> | undefined;
+                const cancel = () => {
+                  if (cancelStarted !== null) return;
+                  cancelStarted = performance.now();
+                  worker.postMessage({
+                    ...identity,
+                    requestId: request.requestId,
+                    type: "CANCEL",
+                  });
+                };
+                worker.onerror = () => {
+                  clearTimeout(cancelTimer);
+                  reject(new Error("Worker failed"));
+                };
                 worker.onmessage = (event: MessageEvent<Reply>) => {
                   if (event.data.type === "progress") {
                     progress.push(event.data.rows);
-                    if (cancelOnProgress && cancelStarted === null) {
-                      cancelStarted = performance.now();
-                      worker.postMessage({
-                        ...identity,
-                        requestId: request.requestId,
-                        type: "CANCEL",
-                      });
-                    }
-                  } else resolve(event.data);
+                    if (cancelOnProgress) cancel();
+                  } else {
+                    clearTimeout(cancelTimer);
+                    resolve(event.data);
+                  }
                 };
                 worker.postMessage(request);
+                if (cancelAfterMs !== undefined)
+                  cancelTimer = setTimeout(cancel, cancelAfterMs);
               });
             let cancelStarted: number | null = null;
             try {
@@ -135,6 +150,21 @@ test("measure bounded real-worker envelope", async ({
                 cancelStarted === null
                   ? null
                   : performance.now() - cancelStarted;
+              cancelStarted = null;
+              const validationCancelled = await send(
+                {
+                  ...identity,
+                  requestId: "cancel-validation",
+                  type: "VALIDATE_INVENTORY",
+                  mapping,
+                },
+                false,
+                50,
+              );
+              const validationCancelMs =
+                cancelStarted === null
+                  ? null
+                  : performance.now() - cancelStarted;
               // Cancellation must preserve the previously confirmed source.
               const retained = await send({
                 ...identity,
@@ -155,6 +185,8 @@ test("measure bounded real-worker envelope", async ({
                 validationMs,
                 issueTimes,
                 cancelMs,
+                validationCancelMs,
+                validationCancelled,
                 longTasks: supported ? longTasks : null,
                 progressEvents: progress.length,
                 imported,
@@ -207,6 +239,8 @@ test("measure bounded real-worker envelope", async ({
     });
     expect(result.retained).toEqual({ ...result.last, requestId: "retained" });
     expect(result.cancelled.type).toBe("cancelled");
+    expect(result.validationCancelled.type).toBe("cancelled");
+    expect(result.validationCancelMs).not.toBeNull();
     expect(result.progressEvents).toBeGreaterThan(0);
     expect(result.cancelMs).not.toBeNull();
   }
