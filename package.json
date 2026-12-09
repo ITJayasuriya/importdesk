@@ -44,7 +44,7 @@
     "typescript-eslint": "8.73.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "prettier": "3.10.1",
-    "wrangler": "4.166.0",
+    "wrangler": "4.172.1",
     "@types/papaparse": "5.5.2"
   }
 }

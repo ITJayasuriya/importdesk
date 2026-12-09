@@ -649,3 +649,20 @@ pending evidence PR, then constrained configurable schema/rules contracts, follo
 by opt-in IndexedDB/quota/corruption recovery. Remaining release gates include
 compatible tooling-security remediation, measured100k×20 performance, manual AT,
 clean-checkout verification and honest pilot disclosure by5January2027.
+
+## 9 December — security and measured worker envelope, in progress
+
+Retained daily target3. PR34 evidence merged312c94b after exact-head quality48122435355
+passed. Compatible Wrangler4.172.1 upgrade isolates the three high tooling audit
+entries from the unrelated red14-package/TypeScript7PR30. Initial install audit
+reports zero vulnerabilities; clean installation and full regression checks next.
+Opt-in real-worker benchmark added for10k×20/100k×20 with raw samples, progress,
+counts, preserved identifiers, cancellation and main-thread observation. Results
+are pending; no performance gate passed merely by adding the harness.
+
+No new UI or feature completion claim. Schema configuration and opt-in persistence
+remain next; release/performance/manualAT/pilot gates remain required by5January.
+The security and measurement work consumes today's feature time; delivery remains
+behind the original schema/persistence milestone. No deadline extension or scope
+removal. Deployment remains blocked by the previous automatic approval rejection;
+no retry or destination change.
