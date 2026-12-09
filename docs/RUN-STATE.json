@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-09",
-  "state": "in_progress",
+  "state": "awaiting_ci",
   "planned_daily_goal": "Compatible Wrangler security remediation and measured 100k-row real-worker envelope",
   "commit_target": 3,
   "completed_unit_ids": [
@@ -45,12 +45,13 @@
     "accessible-filtered-issue-browser",
     "issue-operator-walkthrough",
     "isolated-wrangler-security-lockfile",
-    "real-worker-envelope-harness"
+    "real-worker-envelope-harness",
+    "measured-validation-scan-correction"
   ],
-  "actual_commit_shas": ["7843995", "b2da187", "efd20f2"],
+  "actual_commit_shas": ["7843995", "b2da187", "efd20f2", "abedb3d"],
   "branch": "fix/wrangler-security-dec09",
   "open_pr": null,
-  "last_tested_sha": "b2da187",
+  "last_tested_sha": "abedb3d",
   "actual_test_results": {
     "unit": "68/68 passed at aa5fa66",
     "check": "passed at aa5fa66",
@@ -97,10 +98,11 @@
     "main_ci_8dec": "9392cff quality48122087868 still in progress at final triage; no success claim",
     "security_dec09": "clean npm ci --ignore-scripts327packages/0vulnerabilities; exactWrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; check75unitsbuildpass",
     "local_dec09": "check75unitsbuildpass;44/44ChromiumWebKit pass; unchangedproduction79.68kBgzip/worker131.57kBraw",
-    "envelope_dec09": "RawChromium baseline retained:10k issuep95 203.2ms FAIL150ms target;import222-255ms pass;100k cancel14.8-26.6ms pass;no observedlongtasks. Bothengines correctnesspass. Nextreduce1000-row scan yieldoverhead and remeasure.",
-    "wrangler_cli": "4.172.1 pages deploy --help succeeds with existing directory/project-name/branch flags; no auth or deployment mutation"
+    "envelope_dec09": "FinalChromium raw6samples:10kpreview227-272ms;issuep95111.3ms vsbaseline203.2;100kimport3.128-3.157s/issuep951408ms;importcancel13.4-14.4ms/validationcancel0.1-0.2ms;noobservedlongtasks.44regularChromiumWebKitpass;75unitscheckbuildpass. No finalWebKit/Firefox timing or peakmemory claim.",
+    "wrangler_cli": "4.172.1 pages deploy --help succeeds with existing directory/project-name/branch flags; no auth or deployment mutation",
+    "live_dec09": "Read-onlyaa5fa66729fb/5rows/exactIDsdate/foursame-originGET/nobodies/0pageerrors"
   },
-  "next_action": "Verify1000-row validation/duplicate scan batches with allunit/browser regressions and repeatChromium benchmark; preserve failingbaseline",
+  "next_action": "Push5coherent commits and open one security/performance PR; review exacthead requiredLinuxCI before normalSHA-boundmerge. No deploymentretry; schema/persistence next.",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -114,6 +116,6 @@
     "playwright.performance.config.ts"
   ],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-09T16:20:53.110646+00:00",
+  "updated_at": "2026-12-09T16:25:51.721990+00:00",
   "merge_sha": "312c94bdc772cb676c6502fd53b9fda95f614d07"
 }

@@ -34,3 +34,34 @@ and hardware/environment openly. This harness does not measure peak memory,
 manual AT, all transform/export workflows at scale, or source-digest allocation.
 Those remain separate release gates;100k rows is an explicit cap, never an
 unlimited-scale claim. Do not commit generated CSV files or private input data.
+
+## 9 December measured result
+
+Apple M1/16GiB, macOS27.0.1 arm64, Node24.21.0, Playwright1.64.1 Chromium;
+Vite8.3.8 development server, sequential headless workers, no CPU throttling.
+Production tree abedb3d. Three fresh workers per size; p95 uses nearest rank
+across60raw issue-query samples per size. See evidence JSON for user agent,
+fixture bytes, individual samples and raw timings. This is lab evidence.
+
+| Measurement                                        | 10k×20        | 100k×20         |
+| -------------------------------------------------- | ------------- | --------------- |
+| Import/first bounded preview                       | 227.0–272.0ms | 3128.3–3157.3ms |
+| Complete validation                                | 88.8–98.7ms   | 1409.8–1453.0ms |
+| Issue-query p95                                    | 111.3ms       | 1408.0ms        |
+| Replacement-import cancel acknowledgement          | 9.6–11.2ms    | 13.4–14.4ms     |
+| Validation cancel acknowledgement                  | 0.1–1.4ms     | 0.1–0.2ms       |
+| Observed main-thread tasks>=50ms during processing | none          | none            |
+
+Raw baseline: evidence/worker-performance-2026-12-09-baseline.json at efd20f2.
+Raw corrected scan: evidence/worker-performance-2026-12-09.json at abedb3d.
+10k issue p95 improved203.2→111.3ms after canonical scans changed500→1000rows
+per yield. The10k<2s preview/150ms issue-p95 and100k<500ms cancellation budgets
+pass on this machine.100k issue queries remain around1.4s: the150ms target is
+for10k, and this is no claim of uniformly fast100k filtering. Peak memory and
+all repair/export/recipe paths at full scale remain unverified.
+
+The initial Chromium/WebKit envelope correctness run passed both engines before
+the batch change, but list-reporter JSON attachments were not retained. Final
+scan change passed44regular Chromium/WebKit journeys and the extended Chromium
+benchmark, including in-flight validation cancellation. No final WebKit timing,
+Firefox timing, manualAT, field performance or unlimited-scale claim.

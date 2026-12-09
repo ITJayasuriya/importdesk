@@ -672,3 +672,29 @@ Retained raw Chromium evidence and adjusted only the canonical counting/validati
 scan batches to1000rows.75units/check/build pass. Extended real-worker coverage
 will verify cancellation during validation, in addition to cancelled replacement
 imports. Final local-browser/measurement results pending; no timing pass claimed.
+
+### 9 December final local result
+
+Measured correction at abedb3d passes:10k issue-p95=111.3ms (baseline203.2ms),
+firstpreview227–272ms.100k×20 imports3.128–3.157s; validation1.410–1.453s;
+issue-p95=1.408s; importcancel13.4–14.4ms andvalidationcancel0.1–0.2ms.
+No observedChromiumlongtasks>=50ms duringprocessing. Raw baseline and final
+samples, environment and exact methodology are committed underdocs/evidence;
+see PERFORMANCE.md. This is bounded worker lab evidence, not completeUI,
+peak-memory, fieldWebVitals or everyrepair/exportscale coverage. No finalWebKit
+timing/Firefox/AT claim. Currentproduct check75unitsbuild and44ChromiumWebKit
+journeys pass; finalbenchmark passes. Initial benchmark reporter-loss fixed,
+broader duplicate-loop edit removed, batch-coupled export test corrected without
+weakening cancellation/data preservation. Ponytail/Thermo review finds no new
+structural blocker: two production-line changes and existing canonical passes.
+
+Read-only live sample verified aa5fa66729fb:5rows, leadingzeroIDs/ambiguousdate
+preserved, four same-originGETs/no bodies, zero pageerrors. No deployment/retry:
+priorautomaticapprovalreview rejection still requires owner destination approval.
+Securityaudit0 afterclean327-packageinstallation. Wrangler pagesdeploy help
+supports existing flags without auth or live mutation. Five substantive commits
+versus retainedtarget3 include fixing the harness and measured budgetmiss, no
+padding or double-counting merge312c94b. RequiredLinuxCI/PRintegration next.
+Configurable schema/rules and opt-in persistence/recovery remain nextfeaturework;
+manualAT, memory/fullscaleworkflows, cleancheckout and pilot/releasegates remain.
+Deadline5January2027 unchanged; no v1completion or recoveredfeatureday claim.
