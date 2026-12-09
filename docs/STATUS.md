@@ -1,6 +1,6 @@
 # Status
 
-Stage: targeted cell repairs merged at 0cde50a; deployment awaits owner approval after automatic review rejected the live mutation. Live remains aa5fa66. Full v1 remains incomplete: configurable schemas, issue navigation and opt-in persistence/recovery remain on the critical path.
+Stage: bounded issue navigation merged at 9392cff after exact-head Linux CI. Deployment remains blocked by the recorded automatic approval rejection; live remains aa5fa66. Full v1 is incomplete: configurable schemas and opt-in persistence/recovery are next.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -617,3 +617,35 @@ measurement. Three previously recorded high tooling advisories remain; isolate
 compatible Wrangler remediation from the red TypeScript7group. See the weekly
 section in review-2026-12-08.md. This required audit evidence is a third coherent
 commit beyond retainedtarget2, not a new delivery day.
+
+## 8 December recovery — issue navigation integrated
+
+Reviewed actual PR #33 head 9be6b61bdca7947f6764319a8382210cc68ee01b with
+Ponytail/Thermo: canonical validator/repair visitor and worker revision guards
+reused; no new dependency, workflow, storage or transport. No unresolved structural
+finding. Required Linux quality48102110569 passed all steps, including all three
+browser engines: https://github.com/ITJayasuriya/importdesk/actions/runs/48102110569.
+Normal exact-head-bound squash merge verified as
+9392cffe5f26d4e241a959ce72d4f4ff4459c818; connector merge argument binding failed,
+so authenticated gh merge used --match-head-commit without bypass.
+
+Preserved local checkpoint in .git/dec08-recovery-checkpoint.json and named stash,
+then fast-forwarded main. Merged revision check, 75 units, build and all 44 local
+Chromium/WebKit journeys passed. Actual desktop/mobile screenshots inspected;
+issue filtering, keyboard focus, offline/axe, repair provenance, undo and no
+payload assertions passed. Main JS79.68kB gzip; worker131.57kB raw. No localFirefox,
+manual AT, full100k×20 or pilot claim. Three earlier implementation/audit commits
+(d1c18f5,2920810,9be6b61) remain the day's work against retained target2; this
+recovery integrates it, not another delivery day. Other open PRs unchanged and
+not blindly merged. Linked broad alpha/discovery issues remain open pending
+complete acceptance/evidence reconciliation.
+
+No deployment/retry: automatic approval review previously rejected production
+mutation to isuru-importdesk because trusted destination authorization was not
+recognized. Owner approval remains necessary. Live https://isuru-importdesk.pages.dev
+still has last verified aa5fa66729fb; no new deployed-journey claim. The software
+unit is integrated; live delivery remains blocked. Next existing run: triage any
+pending evidence PR, then constrained configurable schema/rules contracts, followed
+by opt-in IndexedDB/quota/corruption recovery. Remaining release gates include
+compatible tooling-security remediation, measured100k×20 performance, manual AT,
+clean-checkout verification and honest pilot disclosure by5January2027.
