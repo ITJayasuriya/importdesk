@@ -47,7 +47,7 @@
     "isolated-wrangler-security-lockfile",
     "real-worker-envelope-harness"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["7843995"],
   "branch": "fix/wrangler-security-dec09",
   "open_pr": null,
   "last_tested_sha": "9392cffe5f26d4e241a959ce72d4f4ff4459c818",
@@ -97,7 +97,7 @@
     "main_ci_8dec": "9392cff quality48122087868 still in progress at final triage; no success claim",
     "security_dec09": "clean npm ci --ignore-scripts327packages/0vulnerabilities; exactWrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; check75unitsbuildpass"
   },
-  "next_action": "Finish running44local browsers then sequential envelope benchmark; record raw samples and open reviewed security/measurement PR",
+  "next_action": "Run opt-in real-worker benchmark already queued after44browser suite; persist raw evidence and assess budgets",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -111,6 +111,6 @@
     "playwright.performance.config.ts"
   ],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-09T16:10:29.466859+00:00",
+  "updated_at": "2026-12-09T16:10:47.236274+00:00",
   "merge_sha": "312c94bdc772cb676c6502fd53b9fda95f614d07"
 }
