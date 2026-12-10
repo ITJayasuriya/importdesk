@@ -1,22 +1,50 @@
-import type { SourceRow } from "./csv";
-
 export const INVENTORY_FIELDS = [
   {
     id: "asset_id",
+    type: "string",
+    required: true,
+    unique: true,
     label: "Asset ID",
     requirement:
       "Required unique string · exact match; leading zeroes preserved",
   },
-  { id: "label", label: "Label", requirement: "Required string" },
-  { id: "category", label: "Category", requirement: "Required string" },
-  { id: "location", label: "Location", requirement: "Required string" },
+  {
+    id: "label",
+    type: "string",
+    required: true,
+    unique: false,
+    label: "Label",
+    requirement: "Required string",
+  },
+  {
+    id: "category",
+    type: "string",
+    required: true,
+    unique: false,
+    label: "Category",
+    requirement: "Required string",
+  },
+  {
+    id: "location",
+    type: "string",
+    required: true,
+    unique: false,
+    label: "Location",
+    requirement: "Required string",
+  },
   {
     id: "inspection_date",
+    type: "date",
+    required: true,
+    unique: false,
     label: "Inspection date",
     requirement: "Required date · YYYY-MM-DD; no format guessing",
   },
   {
     id: "quantity",
+    type: "integer",
+    required: true,
+    unique: false,
     label: "Quantity",
     requirement: "Required integer · e.g. 0, 12 or -1; no spaces or decimals",
   },
@@ -57,26 +85,3 @@ export type RequiredIssue = {
   code: "REQUIRED_EMPTY" | "REQUIRED_MISSING";
   rawValue: string | null;
 };
-export function requiredIssues(
-  row: SourceRow,
-  mapping: Mapping,
-): RequiredIssue[] {
-  return INVENTORY_FIELDS.flatMap(({ id }) => {
-    const index = mapping[id];
-    const value = index === null ? undefined : row.cells[index];
-    return value === undefined || value.trim() === ""
-      ? [
-          {
-            rowId: row.rowId,
-            sourceLine: row.sourceLine,
-            field: id,
-            code:
-              value === undefined
-                ? ("REQUIRED_MISSING" as const)
-                : ("REQUIRED_EMPTY" as const),
-            rawValue: value ?? null,
-          },
-        ]
-      : [];
-  });
-}

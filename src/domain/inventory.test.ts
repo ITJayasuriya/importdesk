@@ -1,11 +1,6 @@
 import { validateInventory } from "./validation";
 import { expect, it } from "vitest";
-import {
-  mappingProblems,
-  requiredIssues,
-  suggestMapping,
-  INVENTORY_FIELDS,
-} from "./inventory";
+import { mappingProblems, suggestMapping, INVENTORY_FIELDS } from "./inventory";
 const headers = INVENTORY_FIELDS.map(({ id }) => id);
 const mapping = suggestMapping(headers);
 it("suggests only unambiguous normalized headers, including reordered and duplicate headers", () => {
@@ -38,11 +33,6 @@ it("distinguishes missing and whitespace-only cells without altering source or c
     },
   ];
   const original = structuredClone(rows);
-  expect(requiredIssues(rows[1]!, mapping).map((issue) => issue.code)).toEqual([
-    "REQUIRED_EMPTY",
-    "REQUIRED_MISSING",
-    "REQUIRED_MISSING",
-  ]);
   expect(
     await validateInventory({ headers, rows }, mapping, () => false),
   ).toMatchObject({

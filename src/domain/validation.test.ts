@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { dateIssue, validateInventory } from "./validation";
+import { validateInventory } from "./validation";
+import { dateIssue } from "./scalar-validation";
 import { INVENTORY_FIELDS, suggestMapping } from "./inventory";
 const headers = INVENTORY_FIELDS.map(({ id }) => id);
 const mapping = suggestMapping(headers);

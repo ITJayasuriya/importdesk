@@ -1,11 +1,12 @@
+import { scalarIssue } from "./scalar-validation";
 import { countIdentifiers } from "./duplicates";
 import type { Source, SourceRow } from "./csv";
 import {
   mappingProblems,
-  requiredIssues,
   type Mapping,
   type RequiredIssue,
   type InventoryField,
+  INVENTORY_FIELDS,
 } from "./inventory";
 
 export type InventoryIssue = Omit<RequiredIssue, "code"> & {
@@ -26,27 +27,6 @@ export type InventoryResult = {
   byField: Record<InventoryField, number>;
   examples: InventoryIssue[];
 };
-
-// Calendar arithmetic avoids timezone conversion and Date's rollover/year quirks.
-export function dateIssue(
-  value: string,
-): "DATE_FORMAT" | "DATE_INVALID" | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "DATE_FORMAT";
-  const [year, month, day] = value.split("-").map(Number) as [
-    number,
-    number,
-    number,
-  ];
-  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  return year >= 1 &&
-    month >= 1 &&
-    month <= 12 &&
-    day >= 1 &&
-    day <= days[month - 1]!
-    ? null
-    : "DATE_INVALID";
-}
 
 // Two passes flag every duplicate member (including the first), without keeping
 // a second dataset or an unbounded issue list. Identifiers compare exact strings.
@@ -107,28 +87,27 @@ export async function validateInventory(
             rawValue: row.cells[mapping.asset_id!] ?? null,
           },
         ]
-      : requiredIssues(row, mapping);
-    for (const field of ["asset_id", "inspection_date", "quantity"] as const) {
+      : [];
+    for (const definition of INVENTORY_FIELDS) {
       if (isExcluded) break;
+      const field = definition.id;
       const value = row.cells[mapping[field]!];
-      if (value === undefined || value.trim() === "") continue;
+      const scalar = scalarIssue(definition, value);
       const code =
-        field === "asset_id"
-          ? counts.get(value)! > 1
-            ? "DUPLICATE_ID"
-            : null
-          : field === "inspection_date"
-            ? dateIssue(value)
-            : /^-?(0|[1-9]\d*)$/.test(value)
-              ? null
-              : "INTEGER_FORMAT";
+        scalar ??
+        (field === "asset_id" &&
+        value !== undefined &&
+        value.trim() !== "" &&
+        counts.get(value)! > 1
+          ? "DUPLICATE_ID"
+          : null);
       if (code)
         issues.push({
           rowId: row.rowId,
           sourceLine: row.sourceLine,
           field,
           code,
-          rawValue: value,
+          rawValue: value ?? null,
         });
     }
     visit?.(row, issues, index);

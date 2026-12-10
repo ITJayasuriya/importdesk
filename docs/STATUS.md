@@ -1,6 +1,6 @@
 # Status
 
-Stage: bounded issue navigation merged at 9392cff after exact-head Linux CI. Deployment remains blocked by the recorded automatic approval rejection; live remains aa5fa66. Full v1 is incomplete: configurable schemas and opt-in persistence/recovery are next.
+Stage: PR35 security/performance merged ff60764; schema-v1 domain contract and shared scalar rules locally verified at e209328. Custom schema workflow and opt-in persistence are unfinished. Live remains aa5fa66; deployment approval blocker persists.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -698,3 +698,41 @@ padding or double-counting merge312c94b. RequiredLinuxCI/PRintegration next.
 Configurable schema/rules and opt-in persistence/recovery remain nextfeaturework;
 manualAT, memory/fullscaleworkflows, cleancheckout and pilot/releasegates remain.
 Deadline5January2027 unchanged; no v1completion or recoveredfeatureday claim.
+
+## 10 December — constrained schema foundation
+
+Prior PR35 exact5d8a76d passed Linuxquality48349110324 including all three
+browser engines; reviewed dependency graph, benchmark and two canonical scan
+changes with Ponytail/Thermo. Normal expected-head squash ff60764 verified by
+fetch and safe fast-forward. Existing operational edits preserved. No deployment
+retry; the prior approval-review rejection remains unresolved.
+
+Today target3 selected once. Bounded strict destination-schema v1 reader passes
+four focused tests: all five field types, exact enum values, JSON roundtrip,
+invalid versions/options/IDs/flags, duplicate IDs, field/enum/UTF-8 size limits.
+No remote references, code or arbitrary regex options. This is a domain contract;
+custom schema worker/UI/recipe integration and opt-in persistence remain next.
+Shared scalar rules and full regression checks next. Fullv1 remains incomplete.
+
+Shared scalar implementation now passes check/82units/build. Stock inventory uses
+the same lexical integer/date/required rules; date conversion imports the scalar
+module directly, removing its dependency on aggregate validation. Removed the
+redundant requiredIssues pass. Decimal strings retain precision/trailing zeroes;
+enums compare exact strings; optional blank/missing cells produce no implicit
+default. Inventory issue ordering is now stable destination-field order. Initial
+Zod tuple type inference and readonly enum test fixture failures corrected before
+full checks passed; first contract commit alone was not type-clean. No runtime
+Zod added to the main UI bundle (schema types imported as types). Browser
+regression, final review and contributor schema guide next. No v1/CI claim yet.
+
+Final product e209328 passes check/82units/build/44ChromiumWebKit journeys,
+including offline keyboard/error/focus/axe, worker/history/recipe/export/counts
+and source preservation. Desktop and360px source screenshots inspected; layout
+unchanged. Build79.71kBgzip main/131.81kBrawworker. No localFirefox, manualAT or
+new performance claim. See destination-schema.md for the supported format and
+remaining integration boundary; review-2026-12-10.md records structural review.
+Three coherent commits planned (contract, canonical rules, contributor guide);
+CI and PR integration next. Remaining customschema/uniqueness/recipe/export
+integration, persistence/quota/corruption, fullscale/memory/AT/cleancheckout/pilot
+release gates remain required by5January2027. Behind original milestone pace;
+no scope dropped or v1 completion claim. No usage limit encountered.
