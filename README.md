@@ -45,3 +45,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 [Live development demo](https://isuru-importdesk.pages.dev) · [Delivery board](https://github.com/users/ITJayasuriya/projects/2) · [Setup results](docs/SETUP-RESULT.md)
 
 Targeted corrections: [edit one mapped cell](docs/manual-cell-edits.md) with preview, undo and source-bound recipe replay.
+
+Custom destination schema contributors: see [the implemented domain contract and integration limits](docs/destination-schema.md). The current workbench still uses the built-in inventory destination.

@@ -50,23 +50,23 @@
     "bounded-destination-schema-reader",
     "canonical-lexical-scalar-rules"
   ],
-  "actual_commit_shas": ["931311d"],
+  "actual_commit_shas": ["931311d", "e209328"],
   "branch": "feat/constrained-schema-contract",
   "open_pr": null,
-  "last_tested_sha": "abedb3d",
+  "last_tested_sha": "e209328",
   "actual_test_results": {
     "installation": "npm ci --ignore-scripts327packages; audit0; Wrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; pagesdeployhelp works without live mutation",
-    "local": "10Dec currenttree check/82units/build pass; main79.71kBgzip worker131.81kBraw; browser checks pending",
+    "local": "e209328 check/82units/build/44ChromiumWebKit pass; desktop360px screenshots inspected;79.71kBgzipmain/131.81kBrawworker; no localFirefox/AT/newperformance claim",
     "benchmark": "RawChromium6samples:10kissuep95111.3ms vsbaseline203.2;preview227-272ms;100kimport3.128-3.157s/issuep951408ms;importcancel13.4-14.4ms/validationcancel0.1-0.2ms;noobservedlongtasks. Initialbothengines envelopecorrectnesspass; finalWebKitregular44suiteonly, no finalWebKittiming/Firefox/memory/AT claim",
-    "review": "Ponytail/Thermo resolved transient attachments, overbroad batch edits and implementation-coupled cancellation assertion; canonical2productionlines/no newcache/state/workflow. No structural blocker or independent approval claim. Final16filediff reviewed at5d8a76d",
-    "ci": "PR35 exact5d8a76d151533217d48b1422bcd509837bee9302 quality48349110324 IN_PROGRESS; not green/merged",
+    "review": "Ponytail/Thermo resolved Zod tuple inference, redundant required loop and aggregate import cycle; bounded field union no runtime Zod in main bundle; no structural blocker.",
+    "ci": "New schema PR not yet pushed",
     "prior_pr": "PR35 exact5d8a76d quality48349110324 allsteps success; expected-head connector squash ff607649e5d00fa8a5b946822880082058416077 verified remote fetch",
     "live": "Read-onlyaa5fa66729fb5rows/preservedIDsdate/foursame-originGET/nobodies/0pageerrors; no deploymentretry",
     "labels": "codex/codex-automation absent; dependencies/performance applied"
   },
-  "next_action": "Run full local Chromium/WebKit inventory journeys after scalar integration. check/82units/build pass on current tree. Review final diff and document schema format, then commit/push PR; no deployment retry.",
+  "next_action": "Commit schema contributor guide/review evidence; push one implementation PR and inspect exact-head Linux quality. No production deployment retry. Next feature integration: schema-aware worker mapping/validation/recipe/export together, then persistence.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-10T11:56:42.490935+00:00",
+  "updated_at": "2026-12-10T11:58:27.182988+00:00",
   "merge_sha": "ff607649e5d00fa8a5b946822880082058416077"
 }
