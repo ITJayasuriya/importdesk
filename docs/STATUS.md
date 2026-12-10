@@ -649,3 +649,52 @@ pending evidence PR, then constrained configurable schema/rules contracts, follo
 by opt-in IndexedDB/quota/corruption recovery. Remaining release gates include
 compatible tooling-security remediation, measured100k×20 performance, manual AT,
 clean-checkout verification and honest pilot disclosure by5January2027.
+
+## 9 December — security and measured worker envelope, in progress
+
+Retained daily target3. PR34 evidence merged312c94b after exact-head quality48122435355
+passed. Compatible Wrangler4.172.1 upgrade isolates the three high tooling audit
+entries from the unrelated red14-package/TypeScript7PR30. Initial install audit
+reports zero vulnerabilities; clean installation and full regression checks next.
+Opt-in real-worker benchmark added for10k×20/100k×20 with raw samples, progress,
+counts, preserved identifiers, cancellation and main-thread observation. Results
+are pending; no performance gate passed merely by adding the harness.
+
+No new UI or feature completion claim. Schema configuration and opt-in persistence
+remain next; release/performance/manualAT/pilot gates remain required by5January.
+The security and measurement work consumes today's feature time; delivery remains
+behind the original schema/persistence milestone. No deadline extension or scope
+removal. Deployment remains blocked by the previous automatic approval rejection;
+no retry or destination change.
+
+Measured baseline found a real10k issue-page budget miss:203.2ms p95 versus150ms.
+Retained raw Chromium evidence and adjusted only the canonical counting/validation
+scan batches to1000rows.75units/check/build pass. Extended real-worker coverage
+will verify cancellation during validation, in addition to cancelled replacement
+imports. Final local-browser/measurement results pending; no timing pass claimed.
+
+### 9 December final local result
+
+Measured correction at abedb3d passes:10k issue-p95=111.3ms (baseline203.2ms),
+firstpreview227–272ms.100k×20 imports3.128–3.157s; validation1.410–1.453s;
+issue-p95=1.408s; importcancel13.4–14.4ms andvalidationcancel0.1–0.2ms.
+No observedChromiumlongtasks>=50ms duringprocessing. Raw baseline and final
+samples, environment and exact methodology are committed underdocs/evidence;
+see PERFORMANCE.md. This is bounded worker lab evidence, not completeUI,
+peak-memory, fieldWebVitals or everyrepair/exportscale coverage. No finalWebKit
+timing/Firefox/AT claim. Currentproduct check75unitsbuild and44ChromiumWebKit
+journeys pass; finalbenchmark passes. Initial benchmark reporter-loss fixed,
+broader duplicate-loop edit removed, batch-coupled export test corrected without
+weakening cancellation/data preservation. Ponytail/Thermo review finds no new
+structural blocker: two production-line changes and existing canonical passes.
+
+Read-only live sample verified aa5fa66729fb:5rows, leadingzeroIDs/ambiguousdate
+preserved, four same-originGETs/no bodies, zero pageerrors. No deployment/retry:
+priorautomaticapprovalreview rejection still requires owner destination approval.
+Securityaudit0 afterclean327-packageinstallation. Wrangler pagesdeploy help
+supports existing flags without auth or live mutation. Five substantive commits
+versus retainedtarget3 include fixing the harness and measured budgetmiss, no
+padding or double-counting merge312c94b. RequiredLinuxCI/PRintegration next.
+Configurable schema/rules and opt-in persistence/recovery remain nextfeaturework;
+manualAT, memory/fullscaleworkflows, cleancheckout and pilot/releasegates remain.
+Deadline5January2027 unchanged; no v1completion or recoveredfeatureday claim.

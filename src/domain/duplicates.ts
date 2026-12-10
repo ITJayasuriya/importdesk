@@ -17,7 +17,7 @@ export async function countIdentifiers(
 ): Promise<Map<string, number> | null> {
   const counts = new Map<string, number>();
   for (let index = 0; index < source.rows.length; index++) {
-    if (index % 500 === 0) {
+    if (index % 1000 === 0) {
       await new Promise<void>((resolve) => setTimeout(resolve, 0));
       if (cancelled()) return null;
     }

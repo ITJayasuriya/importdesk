@@ -201,7 +201,7 @@ it("rejects invalid mapping, cancellation and bounded-output overflow without pu
   ).rejects.toThrow("40 MiB");
   expect(EXPORT_BYTE_LIMIT).toBe(40 * 1024 * 1024);
 });
-it("discards a partly serialized export when cancelled and bounds safety examples", async () => {
+it("discards cancelled validation before creating downloads and bounds safety examples", async () => {
   const original = source(
     Array.from({ length: 1100 }, (_, i) => [
       String(i),
@@ -223,7 +223,8 @@ it("discards a partly serialized export when cancelled and bounds safety example
     },
   );
   expect(result).toBeNull();
-  expect(visits).toBe(1600);
+  expect(visits).toBeGreaterThanOrEqual(1600);
+  expect(visits).toBeLessThan(original.rows.length * 2);
   const safe = await exportInventory(
     original,
     mapping,

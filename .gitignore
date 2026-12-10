@@ -10,3 +10,5 @@ coverage/
 .supabase/
 *.tsbuildinfo
 .DS_Store
+
+performance-results/

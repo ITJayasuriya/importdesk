@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-08",
-  "state": "blocked_other",
-  "planned_daily_goal": "Bounded paginated issue navigation with column/rule filters and stable record identity",
-  "commit_target": 2,
+  "local_date": "2026-12-09",
+  "state": "awaiting_ci",
+  "planned_daily_goal": "Compatible Wrangler security remediation and measured 100k-row real-worker envelope",
+  "commit_target": 3,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -43,12 +43,15 @@
     "bounded-canonical-issue-pages",
     "revision-bound-issue-worker",
     "accessible-filtered-issue-browser",
-    "issue-operator-walkthrough"
+    "issue-operator-walkthrough",
+    "isolated-wrangler-security-lockfile",
+    "real-worker-envelope-harness",
+    "measured-validation-scan-correction"
   ],
-  "actual_commit_shas": ["d1c18f5", "2920810", "9be6b61"],
-  "branch": "main",
+  "actual_commit_shas": ["7843995", "b2da187", "efd20f2", "abedb3d"],
+  "branch": "fix/wrangler-security-dec09",
   "open_pr": null,
-  "last_tested_sha": "9392cffe5f26d4e241a959ce72d4f4ff4459c818",
+  "last_tested_sha": "abedb3d",
   "actual_test_results": {
     "unit": "68/68 passed at aa5fa66",
     "check": "passed at aa5fa66",
@@ -90,11 +93,29 @@
     "issue_build": "79.68kB gzip main/131.57kB raw worker",
     "weekly_audit": "8December parser/domain/worker/UI/CI audit: no new structural blocker;740line largest production module;100kx20memory/AT/persistence/schema/securitytooling remain open",
     "final_local": "Final9be6b61 check/75units/build/diff-check passed; product unchanged from44/44ChromiumWebKit + final2affected passes. 79.68kB gzip main/131.57kB raw worker.",
-    "recovery_8dec": "9392cff check/75units/build/44ChromiumWebKit passed; desktop/mobile screenshots inspected;79.68kB gzip main/131.57kB raw worker"
+    "recovery_8dec": "9392cff check/75units/build/44ChromiumWebKit passed; desktop/mobile screenshots inspected;79.68kB gzip main/131.57kB raw worker",
+    "evidence_pr34": "c38dc6c docs-only2files; prettier/diff-check passed; required quality48122435355 running; documentation label applied; codex/codex-automation absent",
+    "main_ci_8dec": "9392cff quality48122087868 still in progress at final triage; no success claim",
+    "security_dec09": "clean npm ci --ignore-scripts327packages/0vulnerabilities; exactWrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; check75unitsbuildpass",
+    "local_dec09": "check75unitsbuildpass;44/44ChromiumWebKit pass; unchangedproduction79.68kBgzip/worker131.57kBraw",
+    "envelope_dec09": "FinalChromium raw6samples:10kpreview227-272ms;issuep95111.3ms vsbaseline203.2;100kimport3.128-3.157s/issuep951408ms;importcancel13.4-14.4ms/validationcancel0.1-0.2ms;noobservedlongtasks.44regularChromiumWebKitpass;75unitscheckbuildpass. No finalWebKit/Firefox timing or peakmemory claim.",
+    "wrangler_cli": "4.172.1 pages deploy --help succeeds with existing directory/project-name/branch flags; no auth or deployment mutation",
+    "live_dec09": "Read-onlyaa5fa66729fb/5rows/exactIDsdate/foursame-originGET/nobodies/0pageerrors"
   },
-  "next_action": "Commit and open integration evidence PR; require its exact-head Linux quality before normal merge. Next implementation: configurable constrained schemas/rules, then opt-in persistence. Deployment awaits explicit owner approval.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Push5coherent commits and open one security/performance PR; review exacthead requiredLinuxCI before normalSHA-boundmerge. No deploymentretry; schema/persistence next.",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/review-2026-12-09.md",
+    "docs/PERFORMANCE.md",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    ".gitignore",
+    "performance/worker.spec.ts",
+    "playwright.performance.config.ts"
+  ],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-08T17:46:47.321695+00:00",
-  "merge_sha": "9392cffe5f26d4e241a959ce72d4f4ff4459c818"
+  "updated_at": "2026-12-09T16:25:51.721990+00:00",
+  "merge_sha": "312c94bdc772cb676c6502fd53b9fda95f614d07"
 }
