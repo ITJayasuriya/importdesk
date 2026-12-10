@@ -713,3 +713,14 @@ invalid versions/options/IDs/flags, duplicate IDs, field/enum/UTF-8 size limits.
 No remote references, code or arbitrary regex options. This is a domain contract;
 custom schema worker/UI/recipe integration and opt-in persistence remain next.
 Shared scalar rules and full regression checks next. Fullv1 remains incomplete.
+
+Shared scalar implementation now passes check/82units/build. Stock inventory uses
+the same lexical integer/date/required rules; date conversion imports the scalar
+module directly, removing its dependency on aggregate validation. Removed the
+redundant requiredIssues pass. Decimal strings retain precision/trailing zeroes;
+enums compare exact strings; optional blank/missing cells produce no implicit
+default. Inventory issue ordering is now stable destination-field order. Initial
+Zod tuple type inference and readonly enum test fixture failures corrected before
+full checks passed; first contract commit alone was not type-clean. No runtime
+Zod added to the main UI bundle (schema types imported as types). Browser
+regression, final review and contributor schema guide next. No v1/CI claim yet.

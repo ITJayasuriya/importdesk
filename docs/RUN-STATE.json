@@ -46,15 +46,17 @@
     "issue-operator-walkthrough",
     "isolated-wrangler-security-lockfile",
     "real-worker-envelope-harness",
-    "measured-validation-scan-correction"
+    "measured-validation-scan-correction",
+    "bounded-destination-schema-reader",
+    "canonical-lexical-scalar-rules"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["931311d"],
   "branch": "feat/constrained-schema-contract",
   "open_pr": null,
   "last_tested_sha": "abedb3d",
   "actual_test_results": {
     "installation": "npm ci --ignore-scripts327packages; audit0; Wrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; pagesdeployhelp works without live mutation",
-    "local": "Finalproductabedb3d check75unitsbuild44ChromiumWebKit pass; final5d8a76d documentation-only check/diffcheck pass;79.68kBgzip main/131.57kB rawworker",
+    "local": "10Dec currenttree check/82units/build pass; main79.71kBgzip worker131.81kBraw; browser checks pending",
     "benchmark": "RawChromium6samples:10kissuep95111.3ms vsbaseline203.2;preview227-272ms;100kimport3.128-3.157s/issuep951408ms;importcancel13.4-14.4ms/validationcancel0.1-0.2ms;noobservedlongtasks. Initialbothengines envelopecorrectnesspass; finalWebKitregular44suiteonly, no finalWebKittiming/Firefox/memory/AT claim",
     "review": "Ponytail/Thermo resolved transient attachments, overbroad batch edits and implementation-coupled cancellation assertion; canonical2productionlines/no newcache/state/workflow. No structural blocker or independent approval claim. Final16filediff reviewed at5d8a76d",
     "ci": "PR35 exact5d8a76d151533217d48b1422bcd509837bee9302 quality48349110324 IN_PROGRESS; not green/merged",
@@ -62,9 +64,9 @@
     "live": "Read-onlyaa5fa66729fb5rows/preservedIDsdate/foursame-originGET/nobodies/0pageerrors; no deploymentretry",
     "labels": "codex/codex-automation absent; dependencies/performance applied"
   },
-  "next_action": "Implement bounded strict schema-v1 reader and scalar rules; use canonical date/integer rules in existing inventory validation; add malicious/roundtrip/preservation regressions. Custom worker/UI schema selection remains subsequent work.",
+  "next_action": "Run full local Chromium/WebKit inventory journeys after scalar integration. check/82units/build pass on current tree. Review final diff and document schema format, then commit/push PR; no deployment retry.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-10T11:53:06.800339+00:00",
+  "updated_at": "2026-12-10T11:56:42.490935+00:00",
   "merge_sha": "ff607649e5d00fa8a5b946822880082058416077"
 }

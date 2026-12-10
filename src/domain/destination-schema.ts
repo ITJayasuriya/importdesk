@@ -17,9 +17,10 @@ const fieldBase = {
   unique: z.boolean(),
 };
 const fieldSchema = z.discriminatedUnion("type", [
-  ...(["string", "integer", "decimal", "date"] as const).map((type) =>
-    z.object({ ...fieldBase, type: z.literal(type) }).strict(),
-  ),
+  z.object({ ...fieldBase, type: z.literal("string") }).strict(),
+  z.object({ ...fieldBase, type: z.literal("integer") }).strict(),
+  z.object({ ...fieldBase, type: z.literal("decimal") }).strict(),
+  z.object({ ...fieldBase, type: z.literal("date") }).strict(),
   z
     .object({
       ...fieldBase,

@@ -1,5 +1,5 @@
 import type { DuplicateSelection } from "./duplicates";
-import { dateIssue } from "./validation";
+import { dateIssue } from "./scalar-validation";
 import { LIMITS, type Source, type SourceRow } from "./csv";
 import {
   mappingProblems,
