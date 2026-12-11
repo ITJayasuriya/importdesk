@@ -1,3 +1,8 @@
+import {
+  destinationMappingProblems,
+  suggestDestinationMapping,
+} from "./schema-mapping";
+
 export const INVENTORY_FIELDS = [
   {
     id: "asset_id",
@@ -51,32 +56,11 @@ export const INVENTORY_FIELDS = [
 ] as const;
 export type InventoryField = (typeof INVENTORY_FIELDS)[number]["id"];
 export type Mapping = Record<InventoryField, number | null>;
-const normalize = (value: string) =>
-  value
-    .trim()
-    .toLowerCase()
-    .replace(/[ _-]+/g, "_");
-
 export function suggestMapping(headers: string[]): Mapping {
-  return Object.fromEntries(
-    INVENTORY_FIELDS.map(({ id }) => {
-      const matches = headers.flatMap((header, index) =>
-        normalize(header) === id ? [index] : [],
-      );
-      return [id, matches.length === 1 ? matches[0] : null];
-    }),
-  ) as Mapping;
+  return suggestDestinationMapping(INVENTORY_FIELDS, headers) as Mapping;
 }
 export function mappingProblems(mapping: Mapping, headers: string[]): string[] {
-  return INVENTORY_FIELDS.flatMap(({ id, label }) => {
-    const index = mapping[id];
-    if (index === null) return [`${label}: choose a source column.`];
-    if (!Number.isInteger(index) || index < 0 || index >= headers.length)
-      return [`${label}: source column is unavailable.`];
-    if (Object.values(mapping).filter((value) => value === index).length > 1)
-      return [`${label}: source column is mapped more than once.`];
-    return [];
-  });
+  return destinationMappingProblems(INVENTORY_FIELDS, mapping, headers);
 }
 export type RequiredIssue = {
   rowId: string;

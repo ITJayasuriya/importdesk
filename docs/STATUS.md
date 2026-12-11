@@ -1,6 +1,6 @@
 # Status
 
-Stage: PR35 security/performance merged ff60764; schema-v1 domain contract and shared scalar rules locally verified at e209328. Custom schema workflow and opt-in persistence are unfinished. Live remains aa5fa66; deployment approval blocker persists.
+Stage: schema-v1 foundation PR37 merged at 78e2c02 after exact-head Linux CI; post-merge local check/82 units/build/44 Chromium-WebKit journeys pass. Custom schema workflow and opt-in persistence remain unfinished. Live remains aa5fa66; deployment approval blocker persists.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -736,3 +736,51 @@ CI and PR integration next. Remaining customschema/uniqueness/recipe/export
 integration, persistence/quota/corruption, fullscale/memory/AT/cleancheckout/pilot
 release gates remain required by5January2027. Behind original milestone pace;
 no scope dropped or v1 completion claim. No usage limit encountered.
+
+PR37 https://github.com/ITJayasuriya/importdesk/pull/37 exact91488bdbd63f7d3b464a955ed0afc7fda3b72ce8
+requiredquality48540883765 IN_PROGRESS at final triage, not green/merged. Three
+actual commits931311d,e209328,91488bd against retainedtarget3. Labels codex and
+codex-automation absent (full list checked); enhancement applied. Read-only live
+sample aa5fa66729fb verified5rows/exactIDs/date,4same-originGET/no bodies and
+zero page errors. No deployment retry. Only operational checkpoint/status left
+dirty; preserve for next implementation. Next existingrun prioritizes exact-head
+CI/review/normal merge, then schema-aware worker/mapping/recipe/export integration
+and persistence recovery. Writer lock released on exit.
+
+## 10 December recovery — daily goal integrated
+
+PR37 exact91488bdbd63f7d3b464a955ed0afc7fda3b72ce8 reviewed against main:
+bounded schema union, shared lexical rules and deleted redundant presence pass;
+no dependency/workflow change or unresolved structural finding. Required quality
+48540883765 succeeded including all three Linux browser engines. Connector merge
+failed argument binding; normal gh squash with --match-head-commit succeeded,
+78e2c02e3b718d934d0f23f796f18aa1d0315394 verified through connector and fetch.
+Operational files preserved in .git backup and named stash before safe main
+fast-forward. No human/independent approval claimed.
+
+Merged main passes check, 82 unit tests, build and all 44 Chromium/WebKit journeys;
+desktop/360px source screenshots inspected. Initial sandbox localhost EPERM was
+resolved by approved execution; initial checkpoint formatting corrected before
+check passed. Main79.71kB gzip/worker131.81kB raw. Postmerge workflow lookup
+returned no runs; no green postmerge-CI claim. No localFirefox/manualAT/newtiming.
+Read-only live sample remains aa5fa66729fb: five rows, original ID/date intact,
+four same-origin GETs/no bodies, zero page errors and no persistence writes.
+
+Today completed the planned schema foundation, target3 and actual3 commits
+931311d/e209328/91488bd retained; merge is not an extra delivery commit/day.
+No new feature/padding commit or deployment in recovery. Operational checkpoint
+and this status remain local for the next substantive implementation commit.
+Other open PRs #36/#29/#28/#17/#12/#1 require their existing compatibility/scope
+reviews; none was blindly merged. Next: schema-aware worker/mapping/generalized
+uniqueness/recipe/export integration together, then opt-in IndexedDB quota and
+corruption recovery. Full-scale/memory, manual accessibility, clean-checkout,
+pilot disclosure and release gates remain open; behind original milestone pace,
+5 January 2027 deadline unchanged and fullv1 incomplete. No usage failure.
+
+No production deployment retry: earlier automatic approval review rejected that
+shared destination action; explicit owner approval is still required. Existing
+live demo: https://isuru-importdesk.pages.dev. Own writer lock released on exit.
+
+## 11 December 2026 — schema integration in progress
+
+Target 5 selected once. Shared schema-driven mapping now handles optional absent columns, normalized unambiguous suggestions and invalid/reused source columns. Stock inventory mapping uses the same implementation. 84 unit tests pass; full check/build/browser verification pending. Next: canonical multi-field uniqueness and validation. Open PR triage: #36 quality failed; #29/#17/#28 green but compatibility/scope not reviewed today; #12 unchanged unrelated implementation claim; #1 major workflow update deferred. No implementation PR awaiting CI. No deployment retry.
