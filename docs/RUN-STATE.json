@@ -48,18 +48,19 @@
     "real-worker-envelope-harness",
     "measured-validation-scan-correction",
     "bounded-destination-schema-reader",
-    "canonical-lexical-scalar-rules"
+    "canonical-lexical-scalar-rules",
+    "schema-driven-mapping"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["5487739"],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
   "last_tested_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "actual_test_results": {
-    "local": "84 unit tests pass after shared schema mapping; full checks/build/browser pending"
+    "local": "check/90 unit tests/build pass; initial browser invocation blocked by sandbox localhost EPERM; approved rerun started"
   },
-  "next_action": "Commit tested shared mapping; then implement canonical multi-field validation and route inventory through it",
+  "next_action": "Complete local browser regression and commit canonical multi-field validator; then generalize CSV export over declared destination fields",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-11T16:22:13.365821+00:00",
+  "updated_at": "2026-12-11T16:24:38.588665+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394"
 }
