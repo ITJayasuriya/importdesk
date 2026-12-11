@@ -34,24 +34,6 @@ export async function countUniqueColumns(
   return cancelled() ? null : counts;
 }
 
-// Duplicate review and validation share exact-string counting and exclusions.
-export async function countIdentifiers(
-  source: Source,
-  column: number,
-  cancelled: () => boolean,
-  viewRow: (row: SourceRow) => SourceRow,
-  excluded: ReadonlySet<string> = new Set(),
-): Promise<Map<string, number> | null> {
-  const counts = await countUniqueColumns(
-    source,
-    [column],
-    cancelled,
-    viewRow,
-    excluded,
-  );
-  return counts?.get(column) ?? null;
-}
-
 export async function duplicatePage(
   source: Source,
   column: number,
@@ -68,13 +50,14 @@ export async function duplicatePage(
     throw new Error("Choose a source identifier column.");
   if (!Number.isInteger(page) || page < 0 || page > 1999)
     throw new Error("Choose a duplicate page from 0 to 1999.");
-  const counts = await countIdentifiers(
+  const columnCounts = await countUniqueColumns(
     source,
-    column,
+    [column],
     cancelled,
     viewRow,
     excluded,
   );
+  const counts = columnCounts?.get(column);
   if (!counts) return null;
   const result: DuplicatePage = { page, groups: 0, total: 0, rows: [] };
   for (const count of counts.values()) {

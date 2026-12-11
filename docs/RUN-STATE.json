@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-11",
-  "state": "in_progress",
+  "state": "awaiting_ci",
   "planned_daily_goal": "Canonical schema-driven mapping and multi-field uniqueness validation",
   "commit_target": 5,
   "completed_unit_ids": [
@@ -49,18 +49,23 @@
     "measured-validation-scan-correction",
     "bounded-destination-schema-reader",
     "canonical-lexical-scalar-rules",
-    "schema-driven-mapping"
+    "schema-driven-mapping",
+    "canonical-multifield-destination-validation",
+    "schema-driven-validated-csv-export"
   ],
-  "actual_commit_shas": ["5487739", "9c0cc2e"],
+  "actual_commit_shas": ["5487739", "9c0cc2e", "47ff338"],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
-  "last_tested_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
+  "last_tested_sha": "47ff338",
   "actual_test_results": {
-    "local": "93 units pass; check/build completing; final 44 Chromium/WebKit regression running. Prior 44 passed before exporter change."
+    "local": "47ff338 check/93units/build/44ChromiumWebKit pass; final wrapper deletion check/93units/build/6 affected ChromiumWebKit pass; desktop360px screenshots inspected. No localFirefox/AT/newperformance claim",
+    "live": "Read-only aa5fa66729fb sample5rows/0pageerrors/4sameoriginGETs/no payloads; no deployment",
+    "review": "Canonical rules/multi-column pass; removed single-caller wrapper and final cancellation gap; no dependency/workflow/storage changes. No independent approval.",
+    "ci": "Not pushed yet; current-head Linux CI required"
   },
-  "next_action": "Verify final export/cancellation checks; commit, document strict review, push PR and wait for exact-head CI",
+  "next_action": "Push reviewed branch, create one PR, inspect exact-head required Linux quality; merge only when green. Then schema worker/UI/recipe integration",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-11T16:26:28.419804+00:00",
+  "updated_at": "2026-12-11T16:28:13.748413+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394"
 }
