@@ -205,3 +205,22 @@ it("rejects incomplete mapping before processing and handles no unique fields", 
     examples: [],
   });
 });
+
+it("discards cancellation during the final visitor and on an empty source", async () => {
+  let cancelled = false;
+  expect(
+    await validateDestination(
+      source([["01", "A", "0", "New"]]),
+      schema.fields,
+      mapping,
+      () => cancelled,
+      undefined,
+      () => {
+        cancelled = true;
+      },
+    ),
+  ).toBeNull();
+  expect(
+    await validateDestination(source([]), schema.fields, mapping, () => true),
+  ).toBeNull();
+});

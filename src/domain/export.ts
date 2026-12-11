@@ -1,6 +1,8 @@
 import type { Source, SourceRow } from "./csv";
 import { INVENTORY_FIELDS, type Mapping } from "./inventory";
-import { validateInventory } from "./validation";
+import type { DestinationField } from "./destination-schema";
+import type { DestinationMapping } from "./schema-mapping";
+import { validateDestination } from "./schema-validation";
 
 export type ExportOptions = {
   mode: "spreadsheet" | "raw";
@@ -33,13 +35,33 @@ export function formulaRisk(value: string): boolean {
   );
 }
 
-export async function exportInventory(
+export function exportInventory(
   source: Source,
   mapping: Mapping,
   options: ExportOptions,
   cancelled: () => boolean,
   viewRow: (row: SourceRow) => SourceRow = (row) => row,
   excluded: ReadonlySet<string> = new Set(),
+): Promise<InventoryExport | null> {
+  return exportDestination(
+    source,
+    INVENTORY_FIELDS,
+    mapping,
+    options,
+    cancelled,
+    viewRow,
+    { field: "asset_id", rowIds: excluded },
+  );
+}
+
+export async function exportDestination<FieldId extends string>(
+  source: Source,
+  definitions: readonly (DestinationField & { id: FieldId })[],
+  mapping: DestinationMapping,
+  options: ExportOptions,
+  cancelled: () => boolean,
+  viewRow: (row: SourceRow) => SourceRow = (row) => row,
+  exclusion?: { field: FieldId; rowIds: ReadonlySet<string> },
 ): Promise<InventoryExport | null> {
   const receipt: ExportReceipt = {
     version: 1,
@@ -75,7 +97,7 @@ export async function exportInventory(
       );
     return line;
   };
-  const fields = INVENTORY_FIELDS.map(({ id }) => id);
+  const fields = definitions.map(({ id }) => id);
   const clean = [serialize(fields)];
   const rejected = [
     serialize([
@@ -86,13 +108,17 @@ export async function exportInventory(
       ...fields,
     ]),
   ];
-  const result = await validateInventory(
+  const result = await validateDestination(
     source,
+    definitions,
     mapping,
     cancelled,
     viewRow,
     (row, issues, index) => {
-      const cells = fields.map((field) => row.cells[mapping[field]!] ?? "");
+      const cells = fields.map((field) => {
+        const column = mapping[field];
+        return column == null ? "" : (row.cells[column] ?? "");
+      });
       if (!issues.length) clean.push(serialize(cells));
       else
         rejected.push(
@@ -105,7 +131,7 @@ export async function exportInventory(
           ]),
         );
     },
-    excluded,
+    exclusion,
   );
   if (!result || cancelled()) return null;
   if (result.rejected && !options.allowPartial)

@@ -31,7 +31,7 @@ export async function countUniqueColumns(
         values.set(value, (values.get(value) ?? 0) + 1);
     }
   }
-  return counts;
+  return cancelled() ? null : counts;
 }
 
 // Duplicate review and validation share exact-string counting and exclusions.

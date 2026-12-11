@@ -119,5 +119,5 @@ export async function validateDestination<FieldId extends string>(
       if (result.examples.length < 50) result.examples.push(issue);
     }
   }
-  return result;
+  return cancelled() ? null : result;
 }

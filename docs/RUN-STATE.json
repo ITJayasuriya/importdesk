@@ -51,16 +51,16 @@
     "canonical-lexical-scalar-rules",
     "schema-driven-mapping"
   ],
-  "actual_commit_shas": ["5487739"],
+  "actual_commit_shas": ["5487739", "9c0cc2e"],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
   "last_tested_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "actual_test_results": {
-    "local": "check/90 unit tests/build pass; initial browser invocation blocked by sandbox localhost EPERM; approved rerun started"
+    "local": "93 units pass; check/build completing; final 44 Chromium/WebKit regression running. Prior 44 passed before exporter change."
   },
-  "next_action": "Complete local browser regression and commit canonical multi-field validator; then generalize CSV export over declared destination fields",
+  "next_action": "Verify final export/cancellation checks; commit, document strict review, push PR and wait for exact-head CI",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-11T16:24:38.588665+00:00",
+  "updated_at": "2026-12-11T16:26:28.419804+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394"
 }
