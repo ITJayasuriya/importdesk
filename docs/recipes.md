@@ -110,3 +110,30 @@ introduce new errors or duplicates; inspect the preview counts before applying.
 Older builds reject these new operations rather than silently skipping them.
 
 Manual cell editing controls are described in [manual-cell-edits.md](manual-cell-edits.md). They emit the existing version-1 `set-cell` step and retain source-bound replay.
+
+## Contributor contract: schema-bound recipe v2
+
+The domain API `readDestinationRecipe` / `replayDestinationRecipe` supports a
+version-2 recipe with `destination` containing the complete constrained schema,
+`source` containing headers and digest, `mapping`, and ordered `steps`. Every
+schema field must have an explicit source-column index or `null`; unknown keys
+are rejected. Required fields still need a mapping. The JSON limit is 4 MiB;
+the normalized embedded schema is capped at 256 KiB UTF-8. Existing step, cell,
+row and column bounds apply. No remote schema resolution or executable rules.
+
+Replay checks date steps against mapped date fields and duplicate selections
+against mapped unique fields, including multiple such fields. Row-specific
+operations require the identical original digest; bulk operations can replay
+on another original with the same headers. Explicit source formats, identifiers,
+decimal precision and literal enum mappings remain unchanged. A schema ID does
+not grant permission to treat another field type as a date or unique key.
+The caller must show and confirm the embedded destination rules before replay;
+never substitute a schema looked up by ID. Excluded row sets from all duplicate
+steps must be passed to validation/export together.
+
+This is a tested domain contract, not an operator-facing feature yet. The
+current worker/UI still downloads and imports inventory-v1 recipes; it rejects
+v2 instead of silently applying custom rules to the inventory workflow. V1 replay
+uses the same engine with the built-in inventory rules. Next integrate explicit
+schema selection, worker revision invalidation, schema-bound receipts and v2
+preview/commit before exposing this format in the workbench.

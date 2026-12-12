@@ -864,3 +864,47 @@ existing branch/PR38 and inspect new-head Linux CI. Remaining critical path:
 custom-schema worker/UI selection and generalized recipes, then opt-in IndexedDB
 quota/corruption recovery; memory/full-scale/manualAT/clean-checkout/pilot/release
 gates remain. Deadline5January2027 unchanged; behind original milestone pace.
+
+Final 12 December checkpoint (2026-12-12T09:47:21.749561+00:00): pushed3coherent commits949f3b8/
+cb5e16b/f7005ba against retained target4. No padding or completed-day claim.
+PR38 now f7005ba2471bbb9249add4af256927586ced2172; quality48959531683
+is in_progress: https://github.com/ITJayasuriya/importdesk/actions/runs/48959531683.
+Final docs head check passes; product95units/build/44local journeys plus8after
+cancel guard as above. Prior green CI is not evidence for this new head.
+Awaiting current-head CI plus owner approval required by earlier automatic
+approval rejection; no merge/deployment attempt. Only operational RUNSTATE/STATUS
+remain dirty for next substantive commit. Next custom-schema operator/replay
+then opt-in persistence/recovery; all remaining release gates above unchanged.
+No quota failure/new scheduler; own writer lock released on exit.
+
+### 12 December recovery — schema-bound recipe domain
+
+Retained target4 and resumed existing branch/PR38; no target reroll. Prior head
+f7005ba quality48959531683 completed success. PR remains open; earlier automatic
+approval review rejection blocks merge/deployment, no retry attempted. Continued
+independent critical-path work rather than treating green CI as a delivery.
+
+Strict v2 domain recipes embed exact constrained destination rules and explicit
+mapping keys, including optional null fields. V1 inventory replay shares the
+same engine. Date transforms require mapped date fields; duplicate choices
+require mapped unique fields; both support multiple declared fields. Stable
+row selections retain source-digest checks. Shared bounded JSON reader preserves
+path errors. V2 is not exposed in the inventory worker/UI yet. Contributor
+contract and self-review updated; no dependencies/workflows/storage/network added.
+
+Recovery product check/99units/build/all44 local Chromium-WebKit journeys pass.
+New fixture roundtrips two date fields/two unique keys, exact enum mapping and
+high-precision decimals, conserves3rows and preserves originals. Malformed schema,
+unknown/missing mappings, schema byte bound, changed field types, transform scope,
+source identity and cancellation regressions pass. Desktop/360px screenshots
+inspected. Initial checkpoint formatting fixed; sandbox localhost EPERM resolved
+through approved execution. No localFirefox/manualAT/newperformance claim.
+Read-only live aa5fa66729fb:5rows,exactIDs/date intact,0errors,4same-originGET/no
+bodies,localStorage0/noIndexedDB. No deployment; live remains behind this PR.
+
+Next commit/push this fourth meaningful daily unit and inspect new-head Linux CI.
+Then explicit custom-schema worker/UI selection, revision invalidation, v2
+preview/commit and schema-bound receipts; opt-in IndexedDB quota/corruption
+recovery follows. Full-scale/performance/manual-accessibility/clean-checkout/
+pilot-disclosure/release gates remain. Fullv1 unfinished, behind milestone pace;
+original5January2027 deadline unchanged. No quota failure/new scheduler.

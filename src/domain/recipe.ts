@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { LIMITS, type Source } from "./csv";
 import { selectDuplicate } from "./duplicates";
-import { INVENTORY_FIELDS, mappingProblems } from "./inventory";
+import { INVENTORY_SCHEMA } from "./inventory";
+import { SCHEMA_BYTES, destinationSchema } from "./destination-schema";
+import { destinationMappingProblems } from "./schema-mapping";
 import { excludedRowIds, repairedRow, type RepairStep } from "./repair";
 
 export const RECIPE_BYTES = 4 * 1024 * 1024;
@@ -49,16 +51,17 @@ const stepSchema = z.union([
     })
     .strict(),
 ]);
+const recipeSource = z
+  .object({
+    headers: z.array(z.string().max(LIMITS.cellBytes)).max(LIMITS.columns),
+    digest: z.string().regex(/^[a-f0-9]{64}$/),
+  })
+  .strict();
 export const recipeSchema = z
   .object({
     version: z.literal(1),
     schema: z.literal("inventory-v1"),
-    source: z
-      .object({
-        headers: z.array(z.string().max(LIMITS.cellBytes)).max(LIMITS.columns),
-        digest: z.string().regex(/^[a-f0-9]{64}$/),
-      })
-      .strict(),
+    source: recipeSource,
     mapping: z
       .object({
         asset_id: column,
@@ -74,6 +77,41 @@ export const recipeSchema = z
   .strict();
 export type Recipe = z.infer<typeof recipeSchema>;
 
+// V2 embeds exact destination rules; the inventory worker still imports only V1.
+export const destinationRecipeSchema = z
+  .object({
+    version: z.literal(2),
+    destination: destinationSchema.refine(
+      (value) =>
+        new TextEncoder().encode(JSON.stringify(value)).length <= SCHEMA_BYTES,
+      "Schema exceeds 256 KiB UTF-8.",
+    ),
+    source: recipeSource,
+    mapping: z.record(z.string(), column.nullable()),
+    steps: z.array(stepSchema).max(100),
+  })
+  .strict()
+  .superRefine((recipe, context) => {
+    const ids = new Set(recipe.destination.fields.map(({ id }) => id));
+    for (const id of Object.keys(recipe.mapping)) {
+      if (!ids.has(id))
+        context.addIssue({
+          code: "custom",
+          path: ["mapping", id],
+          message: "Unknown destination field.",
+        });
+    }
+    for (const id of ids) {
+      if (!Object.hasOwn(recipe.mapping, id))
+        context.addIssue({
+          code: "custom",
+          path: ["mapping", id],
+          message: "Declare a column or null for every destination field.",
+        });
+    }
+  });
+export type DestinationRecipe = z.infer<typeof destinationRecipeSchema>;
+
 // Bind positional row selections to every original cell, header, ID and source line.
 export async function sourceDigest(source: Source): Promise<string> {
   const bytes = new TextEncoder().encode(JSON.stringify(source));
@@ -83,7 +121,7 @@ export async function sourceDigest(source: Source): Promise<string> {
   ).join("");
 }
 
-export function readRecipe(text: string): Recipe {
+function readRecipeJson<T>(text: string, schema: z.ZodType<T>): T {
   if (new TextEncoder().encode(text).length > RECIPE_BYTES)
     throw new Error("Recipe exceeds 4 MiB.");
   let value: unknown;
@@ -92,7 +130,7 @@ export function readRecipe(text: string): Recipe {
   } catch {
     throw new Error("Recipe must be valid JSON.");
   }
-  const result = recipeSchema.safeParse(value);
+  const result = schema.safeParse(value);
   if (!result.success) {
     const issue = result.error.issues[0]!;
     throw new Error(
@@ -102,9 +140,36 @@ export function readRecipe(text: string): Recipe {
   return result.data;
 }
 
-// Validate the whole ordered recipe before a caller replaces any active steps.
-export async function replayRecipe(
+export function readRecipe(text: string): Recipe {
+  return readRecipeJson(text, recipeSchema);
+}
+
+export function readDestinationRecipe(text: string): DestinationRecipe {
+  return readRecipeJson(text, destinationRecipeSchema);
+}
+
+// Preserve the original public format while sharing every replay invariant.
+export function replayRecipe(
   recipe: Recipe,
+  source: Source,
+  cancelled: () => boolean,
+): Promise<RepairStep[] | null> {
+  return replayDestinationRecipe(
+    {
+      version: 2,
+      destination: INVENTORY_SCHEMA,
+      source: recipe.source,
+      mapping: recipe.mapping,
+      steps: recipe.steps,
+    },
+    source,
+    cancelled,
+  );
+}
+
+// Validate the whole ordered recipe before a caller replaces any active steps.
+export async function replayDestinationRecipe(
+  recipe: DestinationRecipe,
   source: Source,
   cancelled: () => boolean,
 ): Promise<RepairStep[] | null> {
@@ -113,7 +178,12 @@ export async function replayRecipe(
     throw new Error(
       "Recipe source headers differ. Confirm a new mapping instead.",
     );
-  const problems = mappingProblems(recipe.mapping, source.headers);
+  const { fields } = recipe.destination;
+  const problems = destinationMappingProblems(
+    fields,
+    recipe.mapping,
+    source.headers,
+  );
   if (problems.length) throw new Error(problems.join(" "));
   if (
     recipe.steps.some(
@@ -139,8 +209,12 @@ export async function replayRecipe(
       throw new Error(`Recipe steps.${index}: ${message}`);
     };
     if ("excludedRowIds" in step) {
-      if (step.column !== recipe.mapping.asset_id)
-        fail("duplicate column must map Asset ID.");
+      if (
+        !fields.some(
+          ({ id, unique }) => unique && recipe.mapping[id] === step.column,
+        )
+      )
+        fail("duplicate column must map a unique destination field.");
       const choice = await selectDuplicate(
         source,
         step.column,
@@ -156,19 +230,20 @@ export async function replayRecipe(
       )
         fail("excluded rows do not match the explicit retained member.");
     } else if ("operation" in step) {
-      if (
-        !INVENTORY_FIELDS.some(({ id }) => recipe.mapping[id] === step.column)
-      )
+      if (!fields.some(({ id }) => recipe.mapping[id] === step.column))
         fail("transform column is not mapped.");
       if (step.operation === "set-cell" && !sourceRowIds.has(step.rowId))
         fail("selected row does not exist in the original source.");
     } else if ("format" in step) {
-      if (step.column !== recipe.mapping.inspection_date)
-        fail("date column must map Inspection date.");
-    } else {
       if (
-        !INVENTORY_FIELDS.some(({ id }) => recipe.mapping[id] === step.column)
+        !fields.some(
+          ({ id, type }) =>
+            type === "date" && recipe.mapping[id] === step.column,
+        )
       )
+        fail("date column must map a date destination field.");
+    } else {
+      if (!fields.some(({ id }) => recipe.mapping[id] === step.column))
         fail("fill column is not mapped.");
       if (
         !step.value.trim() ||
