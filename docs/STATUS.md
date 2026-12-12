@@ -851,3 +851,16 @@ affected export/recipe browser journeys passed afterward. Desktop/360px export
 screenshots inspected: existing wrapping, contained fields and keyboard/axe/
 offline/privacy tests retained. No layout or typography change. Build79.82kB
 gzip main /132.79kB raw worker. No localFirefox/manualAT/newperformance claim.
+
+12 December commits949f3b8 (receipt schema/source/active-recipe provenance) and
+cb5e16b (pre-cancelled empty recipe) verified as above. Contributor guide now
+explains extracting/replaying snapshot.recipe, sensitive literal parameters,
+recipe bounds and unsigned receipt limitations. Thermo review found no unresolved
+structural regression; shared serialization removes a duplicate contract.
+Read-only live aa5fa66729fb:5rows, original identifiers/ambiguous date/quoted
+newline intact,0pageerrors,4same-originGET/no bodies. No deployment or merge
+retry because prior automatic approval rejection persists. Next push this
+existing branch/PR38 and inspect new-head Linux CI. Remaining critical path:
+custom-schema worker/UI selection and generalized recipes, then opt-in IndexedDB
+quota/corruption recovery; memory/full-scale/manualAT/clean-checkout/pilot/release
+gates remain. Deadline5January2027 unchanged; behind original milestone pace.
