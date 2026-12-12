@@ -3,7 +3,11 @@ import { readRecipe, replayRecipe, sourceDigest } from "../domain/recipe";
 import { duplicatePage, selectDuplicate } from "../domain/duplicates";
 import { exportInventory } from "../domain/export";
 import { validateInventory } from "../domain/validation";
-import { mappingProblems, type Mapping } from "../domain/inventory";
+import {
+  INVENTORY_SCHEMA,
+  mappingProblems,
+  type Mapping,
+} from "../domain/inventory";
 import {
   excludedRowIds,
   fillStep,
@@ -92,7 +96,7 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         return;
       }
-      if (request.type === "DOWNLOAD_RECIPE") {
+      if (request.type === "DOWNLOAD_RECIPE" || request.type === "EXPORT") {
         const text = JSON.stringify({
           version: 1,
           schema: "inventory-v1",
@@ -109,6 +113,35 @@ export function createHandler(send: (reply: Reply) => void) {
           cancelled()
         )
           return;
+        if (request.type === "EXPORT") {
+          const result = await exportInventory(
+            session.source,
+            request.mapping,
+            request.options,
+            cancelled,
+            (row) => repairedRow(row, activeSteps),
+            excludedRowIds(activeSteps),
+          );
+          if (!result || cancelled()) return;
+          send({
+            ...identity,
+            type: "exported",
+            result: {
+              ...result,
+              receipt: {
+                ...result.receipt,
+                snapshot: {
+                  version: 1,
+                  revision: identity.revision,
+                  exportedAt: new Date().toISOString(),
+                  destination: INVENTORY_SCHEMA,
+                  recipe,
+                },
+              },
+            },
+          });
+          return;
+        }
         send({
           ...identity,
           type: "recipe_downloaded",
@@ -183,19 +216,6 @@ export function createHandler(send: (reply: Reply) => void) {
         );
         if (!result || cancelled()) return;
         send({ ...identity, type: "duplicates", result });
-        return;
-      }
-      if (request.type === "EXPORT") {
-        const result = await exportInventory(
-          session.source,
-          request.mapping,
-          request.options,
-          cancelled,
-          (row) => repairedRow(row, activeSteps),
-          excluded,
-        );
-        if (!result || cancelled()) return;
-        send({ ...identity, type: "exported", result });
         return;
       }
       if (

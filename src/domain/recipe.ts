@@ -108,6 +108,7 @@ export async function replayRecipe(
   source: Source,
   cancelled: () => boolean,
 ): Promise<RepairStep[] | null> {
+  if (cancelled()) return null;
   if (JSON.stringify(recipe.source.headers) !== JSON.stringify(source.headers))
     throw new Error(
       "Recipe source headers differ. Confirm a new mapping instead.",

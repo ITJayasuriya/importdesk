@@ -79,6 +79,34 @@ test("real worker returns local CSV Blobs with matching receipt and protected va
     mode: "spreadsheet",
   });
   expect(result.receipt.bytes).toBe(result.bytes);
+  expect(result.receipt.snapshot).toMatchObject({
+    version: 1,
+    revision: 0,
+    destination: {
+      version: 1,
+      id: "inventory-v1",
+      fields: [
+        { id: "asset_id", type: "string", required: true, unique: true },
+        {},
+        {},
+        {},
+        {},
+        {},
+      ],
+    },
+    recipe: {
+      version: 1,
+      schema: "inventory-v1",
+      steps: [],
+      mapping: { asset_id: 0, quantity: 5 },
+    },
+  });
+  expect(result.receipt.snapshot.recipe.source.digest).toMatch(
+    /^[a-f0-9]{64}$/,
+  );
+  expect(new Date(result.receipt.snapshot.exportedAt).toISOString()).toBe(
+    result.receipt.snapshot.exportedAt,
+  );
   expect(result.clean).toContain(
     '"0001","\'=1","x","Hall","2026-02-01","\'-1"',
   );

@@ -1,4 +1,7 @@
 import { expect, it } from "vitest";
+import { readDestinationSchema } from "../domain/destination-schema";
+import { readRecipe, replayRecipe, sourceDigest } from "../domain/recipe";
+import { parseCsv } from "../domain/csv";
 import { createHandler } from "./handler";
 import type { Reply } from "./protocol";
 const identity = { requestId: "import", sessionId: "recipe", revision: 0 };
@@ -204,6 +207,28 @@ it("applies explicit transforms through atomic recipe history and revalidates ex
     accepted: 3,
     rejected: 0,
   });
+  const snapshot = exported.result.receipt.snapshot;
+  expect(snapshot).toMatchObject({
+    version: 1,
+    revision: 3,
+    recipe: { steps, mapping },
+  });
+  expect(new Date(snapshot.exportedAt).toISOString()).toBe(snapshot.exportedAt);
+  expect(readDestinationSchema(JSON.stringify(snapshot.destination))).toEqual(
+    snapshot.destination,
+  );
+  const original = await parseCsv(new Blob([csv]), {
+    delimiter: ",",
+    header: true,
+  });
+  expect(snapshot.recipe.source.digest).toBe(await sourceDigest(original));
+  expect(
+    await replayRecipe(
+      readRecipe(JSON.stringify(snapshot.recipe)),
+      original,
+      () => false,
+    ),
+  ).toEqual(steps);
   expect(await exported.result.clean.text()).toContain(
     '"0001","Spare","Equipment"',
   );
@@ -216,4 +241,38 @@ it("applies explicit transforms through atomic recipe history and revalidates ex
       {},
     ],
   });
+});
+
+it("receipts include only the active history and remain tied to their original revision", async () => {
+  const { replies, handle, preview, commit, empty } = await setup();
+  await handle(preview);
+  await handle(commit);
+  const command = {
+    ...identity,
+    type: "EXPORT",
+    mapping,
+    options: { mode: "raw", allowPartial: true },
+  };
+  await handle({ ...command, revision: 1 });
+  const first = replies.at(-1);
+  if (first?.type !== "exported") throw new Error("Expected export");
+  const snapshot = structuredClone(first.result.receipt.snapshot);
+  await handle({
+    ...identity,
+    revision: 1,
+    type: "MOVE_HISTORY",
+    mapping,
+    direction: "undo",
+  });
+  await handle({ ...command, revision: 2 });
+  const undone = replies.at(-1);
+  if (undone?.type !== "exported")
+    throw new Error("Expected export after undo");
+  expect(undone.result.receipt.snapshot.recipe.steps).toHaveLength(2);
+  expect(undone.result.receipt.snapshot.recipe.source).toEqual(empty.source);
+  expect(undone.result.receipt.snapshot.revision).toBe(2);
+  expect(first.result.receipt.snapshot).toEqual(snapshot);
+  expect(snapshot.recipe.steps).toHaveLength(3);
+  await handle({ ...command, revision: 1 });
+  expect(replies.at(-1)?.type).toBe("error");
 });
