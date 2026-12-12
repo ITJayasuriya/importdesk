@@ -51,9 +51,11 @@
     "canonical-lexical-scalar-rules",
     "schema-driven-mapping",
     "canonical-multifield-destination-validation",
-    "schema-driven-validated-csv-export"
+    "schema-driven-validated-csv-export",
+    "worker-receipt-provenance",
+    "downloaded-receipt-roundtrip"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["949f3b80a1484b910ba1692b178e1f7f29a5818a"],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
   "last_tested_sha": "2f3a3b64f75eb802ffcb3c92a7e44b8043c1fb6c",
@@ -65,10 +67,10 @@
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "Automatic approval review rejected PR38 squash merge because trusted user authorization for PR38 was not recognized. Not merged; no alternate route attempted. Owner approval required."
   },
-  "next_action": "Commit receipt provenance with worker/browser regressions, then commit pre-cancelled empty-recipe fix; finish review/docs and push PR38",
+  "next_action": "Commit tested empty-recipe cancellation guard, then contributor receipt/review documentation and push PR38",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Automatic approval review rejected PR38 squash merge: main mutation lacks recognized trusted user authorization for PR38. Existing production deployment approval blocker also persists.",
-  "updated_at": "2026-12-12T09:44:58.102268+00:00",
+  "updated_at": "2026-12-12T09:45:32.774366+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-11",
