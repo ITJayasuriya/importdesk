@@ -1,3 +1,4 @@
+import type { DestinationSchema } from "./destination-schema";
 import {
   destinationMappingProblems,
   suggestDestinationMapping,
@@ -54,6 +55,18 @@ export const INVENTORY_FIELDS = [
     requirement: "Required integer · e.g. 0, 12 or -1; no spaces or decimals",
   },
 ] as const;
+export const INVENTORY_SCHEMA: DestinationSchema = {
+  version: 1,
+  id: "inventory-v1",
+  label: "Inventory",
+  fields: INVENTORY_FIELDS.map(({ id, label, type, required, unique }) => ({
+    id,
+    label,
+    type,
+    required,
+    unique,
+  })),
+};
 export type InventoryField = (typeof INVENTORY_FIELDS)[number]["id"];
 export type Mapping = Record<InventoryField, number | null>;
 export function suggestMapping(headers: string[]): Mapping {

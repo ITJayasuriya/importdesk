@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-11",
-  "state": "awaiting_ci",
-  "planned_daily_goal": "Canonical schema-driven mapping and multi-field uniqueness validation",
-  "commit_target": 5,
+  "local_date": "2026-12-12",
+  "state": "in_progress",
+  "planned_daily_goal": "Bind export receipts to the exact original, destination rules, mapping and active recipe; close replay cancellation boundary",
+  "commit_target": 4,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -53,19 +53,26 @@
     "canonical-multifield-destination-validation",
     "schema-driven-validated-csv-export"
   ],
-  "actual_commit_shas": ["5487739", "9c0cc2e", "47ff338"],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
-  "open_pr": null,
-  "last_tested_sha": "47ff338",
+  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
+  "last_tested_sha": "2f3a3b64f75eb802ffcb3c92a7e44b8043c1fb6c",
   "actual_test_results": {
-    "local": "47ff338 check/93units/build/44ChromiumWebKit pass; final wrapper deletion check/93units/build/6 affected ChromiumWebKit pass; desktop360px screenshots inspected. No localFirefox/AT/newperformance claim",
-    "live": "Read-only aa5fa66729fb sample5rows/0pageerrors/4sameoriginGETs/no payloads; no deployment",
-    "review": "Canonical rules/multi-column pass; removed single-caller wrapper and final cancellation gap; no dependency/workflow/storage changes. No independent approval.",
-    "ci": "Not pushed yet; current-head Linux CI required"
+    "local": "Receipt changes: 93 units/build and all44ChromiumWebKit pass; after cancellation/undo tests check and95units pass. Final build/affected browser rerun pending.",
+    "live": "Recovery read-only aa5fa66729fb sample5rows, exact IDs/date preserved, zero page errors, four same-origin GET/no payload, localStorage0/IndexedDBempty. No deployment.",
+    "review": "Ponytail/Thermo final diff reviewed: canonical mapping/validation/export, exact multi-field counts, explicit exclusion ownership, final/empty cancellation tests. No unresolved structural finding; no dependencies/workflows/storage/network changes; no independent approval.",
+    "ci": "PR38 quality48825446702 completed success, including check/units/build/all three Linux browser engines.",
+    "labels": "Full label list has no codex or codex-automation; enhancement used",
+    "merge": "Automatic approval review rejected PR38 squash merge because trusted user authorization for PR38 was not recognized. Not merged; no alternate route attempted. Owner approval required."
   },
-  "next_action": "Push reviewed branch, create one PR, inspect exact-head required Linux quality; merge only when green. Then schema worker/UI/recipe integration",
+  "next_action": "Commit receipt provenance with worker/browser regressions, then commit pre-cancelled empty-recipe fix; finish review/docs and push PR38",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-11T16:28:13.748413+00:00",
-  "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394"
+  "blocker": "Automatic approval review rejected PR38 squash merge: main mutation lacks recognized trusted user authorization for PR38. Existing production deployment approval blocker also persists.",
+  "updated_at": "2026-12-12T09:44:58.102268+00:00",
+  "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
+  "previous_unfinished_day": {
+    "local_date": "2026-12-11",
+    "commit_target": 5,
+    "actual_commit_shas": ["5487739", "9c0cc2e", "47ff338", "2f3a3b6"]
+  }
 }
