@@ -2,7 +2,7 @@
 
 The current workbench still uses the built-in inventory destination. This guide
 specifies the implemented domain reader, mapping, validation and export rules; it does not claim that
-custom schema selection, worker messages, recipe binding or custom-schema exports
+custom schema selection, recipe binding or custom-schema exports
 are available in the UI yet. Those integrations must land together before custom
 schemas can drive a workbench session.
 
@@ -82,7 +82,9 @@ columns share one count pass; repaired rows are evaluated once per pass. Example
 are capped at 50 while counts and an optional visitor cover every issue. A row
 with several issues is rejected once. Explicit excluded row IDs are omitted from
 all uniqueness counts and reported as `DUPLICATE_EXCLUDED` against the declared
-mapped unique exclusion field. Final cancellation discards the aggregate.
+mapped unique field recorded for each excluded row. Pass a `ReadonlyMap<rowId, fieldId>`
+as the final validation/export argument; combining choices across keys must retain
+each row's reviewed key. Final cancellation discards the aggregate.
 
 `exportDestination` revalidates these same definitions before returning clean and
 rejected Blobs. It writes fields in destination order; unmapped optional cells
@@ -94,8 +96,10 @@ cancellation use the stock export path. Scalar precision is never converted to a
 JS number. These functions require a schema already accepted by the JSON reader.
 
 Stock inventory validation, issue browsing and exports now use these shared
-contracts. The UI and worker request protocol still select stock inventory only;
-custom schema selection, schema-bound recipe import/replay and receipt metadata
+contracts. The UI and mutation/download/export worker commands still select stock
+inventory only. The worker additionally supports read-only schema-v2 recipe
+inspection, described in [recipes.md](recipes.md#worker-inspection-contract).
+Custom schema selection, schema-bound recipe commit/history and receipt metadata
 must land together next. Opt-in session persistence remains unfinished. Do not
 present these domain APIs as an available custom-schema operator journey.
 

@@ -129,11 +129,63 @@ decimal precision and literal enum mappings remain unchanged. A schema ID does
 not grant permission to treat another field type as a date or unique key.
 The caller must show and confirm the embedded destination rules before replay;
 never substitute a schema looked up by ID. Excluded row sets from all duplicate
-steps must be passed to validation/export together.
+steps must be passed to validation/export together as a row-to-field map, retaining
+the mapped unique field responsible for each excluded row.
 
 This is a tested domain contract, not an operator-facing feature yet. The
-current worker/UI still downloads and imports inventory-v1 recipes; it rejects
-v2 instead of silently applying custom rules to the inventory workflow. V1 replay
+current UI and worker mutation/download/export commands still use inventory-v1
+recipes. PREVIEW_RECIPE rejects v2; the separate inspection command below supports
+v2 without installing it into the inventory workflow. V1 replay
 uses the same engine with the built-in inventory rules. Next integrate explicit
 schema selection, worker revision invalidation, schema-bound receipts and v2
 preview/commit before exposing this format in the workbench.
+
+## Worker inspection contract
+
+Contributors can inspect a schema-v2 recipe against an imported original using
+`INSPECT_DESTINATION_RECIPE`. This is a read-only contract for the forthcoming
+schema confirmation UI. It invalidates an earlier repair preview just like other
+intervening commands. It does not replace the active destination, change history,
+increment the revision or authorize COMMIT_REPAIR.
+
+```ts
+worker.postMessage({
+  type: "INSPECT_DESTINATION_RECIPE",
+  requestId: "inspect-1",
+  sessionId, // The currently imported worker session.
+  revision, // Its current revision, including committed stock repairs.
+  text: JSON.stringify(destinationRecipe), // Complete strict v2 recipe.
+  page: 0,
+  filter: { field: null, code: null },
+});
+```
+
+Inspection replays only the supplied recipe against immutable originals; current
+inventory repairs are not appended. The `destination_recipe_inspected` reply has
+matching identity, `destination`, `mapping`, `stepCount` and `issues`. The latter
+contains `page`, `filter`, filtered `total`, global `byCode` totals, and at most
+50 issues in stable source/field order. Each issue includes stable row ID, physical
+source line, destination field, reason code, repaired `rawValue` and exact
+`originalValue`; `null` distinguishes absent cells from empty strings. It is an
+issue count, not a count of rejected rows. No full dataset is returned.
+
+Page is a zero-based integer0–99,999 (100krows×50fields maximum). Filter fields
+must be declared in the embedded schema; reason codes use the canonical issue
+codes. A page beyond the filtered count is empty. Counts remain global when a
+field or code filter is selected. Exclusions use each ordered duplicate choice's
+reviewed unique field. All rules are the same ones used by domain export.
+
+Strict request-shape violations are ignored, consistent with other protocol
+commands; invalid recipe JSON/rules/mapping/source selections or unknown field
+filters produce an identity-bound error. A valid recipe may still contain
+blocking data issues. CANCEL must match the active request/session/revision;
+replacement/import/intervening commands suppress obsolete replies. The UI must
+also use matchesReply before displaying results. An inspection reply is never a
+committable inventory preview, even when it contains zero issues.
+
+Reproduce the boundary with `src/worker/destination-recipe.test.ts` and the real
+module-worker `tests/destination-worker.spec.ts`. They exercise stale/cancelled
+jobs, strict mappings, explicit value transforms, multi-key exclusion provenance,
+exact identifiers/decimal strings, bounded pages and unchanged originals. Operator
+schema confirmation, v2 commit/history/export/receipts and persistence are still
+pending; these tests do not certify those unfinished workflows.

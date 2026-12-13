@@ -962,3 +962,12 @@ date unchanged,0pageerrors,4same-originGETs/no bodies,localStorage0/IndexedDB0.
 No push/merge/deploy retry after prior automatic approval rejection. Fresh Linux
 CI is required after owner approval allows pushing this local branch. Live stays
 behind implementation. Fullv1 remains unfinished and behind milestone pace.
+
+Contributor schema/recipe guides now document the exact inspection request/reply,
+identity/cancellation behavior, issue-count versus row-count distinction and
+per-row exclusion map. No operator availability claim. Actual3coherent commits
+against retained target5; no padding to meet count. Next resume schema UI/commit/
+receipt integration locally, then persistence. Approval is needed before pushing
+feat/schema-driven-validation to ITJayasuriya/importdesk, refreshing required
+Linux CI and merging PR38/deploying to the existing Cloudflare project. No
+completed-day/v1 claim; final operational checkpoint remains dirty for recovery.
