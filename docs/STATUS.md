@@ -908,3 +908,32 @@ preview/commit and schema-bound receipts; opt-in IndexedDB quota/corruption
 recovery follows. Full-scale/performance/manual-accessibility/clean-checkout/
 pilot-disclosure/release gates remain. Fullv1 unfinished, behind milestone pace;
 original5January2027 deadline unchanged. No quota failure/new scheduler.
+
+Recovery final checkpoint (2026-12-12T17:46:54.713436+00:00): fourth coherent commit587b6762aec13465cc855c8bf52d62a8ce19b3fd
+created locally; daily total4 (949f3b8/cb5e16b/f7005ba/587b676), target4 retained.
+Product tree tested as above. Initial push failed sandbox DNS. Escalated normal
+push to existing branch was REJECTED by automatic approval review: trusted
+authorization for the exact branch/external GitHub destination was not established.
+No retry/workaround/PR metadata mutation. Owner approval required to push587b676
+to ITJayasuriya/importdesk feat/schema-driven-validation, then inspect new-head
+Linux CI. Remote PR38 remains f7005ba with green quality48959531683; that CI
+does not cover the local recovery commit. Earlier merge/deployment approval
+blocks persist. Checkpoint blocked_other; no completed-day/deployed/v1 claim.
+Operational RUNSTATE/STATUS remain dirty and preserved; own writer lock released
+on exit. Continue schema operator integration and persistence after this checkpoint.
+
+## 13 December — custom destination issue navigation
+
+Daily target5 selected once; resumed existing feat/schema-driven-validation/PR38,
+preserving unfinished operational records and local587b676. Remote f7005ba
+quality48959531683 remains green; it does not cover local progress. All other
+open PR heads/checks unchanged; grouped dependency PR36 is red. Previous
+automatic approval rejection blocks push/merge/deployment; no retry attempted.
+
+Issue paging now shares canonical destination validation for arbitrary constrained
+fields while retaining the inventory API. Added decimal/enum multi-page counts,
+combined filters, exact original/repaired values, exclusions, optional null fields,
+cancellation and invalid-filter/page coverage. No UI or dependency change.
+Next: bounded revision-bound custom recipe inspection in the worker, then operator
+schema selection/confirmation and v2 commit/export integration; persistence and
+release gates remain open. Deadline5January2027 unchanged; behind milestone pace.

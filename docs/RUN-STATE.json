@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-12",
+  "local_date": "2026-12-13",
   "state": "in_progress",
-  "planned_daily_goal": "Bind export receipts to the exact original, destination rules, mapping and active recipe; close replay cancellation boundary",
-  "commit_target": 4,
+  "planned_daily_goal": "Generalize bounded issue navigation and expose revision-bound custom-destination worker validation",
+  "commit_target": 5,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -59,33 +59,22 @@
     "receipt-replay-privacy-guide-review",
     "schema-bound-recipe-domain"
   ],
-  "actual_commit_shas": [
-    "949f3b80a1484b910ba1692b178e1f7f29a5818a",
-    "cb5e16b9b9de2410b53808ad57d5e30237a429b2",
-    "f7005ba2471bbb9249add4af256927586ced2172"
-  ],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "f7005ba2471bbb9249add4af256927586ced2172",
+  "last_tested_sha": "587b6762aec13465cc855c8bf52d62a8ce19b3fd",
   "actual_test_results": {
     "local": "Recovery product check/99units/build and all44 local Chromium/WebKit pass; desktop/360px source screenshots inspected. No localFirefox/manualAT/newperformance. Initial checkpoint formatting corrected and sandbox localhost EPERM resolved by approved execution.",
     "live": "Recovery read-only aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date intact,0pageerrors,4same-originGET/no bodies,localStorage0/no IndexedDB. No deployment.",
     "review": "Ponytail/Thermo: one shared v1/v2 replay engine and bounded reader; strict embedded schema and exact mapping keys; multi-date/unique scope; source-bound selections. No structural regression; docs/review-2026-12-12.md. V2 worker/UI integration remains unfinished.",
-    "ci": "f7005ba quality48959531683 completed success; merge still blocked by prior automatic approval rejection.",
+    "ci": "Remote f7005ba quality48959531683 completed success. Local587b676 not pushed; no CI for this head.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
-    "merge": "Automatic approval review rejected PR38 squash merge because trusted user authorization for PR38 was not recognized. Not merged; no alternate route attempted. Owner approval required."
+    "merge": "No merge/deployment attempt. Prior approval rejection persists. Recovery push also rejected by automatic approval review for unrecognized exact-branch/destination authorization; no alternate route attempted."
   },
-  "next_action": "Commit checked schema-bound recipe domain with regression coverage and docs, then push existing PR38; inspect new head CI without retrying rejected merge/deployment.",
-  "dirty_files": [
-    "src/domain/recipe.ts",
-    "src/domain/destination-recipe.test.ts",
-    "docs/recipes.md",
-    "docs/review-2026-12-12.md",
-    "docs/STATUS.md",
-    "docs/RUN-STATE.json"
-  ],
-  "blocker": "Automatic approval review rejected PR38 squash merge: main mutation lacks recognized trusted user authorization for PR38. Existing production deployment approval blocker also persists.",
-  "updated_at": "2026-12-12T17:45:44.553762+00:00",
+  "next_action": "Generalize canonical issue paging to constrained destination fields, then add strictly validated worker queries with regression coverage.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "blocker": "Automatic approval review rejected git push origin feat/schema-driven-validation: trusted authorization for exact branch/external GitHub destination not established. Earlier PR38 merge and deployment approval blocks persist. 587b676 remains local; current remote f7005ba CI is green.",
+  "updated_at": "2026-12-13T09:48:42.728897+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-11",
