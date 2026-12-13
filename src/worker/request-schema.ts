@@ -26,6 +26,20 @@ const mapping = z
   })
   .strict();
 export const requestSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      ...identity,
+      type: z.literal("INSPECT_DESTINATION_RECIPE"),
+      text: z.string().max(RECIPE_BYTES),
+      page: z.number().int().min(0).max(99999),
+      filter: z
+        .object({
+          field: z.string().min(1).max(64).nullable(),
+          code: z.enum(ISSUE_CODES).nullable(),
+        })
+        .strict(),
+    })
+    .strict(),
   z.object({
     ...identity,
     type: z.literal("IMPORT"),

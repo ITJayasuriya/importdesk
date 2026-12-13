@@ -77,7 +77,7 @@ export const recipeSchema = z
   .strict();
 export type Recipe = z.infer<typeof recipeSchema>;
 
-// V2 embeds exact destination rules; the inventory worker still imports only V1.
+// V2 embeds exact destination rules; inventory commits still require V1.
 export const destinationRecipeSchema = z
   .object({
     version: z.literal(2),

@@ -84,7 +84,7 @@ it("keeps exclusions, missing optional fields and cancellation within canonical 
     { field: "serial", code: "DUPLICATE_EXCLUDED" },
     () => false,
     (row) => row,
-    { field: "serial", rowIds: new Set(["row:1"]) },
+    new Map([["row:1", "serial"]]),
   );
   expect(result).toMatchObject({
     total: 1,

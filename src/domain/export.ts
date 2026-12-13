@@ -64,7 +64,7 @@ export function exportInventory(
     options,
     cancelled,
     viewRow,
-    { field: "asset_id", rowIds: excluded },
+    new Map([...excluded].map((rowId) => [rowId, "asset_id"] as const)),
   );
 }
 
@@ -75,7 +75,7 @@ export async function exportDestination<FieldId extends string>(
   options: ExportOptions,
   cancelled: () => boolean,
   viewRow: (row: SourceRow) => SourceRow = (row) => row,
-  exclusion?: { field: FieldId; rowIds: ReadonlySet<string> },
+  exclusions: ReadonlyMap<string, FieldId> = new Map(),
 ): Promise<InventoryExport | null> {
   const receipt: ExportReceipt = {
     version: 1,
@@ -145,7 +145,7 @@ export async function exportDestination<FieldId extends string>(
           ]),
         );
     },
-    exclusion,
+    exclusions,
   );
   if (!result || cancelled()) return null;
   if (result.rejected && !options.allowPartial)

@@ -9,6 +9,13 @@ export type Request = z.infer<typeof requestSchema>;
 export type Identity = Pick<Request, "requestId" | "sessionId" | "revision">;
 export type Reply = Identity &
   (
+    | {
+        type: "destination_recipe_inspected";
+        destination: import("../domain/destination-schema").DestinationSchema;
+        mapping: import("../domain/recipe").DestinationRecipe["mapping"];
+        stepCount: number;
+        issues: import("../domain/issues").IssuePage<string>;
+      }
     | { type: "progress"; rows: number }
     | { type: "imported"; total: number; headers: string[]; rows: SourceRow[] }
     | { type: "page"; page: number; rows: SourceRow[] }

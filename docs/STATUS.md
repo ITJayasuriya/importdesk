@@ -1,6 +1,6 @@
 # Status
 
-Stage: schema-driven domain integration PR38 reviewed and green at 2f3a3b6; merge blocked by automatic approval review. Custom-schema operator flow and opt-in persistence remain unfinished. Live remains aa5fa66; deployment approval blocker persists.
+Stage: custom-schema issue paging and worker recipe inspection implemented locally. PR38 remote f7005ba is green; newer local work has no CI because push approval is blocked. Custom-schema operator flow and opt-in persistence remain unfinished. Live remains aa5fa66.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -937,3 +937,28 @@ cancellation and invalid-filter/page coverage. No UI or dependency change.
 Next: bounded revision-bound custom recipe inspection in the worker, then operator
 schema selection/confirmation and v2 commit/export integration; persistence and
 release gates remain open. Deadline5January2027 unchanged; behind milestone pace.
+
+13 December product verification: check/105unit tests/build pass; all46 local
+Chromium/WebKit journeys pass, including a new real-worker custom destination
+inspection test. First browser attempt hit sandbox localhost EPERM; approved run
+then had4WebKit failures while my source edits triggered Vite reloads. Stable-tree
+full rerun passed46/46 without suppressions or changes to existing assertions.
+Desktop/360px WebKit issue screenshots inspected; keyboard/offline/axe and stock
+repair/history/recipe/export regressions pass. No localFirefox/manualAT/newperf.
+
+The new strict INSPECT_DESTINATION_RECIPE request reads bounded embedded-schema
+v2 JSON, validates source-bound selections and returns50issues/page with exact
+counts, original/current values, declared rules/mapping and step count. It never
+installs steps or creates an inventory commit preview. Cancellation, supersession,
+source replacement, stale revision/session, malformed contracts/filters and
+unchanged originals are covered. Thermo review found and resolved single-field
+exclusion attribution: canonical validation/export/issues now accept a row-to-
+unique-field map; ordered choices across two unique keys retain correct reasons.
+No dependencies/workflows/network/storage/UI changes. Worker425lines; no1k-file
+threshold crossed, no second validation engine or unnecessary wrapper added.
+
+Read-only live verification: aa5fa66729fb,5rows,2exact000123 identifiers, ambiguous
+date unchanged,0pageerrors,4same-originGETs/no bodies,localStorage0/IndexedDB0.
+No push/merge/deploy retry after prior automatic approval rejection. Fresh Linux
+CI is required after owner approval allows pushing this local branch. Live stays
+behind implementation. Fullv1 remains unfinished and behind milestone pace.

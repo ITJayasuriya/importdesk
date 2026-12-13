@@ -2,7 +2,7 @@
   "schema_version": 1,
   "local_date": "2026-12-13",
   "state": "in_progress",
-  "planned_daily_goal": "Generalize bounded issue navigation and expose revision-bound custom-destination worker validation",
+  "planned_daily_goal": "Generalize bounded issue navigation and inspect schema-v2 recipes through the revision-bound worker",
   "commit_target": 5,
   "completed_unit_ids": [
     "pure-date-conversion",
@@ -57,28 +57,31 @@
     "pre-cancelled-empty-recipe",
     "receipt-cursor-regression",
     "receipt-replay-privacy-guide-review",
-    "schema-bound-recipe-domain"
+    "schema-bound-recipe-domain",
+    "custom-destination-issue-pages",
+    "revision-bound-destination-recipe-inspection",
+    "per-row-unique-exclusion-provenance"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["7643c1df4689815a3b90a3a99b07db8312a865fe"],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
   "last_tested_sha": "587b6762aec13465cc855c8bf52d62a8ce19b3fd",
   "actual_test_results": {
-    "local": "Recovery product check/99units/build and all44 local Chromium/WebKit pass; desktop/360px source screenshots inspected. No localFirefox/manualAT/newperformance. Initial checkpoint formatting corrected and sandbox localhost EPERM resolved by approved execution.",
-    "live": "Recovery read-only aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date intact,0pageerrors,4same-originGET/no bodies,localStorage0/no IndexedDB. No deployment.",
-    "review": "Ponytail/Thermo: one shared v1/v2 replay engine and bounded reader; strict embedded schema and exact mapping keys; multi-date/unique scope; source-bound selections. No structural regression; docs/review-2026-12-12.md. V2 worker/UI integration remains unfinished.",
-    "ci": "Remote f7005ba quality48959531683 completed success. Local587b676 not pushed; no CI for this head.",
+    "local": "check/105units/build/46Chromium-WebKit pass on stable product tree; desktop360px WebKit issue screenshots inspected. Initial unit assertion corrected; sandbox EPERM resolved by approved execution; first browser run invalidated by my source edits, stable full rerun46/46. No localFirefox/manualAT/newperf.",
+    "live": "13Dec read-only aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date intact,0pageerrors,4same-originGETs/no bodies,localStorage0/IndexedDB0; no deployment.",
+    "review": "Ponytail/Thermo resolved multi-unique-key exclusion attribution using canonical row-to-field map; one issue engine, strict inspection-only worker command; docs/review-2026-12-13.md.",
+    "ci": "Remote PR38 f7005ba quality48959531683 success; newer local commits not pushed, no CI.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "No merge/deployment attempt. Prior approval rejection persists. Recovery push also rejected by automatic approval review for unrecognized exact-branch/destination authorization; no alternate route attempted."
   },
-  "next_action": "Generalize canonical issue paging to constrained destination fields, then add strictly validated worker queries with regression coverage.",
+  "next_action": "Commit tested worker inspection, then document the exact contributor request/reply and limits; preserve prior push/merge/deployment approval blocker.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Automatic approval review rejected git push origin feat/schema-driven-validation: trusted authorization for exact branch/external GitHub destination not established. Earlier PR38 merge and deployment approval blocks persist. 587b676 remains local; current remote f7005ba CI is green.",
-  "updated_at": "2026-12-13T09:48:42.728897+00:00",
+  "updated_at": "2026-12-13T09:54:31.765113+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
-    "local_date": "2026-12-11",
-    "commit_target": 5,
-    "actual_commit_shas": ["5487739", "9c0cc2e", "47ff338", "2f3a3b6"]
+    "local_date": "2026-12-12",
+    "commit_target": 4,
+    "actual_commit_shas": ["949f3b8", "cb5e16b", "f7005ba", "587b676"]
   }
 }

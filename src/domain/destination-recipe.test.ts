@@ -76,7 +76,9 @@ it("replays exact destination rules, ordered repairs and selections on multiple 
     { mode: "raw", allowPartial: true },
     () => false,
     (row) => repairedRow(row, steps!),
-    { field: "sku", rowIds: excludedRowIds(steps!) },
+    new Map(
+      [...excludedRowIds(steps!)].map((rowId) => [rowId, "sku"] as const),
+    ),
   );
   expect(result?.receipt).toMatchObject({
     total: 3,

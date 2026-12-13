@@ -1,5 +1,11 @@
-import { issuePage } from "../domain/issues";
-import { readRecipe, replayRecipe, sourceDigest } from "../domain/recipe";
+import { destinationIssuePage, issuePage } from "../domain/issues";
+import {
+  readDestinationRecipe,
+  replayDestinationRecipe,
+  readRecipe,
+  replayRecipe,
+  sourceDigest,
+} from "../domain/recipe";
 import { duplicatePage, selectDuplicate } from "../domain/duplicates";
 import { exportInventory } from "../domain/export";
 import { validateInventory } from "../domain/validation";
@@ -93,6 +99,46 @@ export function createHandler(send: (reply: Reply) => void) {
             request.page * 50,
             (request.page + 1) * 50,
           ),
+        });
+        return;
+      }
+      if (request.type === "INSPECT_DESTINATION_RECIPE") {
+        const recipe = readDestinationRecipe(request.text);
+        const steps = await replayDestinationRecipe(
+          recipe,
+          session.source,
+          cancelled,
+        );
+        if (!steps || cancelled()) return;
+        const exclusions = new Map<string, string>();
+        for (const step of steps) {
+          if (!("excludedRowIds" in step)) continue;
+          // Replay has already verified the mapped unique field for each choice.
+          const field = recipe.destination.fields.find(
+            ({ id, unique }) => unique && recipe.mapping[id] === step.column,
+          )!;
+          for (const rowId of step.excludedRowIds)
+            exclusions.set(rowId, field.id);
+        }
+        const issues = await destinationIssuePage(
+          session.source,
+          recipe.destination.fields,
+          recipe.mapping,
+          request.page,
+          request.filter,
+          cancelled,
+          (row) => repairedRow(row, steps),
+          exclusions,
+        );
+        if (!issues || cancelled()) return;
+        // Inspection never installs steps or creates a committable inventory preview.
+        send({
+          ...identity,
+          type: "destination_recipe_inspected",
+          destination: recipe.destination,
+          mapping: recipe.mapping,
+          stepCount: steps.length,
+          issues,
         });
         return;
       }

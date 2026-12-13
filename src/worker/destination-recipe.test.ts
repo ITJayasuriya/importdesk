@@ -1,0 +1,222 @@
+import { expect, it } from "vitest";
+import { createHandler } from "./handler";
+import type { Reply } from "./protocol";
+const identity = { sessionId: "destination", revision: 0, requestId: "import" };
+async function setup() {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  await handle({
+    ...identity,
+    type: "IMPORT",
+    file: new Blob([
+      "serial,cost,status\n" +
+        Array.from({ length: 1001 }, (_, i) => `000${i},bad,ready`).join("\n"),
+    ]),
+    options: { delimiter: ",", header: true },
+  });
+  const recipe = {
+    version: 2,
+    destination: {
+      version: 1,
+      id: "parts",
+      label: "Parts",
+      fields: [
+        {
+          id: "serial",
+          label: "Serial",
+          type: "string",
+          required: true,
+          unique: true,
+        },
+        {
+          id: "cost",
+          label: "Cost",
+          type: "decimal",
+          required: true,
+          unique: false,
+        },
+        {
+          id: "status",
+          label: "Status",
+          type: "enum",
+          values: ["Ready"],
+          required: true,
+          unique: false,
+        },
+      ],
+    },
+    source: { headers: ["serial", "cost", "status"], digest: "0".repeat(64) },
+    mapping: { serial: 0, cost: 1, status: 2 },
+    steps: [{ operation: "map-value", column: 2, from: "ready", to: "Ready" }],
+  };
+  const request = {
+    ...identity,
+    requestId: "inspect",
+    type: "INSPECT_DESTINATION_RECIPE",
+    text: JSON.stringify(recipe),
+    page: 20,
+    filter: { field: "cost", code: "DECIMAL_FORMAT" },
+  };
+  return { replies, handle, recipe, request };
+}
+it("inspects strict embedded rules and ordered repairs without modifying originals or creating an inventory commit", async () => {
+  const { replies, handle, request, recipe } = await setup();
+  await handle(request);
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_inspected",
+    requestId: "inspect",
+    revision: 0,
+    destination: recipe.destination,
+    mapping: recipe.mapping,
+    stepCount: 1,
+    issues: {
+      total: 1001,
+      byCode: { ENUM_VALUE: 0, DECIMAL_FORMAT: 1001 },
+      issues: [{ rowId: "row:1001", originalValue: "bad", rawValue: "bad" }],
+    },
+  });
+  await handle({ ...identity, type: "COMMIT_REPAIR", previewId: "inspect" });
+  expect(replies.at(-1)?.type).toBe("error");
+  await handle({ ...identity, type: "GET_ROWS", page: 0 });
+  expect(replies.at(-1)).toMatchObject({
+    type: "page",
+    rows: expect.arrayContaining([
+      expect.objectContaining({
+        rowId: "row:1",
+        cells: ["0000", "bad", "ready"],
+      }),
+    ]),
+  });
+  await handle({
+    ...request,
+    page: 0,
+    filter: { field: "status", code: null },
+    text: JSON.stringify({ ...recipe, steps: [] }),
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_inspected",
+    issues: { total: 1001 },
+  });
+});
+it("rejects malformed contracts, field filters, stale revisions and source-bound edits", async () => {
+  const { replies, handle, request, recipe } = await setup();
+  for (const changes of [
+    { revision: 1 },
+    { sessionId: "obsolete" },
+    { text: "{}" },
+    {
+      text: JSON.stringify({
+        ...recipe,
+        mapping: { ...recipe.mapping, extra: 0 },
+      }),
+    },
+    {
+      text: JSON.stringify({
+        ...recipe,
+        steps: [
+          { operation: "set-cell", column: 1, rowId: "row:1", value: "1" },
+        ],
+      }),
+    },
+    { filter: { field: "asset_id", code: null } },
+  ]) {
+    await handle({ ...request, ...changes });
+    expect(replies.at(-1)?.type).toBe("error");
+  }
+  const before = replies.length;
+  for (const changes of [
+    { page: 100000 },
+    { page: -1 },
+    { filter: { field: null, code: "bad" } },
+    { text: "x".repeat(4 * 1024 * 1024 + 1) },
+  ])
+    await handle({ ...request, ...changes });
+  expect(replies).toHaveLength(before);
+});
+it("suppresses obsolete inspection replies after cancellation, supersession and source replacement", async () => {
+  const { replies, handle, request } = await setup();
+  let pending = handle(request);
+  await handle({ ...request, type: "CANCEL" });
+  await pending;
+  expect(replies.at(-1)?.type).toBe("cancelled");
+  // Reach validation's cooperative yield, beyond ordered replay's initial yield.
+  pending = handle(request);
+  await new Promise((resolve) => setTimeout(resolve, 2));
+  await handle({ ...request, type: "CANCEL" });
+  await pending;
+  expect(replies.at(-1)?.type).toBe("cancelled");
+  pending = handle(request);
+  await handle({ ...identity, requestId: "page", type: "GET_ROWS", page: 0 });
+  await pending;
+  expect(replies.at(-1)?.type).toBe("page");
+  pending = handle(request);
+  await handle({
+    ...identity,
+    sessionId: "replacement",
+    type: "IMPORT",
+    file: new Blob(["serial\n0001"]),
+    options: { delimiter: ",", header: true },
+  });
+  await pending;
+  expect(replies.at(-1)).toMatchObject({
+    type: "imported",
+    sessionId: "replacement",
+  });
+  expect(
+    replies.some((reply) => reply.type === "destination_recipe_inspected"),
+  ).toBe(false);
+});
+
+it("attributes each excluded row to the unique field explicitly reviewed in its ordered step", async () => {
+  const { parseCsv } = await import("../domain/csv");
+  const { sourceDigest } = await import("../domain/recipe");
+  const { replies, handle, request, recipe } = await setup();
+  const csv = "serial,cost,status\n0001,1,a\n0001,2,b\n0003,3,b";
+  await handle({
+    ...identity,
+    type: "IMPORT",
+    file: new Blob([csv]),
+    options: { delimiter: ",", header: true },
+  });
+  const source = await parseCsv(new Blob([csv]), {
+    delimiter: ",",
+    header: true,
+  });
+  const text = JSON.stringify({
+    ...recipe,
+    destination: {
+      ...recipe.destination,
+      fields: recipe.destination.fields.map((field) =>
+        field.id === "status"
+          ? { ...field, type: "string", values: undefined, unique: true }
+          : field,
+      ),
+    },
+    source: { headers: source.headers, digest: await sourceDigest(source) },
+    steps: [
+      { column: 0, retainedRowId: "row:2", excludedRowIds: ["row:1"] },
+      { column: 2, retainedRowId: "row:3", excludedRowIds: ["row:2"] },
+    ],
+  });
+  await handle({
+    ...request,
+    text,
+    page: 0,
+    filter: { field: null, code: "DUPLICATE_EXCLUDED" },
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_inspected",
+    issues: {
+      total: 2,
+      issues: [
+        {
+          rowId: "row:1",
+          field: "serial",
+          rawValue: "0001",
+          originalValue: "0001",
+        },
+        { rowId: "row:2", field: "status", rawValue: "b", originalValue: "b" },
+      ],
+    },
+  });
+});

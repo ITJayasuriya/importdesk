@@ -52,7 +52,7 @@ export async function issuePage(
     filter,
     cancelled,
     viewRow,
-    { field: "asset_id", rowIds: excluded },
+    new Map([...excluded].map((rowId) => [rowId, "asset_id"] as const)),
   );
 }
 
@@ -64,7 +64,7 @@ export async function destinationIssuePage<FieldId extends string>(
   filter: IssueFilter<FieldId>,
   cancelled: () => boolean,
   viewRow: (row: SourceRow) => SourceRow = (row) => row,
-  exclusion?: { field: FieldId; rowIds: ReadonlySet<string> },
+  exclusions: ReadonlyMap<string, FieldId> = new Map(),
 ): Promise<IssuePage<FieldId> | null> {
   if (!Number.isInteger(page) || page < 0)
     throw new Error("Issue page must be a nonnegative integer.");
@@ -110,7 +110,7 @@ export async function destinationIssuePage<FieldId extends string>(
         result.total++;
       }
     },
-    exclusion,
+    exclusions,
   );
   return validation && !cancelled() ? result : null;
 }

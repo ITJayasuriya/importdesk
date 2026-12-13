@@ -36,19 +36,21 @@ export async function validateDestination<FieldId extends string>(
     issues: readonly DestinationIssue<FieldId>[],
     index: number,
   ) => void,
-  exclusion?: { field: FieldId; rowIds: ReadonlySet<string> },
+  exclusions: ReadonlyMap<string, FieldId> = new Map(),
 ): Promise<DestinationResult<FieldId> | null> {
   const problems = destinationMappingProblems(fields, mapping, source.headers);
   if (problems.length) throw new Error(problems.join(" "));
+  const excludedFields = new Set(exclusions.values());
   if (
-    exclusion &&
-    !fields.some(
-      ({ id, unique }) =>
-        id === exclusion.field && unique && mapping[id] != null,
+    [...excludedFields].some(
+      (field) =>
+        !fields.some(
+          ({ id, unique }) => id === field && unique && mapping[id] != null,
+        ),
     )
   )
     throw new Error("Exclusions require a mapped unique destination field.");
-  const excluded = exclusion?.rowIds ?? new Set<string>();
+  const excluded = new Set(exclusions.keys());
   const columns = fields.flatMap(({ id, unique }) =>
     unique && mapping[id] != null ? [mapping[id]!] : [],
   );
@@ -79,14 +81,15 @@ export async function validateDestination<FieldId extends string>(
     }
     const row = viewRow(source.rows[index]!);
     const issues: DestinationIssue<FieldId>[] = [];
-    if (exclusion && excluded.has(row.rowId)) {
+    const excludedField = exclusions.get(row.rowId);
+    if (excludedField !== undefined) {
       result.excluded++;
       issues.push({
         rowId: row.rowId,
         sourceLine: row.sourceLine,
-        field: exclusion.field,
+        field: excludedField,
         code: "DUPLICATE_EXCLUDED",
-        rawValue: row.cells[mapping[exclusion.field]!] ?? null,
+        rawValue: row.cells[mapping[excludedField]!] ?? null,
       });
     } else {
       for (const definition of fields) {
