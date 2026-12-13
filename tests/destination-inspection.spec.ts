@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -30,54 +31,33 @@ test("custom schema rules require confirmation and inspect bounded exact origina
     .click();
   await expect(page.getByRole("status")).toContainText("101 source rows ready");
   const panel = page.locator('[aria-labelledby="destination-heading"]');
-  const schema = {
-    version: 1,
-    id: "parts",
-    label: "Parts",
-    fields: [
-      {
-        id: "serial",
-        label: "Serial",
-        type: "string",
-        required: true,
-        unique: true,
-      },
-      {
-        id: "cost",
-        label: "Cost",
-        type: "decimal",
-        required: true,
-        unique: false,
-      },
-      {
-        id: "status",
-        label: "Status",
-        type: "enum",
-        values: ["Ready"],
-        required: true,
-        unique: false,
-      },
-      {
-        id: "notes",
-        label: "Notes",
-        type: "string",
-        required: false,
-        unique: false,
-      },
-    ],
-  };
+  const schema = JSON.parse(
+    await readFile(
+      new URL("../fixtures/parts-schema.json", import.meta.url),
+      "utf8",
+    ),
+  );
   const file = (text: string) => ({
     name: "parts.json",
     mimeType: "application/json",
     buffer: Buffer.from(text),
   });
-  await panel
-    .getByRole("button", { name: "Inspect destination values" })
-    .count();
   await page
     .getByLabel("Choose destination schema JSON")
     .setInputFiles(file(JSON.stringify(schema)));
   await expect(panel).toContainText('allowed: "Ready"');
+  const schemaLink = panel.getByRole("link", {
+    name: "Download destination schema JSON",
+    exact: true,
+  });
+  const oldSchemaUrl = (await schemaLink.getAttribute("href"))!;
+  const downloadEvent = page.waitForEvent("download");
+  await schemaLink.click();
+  const download = await downloadEvent;
+  expect(download.suggestedFilename()).toBe("parts-schema.json");
+  const downloaded = await readFile((await download.path())!, "utf8");
+  expect(JSON.parse(downloaded)).toEqual(schema);
+
   const inspect = panel.getByRole("button", {
     name: "Inspect destination values",
     exact: true,
@@ -138,9 +118,21 @@ test("custom schema rules require confirmation and inspect bounded exact origina
   await expect(error).toBeFocused();
   await expect(error).toContainText("Schema version");
   await expect(inspect).toHaveCount(0);
+  await expect(schemaLink).toHaveCount(0);
+  expect(
+    await page.evaluate(async (url) => {
+      try {
+        await fetch(url);
+        return false;
+      } catch {
+        return true;
+      }
+    }, oldSchemaUrl),
+  ).toBe(true);
+
   await page
     .getByLabel("Choose destination schema JSON")
-    .setInputFiles(file(JSON.stringify(schema)));
+    .setInputFiles(file(downloaded));
   await expect(error).toHaveCount(0);
   await expect(inspect).toBeDisabled();
   await expect(

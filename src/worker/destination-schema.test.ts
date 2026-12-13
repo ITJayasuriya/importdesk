@@ -87,3 +87,46 @@ it("inspects exact declared schema mappings with bounded issues and rejects inva
     ]),
   });
 });
+
+it("the documented synthetic parts fixtures produce exactly the two declared issues without changing decimal strings or identifiers", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { readDestinationSchema } =
+    await import("../domain/destination-schema");
+  const { parseCsv } = await import("../domain/csv");
+  const { destinationIssuePage } = await import("../domain/issues");
+  const schema = readDestinationSchema(
+    await readFile(
+      new URL("../../fixtures/parts-schema.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const source = await parseCsv(
+    new Blob([
+      await readFile(
+        new URL("../../fixtures/parts.csv", import.meta.url),
+        "utf8",
+      ),
+    ]),
+    { delimiter: ",", header: true },
+  );
+  const result = await destinationIssuePage(
+    source,
+    schema.fields,
+    { serial: 0, cost: 1, status: 2, notes: null },
+    0,
+    { field: null, code: null },
+    () => false,
+  );
+  expect(result).toMatchObject({
+    total: 2,
+    issues: [
+      { rowId: "row:2", field: "cost", code: "DECIMAL_FORMAT" },
+      { rowId: "row:3", field: "status", code: "ENUM_VALUE" },
+    ],
+  });
+  expect(source.rows[0]?.cells).toEqual([
+    "000001",
+    "1.234567890123456789",
+    "Ready",
+  ]);
+});

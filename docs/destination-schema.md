@@ -1,10 +1,40 @@
 # Destination schema v1 contract
 
-The current workbench still uses the built-in inventory destination. This guide
-specifies the implemented domain reader, mapping, validation and export rules; it does not claim that
-custom schema selection, recipe binding or custom-schema exports
-are available in the UI yet. Those integrations must land together before custom
-schemas can drive a workbench session.
+This branch supports local schema-file loading, explicit mapping/rule confirmation,
+schema JSON download and paginated inspection of original source values. Custom
+schema inspection is separate from inventory repairs. It does not install a
+schema or enable custom recipe commits, history or CSV exports. Those mutation
+integrations remain unfinished. The deployed site may lag this branch; consult
+[STATUS.md](STATUS.md) for its tested revision.
+
+## Try the synthetic parts inspection
+
+1. Select the repository's `fixtures/parts.csv`, confirm comma and header settings,
+   then choose **Import source preview**. There are three source rows.
+2. Under **Inspect a custom destination**, choose `fixtures/parts-schema.json`.
+   Serial, Cost and Status map by unambiguous header name. Notes is optional and
+   remains unmapped. All rules appear beneath their source selectors.
+3. Choose **Download destination schema JSON** to keep the validated rules locally.
+   This download contains schema definitions only, without source cells, mapping
+   or repairs. It can be selected again with the same schema-file control.
+4. Confirm the custom rules and mappings, then **Inspect destination values**.
+   Expect two issues: row:2 Cost `DECIMAL_FORMAT` for `bad`, and row:3 Status
+   `ENUM_VALUE` for lowercase `ready`. These are two issues, not a row-total receipt.
+5. Filter to Cost and `DECIMAL_FORMAT`, then **Browse matching issues**. One issue
+   remains. The issue heading receives focus after processing; pages contain at
+   most 50 issues. Inspect the original table: `000001` and the exact decimal
+   `1.234567890123456789` are unchanged. No conversion or repair happened.
+6. Change Cost's source column to Serial: duplicate-column errors block inspection,
+   consent is revoked and stale results disappear. Restore Cost and explicitly
+   reconfirm before checking again. An invalid schema produces a focused error;
+   choose a valid file to recover. A source replacement or repair revision clears
+   the custom inspection so old results cannot describe a new source.
+
+These fixtures are fictional and contain no personal information. Inspection,
+download and reload work offline after the app loads. They create no storage
+entries and send no file payload. Refresh still clears the session.
+
+## JSON contract
 
 `readDestinationSchema(text)` accepts local JSON up to 256 KiB UTF-8. Invalid JSON,
 unknown properties, unsupported versions and invalid fields throw a path-specific
@@ -95,13 +125,15 @@ Spreadsheet safety, the 40 MiB combined byte bound, bounded safety examples and
 cancellation use the stock export path. Scalar precision is never converted to a
 JS number. These functions require a schema already accepted by the JSON reader.
 
-Stock inventory validation, issue browsing and exports now use these shared
-contracts. The UI and mutation/download/export worker commands still select stock
-inventory only. The worker additionally supports read-only schema-v2 recipe
-inspection, described in [recipes.md](recipes.md#worker-inspection-contract).
-Custom schema selection, schema-bound recipe commit/history and receipt metadata
-must land together next. Opt-in session persistence remains unfinished. Do not
-present these domain APIs as an available custom-schema operator journey.
+Stock inventory validation, issue browsing and exports use these shared contracts.
+`INSPECT_DESTINATION_SCHEMA` accepts identity, bounded schema text, an exact mapping
+entry for each field (including null for optional unmapped fields), page and field/
+reason filter. It revalidates against the worker-owned original and returns
+`destination_schema_inspected` with schema/mapping, zero steps and at most 50 issues.
+It never creates a committable preview. Every command invalidates old inspection
+results. `INSPECT_DESTINATION_RECIPE` separately inspects replayed v2 steps; see
+[recipes.md](recipes.md#worker-inspection-contract). Custom-schema commit/history,
+validated CSV downloads with bound receipts and opt-in persistence remain next.
 
 Contributor verification: `npm run check`, `npm test`, `npm run build`, then
 `npm run test:e2e:local` on this Mac. Schema tests cover roundtrips, byte/dimension

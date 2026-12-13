@@ -1007,3 +1007,16 @@ empty localStorage/IndexedDB. No push/merge/deploy retry; prior automatic approv
 review blocks remain. Next schema-bound custom commit/history/export receipts,
 then opt-in IndexedDB quota/corruption recovery and remaining release gates.
 Delivery is behind milestone pace;5January2027 deadline and mandatory scope unchanged.
+
+Recovery continuation: schema JSON download now follows selected-schema lifetime;
+replacement/error/unmount revokes its Blob URL. Download/reload exact schema
+roundtrip and old-URL revocation pass in Chromium/WebKit. Added fictional parts
+CSV/schema fixtures and a complete operator walkthrough with a golden test:
+three source rows, exactly one decimal issue and one enum issue, preserved leading
+zeroes and decimal precision. Final check/107units/build pass; preceding full48
+Chromium-WebKit pass plus2affected download/reload cases on final product. Final
+mobile screenshot inspected; no localFirefox/manualAT/newperf. Build111.08kBgzip
+main,141.42kBraw worker. Self-review found no additional structural blocker.
+Actual recovery commit0db145f plus the schema roundtrip/example commit below
+complete today's retained5commit target; integration and fullv1 remain blocked/
+unfinished. No push/merge/deployment attempted. Final checkpoint records exact SHAs.

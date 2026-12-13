@@ -1,0 +1,4 @@
+serial,cost,status
+000001,1.234567890123456789,Ready
+000002,bad,Ready
+000003,2.50,ready

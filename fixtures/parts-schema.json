@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "parts",
+  "label": "Parts",
+  "fields": [
+    {
+      "id": "serial",
+      "label": "Serial",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "id": "cost",
+      "label": "Cost",
+      "type": "decimal",
+      "required": true,
+      "unique": false
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "type": "enum",
+      "values": ["Ready"],
+      "required": true,
+      "unique": false
+    },
+    {
+      "id": "notes",
+      "label": "Notes",
+      "type": "string",
+      "required": false,
+      "unique": false
+    }
+  ]
+}

@@ -39,6 +39,20 @@ export function DestinationInspection({
   onInspect,
 }: Props) {
   const [schema, setSchema] = useState<DestinationSchema | null>(null);
+  const [schemaUrl, setSchemaUrl] = useState("");
+  useEffect(() => {
+    if (!schema) {
+      setSchemaUrl("");
+      return;
+    }
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(schema, null, 2) + "\n"], {
+        type: "application/json",
+      }),
+    );
+    setSchemaUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [schema]);
   const [mapping, setMapping] = useState<DestinationMapping>({});
   const [confirmed, setConfirmed] = useState(false);
   const [reading, setReading] = useState(false);
@@ -123,6 +137,13 @@ export function DestinationInspection({
             strings. Enum values and unique keys use exact string comparison.
             Optional fields may remain unmapped.
           </p>
+          {schemaUrl && (
+            <p>
+              <a href={schemaUrl} download={`${schema.id}-schema.json`}>
+                Download destination schema JSON
+              </a>
+            </p>
+          )}
           <form
             onSubmit={(event) => {
               event.preventDefault();
