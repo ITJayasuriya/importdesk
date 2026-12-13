@@ -119,13 +119,11 @@ test("manual cell edit preserves other matching values and roundtrips history an
     .filter({ hasText: "I confirm the next applied repair discards" })
     .locator("input")
     .check();
-  await page
-    .locator('input[type="file"][accept=".json,application/json"]')
-    .setInputFiles({
-      name: "map-recipe.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(recipe),
-    });
+  await page.getByLabel("Choose recipe JSON", { exact: true }).setInputFiles({
+    name: "map-recipe.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(recipe),
+  });
   await page
     .locator("label")
     .filter({ hasText: "I understand this replaces" })

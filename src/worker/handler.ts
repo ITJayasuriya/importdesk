@@ -1,3 +1,5 @@
+import { readDestinationSchema } from "../domain/destination-schema";
+import { destinationMappingProblems } from "../domain/schema-mapping";
 import { destinationIssuePage, issuePage } from "../domain/issues";
 import {
   readDestinationRecipe,
@@ -99,6 +101,44 @@ export function createHandler(send: (reply: Reply) => void) {
             request.page * 50,
             (request.page + 1) * 50,
           ),
+        });
+        return;
+      }
+      if (request.type === "INSPECT_DESTINATION_SCHEMA") {
+        const destination = readDestinationSchema(request.text);
+        if (
+          Object.keys(request.mapping).some(
+            (id) => !destination.fields.some((field) => field.id === id),
+          ) ||
+          destination.fields.some(
+            (field) => !Object.hasOwn(request.mapping, field.id),
+          )
+        )
+          throw new Error(
+            "Declare exactly one mapping for every destination field.",
+          );
+        const problems = destinationMappingProblems(
+          destination.fields,
+          request.mapping,
+          session.source.headers,
+        );
+        if (problems.length) throw new Error(problems.join(" "));
+        const issues = await destinationIssuePage(
+          session.source,
+          destination.fields,
+          request.mapping,
+          request.page,
+          request.filter,
+          cancelled,
+        );
+        if (!issues || cancelled()) return;
+        send({
+          ...identity,
+          type: "destination_schema_inspected",
+          destination,
+          mapping: request.mapping,
+          stepCount: 0,
+          issues,
         });
         return;
       }

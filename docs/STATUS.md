@@ -1,6 +1,6 @@
 # Status
 
-Stage: custom-schema issue paging and worker recipe inspection implemented locally. PR38 remote f7005ba is green; newer local work has no CI because push approval is blocked. Custom-schema operator flow and opt-in persistence remain unfinished. Live remains aa5fa66.
+Stage: custom-schema file selection, explicit rule/mapping confirmation and original-value issue inspection implemented locally. PR38 remote f7005ba is green; newer local work has no CI because push approval is blocked. Custom-schema operator flow and opt-in persistence remain unfinished. Live remains aa5fa66.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -971,3 +971,39 @@ receipt integration locally, then persistence. Approval is needed before pushing
 feat/schema-driven-validation to ITJayasuriya/importdesk, refreshing required
 Linux CI and merging PR38/deploying to the existing Cloudflare project. No
 completed-day/v1 claim; final operational checkpoint remains dirty for recovery.
+
+Final13December checkpoint (2026-12-13T09:55:54.237563+00:00):3local commits7643c1d/0557a50/168e3c0;
+target5 retained, no completed-day claim. Product0557a50 passes105units/build/
+46local Chromium-WebKit; docs tree168e3c0 check passes before commit. Remote
+PR38 remains open at f7005ba with green quality48959531683. No CI for newer
+local commits, no push/merge/deploy retry. Own writer lock released on exit.
+
+## 13 December recovery — custom destination operator inspection
+
+Retained target5 and existing branch/PR38; three earlier commits preserved.
+Implemented bounded schema JSON loading, explicit rules/mapping consent, optional
+unmapped fields, missing/reused mapping errors, source-column disclosure and
+50-issue pages with combined field/reason filters. Schema/mapping edits revoke
+consent/results; source replacement or repair revision remounts the inspection.
+The worker revalidates strict schemas/mappings and inspects immutable originals;
+custom repair commit/history/export remains unfinished, clearly disclosed in UI.
+
+check/106units/build pass; full48Chromium-WebKit journeys pass on stable tree.
+Desktop/360px WebKit screenshots inspected; no document overflow; keyboard paging,
+focused errors, offline, axe, no payload requests or storage writes pass. Initial
+sandbox localhost EPERM resolved by approved execution. First suite12 failures
+exposed broad JSON-file test selectors and full import requests retained as session
+identities. Recipe selectors now use their label; active identity now contains
+only requestId/sessionId/revision so strict commands do not inherit file/options.
+Shared IssueReview accepts typed fields rather than adding a second issue UI;
+unique control prefixes and persistent filter state resolved during self-review.
+No new dependencies/workflow changes. Main111.03kBgzip; worker141.42kBraw.
+No localFirefox/manualAT/new performance or fullv1 claim.
+
+Remote PR38 still f7005ba green quality48959531683; other PR heads/checks unchanged,
+36 red, others remain unreviewed for compatibility/scope. Read-only live remains
+aa5fa66729fb:5rows,2exact IDs,ambiguous date,0errors,4same-originGET/no bodies,
+empty localStorage/IndexedDB. No push/merge/deploy retry; prior automatic approval
+review blocks remain. Next schema-bound custom commit/history/export receipts,
+then opt-in IndexedDB quota/corruption recovery and remaining release gates.
+Delivery is behind milestone pace;5January2027 deadline and mandatory scope unchanged.

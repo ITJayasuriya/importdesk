@@ -10,7 +10,7 @@ export type Identity = Pick<Request, "requestId" | "sessionId" | "revision">;
 export type Reply = Identity &
   (
     | {
-        type: "destination_recipe_inspected";
+        type: "destination_recipe_inspected" | "destination_schema_inspected";
         destination: import("../domain/destination-schema").DestinationSchema;
         mapping: import("../domain/recipe").DestinationRecipe["mapping"];
         stepCount: number;

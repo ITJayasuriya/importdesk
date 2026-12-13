@@ -1,3 +1,5 @@
+import { DestinationInspection } from "../features/import/DestinationInspection";
+import { INVENTORY_FIELDS } from "../domain/inventory";
 import { IssueReview } from "../features/review/IssueReview";
 import type { IssuePage } from "../domain/issues";
 import { useEffect, useRef, useState } from "react";
@@ -48,6 +50,12 @@ export function ImportWorkbench() {
     rows: SourceRow[];
     page: number;
   } | null>(null);
+  const [destinationInspection, setDestinationInspection] = useState<
+    | (Reply & {
+        type: "destination_recipe_inspected" | "destination_schema_inspected";
+      })
+    | null
+  >(null);
   const [issues, setIssues] = useState<IssuePage | null>(null);
   const [validation, setValidation] = useState<InventoryResult | null>(null);
   const importingName = useRef("");
@@ -97,6 +105,16 @@ export function ImportWorkbench() {
       if (reply.type === "cancelled") {
         commitFocus.current = null;
         setStatus("Processing cancelled. No partial result was accepted.");
+        return;
+      }
+      if (
+        reply.type === "destination_schema_inspected" ||
+        reply.type === "destination_recipe_inspected"
+      ) {
+        setDestinationInspection(reply);
+        setStatus(
+          `Destination inspection ready: ${reply.issues.total} issues. Inventory repairs unchanged.`,
+        );
         return;
       }
       if (reply.type === "recipe_downloaded") {
@@ -223,11 +241,16 @@ export function ImportWorkbench() {
 
   function send(request: Request) {
     commitFocus.current = null;
+    setDestinationInspection(null);
     if (request.type !== "GET_ISSUES") setIssues(null);
     setRecipeFile(null);
     setRecipePreview(null);
     setExportResult(null);
-    active.current = request;
+    active.current = {
+      requestId: request.requestId,
+      sessionId: request.sessionId,
+      revision: request.revision,
+    };
     setPreview(null);
     setDuplicatePreview(null);
     setError("");
@@ -487,6 +510,26 @@ export function ImportWorkbench() {
         </section>
       )}
       {source && (
+        <DestinationInspection
+          key={`destination:${source.identity.sessionId}:${source.identity.revision}`}
+          headers={source.headers}
+          busy={busy}
+          result={destinationInspection}
+          onChange={() => setDestinationInspection(null)}
+          onInspect={(text, mapping, page, filter) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "INSPECT_DESTINATION_SCHEMA",
+              text,
+              mapping,
+              page,
+              filter,
+            })
+          }
+        />
+      )}
+      {source && (
         <InventoryMapping
           key={`mapping:${source.identity.sessionId}`}
           headers={source.headers}
@@ -520,6 +563,7 @@ export function ImportWorkbench() {
       )}
       {source && mapping && validation && (
         <IssueReview
+          fields={INVENTORY_FIELDS}
           key={`issues:${source.identity.sessionId}:${source.identity.revision}`}
           busy={busy}
           result={issues}

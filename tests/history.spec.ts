@@ -65,13 +65,11 @@ test("operator reverses repairs offline and explicitly discards redo without cha
   );
   expect(recipe.steps).toEqual([]);
   recipe.steps = [{ column: 1, value: "Imported label" }];
-  await page
-    .locator('input[type="file"][accept=".json,application/json"]')
-    .setInputFiles({
-      name: "branch.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(recipe)),
-    });
+  await page.getByLabel("Choose recipe JSON", { exact: true }).setInputFiles({
+    name: "branch.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(recipe)),
+  });
   await page
     .locator("label")
     .filter({ hasText: "I understand this replaces" })

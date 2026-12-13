@@ -1,3 +1,4 @@
+import { SCHEMA_BYTES } from "../domain/destination-schema";
 import { ISSUE_CODES } from "../domain/issues";
 import { z } from "zod";
 import { cellValue, RECIPE_BYTES } from "../domain/recipe";
@@ -26,6 +27,21 @@ const mapping = z
   })
   .strict();
 export const requestSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      ...identity,
+      type: z.literal("INSPECT_DESTINATION_SCHEMA"),
+      text: z.string().max(SCHEMA_BYTES),
+      mapping: z.record(z.string().min(1).max(64), column),
+      page: z.number().int().min(0).max(99999),
+      filter: z
+        .object({
+          field: z.string().min(1).max(64).nullable(),
+          code: z.enum(ISSUE_CODES).nullable(),
+        })
+        .strict(),
+    })
+    .strict(),
   z
     .object({
       ...identity,
