@@ -3,8 +3,9 @@
 This branch supports local schema-file loading, explicit mapping/rule confirmation,
 schema JSON download and paginated inspection of original source values. Custom
 schema inspection is separate from inventory repairs. It does not install a
-schema or enable custom recipe commits, history or CSV exports. Those mutation
-integrations remain unfinished. The deployed site may lag this branch; consult
+schema or enable operator custom recipe commits, history or CSV exports. The
+worker supports these contracts as documented in [recipes.md](recipes.md); their
+operator controls remain unfinished. The deployed site may lag this branch; consult
 [STATUS.md](STATUS.md) for its tested revision.
 
 ## Try the synthetic parts inspection

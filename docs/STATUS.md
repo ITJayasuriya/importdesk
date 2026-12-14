@@ -1054,3 +1054,29 @@ Browser suite in progress after approved localhost execution; initial sandbox EP
 was environmental. No UI changed; operator custom mutations remain next.
 
 Full50Chromium/WebKit tests passed on stable export tree. Check/build/111units pass.
+
+Final14December review: shared canonical exclusion helper, typed receipt recipe and
+export options; one source/history/cursor and explicit custom boundary, no second
+validation/export engine. See review-2026-12-14.md. Multi-key custom duplicate report
+regression passes through undo and receipt replay (112units). Handler644lines,
+no1k threshold crossing. check/build pass, full50Chromium-WebKit pass on final
+product; added regression is unit-only. Existing keyboard/offline/axe/privacy checks
+retained; desktop/360pxWebKit screenshots inspected. No localFirefox/manualAT/newperf.
+
+Live read-only14Dec remains aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date,
+0pageerrors,4same-originGETs/no bodies,localStorage0/IndexedDB0. Browser connectors
+need missingChrome; installed Playwright Chromium succeeded after correcting
+verification-script button label/required consent. No deployment. PR38f7005baCI
+48959531683green does not cover local work. PR39patchCI49166727215green but compatibility/
+security review pending; PR40groupedTS7CI49166900964red. No blind merge/no remote retry.
+
+Two implementation commits e123a30/879c4ce plus the contributor contract and multikey
+regression commit complete3coherent local units against target3; final SHAs recorded
+in RUN-STATE after commit. Integration remains blocked, no completed-day/v1claim.
+Next custom mutation UI using these worker contracts, then opt-in IndexedDB quota/
+corruption recovery and release gates. Existing inventory fixture repair/replay is
+available; custom operator mutation is not. Mandatory scope/deadline5January2027
+unchanged; live integration has fallen eight calendar days behind the last deployed
+revision. Owner action: approve the existing exact branch push/destination, then run
+new-head LinuxCI, normal PR38merge and checked Cloudflare deployment. Earlier
+automatic approval review rejected those authorizations; no bypass attempted.

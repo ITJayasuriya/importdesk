@@ -132,13 +132,12 @@ never substitute a schema looked up by ID. Excluded row sets from all duplicate
 steps must be passed to validation/export together as a row-to-field map, retaining
 the mapped unique field responsible for each excluded row.
 
-This is a tested domain contract, not an operator-facing feature yet. The
-current UI and worker mutation/download/export commands still use inventory-v1
-recipes. PREVIEW_RECIPE rejects v2; the separate inspection command below supports
-v2 without installing it into the inventory workflow. V1 replay
-uses the same engine with the built-in inventory rules. Next integrate explicit
-schema selection, worker revision invalidation, schema-bound receipts and v2
-preview/commit before exposing this format in the workbench.
+The domain and worker support schema-v2 preview, atomic commit/history and
+schema-bound exports using the contracts below. The current UI still offers
+inventory-v1 repair controls and read-only custom-schema inspection. PREVIEW_RECIPE
+continues to reject v2; use the explicit destination commands. V1 replay shares
+the same engine with built-in inventory rules. Operator mutation controls remain
+unfinished; do not infer their availability from the worker contract.
 
 ## Worker inspection contract
 
@@ -187,5 +186,60 @@ Reproduce the boundary with `src/worker/destination-recipe.test.ts` and the real
 module-worker `tests/destination-worker.spec.ts`. They exercise stale/cancelled
 jobs, strict mappings, explicit value transforms, multi-key exclusion provenance,
 exact identifiers/decimal strings, bounded pages and unchanged originals. Operator
-schema confirmation, v2 commit/history/export/receipts and persistence are still
-pending; these tests do not certify those unfinished workflows.
+schema confirmation is available for inspection; operator mutation and persistence
+remain unfinished. The tests below validate worker contracts, not those UI workflows.
+
+## Atomic schema-v2 worker mutation and export
+
+After importing a source, send `PREVIEW_DESTINATION_RECIPE` with the current
+identity and complete recipe `text`. The `destination_recipe_preview` reply
+contains the exact destination/mapping, `stepCount`, validation `result` and up to
+50 original/repaired row examples with exclusion flags. Preview replays against
+immutable originals; it never appends the current recipe. Data issues may remain.
+
+Show the declared rules, mapping, counts and before/after examples before sending:
+
+```ts
+worker.postMessage({
+  type: "COMMIT_DESTINATION_RECIPE",
+  requestId: "apply-1",
+  sessionId,
+  revision,
+  previewId: preview.requestId,
+  replaceCurrent: true, // Explicit user consent to replace destination and ALL history.
+});
+```
+
+This consumes the preview once, revalidates and atomically publishes destination,
+mapping, full recipe, cursor and incremented revision. Failed/cancelled work leaves
+the prior state intact. Every intervening command invalidates a pending preview;
+retry after missing consent requires a new preview. Replacement includes inactive
+redo steps and may intentionally install an empty recipe. The reply type is
+`destination_recipe_committed`, with `newRevision`, `result`, `stepCount` and
+`redoCount`. Update UI revision only on a matching reply.
+
+`MOVE_DESTINATION_HISTORY` accepts `direction: "undo" | "redo"`, revalidates the
+active prefix and returns the same committed reply. It accepts no caller mapping;
+the committed embedded rules remain authoritative. Inventory mutation/export
+commands fail while a custom destination is active. Reimporting the source resets
+both workflows atomically; a failed import preserves the prior session.
+
+| Command                       | Additional request properties     | Reply                                                 |
+| ----------------------------- | --------------------------------- | ----------------------------------------------------- |
+| `GET_DESTINATION_ISSUES`      | `page`, `filter: { field, code }` | `destination_issues` with bounded `result`            |
+| `DOWNLOAD_DESTINATION_RECIPE` | none                              | `destination_recipe_downloaded` with JSON `file` Blob |
+| `EXPORT_DESTINATION`          | `options: { mode: "spreadsheet"   | "raw", allowPartial: boolean }`                       | `destination_exported` with clean/rejected Blobs and receipt |
+
+All commands carry the three current identity fields. Download/export recipes are
+strict v2, contain only active steps and bind the actual original digest. Export
+revalidates and applies the same 40MiB combined CSV limit, formula safety policy
+and explicit partial-export consent as inventory export. The receipt snapshot
+contains exact destination, replayable v2 recipe, revision and preparation time.
+It is local, unsigned and contains literal repair parameters. Save it deliberately;
+it is not a CSV hash, server upload or durable browser session.
+
+Multi-key duplicate exclusions retain each row's reviewed unique field across
+issues, history, rejected reports and receipt replay. Reproduce with
+`npm test` and `npm run test:e2e:local`; Linux CI additionally runs Firefox. The real
+worker test commits, undoes, downloads and replays a custom receipt, verifies
+identical CSVs and conserved counts, and checks that no payload requests occurred.

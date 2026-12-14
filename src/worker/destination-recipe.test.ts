@@ -508,3 +508,95 @@ it("cancels custom exports and rejects missing/custom-stale session commands", a
   });
   expect(replies.at(-1)?.type).toBe("destination_recipe_downloaded");
 });
+
+it("keeps multi-key duplicate export provenance through undo and receipt replay", async () => {
+  const { parseCsv } = await import("../domain/csv");
+  const { sourceDigest } = await import("../domain/recipe");
+  const { handle, replies, recipe } = await setup();
+  const csv = "serial,cost,status\n0001,1,a\n0001,2,b\n0003,3,b";
+  const source = await parseCsv(new Blob([csv]), {
+    delimiter: ",",
+    header: true,
+  });
+  await handle({
+    ...identity,
+    type: "IMPORT",
+    file: new Blob([csv]),
+    options: { delimiter: ",", header: true },
+  });
+  const custom = {
+    ...recipe,
+    destination: {
+      ...recipe.destination,
+      fields: recipe.destination.fields.map((field) =>
+        field.id === "status"
+          ? { ...field, type: "string", values: undefined, unique: true }
+          : field,
+      ),
+    },
+    source: { headers: source.headers, digest: await sourceDigest(source) },
+    steps: [
+      { column: 0, retainedRowId: "row:2", excludedRowIds: ["row:1"] },
+      { column: 2, retainedRowId: "row:3", excludedRowIds: ["row:2"] },
+    ],
+  };
+  const apply = async (revision: number, text: string) => {
+    await handle({
+      ...identity,
+      revision,
+      type: "PREVIEW_DESTINATION_RECIPE",
+      text,
+    });
+    expect(replies.at(-1)?.type).toBe("destination_recipe_preview");
+    await handle({
+      ...identity,
+      revision,
+      type: "COMMIT_DESTINATION_RECIPE",
+      previewId: "import",
+      replaceCurrent: true,
+    });
+    expect(replies.at(-1)?.type).toBe("destination_recipe_committed");
+  };
+  const download = async (revision: number) => {
+    await handle({
+      ...identity,
+      revision,
+      type: "EXPORT_DESTINATION",
+      options: { mode: "raw", allowPartial: true },
+    });
+    const reply = replies.at(-1);
+    if (reply?.type !== "destination_exported")
+      throw new Error("Expected export");
+    return reply.result;
+  };
+  await apply(0, JSON.stringify(custom));
+  const first = await download(1);
+  expect(first.receipt).toMatchObject({
+    total: 3,
+    accepted: 1,
+    rejected: 2,
+    excluded: 2,
+  });
+  const rejected = await first.rejected.text();
+  expect(rejected).toContain("serial:DUPLICATE_EXCLUDED");
+  expect(rejected).toContain("status:DUPLICATE_EXCLUDED");
+  await handle({
+    ...identity,
+    revision: 1,
+    type: "MOVE_DESTINATION_HISTORY",
+    direction: "undo",
+  });
+  const undone = await download(2);
+  expect(undone.receipt).toMatchObject({
+    total: 3,
+    accepted: 0,
+    rejected: 3,
+    excluded: 1,
+    snapshot: { recipe: { steps: [custom.steps[0]] } },
+  });
+  expect(await undone.rejected.text()).toContain("status:DUPLICATE_ID");
+  await apply(2, JSON.stringify(first.receipt.snapshot.recipe));
+  const replayed = await download(3);
+  expect(await replayed.clean.text()).toBe(await first.clean.text());
+  expect(await replayed.rejected.text()).toBe(rejected);
+});
