@@ -30,6 +30,29 @@ export const requestSchema = z.discriminatedUnion("type", [
   z
     .object({
       ...identity,
+      type: z.literal("PREVIEW_DESTINATION_RECIPE"),
+      text: z.string().max(RECIPE_BYTES),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("COMMIT_DESTINATION_RECIPE"),
+      previewId: z.string().min(1),
+      replaceCurrent: z.boolean(),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("MOVE_DESTINATION_HISTORY"),
+      direction: z.enum(["undo", "redo"]),
+    })
+    .strict(),
+
+  z
+    .object({
+      ...identity,
       type: z.literal("INSPECT_DESTINATION_SCHEMA"),
       text: z.string().max(SCHEMA_BYTES),
       mapping: z.record(z.string().min(1).max(64), column),

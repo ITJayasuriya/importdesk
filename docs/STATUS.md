@@ -1,6 +1,6 @@
 # Status
 
-Stage: custom-schema file selection, explicit rule/mapping confirmation and original-value issue inspection implemented locally. PR38 remote f7005ba is green; newer local work has no CI because push approval is blocked. Custom-schema operator flow and opt-in persistence remain unfinished. Live remains aa5fa66.
+Stage: custom-schema inspection plus worker recipe preview/atomic commit/history implemented locally. PR38 remote f7005ba is green; newer local work has no CI because push approval is blocked. Custom-schema operator flow and opt-in persistence remain unfinished. Live remains aa5fa66.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -1020,3 +1020,24 @@ main,141.42kBraw worker. Self-review found no additional structural blocker.
 Actual recovery commit0db145f plus the schema roundtrip/example commit below
 complete today's retained5commit target; integration and fullv1 remain blocked/
 unfinished. No push/merge/deployment attempted. Final checkpoint records exact SHAs.
+
+Final recovery checkpoint 2026-12-13T17:56:01.729648+00:00: new commits0db145f/fdc9c15; today5/5meaningful commits total, no reroll. Final tested product fdc9c15a1301704829e9912e37b89d7c67d6c5d1. Remote PR38 f7005ba green does not cover local work. No remote mutation/retry. RUNSTATE blocked_other; only operational RUNSTATE/STATUS dirty for next substantive commit. Own writer lock released on exit.
+
+## 14 December — schema-bound worker history
+
+Daily target3 selected once; prior unfinished integration remains blocked. Added strict
+PREVIEW_DESTINATION_RECIPE / COMMIT_DESTINATION_RECIPE / MOVE_DESTINATION_HISTORY
+contracts. Commit requires explicit replacement consent for destination, mapping and
+entire history including redo. Canonical replay checks source-bound selections;
+canonical destination validation precedes atomic publication. Original rows remain
+immutable. Cancellation/supersession cannot publish partial state; stale revisions,
+consumed previews, missing consent and inventory commands on a custom session fail.
+Import replaces source and histories together. UI wiring and custom exports next.
+
+109units and build pass; check rerun after formatter correction. Existing remote
+PR38 f7005ba quality48959531683 is green, but does not cover newer local commits.
+New dependency PR39 (router patch) and PR40 (15dev updates including TS7 major)
+need compatibility/security review; no blind merge. Issues4–9 remain open; no human
+feedback fabricated. No remote mutation retry after prior automatic approval rejection.
+Deadline5January2027 unchanged; schema operator mutation/persistence/release remain
+behind pace. No completed-day/fullv1 claim.

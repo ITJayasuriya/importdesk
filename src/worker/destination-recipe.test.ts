@@ -220,3 +220,159 @@ it("attributes each excluded row to the unique field explicitly reviewed in its 
     },
   });
 });
+
+it("atomically commits explicit custom recipes, preserves originals and revalidates history", async () => {
+  const { handle, replies, recipe } = await setup();
+  const preview = {
+    ...identity,
+    requestId: "preview",
+    type: "PREVIEW_DESTINATION_RECIPE",
+    text: JSON.stringify(recipe),
+  };
+  const commit = {
+    ...identity,
+    requestId: "commit",
+    type: "COMMIT_DESTINATION_RECIPE",
+    previewId: "preview",
+    replaceCurrent: true,
+  };
+  await handle(preview);
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_preview",
+    stepCount: 1,
+    result: { total: 1001, issueCount: 1001 },
+    examples: [
+      {
+        original: { cells: ["0000", "bad", "ready"] },
+        repaired: { cells: ["0000", "bad", "Ready"] },
+      },
+      ...Array.from({ length: 49 }, () => ({})),
+    ],
+  });
+  await handle({ ...commit, replaceCurrent: false });
+  expect(replies.at(-1)).toMatchObject({
+    type: "error",
+    message: expect.stringContaining("Confirm replacing"),
+  });
+  await handle(commit);
+  expect(replies.at(-1)?.type).toBe("error");
+  await handle(preview);
+  await handle(commit);
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_committed",
+    newRevision: 1,
+    stepCount: 1,
+    redoCount: 0,
+    result: { total: 1001, issueCount: 1001 },
+  });
+  for (const [revision, direction, count, issues] of [
+    [1, "undo", 0, 2002],
+    [2, "redo", 1, 1001],
+  ] as const) {
+    await handle({
+      ...identity,
+      revision,
+      type: "MOVE_DESTINATION_HISTORY",
+      direction,
+    });
+    expect(replies.at(-1)).toMatchObject({
+      type: "destination_recipe_committed",
+      newRevision: revision + 1,
+      stepCount: count,
+      redoCount: 1 - count,
+      result: { issueCount: issues },
+    });
+  }
+  await handle({
+    ...identity,
+    revision: 3,
+    type: "MOVE_DESTINATION_HISTORY",
+    direction: "redo",
+  });
+  expect(replies.at(-1)?.type).toBe("error");
+  await handle({ ...identity, revision: 3, type: "GET_ROWS", page: 0 });
+  expect(replies.at(-1)).toMatchObject({
+    type: "page",
+    rows: expect.arrayContaining([
+      expect.objectContaining({ cells: ["0000", "bad", "ready"] }),
+    ]),
+  });
+  await handle({
+    ...identity,
+    revision: 3,
+    type: "PREVIEW_RECIPE",
+    text: "{}",
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "error",
+    message: expect.stringContaining("custom destination"),
+  });
+  await handle({ ...commit, revision: 0 });
+  expect(replies.at(-1)?.type).toBe("error");
+});
+it("never publishes cancelled or superseded custom commits/history and resets them on import", async () => {
+  const { handle, replies, recipe } = await setup();
+  const preview = {
+    ...identity,
+    requestId: "preview",
+    type: "PREVIEW_DESTINATION_RECIPE",
+    text: JSON.stringify(recipe),
+  };
+  const commit = {
+    ...identity,
+    requestId: "commit",
+    type: "COMMIT_DESTINATION_RECIPE",
+    previewId: "preview",
+    replaceCurrent: true,
+  };
+  await handle(preview);
+  let pending = handle(commit);
+  await handle({ ...identity, requestId: "commit", type: "CANCEL" });
+  await pending;
+  expect(replies.at(-1)?.type).toBe("cancelled");
+  await handle(preview);
+  pending = handle(commit);
+  await handle({ ...identity, type: "GET_ROWS", page: 0 });
+  await pending;
+  expect(replies.at(-1)?.type).toBe("page");
+  await handle(preview);
+  await handle(commit);
+  pending = handle({
+    ...identity,
+    revision: 1,
+    requestId: "undo",
+    type: "MOVE_DESTINATION_HISTORY",
+    direction: "undo",
+  });
+  await handle({ ...identity, revision: 1, requestId: "undo", type: "CANCEL" });
+  await pending;
+  await handle({
+    ...identity,
+    revision: 1,
+    type: "MOVE_DESTINATION_HISTORY",
+    direction: "undo",
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_committed",
+    newRevision: 2,
+    stepCount: 0,
+    redoCount: 1,
+  });
+  await handle({
+    ...identity,
+    sessionId: "replacement",
+    type: "IMPORT",
+    file: new Blob(["serial\n0001"]),
+    options: { delimiter: ",", header: true },
+  });
+  await handle({
+    ...identity,
+    sessionId: "replacement",
+    type: "MOVE_DESTINATION_HISTORY",
+    direction: "redo",
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "error",
+    message: "No custom destination recipe is active.",
+  });
+});

@@ -16,6 +16,25 @@ export type Reply = Identity &
         stepCount: number;
         issues: import("../domain/issues").IssuePage<string>;
       }
+    | {
+        type: "destination_recipe_preview";
+        destination: import("../domain/destination-schema").DestinationSchema;
+        mapping: import("../domain/recipe").DestinationRecipe["mapping"];
+        result: import("../domain/schema-validation").DestinationResult;
+        stepCount: number;
+        examples: {
+          original: SourceRow;
+          repaired: SourceRow;
+          excluded: boolean;
+        }[];
+      }
+    | {
+        type: "destination_recipe_committed";
+        newRevision: number;
+        result: import("../domain/schema-validation").DestinationResult;
+        stepCount: number;
+        redoCount: number;
+      }
     | { type: "progress"; rows: number }
     | { type: "imported"; total: number; headers: string[]; rows: SourceRow[] }
     | { type: "page"; page: number; rows: SourceRow[] }

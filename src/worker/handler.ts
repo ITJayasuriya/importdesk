@@ -1,3 +1,6 @@
+import { validateDestination } from "../domain/schema-validation";
+import { destinationExclusions } from "../domain/recipe";
+import type { DestinationRecipe } from "../domain/recipe";
 import { readDestinationSchema } from "../domain/destination-schema";
 import { destinationMappingProblems } from "../domain/schema-mapping";
 import { destinationIssuePage, issuePage } from "../domain/issues";
@@ -36,8 +39,10 @@ export function createHandler(send: (reply: Reply) => void) {
         source: Source;
         steps: RepairStep[];
         cursor: number;
+        destination?: DestinationRecipe;
       }
     | undefined;
+  let destinationPreview: { id: string; recipe: DestinationRecipe } | undefined;
   let preview:
     | { id: string; steps: RepairStep[]; mapping: Mapping; canCommit: boolean }
     | undefined;
@@ -54,12 +59,15 @@ export function createHandler(send: (reply: Reply) => void) {
       if (!processing || !matchesReply(identity, processing)) return;
       job++;
       preview = undefined;
+      destinationPreview = undefined;
       send({ ...identity, type: "cancelled" });
       return;
     }
     processing = identity;
     const activeJob = ++job;
     const cancelled = () => job !== activeJob;
+    const pendingDestination = destinationPreview;
+    destinationPreview = undefined;
     const pending = preview;
     preview = undefined;
     try {
@@ -101,6 +109,101 @@ export function createHandler(send: (reply: Reply) => void) {
             request.page * 50,
             (request.page + 1) * 50,
           ),
+        });
+        return;
+      }
+
+      if (request.type === "PREVIEW_DESTINATION_RECIPE") {
+        const recipe = readDestinationRecipe(request.text);
+        const steps = await replayDestinationRecipe(
+          recipe,
+          session.source,
+          cancelled,
+        );
+        if (!steps || cancelled()) return;
+        const exclusions = destinationExclusions(recipe, steps);
+        const result = await validateDestination(
+          session.source,
+          recipe.destination.fields,
+          recipe.mapping,
+          cancelled,
+          (row) => repairedRow(row, steps),
+          undefined,
+          exclusions,
+        );
+        if (!result || cancelled()) return;
+        destinationPreview = {
+          id: request.requestId,
+          recipe: { ...recipe, steps },
+        };
+        send({
+          ...identity,
+          type: "destination_recipe_preview",
+          destination: recipe.destination,
+          mapping: recipe.mapping,
+          result,
+          stepCount: steps.length,
+          examples: session.source.rows.slice(0, 50).map((original) => ({
+            original,
+            repaired: repairedRow(original, steps),
+            excluded: exclusions.has(original.rowId),
+          })),
+        });
+        return;
+      }
+      if (
+        request.type === "COMMIT_DESTINATION_RECIPE" ||
+        request.type === "MOVE_DESTINATION_HISTORY"
+      ) {
+        let recipe: DestinationRecipe;
+        let cursor: number;
+        if (request.type === "COMMIT_DESTINATION_RECIPE") {
+          if (
+            !pendingDestination ||
+            pendingDestination.id !== request.previewId
+          )
+            throw new Error(
+              "Preview this destination recipe again before applying it.",
+            );
+          if (!request.replaceCurrent)
+            throw new Error(
+              "Confirm replacing the current destination and entire repair history, including redo steps.",
+            );
+          recipe = pendingDestination.recipe;
+          cursor = recipe.steps.length;
+        } else {
+          if (!session.destination)
+            throw new Error("No custom destination recipe is active.");
+          recipe = session.destination;
+          cursor = session.cursor + (request.direction === "undo" ? -1 : 1);
+          if (cursor < 0 || cursor > session.steps.length)
+            throw new Error(
+              "No destination recipe step to " + request.direction + ".",
+            );
+        }
+        const steps = recipe.steps.slice(0, cursor);
+        const result = await validateDestination(
+          session.source,
+          recipe.destination.fields,
+          recipe.mapping,
+          cancelled,
+          (row) => repairedRow(row, steps),
+          undefined,
+          destinationExclusions(recipe, steps),
+        );
+        if (!result || cancelled()) return;
+        // Publish schema, full history, cursor and revision together after validation succeeds.
+        session.destination = recipe;
+        session.steps = recipe.steps;
+        session.cursor = cursor;
+        session.identity = { ...identity, revision: identity.revision + 1 };
+        send({
+          ...identity,
+          type: "destination_recipe_committed",
+          newRevision: session.identity.revision,
+          result,
+          stepCount: cursor,
+          redoCount: session.steps.length - cursor,
         });
         return;
       }
@@ -150,16 +253,7 @@ export function createHandler(send: (reply: Reply) => void) {
           cancelled,
         );
         if (!steps || cancelled()) return;
-        const exclusions = new Map<string, string>();
-        for (const step of steps) {
-          if (!("excludedRowIds" in step)) continue;
-          // Replay has already verified the mapped unique field for each choice.
-          const field = recipe.destination.fields.find(
-            ({ id, unique }) => unique && recipe.mapping[id] === step.column,
-          )!;
-          for (const rowId of step.excludedRowIds)
-            exclusions.set(rowId, field.id);
-        }
+        const exclusions = destinationExclusions(recipe, steps);
         const issues = await destinationIssuePage(
           session.source,
           recipe.destination.fields,
@@ -182,6 +276,10 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         return;
       }
+      if (session.destination)
+        throw new Error(
+          "A custom destination is active. Use destination commands or reimport the source before inventory repairs.",
+        );
       if (request.type === "DOWNLOAD_RECIPE" || request.type === "EXPORT") {
         const text = JSON.stringify({
           version: 1,

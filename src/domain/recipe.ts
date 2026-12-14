@@ -77,7 +77,7 @@ export const recipeSchema = z
   .strict();
 export type Recipe = z.infer<typeof recipeSchema>;
 
-// V2 embeds exact destination rules; inventory commits still require V1.
+// V2 embeds exact destination rules; V1 remains the inventory interchange format.
 export const destinationRecipeSchema = z
   .object({
     version: z.literal(2),
@@ -254,4 +254,24 @@ export async function replayDestinationRecipe(
     steps.push(step);
   }
   return steps;
+}
+
+// Replay verifies each duplicate selection before callers derive its reason field.
+export function destinationExclusions(
+  recipe: DestinationRecipe,
+  steps: readonly RepairStep[],
+): Map<string, string> {
+  const exclusions = new Map<string, string>();
+  for (const step of steps) {
+    if (!("excludedRowIds" in step)) continue;
+    const field = recipe.destination.fields.find(
+      ({ id, unique }) => unique && recipe.mapping[id] === step.column,
+    );
+    if (!field)
+      throw new Error(
+        "Duplicate selection requires a mapped unique destination field.",
+      );
+    for (const rowId of step.excludedRowIds) exclusions.set(rowId, field.id);
+  }
+  return exclusions;
 }

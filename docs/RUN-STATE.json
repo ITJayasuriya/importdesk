@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-13",
-  "state": "blocked_other",
-  "planned_daily_goal": "Generalize bounded issue navigation and inspect schema-v2 recipes through the revision-bound worker",
-  "commit_target": 5,
+  "local_date": "2026-12-14",
+  "state": "in_progress",
+  "planned_daily_goal": "Atomic schema-bound recipe commit/history and validated export worker contracts",
+  "commit_target": 3,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -63,33 +63,35 @@
     "per-row-unique-exclusion-provenance",
     "destination-inspection-contributor-contract",
     "explicit-custom-schema-operator-inspection",
-    "destination-schema-download-roundtrip-fixtures"
+    "destination-schema-download-roundtrip-fixtures",
+    "atomic-custom-destination-history"
   ],
-  "actual_commit_shas": [
-    "7643c1df4689815a3b90a3a99b07db8312a865fe",
-    "0557a50d75588db9078a0ef979c74c6c1c8af3de",
-    "168e3c0577f5d8329f86b98268fc29d2146958b4",
-    "0db145fda25ade30b49a1feed2a774c0ac1e8134"
-  ],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "0db145fda25ade30b49a1feed2a774c0ac1e8134",
+  "last_tested_sha": "fdc9c15a1301704829e9912e37b89d7c67d6c5d1",
   "actual_test_results": {
-    "local": "Recovery: check/106units/build/48Chromium-WebKit pass. Desktop/360px WebKit destination screenshots inspected; keyboard/filter/consent/error/offline/axe/storage checks pass. Initial localhost EPERM resolved by approved execution. First suite12 failures: ambiguous recipe file selectors and inherited IMPORT properties violating strict inspection requests; both fixed, full48/48 rerun. Final schema download continuation: check/107units/build and2affected Chromium-WebKit pass; exact JSON download/reload and revoked Blob URL tested. Final mobile screenshot inspected. No localFirefox/manualAT/newperf.",
+    "local": "109 unit tests and build pass; check rerun after formatting correction. No new UI or browser assertion yet.",
     "live": "Recovery read-only aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date intact,0pageerrors,4same-originGET/no bodies,localStorage0/IndexedDB0; no deployment.",
     "review": "Ponytail/Thermo: shared typed issue UI/canonical validator, narrow three-field active identity, distinct issue IDs, retained filters and effect-owned schema download URLs. No dependencies/workflows; no1k threshold crossed. docs/review-2026-12-13.md.",
     "ci": "Remote PR38 f7005ba quality48959531683 success; newer local commits not pushed, no CI.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "No merge/deployment attempt. Prior approval rejection persists. Recovery push also rejected by automatic approval review for unrecognized exact-branch/destination authorization; no alternate route attempted."
   },
-  "next_action": "Commit tested schema download/reload and fixture walkthrough, then resume custom-schema commit/history/export receipts before opt-in IndexedDB quota/corruption recovery. Owner approval required for existing blocked push/merge/deploy; do not retry/bypass.",
+  "next_action": "Commit tested custom-schema preview/atomic history unit, then add schema-bound export/recipe downloads and actual-browser worker coverage",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation and PR38 merge/deployment authorization. No retry this run. Local587b676 plus today7643c1d/0557a50/168e3c0 have no remote CI; remote f7005ba remains green. Full v1 unfinished, behind milestone pace;5January2027 deadline unchanged.",
-  "updated_at": "2026-12-13T17:55:26.722648+00:00",
+  "blocker": "Prior automatic approval review rejected branch push, PR38 merge and existing Cloudflare destination authorization. No remote mutation retry this run. Today5local commits and preceding587b676 lack remote CI. Custom-schema mutation/receipts and persistence/release gates unfinished; behind milestone pace,5January2027 unchanged.",
+  "updated_at": "2026-12-14T15:01:06.852157+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
-    "local_date": "2026-12-12",
-    "commit_target": 4,
-    "actual_commit_shas": ["949f3b8", "cb5e16b", "f7005ba", "587b676"]
+    "local_date": "2026-12-13",
+    "commit_target": 5,
+    "actual_commit_shas": [
+      "7643c1df4689815a3b90a3a99b07db8312a865fe",
+      "0557a50d75588db9078a0ef979c74c6c1c8af3de",
+      "168e3c0577f5d8329f86b98268fc29d2146958b4",
+      "0db145fda25ade30b49a1feed2a774c0ac1e8134",
+      "fdc9c15a1301704829e9912e37b89d7c67d6c5d1"
+    ]
   }
 }
