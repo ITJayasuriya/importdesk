@@ -376,3 +376,135 @@ it("never publishes cancelled or superseded custom commits/history and resets th
     message: "No custom destination recipe is active.",
   });
 });
+
+it("exports the active schema and recipe prefix with safe values, row conservation and replayable receipts", async () => {
+  const { handle, replies, recipe } = await setup();
+  const command = (type: string, revision = 1) => ({
+    ...identity,
+    type,
+    revision,
+  });
+  await handle({
+    ...identity,
+    type: "PREVIEW_DESTINATION_RECIPE",
+    text: JSON.stringify(recipe),
+  });
+  await handle({
+    ...identity,
+    type: "COMMIT_DESTINATION_RECIPE",
+    previewId: "import",
+    replaceCurrent: true,
+  });
+  await handle({
+    ...command("EXPORT_DESTINATION"),
+    options: { mode: "raw", allowPartial: false },
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "error",
+    message: expect.stringContaining("Blocking issues"),
+  });
+  await handle({
+    ...command("EXPORT_DESTINATION"),
+    options: { mode: "raw", allowPartial: true },
+  });
+  const exported = replies.at(-1);
+  if (exported?.type !== "destination_exported")
+    throw new Error("Expected custom export");
+  expect(exported.result.receipt).toMatchObject({
+    total: 1001,
+    accepted: 0,
+    rejected: 1001,
+    issueCount: 1001,
+    snapshot: {
+      revision: 1,
+      destination: recipe.destination,
+      recipe: { version: 2, steps: recipe.steps },
+    },
+  });
+  expect(await exported.result.clean.text()).toBe(
+    '"serial","cost","status"\r\n',
+  );
+  expect(await exported.result.rejected.text()).toContain(
+    "cost:DECIMAL_FORMAT",
+  );
+  await handle({
+    ...command("GET_DESTINATION_ISSUES"),
+    page: 0,
+    filter: { field: "status", code: null },
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_issues",
+    result: { total: 0 },
+  });
+  await handle({ ...command("MOVE_DESTINATION_HISTORY"), direction: "undo" });
+  await handle(command("DOWNLOAD_DESTINATION_RECIPE", 2));
+  const downloaded = replies.at(-1);
+  if (downloaded?.type !== "destination_recipe_downloaded")
+    throw new Error("Expected custom recipe");
+  expect(JSON.parse(await downloaded.file.text())).toMatchObject({
+    version: 2,
+    steps: [],
+    destination: recipe.destination,
+  });
+  await handle({
+    ...command("PREVIEW_DESTINATION_RECIPE", 2),
+    text: JSON.stringify(exported.result.receipt.snapshot.recipe),
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_preview",
+    stepCount: 1,
+    result: { issueCount: 1001 },
+  });
+  // Inspection/download consumes the preview; a stale commit cannot replace the cursor.
+  await handle(command("DOWNLOAD_DESTINATION_RECIPE", 2));
+  await handle({
+    ...command("COMMIT_DESTINATION_RECIPE", 2),
+    previewId: "import",
+    replaceCurrent: true,
+  });
+  expect(replies.at(-1)?.type).toBe("error");
+});
+it("cancels custom exports and rejects missing/custom-stale session commands", async () => {
+  const { handle, replies, recipe } = await setup();
+  await handle({
+    ...identity,
+    type: "EXPORT_DESTINATION",
+    options: { mode: "raw", allowPartial: true },
+  });
+  expect(replies.at(-1)?.type).toBe("error");
+  await handle({
+    ...identity,
+    type: "PREVIEW_DESTINATION_RECIPE",
+    text: JSON.stringify(recipe),
+  });
+  await handle({
+    ...identity,
+    type: "COMMIT_DESTINATION_RECIPE",
+    previewId: "import",
+    replaceCurrent: true,
+  });
+  const exporting = {
+    ...identity,
+    revision: 1,
+    requestId: "export",
+    type: "EXPORT_DESTINATION",
+    options: { mode: "raw", allowPartial: true },
+  };
+  const pending = handle(exporting);
+  await handle({
+    ...identity,
+    revision: 1,
+    requestId: "export",
+    type: "CANCEL",
+  });
+  await pending;
+  expect(replies.at(-1)?.type).toBe("cancelled");
+  await handle({ ...exporting, revision: 0 });
+  expect(replies.at(-1)?.type).toBe("error");
+  await handle({
+    ...identity,
+    revision: 1,
+    type: "DOWNLOAD_DESTINATION_RECIPE",
+  });
+  expect(replies.at(-1)?.type).toBe("destination_recipe_downloaded");
+});

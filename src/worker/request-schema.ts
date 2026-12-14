@@ -26,7 +26,33 @@ const mapping = z
     quantity: column,
   })
   .strict();
+const exportOptions = z
+  .object({ mode: z.enum(["spreadsheet", "raw"]), allowPartial: z.boolean() })
+  .strict();
 export const requestSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      ...identity,
+      type: z.literal("EXPORT_DESTINATION"),
+      options: exportOptions,
+    })
+    .strict(),
+  z
+    .object({ ...identity, type: z.literal("DOWNLOAD_DESTINATION_RECIPE") })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("GET_DESTINATION_ISSUES"),
+      page: z.number().int().min(0).max(99999),
+      filter: z
+        .object({
+          field: z.string().min(1).max(64).nullable(),
+          code: z.enum(ISSUE_CODES).nullable(),
+        })
+        .strict(),
+    })
+    .strict(),
   z
     .object({
       ...identity,
@@ -163,12 +189,7 @@ export const requestSchema = z.discriminatedUnion("type", [
     ...identity,
     type: z.literal("EXPORT"),
     mapping,
-    options: z
-      .object({
-        mode: z.enum(["spreadsheet", "raw"]),
-        allowPartial: z.boolean(),
-      })
-      .strict(),
+    options: exportOptions,
   }),
   z.object({ ...identity, type: z.literal("DOWNLOAD_RECIPE"), mapping }),
   z.object({

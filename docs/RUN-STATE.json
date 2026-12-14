@@ -64,24 +64,26 @@
     "destination-inspection-contributor-contract",
     "explicit-custom-schema-operator-inspection",
     "destination-schema-download-roundtrip-fixtures",
-    "atomic-custom-destination-history"
+    "atomic-custom-destination-history",
+    "schema-bound-worker-exports",
+    "custom-worker-receipt-browser-roundtrip"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["e123a3084657c7ae708dea87374aeb428355a2d5"],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "fdc9c15a1301704829e9912e37b89d7c67d6c5d1",
+  "last_tested_sha": "e123a3084657c7ae708dea87374aeb428355a2d5",
   "actual_test_results": {
-    "local": "109 unit tests and build pass; check rerun after formatting correction. No new UI or browser assertion yet.",
+    "local": "111units/check/build and full50Chromium-WebKit pass. Initial localhost EPERM resolved through approved execution; no localFirefox/newperformance/manualAT.",
     "live": "Recovery read-only aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date intact,0pageerrors,4same-originGET/no bodies,localStorage0/IndexedDB0; no deployment.",
     "review": "Ponytail/Thermo: shared typed issue UI/canonical validator, narrow three-field active identity, distinct issue IDs, retained filters and effect-owned schema download URLs. No dependencies/workflows; no1k threshold crossed. docs/review-2026-12-13.md.",
     "ci": "Remote PR38 f7005ba quality48959531683 success; newer local commits not pushed, no CI.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "No merge/deployment attempt. Prior approval rejection persists. Recovery push also rejected by automatic approval review for unrecognized exact-branch/destination authorization; no alternate route attempted."
   },
-  "next_action": "Commit tested custom-schema preview/atomic history unit, then add schema-bound export/recipe downloads and actual-browser worker coverage",
+  "next_action": "Commit passing custom export contract; add multi-key exclusion receipt regression, contributor protocol and strict maintainability review",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected branch push, PR38 merge and existing Cloudflare destination authorization. No remote mutation retry this run. Today5local commits and preceding587b676 lack remote CI. Custom-schema mutation/receipts and persistence/release gates unfinished; behind milestone pace,5January2027 unchanged.",
-  "updated_at": "2026-12-14T15:01:06.852157+00:00",
+  "updated_at": "2026-12-14T15:05:23.194837+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-13",

@@ -1041,3 +1041,16 @@ need compatibility/security review; no blind merge. Issues4–9 remain open; no 
 feedback fabricated. No remote mutation retry after prior automatic approval rejection.
 Deadline5January2027 unchanged; schema operator mutation/persistence/release remain
 behind pace. No completed-day/fullv1 claim.
+
+Custom destination exports now use committed schema/mapping and active history only.
+Strict EXPORT_DESTINATION, DOWNLOAD_DESTINATION_RECIPE and GET_DESTINATION_ISSUES
+commands share canonical export/validation/issue engines. Receipts embed schema-v2,
+current original digest, worker revision and timestamp. Inactive redo steps are omitted;
+explicit partial-export and spreadsheet/raw choices retain existing safety policy.
+111units/check/build pass. Real-worker browser coverage tests safe CSV values,
+leading zeroes/decimal precision, conserved counts, blocked full exports, immutable
+originals, undo prefixes and receipt replay with identical clean/rejected output.
+Browser suite in progress after approved localhost execution; initial sandbox EPERM
+was environmental. No UI changed; operator custom mutations remain next.
+
+Full50Chromium/WebKit tests passed on stable export tree. Check/build/111units pass.

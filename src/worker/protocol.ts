@@ -64,6 +64,15 @@ export type Reply = Identity &
         }[];
       }
     | { type: "exported"; result: ReviewedExport }
+    | {
+        type: "destination_exported";
+        result: ReviewedExport<import("../domain/recipe").DestinationRecipe>;
+      }
+    | { type: "destination_recipe_downloaded"; file: Blob }
+    | {
+        type: "destination_issues";
+        result: import("../domain/issues").IssuePage<string>;
+      }
     | { type: "cancelled" }
     | { type: "error"; message: string }
   );

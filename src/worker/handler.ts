@@ -12,7 +12,7 @@ import {
   sourceDigest,
 } from "../domain/recipe";
 import { duplicatePage, selectDuplicate } from "../domain/duplicates";
-import { exportInventory } from "../domain/export";
+import { exportDestination, exportInventory } from "../domain/export";
 import { validateInventory } from "../domain/validation";
 import {
   INVENTORY_SCHEMA,
@@ -273,6 +273,87 @@ export function createHandler(send: (reply: Reply) => void) {
           mapping: recipe.mapping,
           stepCount: steps.length,
           issues,
+        });
+        return;
+      }
+      if (
+        request.type === "EXPORT_DESTINATION" ||
+        request.type === "DOWNLOAD_DESTINATION_RECIPE" ||
+        request.type === "GET_DESTINATION_ISSUES"
+      ) {
+        if (!session.destination)
+          throw new Error("No custom destination recipe is active.");
+        const destination = session.destination.destination;
+        const mapping = session.destination.mapping;
+        const exclusions = destinationExclusions(
+          session.destination,
+          activeSteps,
+        );
+        if (request.type === "GET_DESTINATION_ISSUES") {
+          const result = await destinationIssuePage(
+            session.source,
+            destination.fields,
+            mapping,
+            request.page,
+            request.filter,
+            cancelled,
+            (row) => repairedRow(row, activeSteps),
+            exclusions,
+          );
+          if (!result || cancelled()) return;
+          send({ ...identity, type: "destination_issues", result });
+          return;
+        }
+        const text = JSON.stringify({
+          version: 2,
+          destination,
+          source: {
+            headers: session.source.headers,
+            digest: await sourceDigest(session.source),
+          },
+          mapping,
+          steps: activeSteps,
+        });
+        const recipe = readDestinationRecipe(text);
+        if (
+          !(await replayDestinationRecipe(recipe, session.source, cancelled)) ||
+          cancelled()
+        )
+          return;
+        if (request.type === "DOWNLOAD_DESTINATION_RECIPE") {
+          send({
+            ...identity,
+            type: "destination_recipe_downloaded",
+            file: new Blob([text], { type: "application/json" }),
+          });
+          return;
+        }
+        const result = await exportDestination(
+          session.source,
+          destination.fields,
+          mapping,
+          request.options,
+          cancelled,
+          (row) => repairedRow(row, activeSteps),
+          exclusions,
+        );
+        if (!result || cancelled()) return;
+        send({
+          ...identity,
+          type: "destination_exported",
+          result: {
+            ...result,
+            receipt: {
+              ...result.receipt,
+              snapshot: {
+                version: 1,
+                revision: identity.revision,
+                exportedAt: new Date().toISOString(),
+                destination,
+                recipe,
+              },
+            },
+          },
         });
         return;
       }

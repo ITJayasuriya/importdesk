@@ -1,6 +1,6 @@
 import type { Source, SourceRow } from "./csv";
 import { INVENTORY_FIELDS, type Mapping } from "./inventory";
-import type { Recipe } from "./recipe";
+import type { DestinationRecipe, Recipe } from "./recipe";
 import type { DestinationSchema } from "./destination-schema";
 import type { DestinationField } from "./destination-schema";
 import type { DestinationMapping } from "./schema-mapping";
@@ -28,17 +28,18 @@ export type InventoryExport = {
   receipt: ExportReceipt;
 };
 // Worker downloads carry the exact schema and replayable active recipe behind the CSVs.
-export type ReviewedExport = InventoryExport & {
-  receipt: ExportReceipt & {
-    snapshot: {
-      version: 1;
-      revision: number;
-      exportedAt: string;
-      destination: DestinationSchema;
-      recipe: Recipe;
+export type ReviewedExport<Replay extends Recipe | DestinationRecipe = Recipe> =
+  InventoryExport & {
+    receipt: ExportReceipt & {
+      snapshot: {
+        version: 1;
+        revision: number;
+        exportedAt: string;
+        destination: DestinationSchema;
+        recipe: Replay;
+      };
     };
   };
-};
 export const EXPORT_BYTE_LIMIT = 40 * 1024 * 1024;
 
 // Quoting alone cannot prevent formulas. Include control/whitespace and locale variants.
