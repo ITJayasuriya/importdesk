@@ -1,6 +1,6 @@
 # Status
 
-Stage: custom-schema inspection plus worker recipe preview/atomic commit/history implemented locally. PR38 remote f7005ba is green; newer local work has no CI because push approval is blocked. Custom-schema operator flow and opt-in persistence remain unfinished. Live remains aa5fa66.
+Stage: custom destination recipe replacement/history/issue browsing/safe downloads implemented locally with fixture replay. PR38 remote f7005ba remains green; newer local work has no CI because push approval is blocked. Custom step authoring, opt-in persistence/recovery and release gates remain. Live remains aa5fa66.
 
 ## Current implementation — 25 November 2026 (day 1)
 

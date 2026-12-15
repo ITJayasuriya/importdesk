@@ -133,8 +133,9 @@ reason filter. It revalidates against the worker-owned original and returns
 `destination_schema_inspected` with schema/mapping, zero steps and at most 50 issues.
 It never creates a committable preview. Every command invalidates old inspection
 results. `INSPECT_DESTINATION_RECIPE` separately inspects replayed v2 steps; see
-[recipes.md](recipes.md#worker-inspection-contract). Custom-schema commit/history,
-validated CSV downloads with bound receipts and opt-in persistence remain next.
+[recipes.md](recipes.md#worker-inspection-contract). Custom-schema recipe replacement/history and validated CSV downloads with bound
+receipts now have operator controls; see the custom operator walkthrough in recipes.md.
+Custom step authoring and opt-in persistence remain unfinished.
 
 Contributor verification: `npm run check`, `npm test`, `npm run build`, then
 `npm run test:e2e:local` on this Mac. Schema tests cover roundtrips, byte/dimension

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-15",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Custom destination operator recipe replacement, reversible history and validated export",
   "commit_target": 5,
   "completed_unit_ids": [
@@ -70,24 +70,28 @@
     "custom-multikey-export-history-provenance",
     "destination-mutation-contributor-contract",
     "committed-destination-context",
-    "custom-operator-replacement-history-export"
+    "custom-operator-replacement-history-export",
+    "documented-custom-fixture-download-recovery-replay"
   ],
-  "actual_commit_shas": ["df9cf58"],
+  "actual_commit_shas": [
+    "df9cf58e42a71ae3b42acea5d2802ce2a730cd03",
+    "ff7efa6fa3f28d5c255c43a7c62b81eaf8a94211"
+  ],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "d06f709297ae257d13a0df5dd92165aaae87f1c2",
+  "last_tested_sha": "ff7efa6fa3f28d5c255c43a7c62b81eaf8a94211",
   "actual_test_results": {
     "local": "check/build/112units pass; full52ChromiumWebKit pass after restoring inventory filename. Desktop360pxWebKit screenshots inspected; offline/keyboard/focus/axe/no payload/storage pass. No localFirefox/manualAT/newperformance. Final fixture/download/malformed/replay 2affected browser cases pass.",
-    "live": "14Dec read-only aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date intact,0pageerrors,4same-originGET/no bodies,localStorage0/IndexedDB0; no deployment. Connectors unavailable due missing Chrome; installed Playwright Chromium succeeded after correcting label/consent in verification script.",
-    "review": "Ponytail/Thermo self-review docs/review-2026-12-14.md: shared canonical exclusion helper/options/receipt type; single source/history/cursor, explicit custom command boundary; handler644lines/no1k crossing. No UI/dependency/workflow/storage changes.",
-    "ci": "PR38 remote f7005ba quality48959531683success; local newer commits unpushed/noCI. PR39 router patch quality49166727215success, compatibility/security review pending; PR40 groupedTS7 quality49166900964failure; neither merged.",
+    "live": "15Dec readonly aa5fa66729fb:5rows,2exact000123 IDs,ambiguousdate intact,0pageerrors,4sameoriginGET/no bodies,localStorage0/IndexedDB0; no deployment.",
+    "review": "Ponytail/Thermo/Interface/BetterTypography self-review docs/review-2026-12-15.md. Shared review/history/issues/export controls; canonical committed context, no second dataset/worker/engine; distinct custom IDs; null mappings; preserved v1 filename. Workbench860,composition171,handler646lines. No dependencies/workflows/storage.",
+    "ci": "PR38 remote f7005ba quality48959531683success only; local work unpushed/noCI. PR39patchgreen unreviewed,PR40toolingred. Other open heads unchanged; no blind merge.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "No push/merge/deployment attempted; prior approval blocks retained without retry/alternate route."
   },
-  "next_action": "Commit complete operator UI with passing documented fixture/browser regression, then finish contributor/review records.",
+  "next_action": "Implement opt-in IndexedDB sessions with versioned snapshot validation and quota/corruption recovery; finish custom step authoring. Owner approval for existing branch push then exact-head Linux CI/PR38 merge/Cloudflare deployment remains required.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and existing Cloudflare destination authorization. New local work lacks remote CI. Custom mutation UI/persistence/release gates unfinished; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-15T14:57:51.283195+00:00",
+  "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
+  "updated_at": "2026-12-15T14:58:33.264743+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-14",

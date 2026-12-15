@@ -186,8 +186,9 @@ Reproduce the boundary with `src/worker/destination-recipe.test.ts` and the real
 module-worker `tests/destination-worker.spec.ts`. They exercise stale/cancelled
 jobs, strict mappings, explicit value transforms, multi-key exclusion provenance,
 exact identifiers/decimal strings, bounded pages and unchanged originals. Operator
-schema confirmation is available for inspection; operator mutation and persistence
-remain unfinished. The tests below validate worker contracts, not those UI workflows.
+schema confirmation is available for inspection. The custom recipe operator workflow
+below now supports replacement/history/export; custom step authoring and persistence
+remain unfinished.
 
 ## Atomic schema-v2 worker mutation and export
 
@@ -215,7 +216,7 @@ mapping, full recipe, cursor and incremented revision. Failed/cancelled work lea
 the prior state intact. Every intervening command invalidates a pending preview;
 retry after missing consent requires a new preview. Replacement includes inactive
 redo steps and may intentionally install an empty recipe. The reply type is
-`destination_recipe_committed`, with `newRevision`, `result`, `stepCount` and
+`destination_recipe_committed`, with committed `destination`/`mapping`, `newRevision`, `result`, `stepCount` and
 `redoCount`. Update UI revision only on a matching reply.
 
 `MOVE_DESTINATION_HISTORY` accepts `direction: "undo" | "redo"`, revalidates the
@@ -243,3 +244,33 @@ issues, history, rejected reports and receipt replay. Reproduce with
 `npm test` and `npm run test:e2e:local`; Linux CI additionally runs Firefox. The real
 worker test commits, undoes, downloads and replays a custom receipt, verifies
 identical CSVs and conserved counts, and checks that no payload requests occurred.
+
+## Custom destination operator walkthrough
+
+Import `fixtures/parts.csv` with comma delimiter and headers. The optional schema
+inspection can use `fixtures/parts-schema.json`; it does not activate a recipe.
+Under **Replay a custom destination recipe**, choose `fixtures/parts-recipe.json`.
+Confirm replacement of the active destination, rules and all repair history, then
+choose **Preview custom recipe replacement**. Inspect the embedded Parts rules,
+source-column mapping (Notes is unmapped), counts and original/proposed exact cells.
+Choose **Replace with 1 recipe steps** only after reviewing them.
+
+The fixture's exact `ready` → `Ready` map changes Status while preserving Serial
+`000001` and the long decimal string. Browse issues, undo and redo the step, or prepare
+a custom recipe download. Recipe downloads contain the active prefix only. Complete
+export remains blocked if Cost is invalid; explicitly choose accepted rows plus the
+rejected report, then prepare the export and download its CSVs/receipt. No link saves
+anything automatically. Original cells remain available in the source table.
+
+A portable map/trim/fill/date recipe can use matching source headers despite a
+different digest; the all-zero digest in this fictional fixture is deliberately a
+placeholder. Downloads and receipt recipes bind the actual source digest. Manual
+cell/duplicate choices require the identical original digest. To replay a receipt,
+save its `snapshot.recipe` as JSON, reimport the identical source, select that JSON,
+preview and replace again. Counts and exact exported strings must agree. Invalid or
+oversize JSON keeps the current in-memory session intact and exposes an error.
+
+Custom replacement resets the entire history, including redo. Inventory controls
+are hidden while a custom session is active; reimport the original to return to
+inventory. There is no custom step-authoring form yet: edit a strict v2 recipe or
+use the supplied fixture, then preview it. Neither workflow persists across refresh.

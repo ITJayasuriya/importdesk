@@ -34,3 +34,14 @@ changing the fixture to`9`, both affected Chromium/WebKit cases passed. No local
 Firefox/LinuxCI, new UI screenshot or measured performance claim.
 
 9 December: compatible tooling security fix passed75units/check/build and44localChromiumWebKit journeys. See review-2026-12-09.md for dependency review and PERFORMANCE.md for sequential, opt-in10k/100k real-worker measurements. LocalFirefox remains unrun.
+
+15 December custom operator integration:112units/check/build and full52local
+Chromium/WebKit cases pass. The new destination-replay browser journey additionally
+uses the documented parts.csv/parts-recipe.json fixtures, verifies3=2accepted+1rejected,
+exact ID/decimal CSV strings, explicit replacement, optional null mapping, canonical
+rules, undo/redo, issue browsing, download/receipt active recipe equality, malformed
+JSON recovery and saved recipe replay. Final2affected cases pass after extending the
+fixture assertions. Actual desktop/360pxWebKit screenshots inspected. Keyboard focus,
+offline, axe, no payload requests/storage writes pass. An initial inventory filename
+regression was corrected without weakening the existing assertion. See dated review
+for limits: no localFirefox/manualAT/new100kUIperformance or externalpilot claim.
