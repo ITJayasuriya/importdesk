@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { INVENTORY_FIELDS, type Mapping } from "../../domain/inventory";
+import { INVENTORY_FIELDS } from "../../domain/inventory";
 import type { Reply } from "../../worker/protocol";
 import styles from "../../app/workbench.module.css";
 
@@ -7,10 +7,17 @@ type Props = {
   busy: boolean;
   discardBlocked: boolean;
   headers: string[];
-  mapping: Mapping;
+  mapping: Record<string, number | null>;
+  fields?: readonly { id: string; label: string }[];
+  custom?: boolean;
+  downloadBlocked?: boolean;
+  idPrefix?: string;
   stepCount: number;
   file: Blob | null;
-  preview: Extract<Reply, { type: "recipe_preview" }> | null;
+  preview: Extract<
+    Reply,
+    { type: "recipe_preview" | "destination_recipe_preview" }
+  > | null;
   onChange: () => void;
   onDownload: () => void;
   onPreview: (text: string) => void;
@@ -19,6 +26,10 @@ type Props = {
 
 export function RecipeReview({
   busy,
+  fields = INVENTORY_FIELDS,
+  custom = false,
+  downloadBlocked = false,
+  idPrefix = "recipe",
   discardBlocked,
   headers,
   mapping,
@@ -59,30 +70,47 @@ export function RecipeReview({
   useEffect(() => {
     if (preview) previewFocus.current?.focus();
   }, [preview]);
+  const previewMapping: Record<string, number | null> = preview?.mapping ?? {};
   const matches =
-    preview &&
-    INVENTORY_FIELDS.every(({ id }) => mapping[id] === preview.mapping[id]);
+    preview && fields.every(({ id }) => mapping[id] === previewMapping[id]);
   return (
     <section
       className={`${styles.panel} ${styles.exportReview}`}
-      aria-labelledby="recipe-heading"
+      aria-labelledby={`${idPrefix}-heading`}
     >
-      <h2 id="recipe-heading" tabIndex={-1}>
-        7. Save or replay a recipe
+      <h2 id={`${idPrefix}-heading`} tabIndex={-1}>
+        {custom
+          ? "Replay a custom destination recipe"
+          : "7. Save or replay a recipe"}
       </h2>
+      {custom && (
+        <p>
+          Custom destination recipe v2: review the embedded rules and source
+          columns below before replacing the active session. This also replaces
+          inventory repairs.
+        </p>
+      )}
       <p>
         Save the confirmed mapping and {stepCount} ordered repair steps as
         versioned JSON. Recipes contain replacement values and source headers;
         store them as carefully as your CSV. No original row payload is
         included.
       </p>
-      <button disabled={busy || reading} onClick={onDownload}>
-        Prepare recipe download
+      <button
+        disabled={busy || reading || downloadBlocked}
+        onClick={onDownload}
+      >
+        {custom ? "Prepare custom recipe download" : "Prepare recipe download"}
       </button>
       {url && (
         <p>
-          <a href={url} download="inventory-recipe-v1.json">
-            Download recipe JSON
+          <a
+            href={url}
+            download={
+              custom ? "destination-recipe-v2.json" : "inventory-recipe-v1.json"
+            }
+          >
+            {custom ? "Download custom recipe JSON" : "Download recipe JSON"}
           </a>
         </p>
       )}
@@ -114,7 +142,9 @@ export function RecipeReview({
         <fieldset disabled={busy || reading}>
           <legend>Replace the entire current recipe</legend>
           <label>
-            Choose recipe JSON
+            {custom
+              ? "Choose custom destination recipe JSON"
+              : "Choose recipe JSON"}
             <input
               type="file"
               accept=".json,application/json"
@@ -142,10 +172,14 @@ export function RecipeReview({
                 onChange();
               }}
             />
-            I understand this replaces all current repair steps
+            {custom
+              ? "I confirm replacing the active destination, rules and all repair history"
+              : "I understand this replaces all current repair steps"}
           </label>
           <button type="submit" disabled={!selected || !confirmed}>
-            Preview recipe replacement
+            {custom
+              ? "Preview custom recipe replacement"
+              : "Preview recipe replacement"}
           </button>
         </fieldset>
       </form>
@@ -156,8 +190,12 @@ export function RecipeReview({
         </p>
       )}
       {preview && (
-        <section aria-labelledby="recipe-preview-heading">
-          <h3 id="recipe-preview-heading" tabIndex={-1} ref={previewFocus}>
+        <section aria-labelledby={`${idPrefix}-preview-heading`}>
+          <h3
+            id={`${idPrefix}-preview-heading`}
+            tabIndex={-1}
+            ref={previewFocus}
+          >
             Inspect recipe replacement
           </h3>
           <p>
@@ -168,10 +206,16 @@ export function RecipeReview({
             first {preview.examples.length} original rows.
           </p>
           <ul>
-            {INVENTORY_FIELDS.map(({ id, label }) => (
+            {fields.map(({ id, label }) => (
               <li key={id}>
-                {label} ← <bdi>{headers[preview.mapping[id]]}</bdi> (column{" "}
-                {preview.mapping[id] + 1})
+                {label} ←{" "}
+                <bdi>
+                  {previewMapping[id] == null
+                    ? "Unmapped optional field"
+                    : headers[previewMapping[id]!]}
+                </bdi>{" "}
+                (column{" "}
+                {previewMapping[id] == null ? "none" : previewMapping[id]! + 1})
               </li>
             ))}
           </ul>
@@ -217,7 +261,7 @@ export function RecipeReview({
               </tbody>
             </table>
           </div>
-          {!preview.canCommit && (
+          {"canCommit" in preview && !preview.canCommit && (
             <p>
               This recipe already matches the current repairs. Nothing to
               replace.
@@ -236,7 +280,7 @@ export function RecipeReview({
               discardBlocked ||
               !confirmed ||
               !matches ||
-              !preview.canCommit
+              ("canCommit" in preview && !preview.canCommit)
             }
             onClick={onApply}
           >

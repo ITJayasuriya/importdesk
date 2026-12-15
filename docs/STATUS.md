@@ -1113,3 +1113,9 @@ Next finish the reproducible custom fixture walkthrough/review, then custom step
 authoring and opt-in IndexedDB sessions with quota/corruption recovery. Release,
 clean-checkout, manual accessibility/pilot disclosure and final performance gates
 remain. Behind pace;5January2027 deadline unchanged. No completed_day/v1claim.
+
+The documented parts.csv + parts-recipe.json operator journey also passes both
+local engines:3source rows,2accepted/1rejected, active-prefix recipe download,
+malformed recipe preserves committed source, then saved recipe replays. Optional
+Notes stays unmapped;000001 and decimal precision remain exact. See
+review-2026-12-15.md and recipes.md for review/limitations.

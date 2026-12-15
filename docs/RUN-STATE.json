@@ -68,24 +68,26 @@
     "schema-bound-worker-exports",
     "custom-worker-receipt-browser-roundtrip",
     "custom-multikey-export-history-provenance",
-    "destination-mutation-contributor-contract"
+    "destination-mutation-contributor-contract",
+    "committed-destination-context",
+    "custom-operator-replacement-history-export"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["df9cf58"],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
   "last_tested_sha": "d06f709297ae257d13a0df5dd92165aaae87f1c2",
   "actual_test_results": {
-    "local": "check/build/112units pass; full52ChromiumWebKit pass after restoring inventory filename. Desktop360pxWebKit screenshots inspected; offline/keyboard/focus/axe/no payload/storage pass. No localFirefox/manualAT/newperformance.",
+    "local": "check/build/112units pass; full52ChromiumWebKit pass after restoring inventory filename. Desktop360pxWebKit screenshots inspected; offline/keyboard/focus/axe/no payload/storage pass. No localFirefox/manualAT/newperformance. Final fixture/download/malformed/replay 2affected browser cases pass.",
     "live": "14Dec read-only aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date intact,0pageerrors,4same-originGET/no bodies,localStorage0/IndexedDB0; no deployment. Connectors unavailable due missing Chrome; installed Playwright Chromium succeeded after correcting label/consent in verification script.",
     "review": "Ponytail/Thermo self-review docs/review-2026-12-14.md: shared canonical exclusion helper/options/receipt type; single source/history/cursor, explicit custom command boundary; handler644lines/no1k crossing. No UI/dependency/workflow/storage changes.",
     "ci": "PR38 remote f7005ba quality48959531683success; local newer commits unpushed/noCI. PR39 router patch quality49166727215success, compatibility/security review pending; PR40 groupedTS7 quality49166900964failure; neither merged.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "No push/merge/deployment attempted; prior approval blocks retained without retry/alternate route."
   },
-  "next_action": "Commit canonical committed destination context, then operator integration and reproducible contributor walkthrough after review.",
+  "next_action": "Commit complete operator UI with passing documented fixture/browser regression, then finish contributor/review records.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and existing Cloudflare destination authorization. New local work lacks remote CI. Custom mutation UI/persistence/release gates unfinished; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-15T14:56:36.404273+00:00",
+  "updated_at": "2026-12-15T14:57:51.283195+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-14",

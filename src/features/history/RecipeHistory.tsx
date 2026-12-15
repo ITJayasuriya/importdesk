@@ -2,6 +2,7 @@ import styles from "../../app/workbench.module.css";
 
 type Props = {
   busy: boolean;
+  allowBranch?: boolean;
   stepCount: number;
   redoCount: number;
   discardRedo: boolean;
@@ -11,6 +12,7 @@ type Props = {
 
 export function RecipeHistory({
   busy,
+  allowBranch = true,
   stepCount,
   redoCount,
   discardRedo,
@@ -45,7 +47,7 @@ export function RecipeHistory({
           Redo next step
         </button>
       </div>
-      {redoCount > 0 && (
+      {allowBranch && redoCount > 0 && (
         <label className={styles.check}>
           <input
             type="checkbox"

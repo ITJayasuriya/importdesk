@@ -1,3 +1,4 @@
+import { DestinationReplay } from "../features/history/DestinationReplay";
 import { DestinationInspection } from "../features/import/DestinationInspection";
 import { INVENTORY_FIELDS } from "../domain/inventory";
 import { IssueReview } from "../features/review/IssueReview";
@@ -55,6 +56,20 @@ export function ImportWorkbench() {
         type: "destination_recipe_inspected" | "destination_schema_inspected";
       })
     | null
+  >(null);
+  const [customSession, setCustomSession] = useState<Extract<
+    Reply,
+    { type: "destination_recipe_committed" }
+  > | null>(null);
+  const [customPreview, setCustomPreview] = useState<Extract<
+    Reply,
+    { type: "destination_recipe_preview" }
+  > | null>(null);
+  const [customIssues, setCustomIssues] = useState<
+    import("../domain/issues").IssuePage<string> | null
+  >(null);
+  const [customExport, setCustomExport] = useState<
+    Extract<Reply, { type: "destination_exported" }>["result"] | null
   >(null);
   const [issues, setIssues] = useState<IssuePage | null>(null);
   const [validation, setValidation] = useState<InventoryResult | null>(null);
@@ -117,7 +132,43 @@ export function ImportWorkbench() {
         );
         return;
       }
-      if (reply.type === "recipe_downloaded") {
+      if (reply.type === "destination_recipe_preview") {
+        setCustomPreview(reply);
+        setStatus(
+          `Custom recipe preview ready: ${reply.result.rejected} rejected rows. Current repairs unchanged.`,
+        );
+        return;
+      }
+      if (reply.type === "destination_recipe_committed") {
+        setCustomSession(reply);
+        setMapping(null);
+        setValidation(null);
+        setSource(
+          (previous) =>
+            previous && {
+              ...previous,
+              identity: { ...previous.identity, revision: reply.newRevision },
+            },
+        );
+        setStatus(
+          `Custom destination updated: ${reply.stepCount} active steps; ${reply.result.rejected} rejected rows. Original unchanged.`,
+        );
+        return;
+      }
+      if (reply.type === "destination_exported") {
+        setCustomExport(reply.result);
+        setStatus("Custom export ready for review.");
+        return;
+      }
+      if (reply.type === "destination_issues") {
+        setCustomIssues(reply.result);
+        setStatus(`Custom destination: ${reply.result.total} matching issues.`);
+        return;
+      }
+      if (
+        reply.type === "recipe_downloaded" ||
+        reply.type === "destination_recipe_downloaded"
+      ) {
         setRecipeFile(reply.file);
         setStatus(
           "Recipe ready. Choose Download recipe JSON to save it locally.",
@@ -160,6 +211,7 @@ export function ImportWorkbench() {
         return;
       }
       if (reply.type === "repair_committed") {
+        setCustomSession(null);
         setSource(
           (previous) =>
             previous && {
@@ -192,6 +244,7 @@ export function ImportWorkbench() {
         return;
       }
       if (reply.type === "imported") {
+        setCustomSession(null);
         setValidation(null);
         setMapping(null);
         setStepCount(0);
@@ -241,6 +294,9 @@ export function ImportWorkbench() {
 
   function send(request: Request) {
     commitFocus.current = null;
+    setCustomPreview(null);
+    setCustomExport(null);
+    setCustomIssues(null);
     setDestinationInspection(null);
     if (request.type !== "GET_ISSUES") setIssues(null);
     setRecipeFile(null);
@@ -530,6 +586,28 @@ export function ImportWorkbench() {
         />
       )}
       {source && (
+        <DestinationReplay
+          source={source}
+          busy={busy}
+          customSession={customSession}
+          customPreview={customPreview}
+          customIssues={customIssues}
+          customExport={customExport}
+          stepCount={stepCount}
+          recipeFile={recipeFile}
+          onSend={send}
+          onChange={() => {
+            setCustomPreview(null);
+            setRecipeFile(null);
+          }}
+          onIssuesChange={() => setCustomIssues(null)}
+          onExportChange={() => setCustomExport(null)}
+          onFocus={(id) => {
+            commitFocus.current = id;
+          }}
+        />
+      )}
+      {source && !customSession && (
         <InventoryMapping
           key={`mapping:${source.identity.sessionId}`}
           headers={source.headers}
