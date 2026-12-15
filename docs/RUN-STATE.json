@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-14",
-  "state": "blocked_other",
-  "planned_daily_goal": "Atomic schema-bound recipe commit/history and validated export worker contracts",
-  "commit_target": 3,
+  "local_date": "2026-12-15",
+  "state": "in_progress",
+  "planned_daily_goal": "Custom destination operator recipe replacement, reversible history and validated export",
+  "commit_target": 5,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -70,35 +70,30 @@
     "custom-multikey-export-history-provenance",
     "destination-mutation-contributor-contract"
   ],
-  "actual_commit_shas": [
-    "e123a3084657c7ae708dea87374aeb428355a2d5",
-    "879c4ce86c6633692c71e03fc44fc32aabbd312b"
-  ],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "879c4ce86c6633692c71e03fc44fc32aabbd312b",
+  "last_tested_sha": "d06f709297ae257d13a0df5dd92165aaae87f1c2",
   "actual_test_results": {
-    "local": "check/build/112units pass. Full50Chromium-WebKit pass on final product; additional multi-key export regression passes in112units. Desktop/360pxWebKit screenshots inspected. Existing keyboard/offline/axe/privacy retained. InitiallocalhostEPERM approved. No localFirefox/manualAT/newperformance.",
+    "local": "check/build/112units pass; full52ChromiumWebKit pass after restoring inventory filename. Desktop360pxWebKit screenshots inspected; offline/keyboard/focus/axe/no payload/storage pass. No localFirefox/manualAT/newperformance.",
     "live": "14Dec read-only aa5fa66729fb:5rows,2exact000123 IDs,ambiguous date intact,0pageerrors,4same-originGET/no bodies,localStorage0/IndexedDB0; no deployment. Connectors unavailable due missing Chrome; installed Playwright Chromium succeeded after correcting label/consent in verification script.",
     "review": "Ponytail/Thermo self-review docs/review-2026-12-14.md: shared canonical exclusion helper/options/receipt type; single source/history/cursor, explicit custom command boundary; handler644lines/no1k crossing. No UI/dependency/workflow/storage changes.",
     "ci": "PR38 remote f7005ba quality48959531683success; local newer commits unpushed/noCI. PR39 router patch quality49166727215success, compatibility/security review pending; PR40 groupedTS7 quality49166900964failure; neither merged.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "No push/merge/deployment attempted; prior approval blocks retained without retry/alternate route."
   },
-  "next_action": "Wire operator custom-schema recipe preview/commit/history/export controls to passing worker contracts, then opt-in IndexedDB quota/corruption recovery. Obtain owner approval for existing branch push before exact-head Linux CI/PR38 merge/Cloudflare deployment; do not retry prior rejected mutations.",
+  "next_action": "Commit canonical committed destination context, then operator integration and reproducible contributor walkthrough after review.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and existing Cloudflare destination authorization. New local work lacks remote CI. Custom mutation UI/persistence/release gates unfinished; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-14T15:09:06.642539+00:00",
+  "updated_at": "2026-12-15T14:56:36.404273+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
-    "local_date": "2026-12-13",
-    "commit_target": 5,
+    "local_date": "2026-12-14",
+    "commit_target": 3,
     "actual_commit_shas": [
-      "7643c1df4689815a3b90a3a99b07db8312a865fe",
-      "0557a50d75588db9078a0ef979c74c6c1c8af3de",
-      "168e3c0577f5d8329f86b98268fc29d2146958b4",
-      "0db145fda25ade30b49a1feed2a774c0ac1e8134",
-      "fdc9c15a1301704829e9912e37b89d7c67d6c5d1"
+      "e123a3084657c7ae708dea87374aeb428355a2d5",
+      "879c4ce86c6633692c71e03fc44fc32aabbd312b",
+      "d06f709297ae257d13a0df5dd92165aaae87f1c2"
     ]
   }
 }

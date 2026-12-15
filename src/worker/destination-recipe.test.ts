@@ -260,6 +260,8 @@ it("atomically commits explicit custom recipes, preserves originals and revalida
   await handle(commit);
   expect(replies.at(-1)).toMatchObject({
     type: "destination_recipe_committed",
+    destination: recipe.destination,
+    mapping: recipe.mapping,
     newRevision: 1,
     stepCount: 1,
     redoCount: 0,
@@ -277,6 +279,8 @@ it("atomically commits explicit custom recipes, preserves originals and revalida
     });
     expect(replies.at(-1)).toMatchObject({
       type: "destination_recipe_committed",
+      destination: recipe.destination,
+      mapping: recipe.mapping,
       newRevision: revision + 1,
       stepCount: count,
       redoCount: 1 - count,

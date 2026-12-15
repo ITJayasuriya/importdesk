@@ -200,6 +200,8 @@ export function createHandler(send: (reply: Reply) => void) {
         send({
           ...identity,
           type: "destination_recipe_committed",
+          destination: recipe.destination,
+          mapping: recipe.mapping,
           newRevision: session.identity.revision,
           result,
           stepCount: cursor,

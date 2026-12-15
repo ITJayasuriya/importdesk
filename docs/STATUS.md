@@ -1080,3 +1080,36 @@ unchanged; live integration has fallen eight calendar days behind the last deplo
 revision. Owner action: approve the existing exact branch push/destination, then run
 new-head LinuxCI, normal PR38merge and checked Cloudflare deployment. Earlier
 automatic approval review rejected those authorizations; no bypass attempted.
+
+Final checkpoint 2026-12-14T15:09:41.132011+00:00: local commits e123a30/879c4ce/d06f709 (3/3); tested tree d06f709. Product/test/contributor docs committed. Operational RUN-STATE/STATUS remain dirty for next work; own writer lock released. No completed-day, remoteCI, merge or deployment claim.
+
+## 15 December 2026 — custom operator integration
+
+Continuing the unfinished custom-destination goal; today's random target is 5,
+chosen once. Canonical custom commit/history replies now carry the committed
+schema and mapping, so the operator renders worker-owned rules after replacement
+or undo/redo without retaining a stale preview. Shared recipe/history/issue/export
+controls now support custom v2 replacement. Inventory controls are hidden for an
+active custom session; confirmed reimport returns to inventory. Explicit replacement
+includes all redo history. Bounded examples, optional unmapped columns, embedded
+rules and exact before/after cells are reviewed before apply. No second dataset,
+history stack, validation engine, transport, persistence or dependency added.
+
+Validation on the final product tree: check/build/112units pass; full52local
+Chromium/WebKit pass. Desktop/360pxWebKit screenshots inspected; offline, keyboard
+apply/history/receipt focus, axe and zero payload/storage writes pass. Initial
+placeholder-digest test expectation corrected to actual bound digest; inventory
+filename regression fixed with original assertion retained. Initial localhostEPERM
+needed approved execution; one approval-review timeout retried once successfully.
+No localFirefox/manualAT/newperformance claim. Main113.44kBgzip, worker144.74kBraw.
+
+Read-only live check15Dec: aa5fa66729fb,5rows,2exact000123 IDs,ambiguous date intact,
+0pageerrors,4same-originGET/no bodies,localStorage0/IndexedDB0. No deployment.
+PR38f7005ba quality48959531683green does not cover newer local work. PR39patch green,
+PR40grouped tooling red; unchanged other heads left alone. Prior approval blocks on
+push/merge/deployment remain; no remote mutation retry or bypass.
+
+Next finish the reproducible custom fixture walkthrough/review, then custom step
+authoring and opt-in IndexedDB sessions with quota/corruption recovery. Release,
+clean-checkout, manual accessibility/pilot disclosure and final performance gates
+remain. Behind pace;5January2027 deadline unchanged. No completed_day/v1claim.

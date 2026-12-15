@@ -30,6 +30,8 @@ export type Reply = Identity &
       }
     | {
         type: "destination_recipe_committed";
+        destination: import("../domain/destination-schema").DestinationSchema;
+        mapping: import("../domain/recipe").DestinationRecipe["mapping"];
         newRevision: number;
         result: import("../domain/schema-validation").DestinationResult;
         stepCount: number;
