@@ -63,3 +63,15 @@ UI controls are installed yet; caller-side durable writes still need serializati
 Tests: src/worker/sessions.test.ts and tests/session-worker.spec.ts. The browser
 roundtrip is online after reload; it proves local data processing, not offline app
 reopening or a cache strategy.
+
+## Storage ordering across tabs
+
+Save/load/clear acquire the exclusive origin-wide Web Lock
+`importdesk-saved-session`. Validation and byte conversion occur inside the lock,
+so a clear queued behind a save runs after that save commits or fails. Locks are
+released on completion/failure/tab closure. Each subsequent explicit save is an
+intentional replacement; this is serialization, not collaborative conflict merging.
+Browsers without Web Locks reject before opening IndexedDB. There is no in-tab-only
+fallback that pretends to protect other tabs. Error messages keep the memory
+workbench/export available. The two-tab browser regression holds the lock, queues
+save then clear, checks both are pending, releases, and verifies missing data.

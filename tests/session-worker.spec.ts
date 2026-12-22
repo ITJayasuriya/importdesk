@@ -3,6 +3,7 @@ import type { Reply, Request } from "../src/worker/protocol";
 
 test("worker snapshot saves explicitly and reopens after reload with redo and exact strings", async ({
   page,
+  context,
 }) => {
   const payloads: string[] = [];
   page.on("request", (r) => {
@@ -163,5 +164,74 @@ test("worker snapshot saves explicitly and reopens after reload with redo and ex
   });
   expect(loaded.clean).toContain('"0002","Fixed","x","x","2026-02-01","2"');
   expect([loaded.total, loaded.accepted, loaded.rejected]).toEqual([2, 1, 1]);
+  // Hold the origin lock, queue save in this tab, then clear in a second tab.
+  const other = await context.newPage();
+  await other.goto("/");
+  const queuedSave = page.evaluate(async () => {
+    const path = "/src/storage/sessions.ts";
+    const { loadSession, saveSession } = await import(/* @vite-ignore */ path);
+    const saved = await loadSession();
+    if (saved.state !== "ready") throw new Error(saved.state);
+    let held!: () => void;
+    const acquired = new Promise<void>((resolve) => {
+      held = resolve;
+    });
+    const lock = navigator.locks.request(
+      "importdesk-saved-session",
+      async () => {
+        held();
+        await new Promise<void>((resolve) =>
+          document.addEventListener("release-storage-lock", () => resolve(), {
+            once: true,
+          }),
+        );
+      },
+    );
+    await acquired;
+    const save = saveSession(saved.snapshot, true);
+    document.body.dataset.saveQueued = "true";
+    await save;
+    await lock;
+  });
+  await expect
+    .poll(() => page.evaluate(() => document.body.dataset.saveQueued))
+    .toBe("true");
+  const queuedClear = other.evaluate(async () => {
+    const path = "/src/storage/sessions.ts";
+    const { clearSession, loadSession } = await import(/* @vite-ignore */ path);
+    await clearSession();
+    return (await loadSession()).state;
+  });
+  await expect
+    .poll(() =>
+      page.evaluate(
+        async () =>
+          (await navigator.locks.query()).pending?.filter(
+            (lock) => lock.name === "importdesk-saved-session",
+          ).length,
+      ),
+    )
+    .toBe(2);
+  await page.evaluate(() =>
+    document.dispatchEvent(new Event("release-storage-lock")),
+  );
+  await queuedSave;
+  expect(await queuedClear).toBe("missing");
+  const unsupported = await other.evaluate(async () => {
+    const path = "/src/storage/sessions.ts";
+    const { clearSession } = await import(/* @vite-ignore */ path);
+    Object.defineProperty(navigator, "locks", {
+      value: undefined,
+      configurable: true,
+    });
+    try {
+      await clearSession();
+      return "unexpected success";
+    } catch (error) {
+      return String(error);
+    }
+  });
+  expect(unsupported).toContain("cannot coordinate saved sessions safely");
+  await other.close();
   expect(payloads).toEqual([]);
 });

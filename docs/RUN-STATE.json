@@ -78,27 +78,29 @@
     "storage-reload-quota-corruption-browser-contract",
     "revision-bound-worker-session-snapshot",
     "atomic-cancellable-worker-session-restore",
-    "worker-indexeddb-reload-redo-roundtrip"
+    "worker-indexeddb-reload-redo-roundtrip",
+    "origin-wide-session-save-clear-serialization"
   ],
   "actual_commit_shas": [
     "0bf54eba008df1defac0f2ad3758243336f737cc",
-    "0b991d0900a946d4aa3953433b8aed49be00dc79"
+    "0b991d0900a946d4aa3953433b8aed49be00dc79",
+    "10aaf8b"
   ],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "0b991d0900a946d4aa3953433b8aed49be00dc79",
+  "last_tested_sha": "10aaf8b",
   "actual_test_results": {
-    "local": "check passes; 120 unit tests pass; build passes; 56 Chromium/WebKit cases pass (30.8s), including real worker/IndexedDB/reload/redo/export integration. No local Firefox/manual AT/new scale measurements.",
-    "live": "22Dec Chromium landing aa5fa66729fb verified,0pageerrors,4sameoriginGET/no bodies. No deployed sample/repair journey rerun; no deployment.",
-    "review": "Ponytail/Thermo self-review docs/review-2026-12-22.md. Canonical snapshot parser/digest/replay, full redo validation, explicit lazy atomic storage, corruption retained, real WebKit Blob failure fixed using bytes. No UI/dependency/workflow changes. Whole-project weekly audit overdue; only boundary scan this run.",
+    "local": "Final check,120units,build pass; full56Chromium/WebKit passed before storage-lock change; all4affected storage/worker browser cases pass after locks, including two-tab save/clear and unsupported-lock handling. No local Firefox/manualAT/new scale measurements.",
+    "live": "Recovery Chromium live sample aa5fa66729fb verified: 5 rows, two exact 000123 cells, ambiguous date unchanged, zero page errors, four same-origin GET/no bodies, no localStorage/IndexedDB records. No deployment.",
+    "review": "Ponytail/Thermo self-review docs/review-2026-12-22.md: canonical validated-source reuse, direct revision checks, atomic publication; Web Lock covers validation through transaction across tabs, unsupported locks fail before DB. No UI/dependency/workflow changes. Weekly full audit overdue.",
     "ci": "RemotePR38f7005ba quality green does not cover local work. PR41parser/42router green unreviewed; PR40tooling red. No push/merge/deploy retry after prior approval blocks.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "No push/merge/deploy attempted after prior approval rejections. Two local commits meet target2; unfinished workflow remains."
   },
-  "next_action": "Commit reviewed revision-bound worker snapshot/restore contracts and passing regressions; then serialize explicit storage operations across tabs before UI integration.",
+  "next_action": "Commit verified origin-wide storage serialization, then opt-in UI/storage-use/portable backup/recovery. Prior push/merge/deployment approvals needed; no remote retry.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-22T17:51:04.300176+00:00",
+  "updated_at": "2026-12-22T17:53:25.453111+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-15",

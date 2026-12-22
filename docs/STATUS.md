@@ -1193,3 +1193,22 @@ PR38remote f7005ba quality48959531683 remains green, excluding all newer local w
 Other open PRs unchanged; no blind dependency merge or blocked remote mutation retry.
 Next serialize save/clear across tabs, then opt-in UI/storage-use/raw backup/recovery;
 custom step authoring and full release gates remain. Behind pace;5January unchanged.
+
+Recovery storage concurrency: all explicit save/load/clear operations now take the
+same origin-wide Web Lock, including validation before a write. Two real tabs
+queue save then clear behind a held lock; final read is missing in both Chromium
+and WebKit. No lock support produces an actionable error before database access;
+there is no unsafe fallback. Operations from this app serialize in lock-request
+order; another later explicit save may intentionally replace a cleared record.
+Tab closure releases the browser lock. No conflict-merging or autosave is claimed.
+Existing quota/corruption/reload tests pass after the lock change. Two-tab tests
+pass in both local engines. No dependency/workflow/UI changes.
+
+Live recovery sample verified aa5fa66729fb:5rows,two exact000123cells,ambiguous date
+unchanged,zero pageerrors,four same-originGETs/no bodies,no localStorage/IndexedDB.
+No deployment. Prior approval-review blocks still apply to push/merge/deployment;
+no alternate route attempted. Finish opt-in controls,storage-use,portable raw backup
+and corruption recovery next,then custom authoring and release gates. Weekly full
+maintainability audit and100kstorage measurements remain open. Fullv1unfinished.
+
+Final recovery checks: check,120units,build pass; full56browser suite passed before lock addition; all4affected storage/worker Chromium/WebKit cases pass after it (3.2s). Commit10aaf8b records worker integration; next commit records storage ordering. Prior two daily commits remain counted; no rerolled target or completed-day/v1 claim.
