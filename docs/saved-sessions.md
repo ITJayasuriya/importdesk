@@ -46,3 +46,20 @@ portable backup/recovery downloads to the UI. Reopening must work offline after
 loading the app, with keyboard/error-focus and privacy assertions. Do not claim
 M3 complete until those operator journeys pass. Recheck the 100k envelope including
 snapshot digest/replay and temporary byte-buffer memory before release.
+
+## Worker snapshot/restore contracts
+
+PREPARE_SESSION requires the current session/revision and an inventory mapping;
+custom destinations use their committed mapping instead. It returns original Blob,
+name/options, source-bound full v2 recipe and cursor, without writing storage.
+The original is a Blob transfer, not a second parsed dataset for React state.
+RESTORE_SESSION requires explicit replaceCurrent and the current identity/revision,
+or revision zero in an empty worker. It reparses/validates full redo then reuses
+that source for active validation, publishing one atomic replacement with a new
+revision and at most50original rows. Invalid/cancelled/superseded restores leave
+the prior source/history/revision intact. Inventory snapshots restore through the
+same destination-command path as other embedded schemas. No storage commands or
+UI controls are installed yet; caller-side durable writes still need serialization.
+Tests: src/worker/sessions.test.ts and tests/session-worker.spec.ts. The browser
+roundtrip is online after reload; it proves local data processing, not offline app
+reopening or a cache strategy.

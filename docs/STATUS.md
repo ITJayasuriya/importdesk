@@ -1169,3 +1169,27 @@ storage use, portable raw backup/recovery and keyboard reload journey. Then cust
 step authoring and release gates. Persistence foundation is not M3 or full v1.
 Prior automatic approval rejection still blocks push/merge/deployment and was not
 retried. No completed-day claim, deadline unchanged, no quota failure this run.
+
+Final run record: two local commits 0bf54eb and 0b991d0 (target2). Final check passed before second commit; tested product tree matches 0b991d0. Live landing read-only verified aa5fa66729fb, four same-origin GETs/no bodies and no page errors; no sample journey rerun or deployment. Operational checkpoint/status remain dirty for next implementation commit.
+
+### 22 December recovery — worker snapshot and atomic restore
+
+Retained daily target2 and existing branch/PR38; two earlier commits remain counted.
+Worker now retains immutable original Blob/name/options. PREPARE_SESSION validates
+and returns full canonical v2 history/cursor with originals; RESTORE_SESSION requires
+explicit replacement and exact current session/revision (zero in a fresh worker).
+Restore validates all redo, reuses parsed source, recomputes active validation and
+publishes the replacement/revision together. Cancelled/obsolete work never publishes.
+Restored inventory uses the shared destination command path, preserving its schema.
+No database writes occur in either command; controls are not exposed yet.
+
+check,120units,build and all56localChromium/WebKit cases pass (30.8s).
+Real worker → explicit IndexedDB save → reload → restore → redo → CSV export
+preserves leading-zero IDs, quoted newlines, ambiguous dates and2=1accepted+1rejected.
+No payload requests observed. No new UI/screenshots/manualAT/Firefox/scale claim.
+Ponytail/Thermo self-review reuses canonical restoration instead of reparsing twice;
+removed request-ID spoofing in revision checks. No dependency/workflow changes.
+PR38remote f7005ba quality48959531683 remains green, excluding all newer local work.
+Other open PRs unchanged; no blind dependency merge or blocked remote mutation retry.
+Next serialize save/clear across tabs, then opt-in UI/storage-use/raw backup/recovery;
+custom step authoring and full release gates remain. Behind pace;5January unchanged.

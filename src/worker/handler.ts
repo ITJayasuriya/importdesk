@@ -1,3 +1,8 @@
+import {
+  restoreSnapshot,
+  validateSnapshot,
+  type SessionSnapshot,
+} from "../storage/session-snapshot";
 import { validateDestination } from "../domain/schema-validation";
 import { destinationExclusions } from "../domain/recipe";
 import type { DestinationRecipe } from "../domain/recipe";
@@ -37,6 +42,9 @@ export function createHandler(send: (reply: Reply) => void) {
     | {
         identity: Identity;
         source: Source;
+        original: Blob;
+        originalName: string;
+        options: SessionSnapshot["options"];
         steps: RepairStep[];
         cursor: number;
         destination?: DestinationRecipe;
@@ -80,13 +88,78 @@ export function createHandler(send: (reply: Reply) => void) {
         });
         if (cancelled()) return;
         // Replace original and repairs together only after the import succeeds.
-        confirmed = { identity, source, steps: [], cursor: 0 };
+        confirmed = {
+          identity,
+          source,
+          original: request.file,
+          originalName:
+            request.file instanceof File ? request.file.name : "source.csv",
+          options: request.options,
+          steps: [],
+          cursor: 0,
+        };
         send({
           ...identity,
           type: "imported",
           headers: source.headers,
           total: source.rows.length,
           rows: source.rows.slice(0, 50),
+        });
+        return;
+      }
+      if (request.type === "RESTORE_SESSION") {
+        if (!request.replaceCurrent)
+          throw new Error(
+            "Confirm replacing the open workbench, including redo history.",
+          );
+        // Existing sessions require an exact revision; a fresh worker starts at zero.
+        if (
+          confirmed
+            ? confirmed.identity.sessionId !== identity.sessionId ||
+              confirmed.identity.revision !== identity.revision
+            : identity.revision !== 0
+        )
+          throw new Error(
+            "Source session is unavailable. Import the file again.",
+          );
+        const restored = await restoreSnapshot(request.snapshot, cancelled);
+        if (!restored || cancelled()) return;
+        const { snapshot, source } = restored;
+        const steps = snapshot.recipe.steps.slice(0, snapshot.cursor);
+        const result = await validateDestination(
+          source,
+          snapshot.recipe.destination.fields,
+          snapshot.recipe.mapping,
+          cancelled,
+          (row) => repairedRow(row, steps),
+          undefined,
+          destinationExclusions(snapshot.recipe, steps),
+        );
+        if (!result || cancelled()) return;
+        const newRevision = identity.revision + 1;
+        confirmed = {
+          identity: { ...identity, revision: newRevision },
+          source,
+          original: snapshot.original,
+          originalName: snapshot.originalName,
+          options: snapshot.options,
+          steps: snapshot.recipe.steps,
+          cursor: snapshot.cursor,
+          destination: snapshot.recipe,
+        };
+        send({
+          ...identity,
+          type: "session_restored",
+          snapshotName: snapshot.originalName,
+          headers: source.headers,
+          total: source.rows.length,
+          rows: source.rows.slice(0, 50),
+          destination: snapshot.recipe.destination,
+          mapping: snapshot.recipe.mapping,
+          newRevision,
+          stepCount: snapshot.cursor,
+          redoCount: snapshot.recipe.steps.length - snapshot.cursor,
+          result,
         });
         return;
       }
@@ -100,6 +173,35 @@ export function createHandler(send: (reply: Reply) => void) {
         );
       const session = confirmed;
       const activeSteps = session.steps.slice(0, session.cursor);
+      if (request.type === "PREPARE_SESSION") {
+        const recipe = readDestinationRecipe(
+          JSON.stringify({
+            version: 2,
+            destination: session.destination?.destination ?? INVENTORY_SCHEMA,
+            mapping: session.destination?.mapping ?? request.mapping,
+            source: {
+              headers: session.source.headers,
+              digest: await sourceDigest(session.source),
+            },
+            steps: session.steps,
+          }),
+        );
+        if (cancelled()) return;
+        const snapshot = await validateSnapshot(
+          {
+            version: 1,
+            originalName: session.originalName,
+            original: session.original,
+            options: session.options,
+            recipe,
+            cursor: session.cursor,
+          },
+          cancelled,
+        );
+        if (!snapshot || cancelled()) return;
+        send({ ...identity, type: "session_prepared", snapshot });
+        return;
+      }
       if (request.type === "GET_ROWS") {
         send({
           ...identity,

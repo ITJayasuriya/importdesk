@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-22",
-  "state": "blocked_other",
+  "state": "in_progress",
   "planned_daily_goal": "Versioned opt-in session snapshot validation and IndexedDB atomic storage/recovery contracts",
   "commit_target": 2,
   "completed_unit_ids": [
@@ -75,24 +75,30 @@
     "versioned-original-blob-snapshot-validation",
     "explicit-atomic-indexeddb-storage",
     "webkit-original-byte-persistence",
-    "storage-reload-quota-corruption-browser-contract"
+    "storage-reload-quota-corruption-browser-contract",
+    "revision-bound-worker-session-snapshot",
+    "atomic-cancellable-worker-session-restore",
+    "worker-indexeddb-reload-redo-roundtrip"
   ],
-  "actual_commit_shas": ["0bf54eba008df1defac0f2ad3758243336f737cc"],
+  "actual_commit_shas": [
+    "0bf54eba008df1defac0f2ad3758243336f737cc",
+    "0b991d0900a946d4aa3953433b8aed49be00dc79"
+  ],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "84f778ec319f3be99f186d7fe13958dd93091226",
+  "last_tested_sha": "0b991d0900a946d4aa3953433b8aed49be00dc79",
   "actual_test_results": {
-    "local": "check passes; 117 units pass; build passes; full54 Chromium/WebKit tests pass (50.4s), including2 real IndexedDB fault/reload tests. No local Firefox/manual AT/new scale measurements.",
-    "live": "15Dec readonly aa5fa66729fb:5rows,2exact000123 IDs,ambiguousdate intact,0pageerrors,4sameoriginGET/no bodies,localStorage0/IndexedDB0; no deployment.",
+    "local": "check passes; 120 unit tests pass; build passes; 56 Chromium/WebKit cases pass (30.8s), including real worker/IndexedDB/reload/redo/export integration. No local Firefox/manual AT/new scale measurements.",
+    "live": "22Dec Chromium landing aa5fa66729fb verified,0pageerrors,4sameoriginGET/no bodies. No deployed sample/repair journey rerun; no deployment.",
     "review": "Ponytail/Thermo self-review docs/review-2026-12-22.md. Canonical snapshot parser/digest/replay, full redo validation, explicit lazy atomic storage, corruption retained, real WebKit Blob failure fixed using bytes. No UI/dependency/workflow changes. Whole-project weekly audit overdue; only boundary scan this run.",
     "ci": "RemotePR38f7005ba quality green does not cover local work. PR41parser/42router green unreviewed; PR40tooling red. No push/merge/deploy retry after prior approval blocks.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
-    "merge": "No push/merge/deployment attempted; prior approval blocks retained without retry/alternate route."
+    "merge": "No push/merge/deploy attempted after prior approval rejections. Two local commits meet target2; unfinished workflow remains."
   },
-  "next_action": "Connect original/options/full-history snapshot to revision-bound worker save/reopen commands; serialize save/clear and add opt-in controls, raw backup/recovery UI. Owner approval for prior blocked push/merge/deployment remains needed.",
+  "next_action": "Commit reviewed revision-bound worker snapshot/restore contracts and passing regressions; then serialize explicit storage operations across tabs before UI integration.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-22T13:30:08.137519+00:00",
+  "updated_at": "2026-12-22T17:51:04.300176+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-15",

@@ -23,10 +23,10 @@ export const snapshotSchema = z
 export type SessionSnapshot = z.infer<typeof snapshotSchema>;
 
 // Stored data is untrusted, even when this application originally wrote it.
-export async function validateSnapshot(
+export async function restoreSnapshot(
   input: unknown,
   cancelled: () => boolean = () => false,
-): Promise<SessionSnapshot | null> {
+) {
   if (cancelled()) return null;
   const result = snapshotSchema.safeParse(input);
   if (!result.success) {
@@ -62,5 +62,12 @@ export async function validateSnapshot(
     source,
     cancelled,
   );
-  return steps && !cancelled() ? snapshot : null;
+  return steps && !cancelled() ? { snapshot, source } : null;
+}
+
+export async function validateSnapshot(
+  input: unknown,
+  cancelled: () => boolean = () => false,
+): Promise<SessionSnapshot | null> {
+  return (await restoreSnapshot(input, cancelled))?.snapshot ?? null;
 }

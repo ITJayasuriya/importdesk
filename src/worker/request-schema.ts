@@ -1,3 +1,4 @@
+import { snapshotSchema } from "../storage/session-snapshot";
 import { SCHEMA_BYTES } from "../domain/destination-schema";
 import { ISSUE_CODES } from "../domain/issues";
 import { z } from "zod";
@@ -30,6 +31,17 @@ const exportOptions = z
   .object({ mode: z.enum(["spreadsheet", "raw"]), allowPartial: z.boolean() })
   .strict();
 export const requestSchema = z.discriminatedUnion("type", [
+  z
+    .object({ ...identity, type: z.literal("PREPARE_SESSION"), mapping })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("RESTORE_SESSION"),
+      snapshot: snapshotSchema,
+      replaceCurrent: z.boolean(),
+    })
+    .strict(),
   z
     .object({
       ...identity,

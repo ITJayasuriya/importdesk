@@ -37,6 +37,23 @@ export type Reply = Identity &
         stepCount: number;
         redoCount: number;
       }
+    | {
+        type: "session_prepared";
+        snapshot: import("../storage/session-snapshot").SessionSnapshot;
+      }
+    | {
+        type: "session_restored";
+        snapshotName: string;
+        headers: string[];
+        total: number;
+        rows: SourceRow[];
+        destination: import("../domain/destination-schema").DestinationSchema;
+        mapping: import("../domain/recipe").DestinationRecipe["mapping"];
+        newRevision: number;
+        stepCount: number;
+        redoCount: number;
+        result: import("../domain/schema-validation").DestinationResult;
+      }
     | { type: "progress"; rows: number }
     | { type: "imported"; total: number; headers: string[]; rows: SourceRow[] }
     | { type: "page"; page: number; rows: SourceRow[] }
