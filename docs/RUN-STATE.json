@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-15",
-  "state": "blocked_other",
-  "planned_daily_goal": "Custom destination operator recipe replacement, reversible history and validated export",
-  "commit_target": 5,
+  "local_date": "2026-12-22",
+  "state": "in_progress",
+  "planned_daily_goal": "Versioned opt-in session snapshot validation and IndexedDB atomic storage/recovery contracts",
+  "commit_target": 2,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -71,35 +71,33 @@
     "destination-mutation-contributor-contract",
     "committed-destination-context",
     "custom-operator-replacement-history-export",
-    "documented-custom-fixture-download-recovery-replay"
+    "documented-custom-fixture-download-recovery-replay",
+    "versioned-original-blob-snapshot-validation"
   ],
-  "actual_commit_shas": [
-    "df9cf58e42a71ae3b42acea5d2802ce2a730cd03",
-    "ff7efa6fa3f28d5c255c43a7c62b81eaf8a94211"
-  ],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "ff7efa6fa3f28d5c255c43a7c62b81eaf8a94211",
+  "last_tested_sha": "84f778ec319f3be99f186d7fe13958dd93091226",
   "actual_test_results": {
-    "local": "check/build/112units pass; full52ChromiumWebKit pass after restoring inventory filename. Desktop360pxWebKit screenshots inspected; offline/keyboard/focus/axe/no payload/storage pass. No localFirefox/manualAT/newperformance. Final fixture/download/malformed/replay 2affected browser cases pass.",
+    "local": "117 unit tests and build pass; first check failed checkpoint formatting, fixed; rerun in progress. No storage/UI integration yet.",
     "live": "15Dec readonly aa5fa66729fb:5rows,2exact000123 IDs,ambiguousdate intact,0pageerrors,4sameoriginGET/no bodies,localStorage0/IndexedDB0; no deployment.",
     "review": "Ponytail/Thermo/Interface/BetterTypography self-review docs/review-2026-12-15.md. Shared review/history/issues/export controls; canonical committed context, no second dataset/worker/engine; distinct custom IDs; null mappings; preserved v1 filename. Workbench860,composition171,handler646lines. No dependencies/workflows/storage.",
     "ci": "PR38 remote f7005ba quality48959531683success only; local work unpushed/noCI. PR39patchgreen unreviewed,PR40toolingred. Other open heads unchanged; no blind merge.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "No push/merge/deployment attempted; prior approval blocks retained without retry/alternate route."
   },
-  "next_action": "Implement opt-in IndexedDB sessions with versioned snapshot validation and quota/corruption recovery; finish custom step authoring. Owner approval for existing branch push then exact-head Linux CI/PR38 merge/Cloudflare deployment remains required.",
+  "next_action": "Run real Chromium/WebKit IndexedDB fault/reload tests; review persistence boundary, then worker/UI integration",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-15T14:58:33.264743+00:00",
+  "updated_at": "2026-12-22T13:26:44.640837+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
-    "local_date": "2026-12-14",
-    "commit_target": 3,
+    "local_date": "2026-12-15",
+    "commit_target": 5,
     "actual_commit_shas": [
-      "e123a3084657c7ae708dea87374aeb428355a2d5",
-      "879c4ce86c6633692c71e03fc44fc32aabbd312b",
-      "d06f709297ae257d13a0df5dd92165aaae87f1c2"
+      "df9cf58e42a71ae3b42acea5d2802ce2a730cd03",
+      "ff7efa6fa3f28d5c255c43a7c62b81eaf8a94211",
+      "84f778ec319f3be99f186d7fe13958dd93091226"
     ]
   }
 }

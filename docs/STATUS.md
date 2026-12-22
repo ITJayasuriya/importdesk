@@ -1119,3 +1119,26 @@ local engines:3source rows,2accepted/1rejected, active-prefix recipe download,
 malformed recipe preserves committed source, then saved recipe replays. Optional
 Notes stays unmapped;000001 and decimal precision remain exact. See
 review-2026-12-15.md and recipes.md for review/limitations.
+
+Final checkpoint 2026-12-15T14:59:06.235598+00:00:3coherent local commits df9cf58/ff7efa6/84f778e against retained target5. No padding commits. Product checks/tests cover ff7efa6; documentation-head check passed. Only operational RUN-STATE/STATUS remain dirty. No completed-day/remoteCI/merge/deployment claim; next recovery resumes persistence/custom-authoring critical path and retains the target.
+
+## 22 December 2026 — durable session foundation, in progress
+
+Resumed unfinished 15 December work on the same branch; preserved operational changes.
+Daily target 2 selected once. Added a strict version-1 snapshot boundary containing
+original Blob/options/name, canonical v2 destination recipe, complete history and
+cursor. Restore reparses bounded original bytes, always verifies source digest and
+validates every redo step through canonical replay. Derived rows are not persisted.
+Unsupported/corrupt snapshots fail without replacing a workbench. Cancellation is
+normalized, including cancellation during parsing. Five new unit regressions pass;
+117 total units and build pass. Initial check found checkpoint formatting only;
+fixed for rerun. This is a storage foundation, not a shipped save/reopen UI.
+
+GitHub read-only triage: PR38 f7005ba quality green (does not cover local changes).
+PR41 parser patch 1e315e0 and PR42 router patch e42178d quality green, not reviewed
+for compatibility; grouped tooling PR40 2695b2f quality red. No blind dependency
+merge. CLI network unavailable; connected GitHub read succeeded. Existing automatic
+approval blocks on push/merge/deployment remain; no mutation retried. No completed
+delivery day or v1 claim. Seven calendar days since previous implementation run;
+remaining time to 5 January is 14 days. Persistence operator integration, custom
+step authoring, release/accessibility/performance/clean-checkout gates remain.
