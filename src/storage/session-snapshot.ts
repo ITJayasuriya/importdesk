@@ -8,7 +8,7 @@ import {
 } from "../domain/recipe";
 
 // Keep the original bytes plus full history (including redo), never derived rows.
-const snapshotSchema = z
+export const snapshotSchema = z
   .object({
     version: z.literal(1),
     originalName: z.string().min(1).max(255),

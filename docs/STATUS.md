@@ -1142,3 +1142,30 @@ approval blocks on push/merge/deployment remain; no mutation retried. No complet
 delivery day or v1 claim. Seven calendar days since previous implementation run;
 remaining time to 5 January is 14 days. Persistence operator integration, custom
 step authoring, release/accessibility/performance/clean-checkout gates remain.
+
+### 22 December verification and review
+
+Saved-session storage operations implemented locally, without exposing unfinished
+controls. Lazy explicit save/load/clear, strict disk schema, bounded original bytes,
+atomic transaction, quota message and corrupt-data retention are covered using real
+IndexedDB. Actual WebKit Blob serialization failed; fixed the disk format to bytes
+and retained Blob at the snapshot API. Vite's first Dexie load caused a dependency
+reload; preloading the installed dependency resolved it. No package/lockfile changes.
+
+Final local check, 117 units, production build and all 54 Chromium/WebKit browser
+cases passed (50.4 seconds); this includes reload, denied consent with no database,
+quota write failure retaining previous cursor, storage denial, repeated corrupt-data
+read preserving original bytes, explicit clear and no payload-bearing requests.
+Quota/denial are injected faults, not a physically full device measurement. Local
+Firefox, new 100k persistence performance/memory, manual AT and a complete weekly
+project audit were not run. Review: review-2026-12-22.md; contract: saved-sessions.md.
+Product UI is unchanged; no new screenshots/design review claimed. Tests cover the
+working storage tree; first commit 0bf54eb covers snapshot validation; final commit
+records storage/tests and this evidence. New local changes have no Linux CI.
+
+Next: worker-owned original/options/full-history snapshot, revision-bound save/reopen
+with obsolete/cancel tests, serialized save/clear and cross-tab policy, opt-in UI,
+storage use, portable raw backup/recovery and keyboard reload journey. Then custom
+step authoring and release gates. Persistence foundation is not M3 or full v1.
+Prior automatic approval rejection still blocks push/merge/deployment and was not
+retried. No completed-day claim, deadline unchanged, no quota failure this run.
