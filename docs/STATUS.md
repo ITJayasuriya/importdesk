@@ -1230,3 +1230,11 @@ quota retention/corruption original recovery and noIDBatstartup pass. Check,
 storage state out of source-table composition. Self-review in dated review file;
 operator recovery instructions and README corrections prepared. No localFirefox,
 manualAT or100ksaved-session performance claim. No deployment/CI of local head.
+
+Measured saved-session envelope on product52d98cf: one sequential100k×20 sample
+each Chromium/WebKit, original12,889,063bytes. Save/load/restore respectively
+2771/2810.6/4449.5ms Chromium and2144/2221/2936ms WebKit; counts, original bytes,
+full cursor/redo and final20-cell row pass. Chromium observed tasks104/99ms;
+WebKit lacks task API. Raw evidence and environment in docs/evidence, methodology
+in PERFORMANCE.md. Single samples are not percentiles, peak-memory or100-step
+history evidence. AppleM1/16GiB/macOS27.0.1/Node24.21.0, development/headless.

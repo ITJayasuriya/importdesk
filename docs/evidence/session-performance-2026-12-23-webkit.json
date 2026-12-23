@@ -1,0 +1,73 @@
+{
+  "browserName": "webkit",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "sample": {
+    "count": 100000,
+    "bytes": 12889063,
+    "columns": 20,
+    "timings": {
+      "importMs": 1724,
+      "prepareMs": 1840,
+      "saveMs": 2144,
+      "loadValidateMs": 2221,
+      "restoreMs": 2936,
+      "redoMs": 1219
+    },
+    "longTasks": null,
+    "bytesEqual": true,
+    "cursor": 0,
+    "historyLength": 1,
+    "importedTotal": 100000,
+    "restored": {
+      "total": 100000,
+      "stepCount": 0,
+      "redoCount": 1,
+      "valid": 100000
+    },
+    "redone": {
+      "stepCount": 1,
+      "redoCount": 0,
+      "valid": 100000
+    },
+    "lastRow": {
+      "rowId": "row:100000",
+      "sourceLine": 100001,
+      "cells": [
+        "00099999",
+        " Label ",
+        "Equipment",
+        "Hall",
+        "2026-02-01",
+        "1",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value"
+      ]
+    }
+  },
+  "environment": {
+    "productRevision": "52d98cf6b18b54160d0cffd531f3174078e3aea0",
+    "cpu": "Apple M1",
+    "memoryBytes": 17179869184,
+    "os": "macOS 27.0.1 arm64",
+    "node": "24.21.0",
+    "playwright": "1.64.1",
+    "vite": "8.3.8",
+    "server": "development",
+    "headless": true,
+    "workers": 1,
+    "samplesPerEngine": 1,
+    "cpuThrottling": "none configured"
+  }
+}

@@ -37,20 +37,20 @@ unlimited-scale claim. Do not commit generated CSV files or private input data.
 
 ## 9 December measured result
 
-Apple M1/16GiB, macOS27.0.1 arm64, Node24.21.0, Playwright1.64.1 Chromium;
-Vite8.3.8 development server, sequential headless workers, no CPU throttling.
+Apple M1/16GiB, macOS 27.0.1 arm64, Node 24.21.0, Playwright 1.64.1 Chromium;
+Vite 8.3.8 development server, sequential headless workers, no CPU throttling.
 Production tree abedb3d. Three fresh workers per size; p95 uses nearest rank
 across60raw issue-query samples per size. See evidence JSON for user agent,
 fixture bytes, individual samples and raw timings. This is lab evidence.
 
-| Measurement                                        | 10k×20        | 100k×20         |
-| -------------------------------------------------- | ------------- | --------------- |
-| Import/first bounded preview                       | 227.0–272.0ms | 3128.3–3157.3ms |
-| Complete validation                                | 88.8–98.7ms   | 1409.8–1453.0ms |
-| Issue-query p95                                    | 111.3ms       | 1408.0ms        |
-| Replacement-import cancel acknowledgement          | 9.6–11.2ms    | 13.4–14.4ms     |
-| Validation cancel acknowledgement                  | 0.1–1.4ms     | 0.1–0.2ms       |
-| Observed main-thread tasks>=50ms during processing | none          | none            |
+| Measurement                                         | 10k×20        | 100k×20         |
+| --------------------------------------------------- | ------------- | --------------- |
+| Import/first bounded preview                        | 227.0–272.0ms | 3128.3–3157.3ms |
+| Complete validation                                 | 88.8–98.7ms   | 1409.8–1453.0ms |
+| Issue-query p95                                     | 111.3ms       | 1408.0ms        |
+| Replacement-import cancel acknowledgement           | 9.6–11.2ms    | 13.4–14.4ms     |
+| Validation cancel acknowledgement                   | 0.1–1.4ms     | 0.1–0.2ms       |
+| Observed main-thread tasks>=50 ms during processing | none          | none            |
 
 Raw baseline: evidence/worker-performance-2026-12-09-baseline.json at efd20f2.
 Raw corrected scan: evidence/worker-performance-2026-12-09.json at abedb3d.
@@ -65,3 +65,40 @@ the batch change, but list-reporter JSON attachments were not retained. Final
 scan change passed44regular Chromium/WebKit journeys and the extended Chromium
 benchmark, including in-flight validation cancellation. No final WebKit timing,
 Firefox timing, manualAT, field performance or unlimited-scale claim.
+
+## 23 December saved-session envelope
+
+Run only this envelope with:
+
+```sh
+npm run test:performance -- performance/sessions.spec.ts --project=chromium --project=webkit
+```
+
+Measured product revision 52d98cf6b18b54160d0cffd531f3174078e3aea0, macOS 27.0.1,
+Node 24.21.0, Playwright 1.64.1, Vite 8.3.8 development server, headless sequential
+engines, no CPU throttling. One fresh sample per engine, not a distribution or
+field measurement. Synthetic 100,000×20 CSV, 12,889,063 bytes, one trim step saved
+at cursor 0 with one redo step. Fixture generation precedes task observation.
+Main-thread original-text equality comparison is included in observed tasks;
+startup/module loading may affect timings. Raw engine user agents, all timings,
+counts and final original row are retained in evidence/session-performance-
+2026-12-23-chromium.json and the corresponding webkit.json.
+
+| Operation                                   | Chromium   | WebKit          |
+| ------------------------------------------- | ---------- | --------------- |
+| Import first bounded page                   | 2943.6ms   | 1724ms          |
+| Worker snapshot preparation                 | 3240.9ms   | 1840ms          |
+| Validated IndexedDB save                    | 2771ms     | 2144ms          |
+| IndexedDB load and full validation          | 2810.6ms   | 2221ms          |
+| Worker atomic restore and active validation | 4449.5ms   | 2936ms          |
+| Redo and complete revalidation              | 1223.1ms   | 1219ms          |
+| Observed main-thread tasks >=50 ms          | 104ms,99ms | API unavailable |
+
+Both runs verified exact original bytes, 100,000 valid rows, full history/cursor,
+redo and the exact final original 20-cell row; no payload-bearing requests.
+Saved data was cleared explicitly after each run. This closes a correctness
+sample at the bounded row envelope, not a peak-memory or 100-step-history gate.
+Storage operations can take several seconds at the cap. No p95, Firefox timing,
+production UI interaction metric, cold offline navigation, actual full-device
+quota or maximum memory claim. Only one sample per engine was collected;
+repeat on release hardware before drawing statistical conclusions.
