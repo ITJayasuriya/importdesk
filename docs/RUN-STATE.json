@@ -79,12 +79,18 @@
     "revision-bound-worker-session-snapshot",
     "atomic-cancellable-worker-session-restore",
     "worker-indexeddb-reload-redo-roundtrip",
-    "origin-wide-session-save-clear-serialization"
+    "origin-wide-session-save-clear-serialization",
+    "explicit-opt-in-session-controls",
+    "recoverable-corrupt-session-downloads",
+    "measured-100k-session-envelope"
   ],
-  "actual_commit_shas": ["52d98cf6b18b54160d0cffd531f3174078e3aea0"],
+  "actual_commit_shas": [
+    "52d98cf6b18b54160d0cffd531f3174078e3aea0",
+    "8a4ccd7c7f2b25385815b9170c0185336b19d48f"
+  ],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "52d98cf6b18b54160d0cffd531f3174078e3aea0",
+  "last_tested_sha": "8a4ccd7c7f2b25385815b9170c0185336b19d48f",
   "actual_test_results": {
     "local": "check,120unit tests,build pass; full60Chromium/WebKit cases pass; final4UI cases pass after offline save coverage; desktop/360px screenshots inspected. No localFirefox/manualAT/100kstorage claim.",
     "live": "Readonly deployed sample aa5fa66729fb:5rows,2exact000123cells,dateunchanged,0errors,4sameoriginGET/no bodies,0IDB. No deployment.",
@@ -94,7 +100,7 @@
     "merge": "No remote push/merge/deploy retry. Two recovery commits10aaf8b/5483cc7, four total today against retained target2. No completed-day/v1 claim.",
     "performance": "Sequential 100k\u00d720 (12,889,063bytes) one fresh sample per engine on product52d98cf: Chromium save2771/load2810.6/restore4449.5ms; WebKit2144/2221/2936ms. Original bytes/counts/redo/finalrow pass. Chromium main tasks104/99ms; WebKit API unavailable. No peakmemory/100steps/statistics claim."
   },
-  "next_action": "Rerun final offline reopen UI cases; commit measured session envelope and operator recovery guide; retain remote authorization blocker",
+  "next_action": "Commit final offline/revision/unsupported-lock UI regression coverage and operator/storage rollback guide",
   "dirty_files": [
     "src/app/ImportWorkbench.tsx",
     "src/features/sessions/SavedSessionPanel.tsx",
@@ -103,7 +109,7 @@
     "docs/STATUS.md"
   ],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-23T13:11:31.193265+00:00",
+  "updated_at": "2026-12-23T13:13:38.104906+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-15",

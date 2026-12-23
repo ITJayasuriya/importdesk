@@ -1238,3 +1238,10 @@ full cursor/redo and final20-cell row pass. Chromium observed tasks104/99ms;
 WebKit lacks task API. Raw evidence and environment in docs/evidence, methodology
 in PERFORMANCE.md. Single samples are not percentiles, peak-memory or100-step
 history evidence. AppleM1/16GiB/macOS27.0.1/Node24.21.0, development/headless.
+
+Final session UI regressions:4affected Chromium/WebKit cases pass with offline
+inspection/reopen after the app initially loads, command invalidation of a prepared
+save, and unsupported WebLocks errors receiving focus. Replaced an unreliable
+Vite network-idle test wait with actual worker-handler readiness; no product
+fallback/check weakening. The envelope harness dynamic import now declares its
+module type; final check passes. No production code changed after full60case run.

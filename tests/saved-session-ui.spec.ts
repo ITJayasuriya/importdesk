@@ -68,8 +68,17 @@ test("operator explicitly saves, backs up, reopens redo history and clears witho
   expect(recipe.steps).toHaveLength(1);
   await panel.getByText("Save prepared session", { exact: true }).click();
   await expect(panel).toContainText("Save completed");
+  await page.getByText("Prepare recipe download", { exact: true }).click();
+  await expect(page.locator('[role="status"]')).toContainText("Recipe ready");
+  await expect(
+    panel.getByText("Save prepared session", { exact: true }),
+  ).toBeDisabled();
   await page.context().setOffline(false);
   await page.reload();
+  await expect
+    .poll(async () => page.workers()[0]?.evaluate(() => typeof self.onmessage))
+    .toBe("function");
+  await page.context().setOffline(true);
   await panel.getByText("Inspect saved session", { exact: true }).click();
   await expect(panel).toContainText("0 active steps · 1 redo steps");
   await expect(
@@ -212,4 +221,15 @@ test("quota failure preserves the saved copy and corrupt data stays available fo
   );
   await panel.getByText("Inspect saved session", { exact: true }).click();
   await expect(panel).toContainText("Saved data is unreadable or unsupported");
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "locks", {
+      value: undefined,
+      configurable: true,
+    }),
+  );
+  await panel.getByText("Inspect saved session", { exact: true }).click();
+  await expect(panel.locator('[role="alert"]')).toContainText(
+    "cannot coordinate saved sessions safely",
+  );
+  await expect(panel.locator('[role="alert"]')).toBeFocused();
 });
