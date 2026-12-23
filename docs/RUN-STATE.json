@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-22",
+  "local_date": "2026-12-23",
   "state": "in_progress",
-  "planned_daily_goal": "Versioned opt-in session snapshot validation and IndexedDB atomic storage/recovery contracts",
-  "commit_target": 2,
+  "planned_daily_goal": "Explicit opt-in saved-session controls and worker restore integration with recoverable errors",
+  "commit_target": 4,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -81,26 +81,28 @@
     "worker-indexeddb-reload-redo-roundtrip",
     "origin-wide-session-save-clear-serialization"
   ],
-  "actual_commit_shas": [
-    "0bf54eba008df1defac0f2ad3758243336f737cc",
-    "0b991d0900a946d4aa3953433b8aed49be00dc79",
-    "10aaf8b"
-  ],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "10aaf8b",
+  "last_tested_sha": "5483cc74b5032fed92415e87b50274c78b4330d5",
   "actual_test_results": {
-    "local": "Final check,120units,build pass; full56Chromium/WebKit passed before storage-lock change; all4affected storage/worker browser cases pass after locks, including two-tab save/clear and unsupported-lock handling. No local Firefox/manualAT/new scale measurements.",
+    "local": "check,120unit tests,build pass; full60Chromium/WebKit cases pass; final4UI cases pass after offline save coverage; desktop/360px screenshots inspected. No localFirefox/manualAT/100kstorage claim.",
     "live": "Recovery Chromium live sample aa5fa66729fb verified: 5 rows, two exact 000123 cells, ambiguous date unchanged, zero page errors, four same-origin GET/no bodies, no localStorage/IndexedDB records. No deployment.",
-    "review": "Ponytail/Thermo self-review docs/review-2026-12-22.md: canonical validated-source reuse, direct revision checks, atomic publication; Web Lock covers validation through transaction across tabs, unsupported locks fail before DB. No UI/dependency/workflow changes. Weekly full audit overdue.",
+    "review": "Ponytail/Thermo cross-layer self-audit plus InterfaceDesign/BetterTypography: direct worker restore, explicit storage boundary/consent, fresh prepare invalidation and separately labeled corruption downloads. Review docs/review-2026-12-23.md.",
     "ci": "RemotePR38f7005ba quality green does not cover local work. PR41parser/42router green unreviewed; PR40tooling red. No push/merge/deploy retry after prior approval blocks.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
-    "merge": "No push/merge/deploy attempted after prior approval rejections. Two local commits meet target2; unfinished workflow remains."
+    "merge": "No remote push/merge/deploy retry. Two recovery commits10aaf8b/5483cc7, four total today against retained target2. No completed-day/v1 claim."
   },
-  "next_action": "Commit verified origin-wide storage serialization, then opt-in UI/storage-use/portable backup/recovery. Prior push/merge/deployment approvals needed; no remote retry.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit tested saved-session controls and operator documentation; then measure saved-session envelope before release",
+  "dirty_files": [
+    "src/app/ImportWorkbench.tsx",
+    "src/features/sessions/SavedSessionPanel.tsx",
+    "tests/saved-session-ui.spec.ts",
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md"
+  ],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-22T17:53:25.453111+00:00",
+  "updated_at": "2026-12-23T13:09:17.106438+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-15",

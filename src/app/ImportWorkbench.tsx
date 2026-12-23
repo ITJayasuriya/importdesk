@@ -1,3 +1,5 @@
+import { SavedSessionPanel } from "../features/sessions/SavedSessionPanel";
+import type { SessionSnapshot } from "../storage/session-snapshot";
 import { DestinationReplay } from "../features/history/DestinationReplay";
 import { DestinationInspection } from "../features/import/DestinationInspection";
 import { INVENTORY_FIELDS } from "../domain/inventory";
@@ -38,7 +40,11 @@ export function ImportWorkbench() {
     header: true,
   });
   const [confirmed, setConfirmed] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [processing, setBusy] = useState(false);
+  const [storing, setStoring] = useState(false);
+  const busy = processing || storing;
+  const [sessionSnapshot, setSessionSnapshot] =
+    useState<SessionSnapshot | null>(null);
   const [status, setStatus] = useState(
     "Choose a CSV or try the synthetic inventory.",
   );
@@ -137,6 +143,37 @@ export function ImportWorkbench() {
         setStatus(
           `Custom recipe preview ready: ${reply.result.rejected} rejected rows. Current repairs unchanged.`,
         );
+        return;
+      }
+      if (reply.type === "session_prepared") {
+        setSessionSnapshot(reply.snapshot);
+        setStatus(
+          "Session prepared. Review backups and choose Save prepared session.",
+        );
+        return;
+      }
+      if (reply.type === "session_restored") {
+        setCustomSession({ ...reply, type: "destination_recipe_committed" });
+        setMapping(null);
+        setValidation(null);
+        setFile(null);
+        setConfirmed(false);
+        setStepCount(reply.stepCount);
+        setRedoCount(reply.redoCount);
+        setDiscardRedo(false);
+        setDuplicates(null);
+        setSource({
+          identity: { ...active.current, revision: reply.newRevision },
+          name: reply.snapshotName,
+          headers: reply.headers,
+          total: reply.total,
+          rows: reply.rows,
+          page: 0,
+        });
+        setStatus(
+          `Saved session reopened: ${reply.total} rows; ${reply.stepCount} active steps; ${reply.redoCount} redo steps. Original unchanged.`,
+        );
+        commitFocus.current = "saved-session-heading";
         return;
       }
       if (reply.type === "destination_recipe_committed") {
@@ -272,7 +309,7 @@ export function ImportWorkbench() {
     };
     instance.onerror = () =>
       fail(
-        "The worker stopped unexpectedly. Reload and select the original file again; nothing was saved.",
+        "The worker stopped unexpectedly. Reload and select the original file again; the saved copy, if any, is unchanged.",
       );
     return () => {
       active.current = null;
@@ -293,6 +330,7 @@ export function ImportWorkbench() {
   }, [source?.identity.revision]);
 
   function send(request: Request) {
+    setSessionSnapshot(null);
     commitFocus.current = null;
     setCustomPreview(null);
     setCustomExport(null);
@@ -349,8 +387,8 @@ export function ImportWorkbench() {
       </header>
       <p className={styles.intro}>
         Inspect the source before an inventory import. Files stay in this
-        browser’s memory. Refreshing clears this session; nothing is uploaded or
-        saved.
+        browser’s memory unless you explicitly save on this device below.
+        Refreshing clears unsaved changes. Nothing is uploaded.
       </p>
       <section aria-labelledby="import-heading" className={styles.panel}>
         <h2 id="import-heading">1. Confirm your source</h2>
@@ -620,6 +658,7 @@ export function ImportWorkbench() {
             setIssues(null);
             setValidation(null);
             setMapping(null);
+            setSessionSnapshot(null);
             setDiscardRedo(false);
             setDuplicates(null);
             setDuplicatePreview(null);
@@ -851,6 +890,40 @@ export function ImportWorkbench() {
           }}
         />
       )}
+      <SavedSessionPanel
+        busy={busy}
+        canPrepare={!!source && (!!customSession || !!mapping)}
+        snapshot={sessionSnapshot}
+        onBusy={setStoring}
+        onPrepare={() => {
+          if (source)
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREPARE_SESSION",
+              mapping: mapping ?? {
+                asset_id: null,
+                label: null,
+                category: null,
+                location: null,
+                inspection_date: null,
+                quantity: null,
+              },
+            });
+        }}
+        onRestore={(snapshot) =>
+          send({
+            ...(source?.identity ?? {
+              sessionId: crypto.randomUUID(),
+              revision: 0,
+            }),
+            requestId: crypto.randomUUID(),
+            type: "RESTORE_SESSION",
+            snapshot,
+            replaceCurrent: true,
+          })
+        }
+      />
       <footer>
         In development · Local processing, explicit choices, unchanged
         originals. Revision {__BUILD_REVISION__}.

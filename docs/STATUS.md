@@ -1212,3 +1212,21 @@ and corruption recovery next,then custom authoring and release gates. Weekly ful
 maintainability audit and100kstorage measurements remain open. Fullv1unfinished.
 
 Final recovery checks: check,120units,build pass; full56browser suite passed before lock addition; all4affected storage/worker Chromium/WebKit cases pass after it (3.2s). Commit10aaf8b records worker integration; next commit records storage ordering. Prior two daily commits remain counted; no rerolled target or completed-day/v1 claim.
+
+Recovery finalized 2026-12-22T17:53:58.297578+00:00: commits 10aaf8b583d2b21be393be001207e6011df06bd8 and 5483cc74b5032fed92415e87b50274c78b4330d5; four actual local commits today against retained target2. Tested product tree matches 5483cc74b5032fed92415e87b50274c78b4330d5. Only final operational RUN-STATE/STATUS records remain dirty. Writer lock released at exit. No new remote CI, merge or deployment.
+
+## 23 December 2026 — saved-session controls in progress
+
+Retained branch feat/schema-driven-validation and PR38; new calendar-day target4.
+Connected explicit opt-in prepare/save, validated inspect/reopen with separate whole-workbench replacement consent, origin usage estimates and explicit clear. No database opens on page load. Original-byte/full-v2-history downloads explain the saved cursor and redo replay. Corrupt/unsupported records remain intact with separately labeled unvalidated metadata/original recovery downloads; quota errors focus a retained-workbench error. Restores publish source/destination/history together through the existing worker contract and reject obsolete replies. 120 units/build pass, final check passed; full60Chromium/WebKit run in progress. Initial localhost EPERM resolved by approved browser execution. No new dependency/workflow/storage format.
+
+Open PR triage: PR38 remote f7005ba quality green, excludes local work; PR41 parser and42 router green but unreviewed, PR40 tooling red. Issues4–9 remain open. Prior automatic approval review blocked branch push, PR38 merge and Cloudflare destination authorization; no remote mutation retry. Deployment remains aa5fa66729fb. Fullv1 is unfinished: custom step authoring, saved-session100k envelope, accessibility/clean-checkout/release gates and current-head LinuxCI remain. Deadline5January2027 unchanged; behind pace. Missing pilot evidence remains disclosed.
+
+23December verification: full60Chromium/WebKit cases pass, followed by4affected
+cases with explicit offline saving and panel screenshots. Actual desktop/360px
+screenshots inspected; axe, keyboard reopen/error focus, no payload requests,
+quota retention/corruption original recovery and noIDBatstartup pass. Check,
+120units and build pass. Worker748/workbench933lines; new focused panel keeps
+storage state out of source-table composition. Self-review in dated review file;
+operator recovery instructions and README corrections prepared. No localFirefox,
+manualAT or100ksaved-session performance claim. No deployment/CI of local head.
