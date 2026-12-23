@@ -1245,3 +1245,24 @@ save, and unsupported WebLocks errors receiving focus. Replaced an unreliable
 Vite network-idle test wait with actual worker-handler readiness; no product
 fallback/check weakening. The envelope harness dynamic import now declares its
 module type; final check passes. No production code changed after full60case run.
+
+23December delivery: local52d98cf session UI,8a4ccd7 measured100kenvelope,
+3ff8afd offline/invalidation/storage-error regression coverage; final contributor
+recovery/rollback guide and self-audit documented alongside the daily checkpoint.
+Four coherent commits against retained target4, no padding or integration count.
+Reviewed source/data/worker/storage/CI boundaries and fixed actionable text/state
+findings; no new structural regression or dependency/workflow change.
+
+Live readonly sample confirmed aa5fa66729fb:5rows, two exact000123cells,
+ambiguous01/02/2026unchanged,0pageerrors,4same-originGETrequests without bodies,
+noIndexedDB. No deployment. PR38 remoteCI excludes the local implementation.
+Prior automatic approval-review push/PRmerge/Cloudflare authorization rejection
+remains the integration blocker; no retry or alternate mutation route attempted.
+
+Next concrete implementation: previewed custom-destination step authoring through
+canonical repair/replay rules. Then max-history/peak-memory measurement, manual
+accessibility/zoom/forced-colors, clean-checkout evidence, current-headLinuxCI,
+review/integration/deployment and stable release gates. Softwarev1 is incomplete;
+external pilot evidence remains missing and disclosed. Behind pace with13calendar
+days to5January2027; no deadline extension or completed-day claim. Preserve final
+operational records for recovery; no other writer or scheduler was created.

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ITJayasuriya/importdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/ITJayasuriya/importdesk/actions/workflows/ci.yml)
 
-A browser-only CSV validation and repair workbench. The inventory alpha imports UTF-8 CSV in a worker, preserves originals, confirms positional mapping, checks required/date/integer/unique-ID rules, previews repairs and exports accepted/rejected CSV with explicit spreadsheet-safety choices. Duplicate review, versioned recipe download/replay and undo/redo are implemented. This branch also supports custom schema JSON loading/download, explicit mapping confirmation and paginated inspection; see the [synthetic parts walkthrough](docs/destination-schema.md). Custom-schema repairs/exports and opt-in saved sessions remain unfinished, so this is not full v1.
+A browser-only CSV validation and repair workbench. The inventory alpha imports UTF-8 CSV in a worker, preserves originals, confirms positional mapping, checks required/date/integer/unique-ID rules, previews repairs and exports accepted/rejected CSV with explicit spreadsheet-safety choices. Duplicate review, versioned recipe download/replay and undo/redo are implemented. This branch also supports custom schema JSON loading/download, explicit mapping confirmation and paginated inspection; see the [synthetic parts walkthrough](docs/destination-schema.md). Custom recipe replacement/history and validated exports are implemented on this branch, along with [opt-in saved sessions and recovery](docs/saved-sessions.md). Custom step authoring and release gates remain unfinished, so this is not full v1.
 
 ## Try the inventory preview
 
@@ -16,9 +16,9 @@ A browser-only CSV validation and repair workbench. The inventory alpha imports 
 6. Choose **Convert inspection dates**, explicitly select the source format and preview the before/after values. Day-first `01/02/2026` becomes `2026-02-01`; month-first becomes `2026-01-02`. Invalid dates remain issues. Applying both the sample label fill and date conversion leaves two duplicate-ID rows unresolved.
 7. Review duplicate rows and preview retaining one member per exact-ID group before applying. The supplied sample can retain source line 2 and exclude line 6. Originals stay visible; see the [duplicate walkthrough](docs/duplicate-review.md).
 8. Review export counts and safety changes, then explicitly download accepted CSV and the rejected report. Complete export is blocked while issues remain; partial export requires consent. See the [export walkthrough](docs/export-review.md).
-9. An import error accepts no partial source; correct the input/settings and retry. Cancel stops the active import. Refresh discards the memory-only session. To trim a field, choose **Trim surrounding whitespace**, select the destination field and choose **Preview trimming** before applying. Inspect new duplicates and use **Undo last step** if needed.
+9. An import error accepts no partial source; correct the input/settings and retry. Cancel stops the active import. Refresh discards unsaved changes; use the explicit [device save and backup controls](docs/saved-sessions.md) to retain a copy. To trim a field, choose **Trim surrounding whitespace**, select the destination field and choose **Preview trimming** before applying. Inspect new duplicates and use **Undo last step** if needed.
 
-File content stays in the browser. No accounts, upload endpoint, analytics or automatic persistence. Current rejection limits: 20 MiB, 100,000 data rows, 50 columns and 64 KiB UTF-8 per cell. The 100k parser boundary is unit-tested; browser performance at 100k×20 has not yet been measured.
+File content stays in the browser. No accounts, upload endpoint, analytics or automatic persistence. Current rejection limits: 20 MiB, 100,000 data rows, 50 columns and 64 KiB UTF-8 per cell. The 100k parser boundary is unit-tested; [measured worker performance](docs/PERFORMANCE.md) has defined limits. The saved-session envelope has one measured sample per local engine; peak memory and maximum history remain unverified.
 
 The [inventory acceptance contract](docs/research/2026-11-25-workflow.md) explains the deliberate exceptions and the eventual repair/replay journey. No pilot observations or success metrics are claimed.
 
@@ -46,4 +46,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 
 Targeted corrections: [edit one mapped cell](docs/manual-cell-edits.md) with preview, undo and source-bound recipe replay.
 
-Custom destination schema contributors: see [the implemented domain contract and integration limits](docs/destination-schema.md). Inventory repairs remain separate from custom-schema original-value inspection.
+Custom destination schema contributors: see [the implemented domain contract and integration limits](docs/destination-schema.md). Custom recipe replacement can install a destination and replay its repairs; interactive custom step authoring remains unfinished.

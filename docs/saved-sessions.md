@@ -1,9 +1,79 @@
-# Saved session contract (foundation, not yet exposed in the workbench)
+# Saved sessions and recovery
 
-`src/storage/sessions.ts` supplies explicit save/load/clear operations. Importing
-it does not open IndexedDB. Saving requires consent on each invocation; there is
-no automatic save, permission remembered in localStorage, or network transport.
-The existing Dexie dependency is used without changing the lockfile.
+Implemented on the local feature branch; the live demo still runs aa5fa66729fb
+until the current PR is integrated and deployed. Nothing is uploaded. Saving is
+optional and never automatic. Do not save confidential CSVs on a shared device.
+
+## Save the inventory fixture
+
+1. Follow the README inventory walkthrough through confirmed mapping and
+   **Check inventory values**. You can save before or after repairs.
+2. In **Save on this device**, check **I allow saving the original file and
+   repair history on this device**, then choose **Prepare session save**.
+3. Review the original filename, active/total step counts and import settings.
+   Download **original backup** and **full history recipe**. Original bytes are
+   unchanged, including quoted newlines, BOM and identifiers. The backup's
+   generic filename does not change those bytes.
+4. Choose **Save prepared session**. Only “Save completed” confirms a successful
+   write. It atomically replaces the one saved copy for this browser origin.
+   Subsequent repairs require a new prepare/save. Any worker command or mapping
+   edit invalidates the prepared save. Clearing consent does not delete an
+   already saved copy.
+5. Reload. The app opens without reading IndexedDB. Choose **Inspect saved
+   session** to validate the saved original, schema, full recipe and cursor.
+6. Inspect filename/destination and active/redo counts, confirm replacement of
+   the open workbench and all undo/redo history, then **Reopen saved session**.
+   The existing worker publishes the complete validated replacement together.
+   Original rows, rules, issue browsing, undo/redo and safe exports are available.
+   Inventory saves reopen through the destination workflow; new custom-step
+   authoring controls remain unfinished. Re-import to use inventory authoring.
+
+The full recipe backup includes undone steps. To restore using portable files,
+import the original with the displayed delimiter/header settings, select the v2
+recipe under **Replay a custom destination recipe**, explicitly preview and
+replace it. All steps replay; undo the displayed redo count to recover the saved
+cursor. Keep a separate record of that count and import settings. The ordinary
+inventory/custom recipe download elsewhere contains only active steps.
+
+## Failed saves and unavailable storage
+
+A quota failure leaves the previous saved copy and open workbench intact. Keep
+this tab open and download backups; free device space or clear the old saved
+copy only after securing those backups. Permission/private-mode failures can
+also prevent saving. Origin usage is an estimate covering all data at this
+origin; it is not a guarantee or reserved capacity. Browser eviction, clearing
+site data, or changing browser/profile/origin can remove access to the copy.
+There is no cloud recovery or automatic persistence permission request.
+
+Operations use one origin-wide Web Lock from validation through the database
+transaction. Other tabs queue behind it, including explicit deletion. Browsers
+without Web Locks fail before opening the database. A tab's inspected copy is
+an in-memory snapshot; another tab may subsequently replace the saved record.
+Inspect again to obtain the latest record.
+
+## Corrupt or unsupported copies
+
+Inspection never deletes or silently migrates unreadable/unsupported data and
+never replaces the open workbench with it. **Prepare unreadable copy backup**
+provides unvalidated JSON metadata and, if available within the 20 MiB bound,
+separate original bytes. These are recovery artifacts, not validated recipes;
+do not assume they can replay. Download them before clearing site storage.
+If no original is recoverable, use your previously downloaded source/recipe.
+
+**Delete saved session** requires its own checked confirmation. It removes the
+stored record only; open rows and downloaded files remain. Uncheck saving
+consent if you want to prevent another deliberate save. Nothing autosaves.
+
+## Verification and limits
+
+Real Chromium/WebKit browser tests cover no database at startup, consent gates,
+byte-for-byte downloaded source, full history download, reload/reopen with redo,
+exact strings, error focus, deletion, quota failure retaining the previous copy,
+corruption retention and original-byte recovery. Existing worker tests cover
+cancelled, stale and atomic restore; two-tab storage tests cover queued save and
+clear. Automated axe and desktop/360px checks passed. No local Firefox or manual assistive-technology claim. The [performance guide](PERFORMANCE.md) records one 100k×20 saved-session sample per local engine; peak memory and maximum history remain unverified.
+
+## Contributor storage contract
 
 Database `importdesk-sessions`, version 1, has one `sessions` store keyed by `id`.
 `current` is the single saved workbench. Each record contains a version-1 snapshot:
@@ -28,27 +98,6 @@ instructs the caller to retain the in-memory session and export backup. Clear is
 an independent user action, never implicit recovery. Browser storage can be evicted;
 it is a convenience, not a backup guarantee.
 
-Run `npm test` and `npm run test:e2e:local -- tests/sessions.spec.ts` on this Mac.
-The browser test uses real IndexedDB, reloads, injects a quota exception at the
-object-store write, denies storage access, injects an unsupported record, verifies
-raw bytes survive repeated reads, and explicitly clears. It is a deterministic
-fault simulation, not a measurement of a physically full device. Linux CI must
-also run Firefox. No storage operations are reachable in the production UI yet.
-
-## Next integration gates
-
-Keep original Blob/options and full recipe/cursor in the worker. Add revision-bound
-save/reopen commands without passing the full dataset through React. Validate and
-recompute before atomically replacing a confirmed workbench; reject obsolete replies
-and cancelled restores. Serialize clear/save and handle multi-tab writers explicitly.
-Add opt-in consent, unsaved/error states, storage-use display, explicit clear and
-portable backup/recovery downloads to the UI. Reopening must work offline after
-loading the app, with keyboard/error-focus and privacy assertions. Do not claim
-M3 complete until those operator journeys pass. Recheck the 100k envelope including
-snapshot digest/replay and temporary byte-buffer memory before release.
-
-## Worker snapshot/restore contracts
-
 PREPARE_SESSION requires the current session/revision and an inventory mapping;
 custom destinations use their committed mapping instead. It returns original Blob,
 name/options, source-bound full v2 recipe and cursor, without writing storage.
@@ -56,22 +105,6 @@ The original is a Blob transfer, not a second parsed dataset for React state.
 RESTORE_SESSION requires explicit replaceCurrent and the current identity/revision,
 or revision zero in an empty worker. It reparses/validates full redo then reuses
 that source for active validation, publishing one atomic replacement with a new
-revision and at most50original rows. Invalid/cancelled/superseded restores leave
+revision and at most 50 original rows. Invalid/cancelled/superseded restores leave
 the prior source/history/revision intact. Inventory snapshots restore through the
-same destination-command path as other embedded schemas. No storage commands or
-UI controls are installed yet; caller-side durable writes still need serialization.
-Tests: src/worker/sessions.test.ts and tests/session-worker.spec.ts. The browser
-roundtrip is online after reload; it proves local data processing, not offline app
-reopening or a cache strategy.
-
-## Storage ordering across tabs
-
-Save/load/clear acquire the exclusive origin-wide Web Lock
-`importdesk-saved-session`. Validation and byte conversion occur inside the lock,
-so a clear queued behind a save runs after that save commits or fails. Locks are
-released on completion/failure/tab closure. Each subsequent explicit save is an
-intentional replacement; this is serialization, not collaborative conflict merging.
-Browsers without Web Locks reject before opening IndexedDB. There is no in-tab-only
-fallback that pretends to protect other tabs. Error messages keep the memory
-workbench/export available. The two-tab browser regression holds the lock, queues
-save then clear, checks both are pending, releases, and verifies missing data.
+same destination-command path as other embedded schemas. These commands are now connected to the controls above. Offline operation requires loading the app first; there is no offline navigation cache or service worker.

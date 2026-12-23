@@ -39,3 +39,15 @@ https://511871c9.isuru-importdesk.pages.dev; live alias aa5fa66729fb verified wi
 5Chromium value-map/trim/history/duplicate journeys and fresh sample privacy,
 originals and desktop/mobile screenshots. Rollback: checked0408e76. No storage
 migration. No additional deployment for evidence documentation. Fullv1 unfinished.
+
+23 December2026 local session persistence (not deployed): database
+`importdesk-sessions`, Dexie schema1, one `current` record. Stored snapshot1
+uses bounded original Uint8Array bytes and MIME metadata for WebKit compatibility,
+full destination recipe2 and active cursor. No database opens on startup. All
+explicit save/load/clear operations serialize through one origin-wide WebLock.
+Unsupported/corrupt data is retained for explicit recovery downloads; never clear
+storage as a rollout/rollback step. The live aa5fa66 build does not read this
+storage. Rolling back to it leaves saved data inaccessible but retained for a
+subsequent compatible build. Newer schema versions fail closed, without silent
+migration/deletion. See saved-sessions.md for backup and recovery instructions.
+No new Cloudflare deployment, credential or hosted service was used.
