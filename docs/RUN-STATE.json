@@ -86,9 +86,13 @@
     "offline-reopen-save-invalidation-lock-error-ui",
     "canonical-custom-step-preview-worker",
     "portable-recipe-current-source-selection",
-    "persisted-maximum-history-browser-roundtrip"
+    "persisted-maximum-history-browser-roundtrip",
+    "custom-step-contributor-protocol"
   ],
-  "actual_commit_shas": ["7e4c74ecf89026839da7b57d7a89781e28eaac03"],
+  "actual_commit_shas": [
+    "7e4c74ecf89026839da7b57d7a89781e28eaac03",
+    "820325616037832cd80b3c94bc44dfdf4f326172"
+  ],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
   "last_tested_sha": "7e4c74ecf89026839da7b57d7a89781e28eaac03",
@@ -102,10 +106,10 @@
     "performance": "Sequential 100k\u00d720 (12,889,063bytes) one fresh sample per engine on product52d98cf: Chromium save2771/load2810.6/restore4449.5ms; WebKit2144/2221/2936ms. Original bytes/counts/redo/finalrow pass. Chromium main tasks104/99ms; WebKit API unavailable. No peakmemory/100steps/statistics claim.",
     "maximum_history": "New 100-step saved-history regression passes Chromium/WebKit; previous good storage retained after 101-step and corrupt final-redo saves. Exact export redo/undo roundtrip passes on 2 rows; not large-row/max-history performance."
   },
-  "next_action": "Commit maximum-history browser coverage and test-scope documentation, then document custom-step protocol for operator integration.",
+  "next_action": "Connect operator custom-step controls to PREVIEW_DESTINATION_STEP and existing preview/commit/history. Then combined maximum-history scale/peak-memory, manual accessibility and clean-checkout/release gates. Integration still needs prior approval blocker resolved.",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-24T06:10:31.706119+00:00",
+  "updated_at": "2026-12-24T06:11:02.630448+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
     "local_date": "2026-12-23",

@@ -274,3 +274,6 @@ Custom replacement resets the entire history, including redo. Inventory controls
 are hidden while a custom session is active; reimport the original to return to
 inventory. There is no custom step-authoring form yet: edit a strict v2 recipe or
 use the supplied fixture, then preview it. Neither workflow persists across refresh.
+
+Worker-side custom step authoring and the remaining operator integration contract
+are documented in [custom-step-authoring.md](custom-step-authoring.md).

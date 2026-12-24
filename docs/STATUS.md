@@ -1303,3 +1303,8 @@ Worker authoring core committed7e4c74e. Maximum-history browser regression also
 passes in both engines; documented separately from measured100kperformance to
 avoid a combined-envelope claim. Live readonlysample stillaa5fa66729fb:5rows,
 2exact000123cells,dateintact,0errors,4sameoriginGET/nobodies,0IDB. No deployment.
+
+Maximum-history browser coverage committed8203256. Contributor command/consent/
+source-binding/UIintegration contract is in custom-step-authoring.md. Next work
+is explicitly the operator controls; do not claim worker support completes them.
+No UI changes, screenshots, manualAT or newperformance measurements this run.
