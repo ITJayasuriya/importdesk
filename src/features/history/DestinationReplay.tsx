@@ -1,5 +1,8 @@
+import { useState } from "react";
+import { DestinationStep } from "../review/DestinationStep";
 import type { Identity, Reply, Request } from "../../worker/protocol";
 import type { IssuePage } from "../../domain/issues";
+import { RecipePreview } from "./RecipePreview";
 import { RecipeReview } from "./RecipeReview";
 import { RecipeHistory } from "./RecipeHistory";
 import { IssueReview } from "../review/IssueReview";
@@ -7,7 +10,7 @@ import { ExportReview } from "../export/ExportReview";
 import styles from "../../app/workbench.module.css";
 
 type Props = {
-  source: { identity: Identity; headers: string[] };
+  source: { identity: Identity; headers: string[]; total: number };
   busy: boolean;
   customSession: Extract<
     Reply,
@@ -40,6 +43,9 @@ export function DestinationReplay({
   onExportChange,
   onFocus,
 }: Props) {
+  const [stepRequestId, setStepRequestId] = useState<string | null>(null);
+  const stepPreview =
+    customPreview?.requestId === stepRequestId ? customPreview : null;
   const context = customPreview ?? customSession;
   return (
     <>
@@ -82,7 +88,7 @@ export function DestinationReplay({
         mapping={(customPreview ?? customSession)?.mapping ?? {}}
         stepCount={customSession?.stepCount ?? stepCount}
         file={customSession ? recipeFile : null}
-        preview={customPreview}
+        preview={stepPreview ? null : customPreview}
         onChange={onChange}
         onDownload={() =>
           onSend({
@@ -114,6 +120,58 @@ export function DestinationReplay({
       />
       {customSession && (
         <>
+          <section
+            className={`${styles.panel} ${styles.repairReview}`}
+            aria-labelledby="custom-step-heading"
+            key={`custom-step:${source.identity.sessionId}:${source.identity.revision}`}
+          >
+            <h2 id="custom-step-heading" tabIndex={-1}>
+              Repair custom destination values
+            </h2>
+            <DestinationStep
+              fields={customSession.destination.fields}
+              mapping={customSession.mapping}
+              totalRows={source.total}
+              busy={busy}
+              redoCount={customSession.redoCount}
+              stepCount={customSession.stepCount}
+              onChange={onChange}
+              onPreview={(step, discardRedo) => {
+                const requestId = crypto.randomUUID();
+                setStepRequestId(requestId);
+                onSend({
+                  ...source.identity,
+                  requestId,
+                  type: "PREVIEW_DESTINATION_STEP",
+                  step,
+                  discardRedo,
+                });
+              }}
+            />
+            {stepPreview && (
+              <RecipePreview
+                append
+                preview={stepPreview}
+                fields={customSession.destination.fields}
+                mapping={customSession.mapping}
+                headers={source.headers}
+                stepCount={customSession.stepCount}
+                idPrefix="custom-step"
+                busy={busy}
+                blocked={false}
+                onApply={() => {
+                  onSend({
+                    ...source.identity,
+                    requestId: crypto.randomUUID(),
+                    type: "COMMIT_DESTINATION_RECIPE",
+                    previewId: stepPreview.requestId,
+                    replaceCurrent: true,
+                  });
+                  onFocus("custom-step-heading");
+                }}
+              />
+            )}
+          </section>
           <RecipeHistory
             allowBranch={false}
             busy={busy}

@@ -128,3 +128,11 @@
 .repairReview p {
   max-width: 70ch;
 }
+
+.repairControls label + label {
+  margin-block-start: 1rem;
+}
+.repairControls select {
+  height: 2.75rem;
+  width: 100%;
+}

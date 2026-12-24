@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { RecipePreview } from "./RecipePreview";
 import { INVENTORY_FIELDS } from "../../domain/inventory";
 import type { Reply } from "../../worker/protocol";
 import styles from "../../app/workbench.module.css";
@@ -48,7 +49,6 @@ export function RecipeReview({
   const [error, setError] = useState("");
   const generation = useRef(0);
   const errorFocus = useRef<HTMLParagraphElement>(null);
-  const previewFocus = useRef<HTMLHeadingElement>(null);
   useEffect(
     () => () => {
       generation.current++;
@@ -67,12 +67,6 @@ export function RecipeReview({
   useEffect(() => {
     if (error) errorFocus.current?.focus();
   }, [error]);
-  useEffect(() => {
-    if (preview) previewFocus.current?.focus();
-  }, [preview]);
-  const previewMapping: Record<string, number | null> = preview?.mapping ?? {};
-  const matches =
-    preview && fields.every(({ id }) => mapping[id] === previewMapping[id]);
   return (
     <section
       className={`${styles.panel} ${styles.exportReview}`}
@@ -190,103 +184,17 @@ export function RecipeReview({
         </p>
       )}
       {preview && (
-        <section aria-labelledby={`${idPrefix}-preview-heading`}>
-          <h3
-            id={`${idPrefix}-preview-heading`}
-            tabIndex={-1}
-            ref={previewFocus}
-          >
-            Inspect recipe replacement
-          </h3>
-          <p>
-            {stepCount} current steps → {preview.stepCount} proposed steps.{" "}
-            {preview.result.total} source rows = {preview.result.valid} accepted
-            + {preview.result.rejected} rejected, including{" "}
-            {preview.result.excluded} explicitly excluded rows. Showing the
-            first {preview.examples.length} original rows.
-          </p>
-          <ul>
-            {fields.map(({ id, label }) => (
-              <li key={id}>
-                {label} ←{" "}
-                <bdi>
-                  {previewMapping[id] == null
-                    ? "Unmapped optional field"
-                    : headers[previewMapping[id]!]}
-                </bdi>{" "}
-                (column{" "}
-                {previewMapping[id] == null ? "none" : previewMapping[id]! + 1})
-              </li>
-            ))}
-          </ul>
-          {!matches && (
-            <p className={styles.error}>
-              Recipe mapping differs. Confirm these columns in inventory mapping
-              above, then preview again before applying.
-            </p>
-          )}
-          <div
-            className={styles.tableScroll}
-            role="region"
-            aria-label="Recipe before and after"
-            tabIndex={0}
-          >
-            <table>
-              <caption>Original / proposed rows · exact cells as JSON</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Source line</th>
-                  <th scope="col">Original</th>
-                  <th scope="col">Proposed</th>
-                  <th scope="col">Disposition</th>
-                </tr>
-              </thead>
-              <tbody>
-                {preview.examples.map(({ original, repaired, excluded }) => (
-                  <tr key={original.rowId}>
-                    <th scope="row">{original.sourceLine}</th>
-                    <td>
-                      <bdi>{JSON.stringify(original.cells)}</bdi>
-                    </td>
-                    <td>
-                      <bdi>{JSON.stringify(repaired.cells)}</bdi>
-                    </td>
-                    <td>
-                      {excluded
-                        ? "Excluded; preserved in rejected report"
-                        : "Included in validation"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {"canCommit" in preview && !preview.canCommit && (
-            <p>
-              This recipe already matches the current repairs. Nothing to
-              replace.
-            </p>
-          )}
-          {discardBlocked && (
-            <p>
-              Confirm discarding redo steps in Recipe history before replacing
-              this recipe.
-            </p>
-          )}
-          <button
-            className={styles.primary}
-            disabled={
-              busy ||
-              discardBlocked ||
-              !confirmed ||
-              !matches ||
-              ("canCommit" in preview && !preview.canCommit)
-            }
-            onClick={onApply}
-          >
-            Replace with {preview.stepCount} recipe steps
-          </button>
-        </section>
+        <RecipePreview
+          preview={preview}
+          fields={fields}
+          mapping={mapping}
+          headers={headers}
+          stepCount={stepCount}
+          idPrefix={idPrefix}
+          busy={busy}
+          blocked={discardBlocked || !confirmed}
+          onApply={onApply}
+        />
       )}
     </section>
   );

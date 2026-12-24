@@ -1,6 +1,6 @@
 # Status
 
-Stage: custom-destination replay and explicit saved-session recovery implemented locally. New custom-step worker preview/commit is tested; operator authoring controls remain. PR38 remote CI excludes newer local work. Live remains aa5fa66; integration approval and release gates remain blocked.
+Stage: custom scalar repair authoring and explicit saved-session recovery implemented locally. Five scalar operations use canonical preview/apply and downloaded recipe replay. PR38 remote CI excludes newer local work. Live remains aa5fa66; integration approval, custom duplicate operator review and release gates remain open.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -1308,3 +1308,32 @@ Maximum-history browser coverage committed8203256. Contributor command/consent/
 source-binding/UIintegration contract is in custom-step-authoring.md. Next work
 is explicitly the operator controls; do not claim worker support completes them.
 No UI changes, screenshots, manualAT or newperformance measurements this run.
+
+24December run finalized 2026-12-24T06:11:42.377754+00:00: three local commits7e4c74e,8203256,579ef1e against retained target3. Product tested at7e4c74e; following commits add tested browser coverage and contributor docs. Check124unitsbuildpass/full62beforebindingfix/final6affectedpass. Only final operational records dirty. No completed-day/v1/CI/integration/deployment claim; custom authoring UI remains next.
+
+## 24 December recovery — scalar operator controls
+
+Retained daily target3 and prior three commits; resumed unfinished work rather
+than rerolling. Added mapped custom trim, exact-value mapping, stable-record cell
+replacement, missing-value fill and explicit date conversion. Reused canonical
+worker preview/commit and extracted shared bounded inspector. Separate append
+preview provenance, fresh redo consent, exact empty strings, mapped-only fields,
+100-step limit guidance and focus transitions are integrated.
+
+Final check/124units/build and all64local Chromium/WebKit cases pass. New operator
+journey covers all five forms, invalid record bound, parameter invalidation,
+redo preservation/branching, offline saved-session reload, exact decimal/ID/date
+CSV and downloaded authored-recipe replay with identical CSV bytes. Desktop and
+360px WebKit screenshots inspected; scoped44px controls/spacing corrected. Axe,
+keyboard focus and no payload-bearing requests pass. No localFirefox/manualAT
+or new combined-scale/peak-memory result. See review-2026-12-24.md.
+
+Read-only live sample remains aa5fa66729fb,5rows,2exact000123cells,dateintact,
+0pageerrors,4sameoriginGET/nobodies,0IDB. No deployment. PR38f7005baCIgreen
+excludes local work; PR41parser/42routergreen unreviewed,PR40toolingred. Prior
+automatic approval rejection still blocks exact branch push/PR38merge/Cloudflare
+destination authorization; no retry or alternate route attempted.
+
+Next: custom duplicate-review operator controls; combined maximum-history scale
+and peak memory; manual accessibility and clean-checkout/release verification.
+Still behind pace;5January2027 deadline unchanged. Fullv1 not complete.

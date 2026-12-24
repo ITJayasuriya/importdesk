@@ -1,9 +1,10 @@
 # Custom destination step authoring contract
 
-The worker supports appending one repair to an active custom destination. Operator
-controls are not connected yet. This contract is the next integration point for
-`DestinationReplay`; it does not require a new repair engine or a second dataset
-in React. Import a custom recipe or explicitly restore a session before using it.
+The worker and operator controls support appending scalar repairs to an active
+custom destination. `DestinationReplay` uses the same canonical replay engine
+and bounded inspector as imported recipes. Import a custom recipe or explicitly
+restore a session before using the controls. Custom duplicate-selection authoring
+is still a worker/interchange capability; its operator review remains pending.
 
 ## Preview and apply
 
@@ -85,3 +86,36 @@ bound and source rebinding after portable replay. The real-worker browser case
 in `tests/session-history-limit.spec.ts` previews/commits a100th step following
 reload and rejects101st in Chromium/WebKit. Those tests do not complete the UI or
 combined worst-case performance gate.
+
+## Operator walkthrough
+
+1. Import `fixtures/parts.csv`, confirm delimiter/header, then choose
+   `fixtures/parts-recipe.json` in **Replay a custom destination recipe**. Confirm
+   replacement, inspect the rules and apply the one-step recipe.
+2. In **Repair custom destination values**, choose **Replace one cell**, field
+   **Cost**, stable source record **2**, replacement **2.75**. Record numbers refer
+   to logical source records, not physical lines or the current page.
+3. Choose **Preview custom repair**. Inspect original/proposed exact strings and
+   counts; this includes all active steps, not just the new repair. Choose
+   **Apply proposed repair**. All three rows now satisfy the destination.
+4. Undo/redo from Recipe history. After undo, a new repair requires a separate
+   checkbox to discard redo. Editing scope resets that consent; preview leaves
+   redo intact until apply. Optional unmapped Notes is unavailable for editing.
+5. Prepare the accepted CSV and custom recipe downloads. Save the original too;
+   this targeted recipe requires that identical source. Replay the downloaded
+   recipe to reproduce the accepted CSV. Save on this device only with explicit
+   consent, and use the existing backup/recovery controls.
+
+Other choices are **Trim whitespace**, **Fill missing values**, **Map exact
+value** (empty strings are allowed), and **Convert date format**. Only mapped
+date fields appear for conversion; choose the source interpretation explicitly.
+Fill changes absent, empty and whitespace-only cells; it requires nonempty text.
+New cell edits preserve empty replacement strings and string identifiers. Values
+are limited to 64 KiB UTF-8. At 100 active steps, undo before authoring another
+repair. No automatic save or data transport is introduced.
+
+`tests/destination-step-ui.spec.ts` exercises all five scalar operations, stable
+record bounds, parameter invalidation, import/append preview isolation, keyboard
+focus, redo consent, exact decimal/identifier/date exports, explicit session
+reload, and downloaded recipe replay offline. Existing worker tests cover stale
+replies/cancellation and the 100-step boundary.
