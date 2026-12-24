@@ -1298,3 +1298,8 @@ Issues4–9 remain open. Prior automaticapproval push/merge/Cloudflare rejection
 retained; no retry/alternate mutation route. Next: operator custom-step controls,
 combined scale/peakmemory, manualaccessibility, cleancheckout and release gates.
 Behindpace;5January2027 deadline unchanged. Fullv1and humanpilot unverified.
+
+Worker authoring core committed7e4c74e. Maximum-history browser regression also
+passes in both engines; documented separately from measured100kperformance to
+avoid a combined-envelope claim. Live readonlysample stillaa5fa66729fb:5rows,
+2exact000123cells,dateintact,0errors,4sameoriginGET/nobodies,0IDB. No deployment.

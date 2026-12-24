@@ -45,3 +45,19 @@ fixture assertions. Actual desktop/360pxWebKit screenshots inspected. Keyboard f
 offline, axe, no payload requests/storage writes pass. An initial inventory filename
 regression was corrected without weakening the existing assertion. See dated review
 for limits: no localFirefox/manualAT/new100kUIperformance or externalpilot claim.
+
+## Maximum saved history — 24 December
+
+Run `npm run test:e2e:local -- tests/session-history-limit.spec.ts` for the
+100-step functional boundary in Chromium/WebKit. It explicitly saves, rejects
+101-step and corrupt-final-redo replacements, reloads, restores cursor99, then
+exports/redo/exports/undo/exports through a real worker. CSVs are reparsed and
+compared cell-for-cell, including identifiers, UTF-8, embedded quotes and newlines.
+Original bytes remain unchanged. Finally a consented branch authors a new100th
+step and rejects101st. Payload-bearing requests fail the test.
+
+This small two-row fixture complements the100k×20 single-step benchmark. Neither
+proves the combined maximum row/history envelope or peak memory. Full62local
+browser cases passed before the source-binding review correction; six affected
+real-worker cases passed after it.124units/check/build passed on the corrected
+product. Linux Firefox/current-head CI remain outstanding.

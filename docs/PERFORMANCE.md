@@ -102,3 +102,12 @@ Storage operations can take several seconds at the cap. No p95, Firefox timing,
 production UI interaction metric, cold offline navigation, actual full-device
 quota or maximum memory claim. Only one sample per engine was collected;
 repeat on release hardware before drawing statistical conclusions.
+
+## History boundary correctness — 24 December
+
+`tests/session-history-limit.spec.ts` verifies100persisted steps on2rows with
+cursor99, redo/undo export round trips and failed-save retention. It also checks
+custom step authoring at the100-step cap. This is functional coverage, without
+instrumented timings. Combined100k×20×100-step responsiveness, peak memory and
+cancellation latency at that combined envelope remain release gates. Do not infer
+those from the separately measured single-step100kfixture above.
