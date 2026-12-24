@@ -20,7 +20,7 @@ export const cellValue = z
     (value) => new TextEncoder().encode(value).length <= LIMITS.cellBytes,
     "Value exceeds 64 KiB UTF-8.",
   );
-const stepSchema = z.union([
+export const stepSchema = z.union([
   z.object({ operation: z.literal("trim"), column }).strict(),
   z
     .object({

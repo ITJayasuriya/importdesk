@@ -215,8 +215,31 @@ export function createHandler(send: (reply: Reply) => void) {
         return;
       }
 
-      if (request.type === "PREVIEW_DESTINATION_RECIPE") {
-        const recipe = readDestinationRecipe(request.text);
+      if (
+        request.type === "PREVIEW_DESTINATION_RECIPE" ||
+        request.type === "PREVIEW_DESTINATION_STEP"
+      ) {
+        if (request.type === "PREVIEW_DESTINATION_STEP") {
+          if (!session.destination)
+            throw new Error("No custom destination recipe is active.");
+          if (session.cursor < session.steps.length && !request.discardRedo)
+            throw new Error(
+              "Confirm discarding redo steps before previewing a new repair.",
+            );
+        }
+        // Appending uses the same source-bound replay, preview and atomic commit as imported recipes.
+        const recipe = readDestinationRecipe(
+          request.type === "PREVIEW_DESTINATION_RECIPE"
+            ? request.text
+            : JSON.stringify({
+                ...session.destination,
+                source: {
+                  headers: session.source.headers,
+                  digest: await sourceDigest(session.source),
+                },
+                steps: [...activeSteps, request.step],
+              }),
+        );
         const steps = await replayDestinationRecipe(
           recipe,
           session.source,

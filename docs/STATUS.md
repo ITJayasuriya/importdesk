@@ -1,6 +1,6 @@
 # Status
 
-Stage: custom destination recipe replacement/history/issue browsing/safe downloads implemented locally with fixture replay. PR38 remote f7005ba remains green; newer local work has no CI because push approval is blocked. Custom step authoring, opt-in persistence/recovery and release gates remain. Live remains aa5fa66.
+Stage: custom-destination replay and explicit saved-session recovery implemented locally. New custom-step worker preview/commit is tested; operator authoring controls remain. PR38 remote CI excludes newer local work. Live remains aa5fa66; integration approval and release gates remain blocked.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -1266,3 +1266,35 @@ review/integration/deployment and stable release gates. Softwarev1 is incomplete
 external pilot evidence remains missing and disclosed. Behind pace with13calendar
 days to5January2027; no deadline extension or completed-day claim. Preserve final
 operational records for recovery; no other writer or scheduler was created.
+
+Final documentation commit028f410; all four actual SHAs are in RUN-STATE.json.
+Final check passed on this tree; unit/build/full60browser evidence covers unchanged
+product52d98cf, final4UIcases cover3ff8afd. Operational records remain dirty
+intentionally for the next implementation commit. Own writer lock released on exit.
+
+## 24 December 2026 — custom-step worker authoring
+
+New calendar target3, existing branch/PR38 retained; prior four23December commits
+remain recorded separately. Added revision-bound PREVIEW_DESTINATION_STEP using
+the canonical closed step schema and existing full-recipe replay/preview/commit.
+Explicit redo-discard consent is required before a branch preview; apply still
+requires replacement consent. Invalid/stale/cancelled previews leave history
+intact. New manual row choices bind to the current original after portable bulk
+recipe replay; a failing regression exposed and verified that correction.
+No operator controls yet; the software feature remains incomplete.
+
+Check,124units,build pass. Full62Chromium/WebKit pass before digest correction;
+final6affected worker cases pass afterward. New100-step saved-history functional
+coverage uses2rows: cursor99/redo/undo exports, exactUTF8/quotes/newlines/IDs and
+original bytes, failed101-step/corrupt-final-redo saves retain the good record.
+Real worker authors the100th step then rejects101st. This is not combined100k×
+100-step performance or peakmemory evidence. No UI/screenshot/localFirefox/manualAT
+claim. Ponytail/Thermo review in review-2026-12-24.md; no structural regression,
+second engine, dependency/workflow or storage-format change.
+
+PR38 remains open at f7005ba, quality48959531683green excludes this local work.
+PR40/41/42 heads unchanged in read-only metadata triage; no remote mutation.
+Issues4–9 remain open. Prior automaticapproval push/merge/Cloudflare rejection
+retained; no retry/alternate mutation route. Next: operator custom-step controls,
+combined scale/peakmemory, manualaccessibility, cleancheckout and release gates.
+Behindpace;5January2027 deadline unchanged. Fullv1and humanpilot unverified.

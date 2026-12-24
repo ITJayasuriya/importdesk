@@ -2,7 +2,7 @@ import { snapshotSchema } from "../storage/session-snapshot";
 import { SCHEMA_BYTES } from "../domain/destination-schema";
 import { ISSUE_CODES } from "../domain/issues";
 import { z } from "zod";
-import { cellValue, RECIPE_BYTES } from "../domain/recipe";
+import { cellValue, RECIPE_BYTES, stepSchema } from "../domain/recipe";
 const identity = {
   requestId: z.string().min(1),
   sessionId: z.string().min(1),
@@ -31,6 +31,14 @@ const exportOptions = z
   .object({ mode: z.enum(["spreadsheet", "raw"]), allowPartial: z.boolean() })
   .strict();
 export const requestSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      ...identity,
+      type: z.literal("PREVIEW_DESTINATION_STEP"),
+      step: stepSchema,
+      discardRedo: z.boolean(),
+    })
+    .strict(),
   z
     .object({ ...identity, type: z.literal("PREPARE_SESSION"), mapping })
     .strict(),

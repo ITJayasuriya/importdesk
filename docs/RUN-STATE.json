@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-23",
-  "state": "blocked_other",
-  "planned_daily_goal": "Explicit opt-in saved-session controls and worker restore integration with recoverable errors",
-  "commit_target": 4,
+  "local_date": "2026-12-24",
+  "state": "in_progress",
+  "planned_daily_goal": "Custom-destination step authoring through canonical preview/commit and maximum-history persistence regression",
+  "commit_target": 3,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -83,44 +83,37 @@
     "explicit-opt-in-session-controls",
     "recoverable-corrupt-session-downloads",
     "measured-100k-session-envelope",
-    "offline-reopen-save-invalidation-lock-error-ui"
+    "offline-reopen-save-invalidation-lock-error-ui",
+    "canonical-custom-step-preview-worker",
+    "portable-recipe-current-source-selection"
   ],
-  "actual_commit_shas": [
-    "52d98cf6b18b54160d0cffd531f3174078e3aea0",
-    "8a4ccd7c7f2b25385815b9170c0185336b19d48f",
-    "3ff8afdb07eef35f8c479e4343b5977dcc072b43"
-  ],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "8a4ccd7c7f2b25385815b9170c0185336b19d48f",
+  "last_tested_sha": "028f410e1780cb092cb1c3f305734550f4f6da4d",
   "actual_test_results": {
-    "local": "check,120unit tests,build pass; full60Chromium/WebKit cases pass; final4UI cases pass after offline save coverage; desktop/360px screenshots inspected. No localFirefox/manualAT/100kstorage claim.",
+    "local": "check,124unit tests,build pass; full62Chromium/WebKit pass before source-digest correction; final6affected real-worker cases pass afterward. No UI/localFirefox/manualAT claim.",
     "live": "Readonly deployed sample aa5fa66729fb:5rows,2exact000123cells,dateunchanged,0errors,4sameoriginGET/no bodies,0IDB. No deployment.",
-    "review": "Ponytail/Thermo cross-layer self-audit plus InterfaceDesign/BetterTypography: direct worker restore, explicit storage boundary/consent, fresh prepare invalidation and separately labeled corruption downloads. Review docs/review-2026-12-23.md.",
+    "review": "Ponytail/Thermo self-review: canonical step schema/replay/preview/commit reused; corrected new row selection binding after portable bulk recipe replay. docs/review-2026-12-24.md.",
     "ci": "Read-only triage: PR38 f7005ba quality green excludes newer local work; PR41parser/42router green unreviewed, PR40tooling red. Prior push/merge/deploy rejection retained; no retry/alternate route.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
-    "merge": "No push, merge or deployment. Target4 retained. Four coherent units planned: feature, measured envelope, offline regression coverage and operator recovery/rollback guide.",
-    "performance": "Sequential 100k\u00d720 (12,889,063bytes) one fresh sample per engine on product52d98cf: Chromium save2771/load2810.6/restore4449.5ms; WebKit2144/2221/2936ms. Original bytes/counts/redo/finalrow pass. Chromium main tasks104/99ms; WebKit API unavailable. No peakmemory/100steps/statistics claim."
+    "merge": "Four local commits against target4: session controls, measured100k envelope, offline/invalidation/error tests, operator recovery/rollback guide. No remote mutation or deployment; not completed_day/v1.",
+    "performance": "Sequential 100k\u00d720 (12,889,063bytes) one fresh sample per engine on product52d98cf: Chromium save2771/load2810.6/restore4449.5ms; WebKit2144/2221/2936ms. Original bytes/counts/redo/finalrow pass. Chromium main tasks104/99ms; WebKit API unavailable. No peakmemory/100steps/statistics claim.",
+    "maximum_history": "New 100-step saved-history regression passes Chromium/WebKit; previous good storage retained after 101-step and corrupt final-redo saves. Exact export redo/undo roundtrip passes on 2 rows; not large-row/max-history performance."
   },
-  "next_action": "Implement previewed custom-destination step authoring; then maximum-history/peak-memory, accessibility and clean-checkout release gates. Resolve prior push/merge/Cloudflare approval block before current-head Linux CI/integration/deployment.",
-  "dirty_files": [
-    "README.md",
-    "docs/OPERATIONS.md",
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "docs/saved-sessions.md",
-    "docs/review-2026-12-23.md"
-  ],
+  "next_action": "Commit worker authoring core, then maximum-history browser regression and contributor protocol. Operator custom-step controls remain next implementation task.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-23T13:14:02.635902+00:00",
+  "updated_at": "2026-12-24T06:09:30.132302+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
-    "local_date": "2026-12-15",
-    "commit_target": 5,
+    "local_date": "2026-12-23",
+    "commit_target": 4,
     "actual_commit_shas": [
-      "df9cf58e42a71ae3b42acea5d2802ce2a730cd03",
-      "ff7efa6fa3f28d5c255c43a7c62b81eaf8a94211",
-      "84f778ec319f3be99f186d7fe13958dd93091226"
+      "52d98cf6b18b54160d0cffd531f3174078e3aea0",
+      "8a4ccd7c7f2b25385815b9170c0185336b19d48f",
+      "3ff8afdb07eef35f8c479e4343b5977dcc072b43",
+      "028f410e1780cb092cb1c3f305734550f4f6da4d"
     ]
   }
 }
