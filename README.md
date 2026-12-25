@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ITJayasuriya/importdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/ITJayasuriya/importdesk/actions/workflows/ci.yml)
 
-A browser-only CSV validation and repair workbench. The inventory alpha imports UTF-8 CSV in a worker, preserves originals, confirms positional mapping, checks required/date/integer/unique-ID rules, previews repairs and exports accepted/rejected CSV with explicit spreadsheet-safety choices. Duplicate review, versioned recipe download/replay and undo/redo are implemented. This branch also supports custom schema JSON loading/download, explicit mapping confirmation and paginated inspection; see the [synthetic parts walkthrough](docs/destination-schema.md). Custom recipe replacement/history and validated exports are implemented on this branch, along with [opt-in saved sessions and recovery](docs/saved-sessions.md). Custom step authoring and release gates remain unfinished, so this is not full v1.
+A browser-only CSV validation and repair workbench. The inventory alpha imports UTF-8 CSV in a worker, preserves originals, confirms positional mapping, checks required/date/integer/unique-ID rules, previews repairs and exports accepted/rejected CSV with explicit spreadsheet-safety choices. Duplicate review, versioned recipe download/replay and undo/redo are implemented. This branch also supports custom schema JSON loading/download, explicit mapping confirmation and paginated inspection; see the [synthetic parts walkthrough](docs/destination-schema.md). Custom recipe replacement/history and validated exports are implemented on this branch, along with [opt-in saved sessions and recovery](docs/saved-sessions.md). Custom scalar authoring and paginated duplicate review are implemented locally; [release gates](docs/STATUS.md) remain open, so this is not full v1.
 
 ## Try the inventory preview
 
@@ -46,4 +46,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 
 Targeted corrections: [edit one mapped cell](docs/manual-cell-edits.md) with preview, undo and source-bound recipe replay.
 
-Custom destination schema contributors: see [the implemented domain contract and integration limits](docs/destination-schema.md). Custom recipe replacement can install a destination and replay its repairs; interactive custom step authoring remains unfinished.
+Custom destination schema contributors: see [the implemented domain contract and integration limits](docs/destination-schema.md). Custom recipe replacement can install a destination and replay its repairs; interactive [scalar authoring](docs/custom-step-authoring.md) and [duplicate review](docs/duplicate-review.md#custom-destinations) reuse canonical previews and history.

@@ -61,3 +61,15 @@ proves the combined maximum row/history envelope or peak memory. Full62local
 browser cases passed before the source-binding review correction; six affected
 real-worker cases passed after it.124units/check/build passed on the corrected
 product. Linux Firefox/current-head CI remain outstanding.
+
+## Custom duplicate operator — 25 December
+
+`npm run check`,125units and build pass. All66local Chromium/WebKit cases
+pass, then the2affected custom-duplicate cases pass with additional rejected
+report assertions. `tests/destination-duplicates.spec.ts` covers55members across
+two pages, mapped-unique-field controls, parameter invalidation, keyboard/focus,
+axe/360px containment, explicit undo/branch consent, device save/reload offline,
+exact accepted/rejected cells and downloaded targeted recipe replay. Source IDs
+and lexical decimal strings remain intact. See review-2026-12-25.md for review
+findings and limits. Current-head Linux Firefox/CI, manual AT, combined100k×100
+history scale, peak memory and clean-checkout/release gates remain outstanding.

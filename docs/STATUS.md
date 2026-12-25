@@ -1370,3 +1370,11 @@ mutation attempted. Next: combined100k×maximum-history envelope and peak-memory
 measurement, manual accessibility, whole-project release audit, clean-checkout
 verification. Software remains local pending integration; v1/release gates are
 not complete. Deadline5January2027 unchanged,12calendar days remain; behind pace.
+
+25December product revision: ff2f2b6aec4d144360942bc097a01d0568809464; worker commit ee814ceeb1652227fd359dc8e22add1901e8392f.
+Final check125units/build pass; full66local browsers plus2final rejected-report
+cases pass. Main JS152.19kBgzip/raw506.63kB retains Vite advisory. Contributor
+guide commit follows; no further product changes. Three coherent daily commits
+against target4; count is secondary, no padding. Remaining integration/release
+blockers above persist. Last live deployment6December:19calendar days without
+new local features reaching the demo; deadline unchanged and delivery at risk.

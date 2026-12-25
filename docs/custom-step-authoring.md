@@ -3,8 +3,8 @@
 The worker and operator controls support appending scalar repairs to an active
 custom destination. `DestinationReplay` uses the same canonical replay engine
 and bounded inspector as imported recipes. Import a custom recipe or explicitly
-restore a session before using the controls. Custom duplicate-selection authoring
-is still a worker/interchange capability; its operator review remains pending.
+restore a session before using the controls. Custom duplicate selection also has paginated operator review; see
+[the duplicate walkthrough](duplicate-review.md#custom-destinations).
 
 ## Preview and apply
 
