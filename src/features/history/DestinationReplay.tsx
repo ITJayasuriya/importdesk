@@ -1,3 +1,5 @@
+import { DestinationDuplicates } from "../review/DestinationDuplicates";
+import type { DuplicatePage } from "../../domain/duplicates";
 import { useState } from "react";
 import { DestinationStep } from "../review/DestinationStep";
 import type { Identity, Reply, Request } from "../../worker/protocol";
@@ -18,6 +20,8 @@ type Props = {
   > | null;
   customPreview: Extract<Reply, { type: "destination_recipe_preview" }> | null;
   customIssues: IssuePage<string> | null;
+  customDuplicates: DuplicatePage | null;
+  onDuplicatesChange: () => void;
   customExport:
     Extract<Reply, { type: "destination_exported" }>["result"] | null;
   stepCount: number;
@@ -34,6 +38,8 @@ export function DestinationReplay({
   customSession,
   customPreview,
   customIssues,
+  customDuplicates,
+  onDuplicatesChange,
   customExport,
   stepCount,
   recipeFile,
@@ -148,7 +154,7 @@ export function DestinationReplay({
                 });
               }}
             />
-            {stepPreview && (
+            {stepPreview && !stepPreview.duplicate && (
               <RecipePreview
                 append
                 preview={stepPreview}
@@ -172,6 +178,50 @@ export function DestinationReplay({
               />
             )}
           </section>
+          <DestinationDuplicates
+            key={`custom-duplicates:${source.identity.sessionId}:${source.identity.revision}`}
+            fields={customSession.destination.fields}
+            mapping={customSession.mapping}
+            headers={source.headers}
+            busy={busy}
+            stepCount={customSession.stepCount}
+            redoCount={customSession.redoCount}
+            result={customDuplicates}
+            preview={stepPreview?.duplicate ?? null}
+            onChange={onDuplicatesChange}
+            onPage={(column, page) =>
+              onSend({
+                ...source.identity,
+                requestId: crypto.randomUUID(),
+                type: "GET_DESTINATION_DUPLICATES",
+                column,
+                page,
+              })
+            }
+            onPreview={(column, retainedRowId, discardRedo) => {
+              const requestId = crypto.randomUUID();
+              setStepRequestId(requestId);
+              onSend({
+                ...source.identity,
+                requestId,
+                type: "PREVIEW_DESTINATION_DUPLICATE",
+                column,
+                retainedRowId,
+                discardRedo,
+              });
+            }}
+            onApply={() => {
+              if (!stepPreview?.duplicate) return;
+              onSend({
+                ...source.identity,
+                requestId: crypto.randomUUID(),
+                type: "COMMIT_DESTINATION_RECIPE",
+                previewId: stepPreview.requestId,
+                replaceCurrent: true,
+              });
+              onFocus("custom-duplicates-heading");
+            }}
+          />
           <RecipeHistory
             allowBranch={false}
             busy={busy}

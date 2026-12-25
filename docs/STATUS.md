@@ -1,6 +1,6 @@
 # Status
 
-Stage: custom scalar repair authoring and explicit saved-session recovery implemented locally. Five scalar operations use canonical preview/apply and downloaded recipe replay. PR38 remote CI excludes newer local work. Live remains aa5fa66; integration approval, custom duplicate operator review and release gates remain open.
+Stage: custom scalar and duplicate operator authoring plus explicit saved-session recovery implemented locally. Canonical previews, history and downloaded recipe replay verified. PR38 remote CI excludes local work. Live remains aa5fa66; integration approval and release gates remain open.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -1352,3 +1352,21 @@ revision and cancellation.125units/build pass; check passes after checkpoint
 formatting. Initial custom UI Chromium/WebKit2cases pass, full66-case suite in
 progress following mobile label fix and explicit saved-session reload coverage.
 Current-head LinuxCI, remote integration and deployment remain blocked as recorded.
+
+Custom duplicate UI: committed mapped unique-field choice, bounded50member pages,
+retained/excluded inspector, separate redo consent and canonical explicit apply.
+Source originals remain intact; other unique-field issues still require review.
+66Chromium/WebKit cases passed, including55members/two pages, parameter
+invalidation, keyboard/focus, axe/360px containment, undo/branch, explicit device
+save/reload offline and identical downloaded-recipe CSV replay. WebKit desktop/
+mobile screenshots inspected; fixed tall wrapped action labels and singular group
+copy. Final rejected-report assertions verify54retained rejected originals.
+Ponytail/Thermo and design/type findings: docs/review-2026-12-25.md. Self-review only.
+
+Readonly live sample aa5fa66729fb:5rows,2exact000123cells,date intact,0pageerrors,
+4same-originGET/no bodies,0IDB. No deployment. PR38f7005ba greenCI48959531683
+excludes local work;41parser/42router green but unreviewed,40tooling red. No remote
+mutation attempted. Next: combined100k×maximum-history envelope and peak-memory
+measurement, manual accessibility, whole-project release audit, clean-checkout
+verification. Software remains local pending integration; v1/release gates are
+not complete. Deadline5January2027 unchanged,12calendar days remain; behind pace.

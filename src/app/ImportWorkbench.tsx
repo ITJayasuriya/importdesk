@@ -71,6 +71,8 @@ export function ImportWorkbench() {
     Reply,
     { type: "destination_recipe_preview" }
   > | null>(null);
+  const [customDuplicates, setCustomDuplicates] =
+    useState<DuplicatePage | null>(null);
   const [customIssues, setCustomIssues] = useState<
     import("../domain/issues").IssuePage<string> | null
   >(null);
@@ -195,6 +197,13 @@ export function ImportWorkbench() {
       if (reply.type === "destination_exported") {
         setCustomExport(reply.result);
         setStatus("Custom export ready for review.");
+        return;
+      }
+      if (reply.type === "destination_duplicates") {
+        setCustomDuplicates(reply.result);
+        setStatus(
+          `Custom destination: ${reply.result.total} unresolved duplicate members.`,
+        );
         return;
       }
       if (reply.type === "destination_issues") {
@@ -335,6 +344,11 @@ export function ImportWorkbench() {
     setCustomPreview(null);
     setCustomExport(null);
     setCustomIssues(null);
+    if (
+      request.type !== "GET_DESTINATION_DUPLICATES" &&
+      request.type !== "PREVIEW_DESTINATION_DUPLICATE"
+    )
+      setCustomDuplicates(null);
     setDestinationInspection(null);
     if (request.type !== "GET_ISSUES") setIssues(null);
     setRecipeFile(null);
@@ -630,6 +644,11 @@ export function ImportWorkbench() {
           customSession={customSession}
           customPreview={customPreview}
           customIssues={customIssues}
+          customDuplicates={customDuplicates}
+          onDuplicatesChange={() => {
+            setCustomDuplicates(null);
+            setCustomPreview(null);
+          }}
           customExport={customExport}
           stepCount={stepCount}
           recipeFile={recipeFile}
