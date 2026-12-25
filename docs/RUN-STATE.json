@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-10",
+  "local_date": "2026-12-12",
   "state": "in_progress",
-  "planned_daily_goal": "Constrained destination-schema JSON contract and shared lexical validation rules",
-  "commit_target": 3,
+  "planned_daily_goal": "Bind export receipts to the exact original, destination rules, mapping and active recipe; close replay cancellation boundary",
+  "commit_target": 4,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -48,25 +48,35 @@
     "real-worker-envelope-harness",
     "measured-validation-scan-correction",
     "bounded-destination-schema-reader",
-    "canonical-lexical-scalar-rules"
+    "canonical-lexical-scalar-rules",
+    "schema-driven-mapping",
+    "canonical-multifield-destination-validation",
+    "schema-driven-validated-csv-export",
+    "worker-receipt-provenance",
+    "downloaded-receipt-roundtrip",
+    "pre-cancelled-empty-recipe",
+    "receipt-cursor-regression"
   ],
-  "actual_commit_shas": ["931311d", "e209328"],
-  "branch": "feat/constrained-schema-contract",
-  "open_pr": null,
-  "last_tested_sha": "e209328",
+  "actual_commit_shas": ["949f3b80a1484b910ba1692b178e1f7f29a5818a", "cb5e16b"],
+  "branch": "feat/schema-driven-validation",
+  "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
+  "last_tested_sha": "cb5e16b",
   "actual_test_results": {
-    "installation": "npm ci --ignore-scripts327packages; audit0; Wrangler4.172.1/Miniflare5.20261207.1/ws8.23.1; pagesdeployhelp works without live mutation",
-    "local": "e209328 check/82units/build/44ChromiumWebKit pass; desktop360px screenshots inspected;79.71kBgzipmain/131.81kBrawworker; no localFirefox/AT/newperformance claim",
-    "benchmark": "RawChromium6samples:10kissuep95111.3ms vsbaseline203.2;preview227-272ms;100kimport3.128-3.157s/issuep951408ms;importcancel13.4-14.4ms/validationcancel0.1-0.2ms;noobservedlongtasks. Initialbothengines envelopecorrectnesspass; finalWebKitregular44suiteonly, no finalWebKittiming/Firefox/memory/AT claim",
-    "review": "Ponytail/Thermo resolved Zod tuple inference, redundant required loop and aggregate import cycle; bounded field union no runtime Zod in main bundle; no structural blocker.",
-    "ci": "New schema PR not yet pushed",
-    "prior_pr": "PR35 exact5d8a76d quality48349110324 allsteps success; expected-head connector squash ff607649e5d00fa8a5b946822880082058416077 verified remote fetch",
-    "live": "Read-onlyaa5fa66729fb5rows/preservedIDsdate/foursame-originGET/nobodies/0pageerrors; no deploymentretry",
-    "labels": "codex/codex-automation absent; dependencies/performance applied"
+    "local": "cb5e16b product: check/95 units/build pass; full44 local Chromium/WebKit before one-line cancellation guard and8affected after; desktop360px screenshots inspected. No local Firefox/manualAT/newperformance.",
+    "live": "Read-only aa5fa66729fb sample5rows, exact IDs/date/quoted newline preserved,0pageerrors,4same-originGET/no bodies; no deployment.",
+    "review": "Ponytail/Thermo: shared strict receipt/recipe construction; required protocol snapshot; cursor-only provenance; early cancelled empty replay. No unresolved structural regression; no independent approval. docs/review-2026-12-12.md.",
+    "ci": "PR38 quality48825446702 completed success, including check/units/build/all three Linux browser engines.",
+    "labels": "Full label list has no codex or codex-automation; enhancement used",
+    "merge": "Automatic approval review rejected PR38 squash merge because trusted user authorization for PR38 was not recognized. Not merged; no alternate route attempted. Owner approval required."
   },
-  "next_action": "Commit schema contributor guide/review evidence; push one implementation PR and inspect exact-head Linux quality. No production deployment retry. Next feature integration: schema-aware worker mapping/validation/recipe/export together, then persistence.",
+  "next_action": "Commit contributor receipt replay/privacy guide and review, push existing PR38 then inspect current-head CI; merge/deployment still need owner approval after previous review rejection",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Automatic approval review rejected production deployment: trusted destination authorization not recognized. Need explicit owner approval; no bypass or retry performed.",
-  "updated_at": "2026-12-10T11:58:27.182988+00:00",
-  "merge_sha": "ff607649e5d00fa8a5b946822880082058416077"
+  "blocker": "Automatic approval review rejected PR38 squash merge: main mutation lacks recognized trusted user authorization for PR38. Existing production deployment approval blocker also persists.",
+  "updated_at": "2026-12-12T09:46:34.373196+00:00",
+  "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
+  "previous_unfinished_day": {
+    "local_date": "2026-12-11",
+    "commit_target": 5,
+    "actual_commit_shas": ["5487739", "9c0cc2e", "47ff338", "2f3a3b6"]
+  }
 }

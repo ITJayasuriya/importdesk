@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import type { ExportOptions, InventoryExport } from "../../domain/export";
+import type { ExportOptions, ReviewedExport } from "../../domain/export";
 import styles from "../../app/workbench.module.css";
 
 type Props = {
   busy: boolean;
   rejected: number;
   revision: number;
-  result: InventoryExport | null;
+  result: ReviewedExport | null;
   onChange: () => void;
   onPrepare: (options: ExportOptions) => void;
 };
@@ -16,7 +16,7 @@ function ExportDownloads({
   result,
   revision,
 }: {
-  result: InventoryExport;
+  result: ReviewedExport;
   revision: number;
 }) {
   const [urls, setUrls] = useState<string[]>([]);

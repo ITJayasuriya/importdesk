@@ -7,26 +7,31 @@ export type DuplicatePage = {
   rows: SourceRow[];
 };
 
-// Share exact-string uniqueness with validation; empty IDs remain required issues.
-export async function countIdentifiers(
+// Count all unique columns in one pass, evaluating repaired rows only once.
+export async function countUniqueColumns(
   source: Source,
-  column: number,
+  columns: readonly number[],
   cancelled: () => boolean,
   viewRow: (row: SourceRow) => SourceRow,
   excluded: ReadonlySet<string> = new Set(),
-): Promise<Map<string, number> | null> {
-  const counts = new Map<string, number>();
+): Promise<Map<number, Map<string, number>> | null> {
+  const counts = new Map(
+    columns.map((column) => [column, new Map<string, number>()]),
+  );
   for (let index = 0; index < source.rows.length; index++) {
     if (index % 1000 === 0) {
       await new Promise<void>((resolve) => setTimeout(resolve, 0));
       if (cancelled()) return null;
     }
     if (excluded.has(source.rows[index]!.rowId)) continue;
-    const value = viewRow(source.rows[index]!).cells[column];
-    if (value !== undefined && value.trim() !== "")
-      counts.set(value, (counts.get(value) ?? 0) + 1);
+    const row = viewRow(source.rows[index]!);
+    for (const [column, values] of counts) {
+      const value = row.cells[column];
+      if (value !== undefined && value.trim() !== "")
+        values.set(value, (values.get(value) ?? 0) + 1);
+    }
   }
-  return counts;
+  return cancelled() ? null : counts;
 }
 
 export async function duplicatePage(
@@ -45,13 +50,14 @@ export async function duplicatePage(
     throw new Error("Choose a source identifier column.");
   if (!Number.isInteger(page) || page < 0 || page > 1999)
     throw new Error("Choose a duplicate page from 0 to 1999.");
-  const counts = await countIdentifiers(
+  const columnCounts = await countUniqueColumns(
     source,
-    column,
+    [column],
     cancelled,
     viewRow,
     excluded,
   );
+  const counts = columnCounts?.get(column);
   if (!counts) return null;
   const result: DuplicatePage = { page, groups: 0, total: 0, rows: [] };
   for (const count of counts.values()) {

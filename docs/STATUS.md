@@ -1,6 +1,6 @@
 # Status
 
-Stage: PR35 security/performance merged ff60764; schema-v1 domain contract and shared scalar rules locally verified at e209328. Custom schema workflow and opt-in persistence are unfinished. Live remains aa5fa66; deployment approval blocker persists.
+Stage: schema-driven domain integration PR38 reviewed and green at 2f3a3b6; merge blocked by automatic approval review. Custom-schema operator flow and opt-in persistence remain unfinished. Live remains aa5fa66; deployment approval blocker persists.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -736,3 +736,131 @@ CI and PR integration next. Remaining customschema/uniqueness/recipe/export
 integration, persistence/quota/corruption, fullscale/memory/AT/cleancheckout/pilot
 release gates remain required by5January2027. Behind original milestone pace;
 no scope dropped or v1 completion claim. No usage limit encountered.
+
+PR37 https://github.com/ITJayasuriya/importdesk/pull/37 exact91488bdbd63f7d3b464a955ed0afc7fda3b72ce8
+requiredquality48540883765 IN_PROGRESS at final triage, not green/merged. Three
+actual commits931311d,e209328,91488bd against retainedtarget3. Labels codex and
+codex-automation absent (full list checked); enhancement applied. Read-only live
+sample aa5fa66729fb verified5rows/exactIDs/date,4same-originGET/no bodies and
+zero page errors. No deployment retry. Only operational checkpoint/status left
+dirty; preserve for next implementation. Next existingrun prioritizes exact-head
+CI/review/normal merge, then schema-aware worker/mapping/recipe/export integration
+and persistence recovery. Writer lock released on exit.
+
+## 10 December recovery — daily goal integrated
+
+PR37 exact91488bdbd63f7d3b464a955ed0afc7fda3b72ce8 reviewed against main:
+bounded schema union, shared lexical rules and deleted redundant presence pass;
+no dependency/workflow change or unresolved structural finding. Required quality
+48540883765 succeeded including all three Linux browser engines. Connector merge
+failed argument binding; normal gh squash with --match-head-commit succeeded,
+78e2c02e3b718d934d0f23f796f18aa1d0315394 verified through connector and fetch.
+Operational files preserved in .git backup and named stash before safe main
+fast-forward. No human/independent approval claimed.
+
+Merged main passes check, 82 unit tests, build and all 44 Chromium/WebKit journeys;
+desktop/360px source screenshots inspected. Initial sandbox localhost EPERM was
+resolved by approved execution; initial checkpoint formatting corrected before
+check passed. Main79.71kB gzip/worker131.81kB raw. Postmerge workflow lookup
+returned no runs; no green postmerge-CI claim. No localFirefox/manualAT/newtiming.
+Read-only live sample remains aa5fa66729fb: five rows, original ID/date intact,
+four same-origin GETs/no bodies, zero page errors and no persistence writes.
+
+Today completed the planned schema foundation, target3 and actual3 commits
+931311d/e209328/91488bd retained; merge is not an extra delivery commit/day.
+No new feature/padding commit or deployment in recovery. Operational checkpoint
+and this status remain local for the next substantive implementation commit.
+Other open PRs #36/#29/#28/#17/#12/#1 require their existing compatibility/scope
+reviews; none was blindly merged. Next: schema-aware worker/mapping/generalized
+uniqueness/recipe/export integration together, then opt-in IndexedDB quota and
+corruption recovery. Full-scale/memory, manual accessibility, clean-checkout,
+pilot disclosure and release gates remain open; behind original milestone pace,
+5 January 2027 deadline unchanged and fullv1 incomplete. No usage failure.
+
+No production deployment retry: earlier automatic approval review rejected that
+shared destination action; explicit owner approval is still required. Existing
+live demo: https://isuru-importdesk.pages.dev. Own writer lock released on exit.
+
+## 11 December 2026 — schema integration in progress
+
+Target 5 selected once. Shared schema-driven mapping now handles optional absent columns, normalized unambiguous suggestions and invalid/reused source columns. Stock inventory mapping uses the same implementation. 84 unit tests pass; full check/build/browser verification pending. Next: canonical multi-field uniqueness and validation. Open PR triage: #36 quality failed; #29/#17/#28 green but compatibility/scope not reviewed today; #12 unchanged unrelated implementation claim; #1 major workflow update deferred. No implementation PR awaiting CI. No deployment retry.
+
+Canonical destination validation now runs stock inventory, worker checks, issue pages and exports. Multiple unique constraints share one count pass; optional unmapped fields remain absent; decimal/enum rules and explicit exclusion ownership use the same rule model. check/90 units/build pass. New regressions cover overlapping duplicates, optional blanks, scalar failures, repaired/excluded rows, bounded visitors and cancellation of either pass. Browser suite running. No dependencies/workflows changed.
+
+Schema-driven CSV export now revalidates destination fields and enforces explicit partial export consent, declared field order, optional absent cells, precision/string preservation and shared formula safety. Inventory exports use this path. 93 units pass, including mixed decimal/enum rejected originals, bytes and formula-safe roundtrips. Strict review closed final-visitor/empty-source cancellation gaps. Final browser rerun pending. Custom-schema worker/UI/recipe binding remains next; no custom UI completion claim.
+
+Final product 47ff338: check/93 units/build/44 local Chromium-WebKit journeys pass; desktop/360px WebKit issue screenshots inspected. Thermo review resolves hard-coded validator branches, multi-column scan duplication, exclusion ownership and final cancellation; removes a single-caller counting wrapper. Final wrapper tests pending. No new performance/Firefox/assistive-technology claim. Live read-only aa5fa66729fb: 5 rows, 0 errors, 4 same-origin GETs/no payloads. No deployment: existing approval rejection persists. Next: schema selection across worker/UI plus schema-bound recipes/receipts, then opt-in persistence and recovery. Delivery remains behind original milestone; 5 January deadline and full scope unchanged.
+
+Final wrapper deletion verified: check/93 units/build/6 affected Chromium-WebKit duplicate journeys pass. Build 79.81 kB gzip main /132.44 kB raw worker. Three implementation commits 5487739/9c0cc2e/47ff338 plus this review/contributor guide commit: four meaningful commits against target five, no padding. PR creation/current-head Linux CI next; do not merge before green.
+
+PR38 https://github.com/ITJayasuriya/importdesk/pull/38 opened at 2f3a3b64f75eb802ffcb3c92a7e44b8043c1fb6c. Required quality48825446702 in progress at final triage; no merge. Four actual commits 5487739/9c0cc2e/47ff338/2f3a3b6, retained target5. Final head check passed; product checks/93units/build/44local journeys plus6afterwrapper pass as above. codex/codex-automation absent from full label list, enhancement used. Checkpoint awaiting_ci; next existing run must review current head/checks and merge normally if green before further implementation. Only operational checkpoint/status remain dirty intentionally.
+
+## 11 December recovery — verified, merge approval blocked
+
+Reconciled retained target5/four commits5487739,9c0cc2e,47ff338,2f3a3b6;
+no reroll, padding commit, extra delivery day or deployment. PR38 head remains
+2f3a3b64f75eb802ffcb3c92a7e44b8043c1fb6c. Required quality48825446702
+completed successfully, including all three Linux browser engines:
+https://github.com/ITJayasuriya/importdesk/actions/runs/48825446702.
+Ponytail/Thermo review of actual final diff found no unresolved structural
+regression: canonical mapping/validator/export, combined unique scan, explicit
+exclusion field and final/empty cancellation coverage. No dependency/workflow,
+storage/network change or independent approval claimed.
+
+Recovery final-head local check/93 units/build/all44 Chromium-WebKit journeys
+pass. Desktop/360px source screenshots inspected; original values, responsive
+wrapping and table containment retained. Initial sandbox localhost/browser
+startup failures resolved by approved execution. No localFirefox/manualAT/new
+performance claim. Read-only live sample aa5fa66729fb verified five rows, exact
+IDs/date, zero page errors, four same-origin GET/no payload, localStorage0 and
+no IndexedDB databases. Existing deployment unchanged.
+
+Normal expected-head squash merge via GitHub connector was rejected by automatic
+approval review: main-branch mutation lacked recognized trusted user authorization
+for PR38. Not merged; no retry/workaround. Owner must explicitly approve PR38
+merge; then recheck current head and required checks, merge normally and safely
+sync preserving dirty operational docs. Production deployment separately remains
+blocked by earlier destination-authorization rejection. Checkpoint blocked_other;
+no completed-day claim. Other open PRs36/29/28/17/12/1 unchanged; no blind merges.
+
+Next critical path: custom-schema worker/UI selection and schema-bound recipe/
+receipt integration, then opt-in IndexedDB quota/corruption recovery. Full-scale
+memory/workflows, manual accessibility, clean-checkout/pilot disclosure/release
+gates remain open. Behind original milestone pace; deadline5January2027 remains
+unchanged. No usage limit or new scheduler. Operational docs remain local for
+next substantive commit. Own writer lock released at exit.
+
+## 12 December 2026 — receipt provenance in progress
+
+Target 4 selected once. PR38 remains open at 2f3a3b6 and quality48825446702
+is green; prior automatic approval rejection still blocks merge. Other open
+PR heads unchanged; no dependency PR blindly merged. Continued on the existing
+branch, preserving yesterday's operational notes. New worker export receipts
+carry exact constrained inventory schema, source-bound versioned active recipe,
+revision and timestamp. They share recipe construction with recipe downloads.
+93 units/build passed before the cancellation regression addition; first check
+found operational-doc formatting and is being corrected. Full local browser
+suite running with approved localhost/process access after sandbox EPERM.
+No deployment or new CI claim. Next verify undo/cancellation and receipt JSON
+roundtrip, then document/review and push existing PR. Custom-schema operator
+selection and persistence remain next; full v1 and 5 January deadline unchanged.
+
+Receipt product verification: check/95 units/build pass. Full44 local Chromium/
+WebKit journeys passed before the one-line pre-cancelled replay guard; all8
+affected export/recipe browser journeys passed afterward. Desktop/360px export
+screenshots inspected: existing wrapping, contained fields and keyboard/axe/
+offline/privacy tests retained. No layout or typography change. Build79.82kB
+gzip main /132.79kB raw worker. No localFirefox/manualAT/newperformance claim.
+
+12 December commits949f3b8 (receipt schema/source/active-recipe provenance) and
+cb5e16b (pre-cancelled empty recipe) verified as above. Contributor guide now
+explains extracting/replaying snapshot.recipe, sensitive literal parameters,
+recipe bounds and unsigned receipt limitations. Thermo review found no unresolved
+structural regression; shared serialization removes a duplicate contract.
+Read-only live aa5fa66729fb:5rows, original identifiers/ambiguous date/quoted
+newline intact,0pageerrors,4same-originGET/no bodies. No deployment or merge
+retry because prior automatic approval rejection persists. Next push this
+existing branch/PR38 and inspect new-head Linux CI. Remaining critical path:
+custom-schema worker/UI selection and generalized recipes, then opt-in IndexedDB
+quota/corruption recovery; memory/full-scale/manualAT/clean-checkout/pilot/release
+gates remain. Deadline5January2027 unchanged; behind original milestone pace.

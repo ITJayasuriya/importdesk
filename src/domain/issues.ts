@@ -8,6 +8,8 @@ export const ISSUE_CODES = [
   "DATE_FORMAT",
   "DATE_INVALID",
   "INTEGER_FORMAT",
+  "DECIMAL_FORMAT",
+  "ENUM_VALUE",
   "DUPLICATE_ID",
   "DUPLICATE_EXCLUDED",
 ] as const satisfies readonly InventoryIssue["code"][];
@@ -43,6 +45,8 @@ export async function issuePage(
       DATE_FORMAT: 0,
       DATE_INVALID: 0,
       INTEGER_FORMAT: 0,
+      DECIMAL_FORMAT: 0,
+      ENUM_VALUE: 0,
       DUPLICATE_ID: 0,
       DUPLICATE_EXCLUDED: 0,
     },
