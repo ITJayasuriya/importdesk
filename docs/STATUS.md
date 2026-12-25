@@ -1337,3 +1337,18 @@ destination authorization; no retry or alternate route attempted.
 Next: custom duplicate-review operator controls; combined maximum-history scale
 and peak memory; manual accessibility and clean-checkout/release verification.
 Still behind pace;5January2027 deadline unchanged. Fullv1 not complete.
+
+Recovery finalized 2026-12-24T09:48:31.305Z: committed fd1ec988c4a28369b3c87952b9c99c80ad19ee72. Four actual local commits today against retained target3; no padding or integration counted. Final tested product is this commit (check/124units/build/64ChromiumWebKit). Only operational RUN-STATE/STATUS remain dirty for continuity. Own writer lock released on exit.
+
+## 25 December — custom duplicate authoring
+
+Daily target4 selected once; resumed the previous day's unfinished custom
+operator scope on feat/schema-driven-validation/PR38. Worker now pages current
+repaired duplicate members for mapped unique fields and derives exact selections
+from a retained row. Canonical recipe replay/preview/commit and history are reused;
+no caller-supplied deletion list or second repair engine. New55-member unit
+regression covers cross-page counts, exclusions, undo, branch consent, stale
+revision and cancellation.125units/build pass; check passes after checkpoint
+formatting. Initial custom UI Chromium/WebKit2cases pass, full66-case suite in
+progress following mobile label fix and explicit saved-session reload coverage.
+Current-head LinuxCI, remote integration and deployment remain blocked as recorded.

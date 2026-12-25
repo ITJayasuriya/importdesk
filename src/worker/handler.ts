@@ -216,10 +216,38 @@ export function createHandler(send: (reply: Reply) => void) {
       }
 
       if (
-        request.type === "PREVIEW_DESTINATION_RECIPE" ||
-        request.type === "PREVIEW_DESTINATION_STEP"
+        request.type === "GET_DESTINATION_DUPLICATES" ||
+        request.type === "PREVIEW_DESTINATION_DUPLICATE"
       ) {
-        if (request.type === "PREVIEW_DESTINATION_STEP") {
+        const destination = session.destination;
+        if (
+          !destination ||
+          !destination.destination.fields.some(
+            ({ id, unique }) =>
+              unique && destination.mapping[id] === request.column,
+          )
+        )
+          throw new Error("Choose a mapped unique destination field.");
+        if (request.type === "GET_DESTINATION_DUPLICATES") {
+          const result = await duplicatePage(
+            session.source,
+            request.column,
+            request.page,
+            cancelled,
+            (row) => repairedRow(row, activeSteps),
+            excludedRowIds(activeSteps),
+          );
+          if (result && !cancelled())
+            send({ ...identity, type: "destination_duplicates", result });
+          return;
+        }
+      }
+      if (
+        request.type === "PREVIEW_DESTINATION_RECIPE" ||
+        request.type === "PREVIEW_DESTINATION_STEP" ||
+        request.type === "PREVIEW_DESTINATION_DUPLICATE"
+      ) {
+        if (request.type !== "PREVIEW_DESTINATION_RECIPE") {
           if (!session.destination)
             throw new Error("No custom destination recipe is active.");
           if (session.cursor < session.steps.length && !request.discardRedo)
@@ -227,6 +255,22 @@ export function createHandler(send: (reply: Reply) => void) {
               "Confirm discarding redo steps before previewing a new repair.",
             );
         }
+        const choice =
+          request.type === "PREVIEW_DESTINATION_DUPLICATE"
+            ? await selectDuplicate(
+                session.source,
+                request.column,
+                request.retainedRowId,
+                cancelled,
+                (row) => repairedRow(row, activeSteps),
+                excludedRowIds(activeSteps),
+              )
+            : null;
+        if (
+          request.type === "PREVIEW_DESTINATION_DUPLICATE" &&
+          (!choice || cancelled())
+        )
+          return;
         // Appending uses the same source-bound replay, preview and atomic commit as imported recipes.
         const recipe = readDestinationRecipe(
           request.type === "PREVIEW_DESTINATION_RECIPE"
@@ -237,7 +281,12 @@ export function createHandler(send: (reply: Reply) => void) {
                   headers: session.source.headers,
                   digest: await sourceDigest(session.source),
                 },
-                steps: [...activeSteps, request.step],
+                steps: [
+                  ...activeSteps,
+                  request.type === "PREVIEW_DESTINATION_DUPLICATE"
+                    ? choice!.step
+                    : request.step,
+                ],
               }),
         );
         const steps = await replayDestinationRecipe(
@@ -264,6 +313,7 @@ export function createHandler(send: (reply: Reply) => void) {
         send({
           ...identity,
           type: "destination_recipe_preview",
+          ...(choice ? { duplicate: choice.preview } : {}),
           destination: recipe.destination,
           mapping: recipe.mapping,
           result,

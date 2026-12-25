@@ -4,10 +4,13 @@ import { sourceDigest } from "../domain/recipe";
 import { createHandler } from "./handler";
 import type { Reply, Request } from "./protocol";
 
-async function setup(stepCount = 0) {
+async function setup(
+  stepCount = 0,
+  csv = "id,status,date,note\n0001, ready ,01/02/2026,",
+) {
   const replies: Reply[] = [];
   const handle = createHandler((reply) => replies.push(reply));
-  const original = new Blob(["id,status,date,note\n0001, ready ,01/02/2026,"]);
+  const original = new Blob([csv]);
   const options = { delimiter: "," as const, header: true };
   const source = await parseCsv(original, options);
   const identity = { sessionId: "parts", requestId: "restore", revision: 0 };
@@ -256,4 +259,116 @@ it("binds a newly selected row to the current source after replaying a portable 
       { repaired: { cells: ["0001", "ready", "01/02/2026", "Selected here"] } },
     ],
   });
+});
+
+it("pages repaired custom duplicates and commits source-bound selections with undo and exclusion provenance", async () => {
+  const csv =
+    "id,status,date,note\n" +
+    Array.from({ length: 55 }, (_, i) => `0001,Ready,2026-01-01,${i}`).join(
+      "\n",
+    );
+  const { handle, replies, identity } = await setup(0, csv);
+  await handle({
+    ...identity,
+    type: "GET_DESTINATION_DUPLICATES",
+    column: 0,
+    page: 1,
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_duplicates",
+    result: { total: 55, groups: 1, page: 1, rows: expect.any(Array) },
+  });
+  const page = replies.at(-1);
+  if (page?.type !== "destination_duplicates") throw new Error("Missing page");
+  expect(page.result.rows).toHaveLength(5);
+  await handle({
+    ...identity,
+    type: "PREVIEW_DESTINATION_DUPLICATE",
+    column: 1,
+    retainedRowId: "row:55",
+    discardRedo: false,
+  });
+  expect(replies.at(-1)).toMatchObject({ type: "error" });
+  await handle({
+    ...identity,
+    type: "PREVIEW_DESTINATION_DUPLICATE",
+    column: 0,
+    retainedRowId: "row:55",
+    discardRedo: false,
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_preview",
+    duplicate: { retained: { rowId: "row:55" }, affected: 54 },
+  });
+  await handle({
+    ...identity,
+    type: "COMMIT_DESTINATION_RECIPE",
+    previewId: identity.requestId,
+    replaceCurrent: true,
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_recipe_committed",
+    newRevision: 2,
+    stepCount: 1,
+    result: { rejected: 54 },
+  });
+  await handle({
+    ...identity,
+    revision: 2,
+    type: "GET_DESTINATION_DUPLICATES",
+    column: 0,
+    page: 0,
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_duplicates",
+    result: { total: 0, rows: [] },
+  });
+  await handle({
+    ...identity,
+    revision: 2,
+    type: "MOVE_DESTINATION_HISTORY",
+    direction: "undo",
+  });
+  await handle({
+    ...identity,
+    revision: 3,
+    type: "GET_DESTINATION_DUPLICATES",
+    column: 0,
+    page: 0,
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "destination_duplicates",
+    result: { total: 55 },
+  });
+  await handle({
+    ...identity,
+    revision: 3,
+    type: "PREVIEW_DESTINATION_DUPLICATE",
+    column: 0,
+    retainedRowId: "row:1",
+    discardRedo: false,
+  });
+  expect(replies.at(-1)).toMatchObject({
+    type: "error",
+    message: expect.stringContaining("discarding redo"),
+  });
+  const pending = handle({
+    ...identity,
+    revision: 3,
+    type: "PREVIEW_DESTINATION_DUPLICATE",
+    column: 0,
+    retainedRowId: "row:1",
+    discardRedo: true,
+  });
+  await handle({ ...identity, revision: 3, type: "CANCEL" });
+  await pending;
+  expect(replies.at(-1)?.type).toBe("cancelled");
+  await handle({
+    ...identity,
+    revision: 2,
+    type: "GET_DESTINATION_DUPLICATES",
+    column: 0,
+    page: 0,
+  });
+  expect(replies.at(-1)?.type).toBe("error");
 });

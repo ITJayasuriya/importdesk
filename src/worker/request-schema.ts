@@ -34,6 +34,24 @@ export const requestSchema = z.discriminatedUnion("type", [
   z
     .object({
       ...identity,
+      type: z.literal("GET_DESTINATION_DUPLICATES"),
+      column: z.number().int().min(0).max(49),
+      page: z.number().int().min(0).max(1999),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("PREVIEW_DESTINATION_DUPLICATE"),
+      column: z.number().int().min(0).max(49),
+      retainedRowId: z.string().regex(/^row:[1-9][0-9]*$/),
+      discardRedo: z.boolean(),
+    })
+    .strict(),
+
+  z
+    .object({
+      ...identity,
       type: z.literal("PREVIEW_DESTINATION_STEP"),
       step: stepSchema,
       discardRedo: z.boolean(),

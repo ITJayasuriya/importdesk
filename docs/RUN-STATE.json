@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-24",
-  "state": "blocked_other",
-  "planned_daily_goal": "Custom-destination step authoring through canonical preview/commit and maximum-history persistence regression",
-  "commit_target": 3,
+  "local_date": "2026-12-25",
+  "state": "in_progress",
+  "planned_daily_goal": "Custom destination duplicate review using canonical preview/commit",
+  "commit_target": 4,
   "completed_unit_ids": [
     "pure-date-conversion",
     "worker-date-preview-commit",
@@ -92,47 +92,34 @@
     "shared-bounded-recipe-inspector",
     "authored-recipe-storage-export-replay-ui"
   ],
-  "actual_commit_shas": [
-    "7e4c74ecf89026839da7b57d7a89781e28eaac03",
-    "820325616037832cd80b3c94bc44dfdf4f326172",
-    "579ef1eeac019b59b3001a74f62f4fbd06509585"
-  ],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": "https://github.com/ITJayasuriya/importdesk/pull/38",
-  "last_tested_sha": "7e4c74ecf89026839da7b57d7a89781e28eaac03",
+  "last_tested_sha": "fd1ec988c4a28369b3c87952b9c99c80ad19ee72",
   "actual_test_results": {
-    "local": "Final check,124unit tests,build pass; final64Chromium/WebKit pass after shared inspector/control fix and authored recipe replay. No localFirefox/manualAT/newscale claim.",
+    "local": "Check125unit tests/build pass; initial2custom duplicate browser cases pass; final66case suite pending",
     "live": "Readonly sample aa5fa66729fb:5rows,2exact000123cells,ambiguousdateintact,0errors,4sameoriginGET/no bodies,0IDB. No deployment.",
     "review": "Ponytail/Thermo/Interface/BetterTypography: extracted shared RecipePreview instead of upload mode/no-op callbacks; fixed WebKit44px selects/textinput styling. Desktop360px screenshots inspected; docs/review-2026-12-24.md.",
     "ci": "Read-only triage: PR38 f7005ba quality green excludes newer local work; PR41parser/42router green unreviewed, PR40tooling red. Prior push/merge/deploy rejection retained; no retry/alternate route.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
-    "merge": "Three local commits against 24December target3; no push/merge/deploy. Not completed_day/v1. Earlier automatic approval rejection retained.",
+    "merge": "Four local commits on24December against retained target3, including fd1ec988c4a2 recovery UI. No push/merge/deploy. Not completed_day/v1.",
     "performance": "Sequential 100k\u00d720 (12,889,063bytes) one fresh sample per engine on product52d98cf: Chromium save2771/load2810.6/restore4449.5ms; WebKit2144/2221/2936ms. Original bytes/counts/redo/finalrow pass. Chromium main tasks104/99ms; WebKit API unavailable. No peakmemory/100steps/statistics claim.",
     "maximum_history": "New 100-step saved-history regression passes Chromium/WebKit; previous good storage retained after 101-step and corrupt final-redo saves. Exact export redo/undo roundtrip passes on 2 rows; not large-row/max-history performance.",
     "operator": "Five scalar forms, request-bound preview origin, invalid record bound, parameter invalidation, redo consent, explicit saved-session reload and authored recipe replay produce identical exact CSV."
   },
-  "next_action": "Commit tested scalar operator UI/regression/walkthrough, then custom duplicate-review operator controls and combined maximum-history scale/peak-memory, manual accessibility, clean-checkout/release gates. Prior integration approval block remains.",
-  "dirty_files": [
-    "src/features/history/DestinationReplay.tsx",
-    "src/features/history/RecipeReview.tsx",
-    "src/features/history/RecipePreview.tsx",
-    "src/features/review/DestinationStep.tsx",
-    "src/app/workbench.module.css",
-    "tests/destination-step-ui.spec.ts",
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md"
-  ],
+  "next_action": "Finish full66Chromium/WebKit suite and review screenshots; commit operator integration and contributor walkthrough",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected push to ITJayasuriya/importdesk feat/schema-driven-validation, PR38 merge and Cloudflare destination authorization. Needs owner approval before those mutations; no retry/alternate route. Custom step authoring, persistence/recovery and release gates incomplete; behind pace,5January2027 unchanged.",
-  "updated_at": "2026-12-24T09:47:55.000131+00:00",
+  "updated_at": "2026-12-25T01:37:40.571240+00:00",
   "merge_sha": "78e2c02e3b718d934d0f23f796f18aa1d0315394",
   "previous_unfinished_day": {
-    "local_date": "2026-12-23",
-    "commit_target": 4,
+    "local_date": "2026-12-24",
+    "commit_target": 3,
     "actual_commit_shas": [
-      "52d98cf6b18b54160d0cffd531f3174078e3aea0",
-      "8a4ccd7c7f2b25385815b9170c0185336b19d48f",
-      "3ff8afdb07eef35f8c479e4343b5977dcc072b43",
-      "028f410e1780cb092cb1c3f305734550f4f6da4d"
+      "7e4c74ecf89026839da7b57d7a89781e28eaac03",
+      "820325616037832cd80b3c94bc44dfdf4f326172",
+      "579ef1eeac019b59b3001a74f62f4fbd06509585",
+      "fd1ec988c4a28369b3c87952b9c99c80ad19ee72"
     ]
   }
 }

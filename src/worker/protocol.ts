@@ -18,6 +18,7 @@ export type Reply = Identity &
       }
     | {
         type: "destination_recipe_preview";
+        duplicate?: DuplicatePreview;
         destination: import("../domain/destination-schema").DestinationSchema;
         mapping: import("../domain/recipe").DestinationRecipe["mapping"];
         result: import("../domain/schema-validation").DestinationResult;
@@ -60,6 +61,7 @@ export type Reply = Identity &
     | { type: "validated"; result: InventoryResult }
     | { type: "issues"; result: import("../domain/issues").IssuePage }
     | { type: "duplicates"; result: DuplicatePage }
+    | { type: "destination_duplicates"; result: DuplicatePage }
     | { type: "duplicate_preview"; preview: DuplicatePreview }
     | { type: "repair_preview"; preview: RepairPreview }
     | {
