@@ -1417,3 +1417,11 @@ pages; WebKit memory capture omits reparented renderers and is not a browser-mem
 result. Raw scope-labeled samples retained; no statistics/low-memory/worst-case
 duplicate-history claim. See PERFORMANCE.md. Sampler cleanup now closes the launch
 server even on sampling errors; no further product behavior changed.
+
+Additional audit defect reproduced in both engines: a queued IDB save displayed
+worker “Cancel processing,” which could report a cancelled worker while the save
+still completed. One-line visibility correction uses existing worker processing
+state; combined busy state still disables conflicting edits. The held-WebLock
+browser regression verifies the intended boundary before save/reload/history.
+Clean detached checkout atf2a9c13 installed326locked packages offline (31s), then
+passed check/125units/build. Browser/full final-tree verification follows this fix.

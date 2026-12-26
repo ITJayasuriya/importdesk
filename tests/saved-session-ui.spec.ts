@@ -66,7 +66,31 @@ test("operator explicitly saves, backs up, reopens redo history and clears witho
     await readFile((await (await recipeDownload).path())!, "utf8"),
   );
   expect(recipe.steps).toHaveLength(1);
+  // Another tab can hold the origin-wide lock while this explicit save waits.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        void navigator.locks.request("importdesk-saved-session", async () => {
+          await new Promise<void>((release) => {
+            Object.assign(window, { releaseSaveLock: release });
+            resolve();
+          });
+        });
+      }),
+  );
   await panel.getByText("Save prepared session", { exact: true }).click();
+  await expect(
+    panel.getByText("Save prepared session", { exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Cancel processing", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Try inventory sample" }),
+  ).toBeDisabled();
+  await page.evaluate(() =>
+    (window as unknown as { releaseSaveLock: () => void }).releaseSaveLock(),
+  );
   await expect(panel).toContainText("Save completed");
   await page.getByText("Prepare recipe download", { exact: true }).click();
   await expect(page.locator('[role="status"]')).toContainText("Recipe ready");

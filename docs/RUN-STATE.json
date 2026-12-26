@@ -99,7 +99,10 @@
     "combined-100k-100step-exact-roundtrip",
     "scoped-process-rss-evidence"
   ],
-  "actual_commit_shas": ["e7f5d13f5c97a46be8c7d069e1ae6d14b300a909"],
+  "actual_commit_shas": [
+    "e7f5d13f5c97a46be8c7d069e1ae6d14b300a909",
+    "f2a9c13b413b62a20425451007a4bc2eb33178d1"
+  ],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
   "last_tested_sha": "e7f5d13f5c97a46be8c7d069e1ae6d14b300a909",
@@ -115,16 +118,15 @@
     "operator": "Five scalar forms, request-bound preview origin, invalid record bound, parameter invalidation, redo consent, explicit saved-session reload and authored recipe replay produce identical exact CSV.",
     "production": "2Chromium/WebKit built-policy journeys pass: workerimport/safeCSV/explicitIDBsave/reload/reopen/clear and fetch/inline/blobworker rejection. Pages headers emulated; not live deployment."
   },
-  "next_action": "Commit tested combined-envelope harness/raw evidence; run full local regression and clean-checkout contributor verification; document exact remaining release gaps",
+  "next_action": "Verify audit fix: Cancel processing must only target worker processing, not noncancellable IDB saves; held-WebLock regression reproduced in both engines. Commit fix, advance clean detached checkout, then full local verification",
   "dirty_files": [
     "docs/RUN-STATE.json",
-    "performance/history.spec.ts",
-    "performance/process-memory.ts",
-    "docs/evidence/combined-history-2026-12-26-chromium.json",
-    "docs/evidence/combined-history-2026-12-26-webkit.json"
+    "src/app/ImportWorkbench.tsx",
+    "tests/saved-session-ui.spec.ts",
+    ".verification-clean-checkout/ (owned detached verification worktree, clean)"
   ],
   "blocker": "Prior automatic approval rejection for exact branch push and Cloudflare destination remains unresolved; PR38 merge block reconciled (merged externally25Dec). New local work needs integration PR/current-head Linux CI; release gates remain.",
-  "updated_at": "2026-12-26T07:08:13.866969+00:00",
+  "updated_at": "2026-12-26T07:15:59.955080+00:00",
   "merge_sha": "687dd2b1eeb4257305ccc785589d6e1e4c95f2ca",
   "previous_unfinished_day": {
     "local_date": "2026-12-25",

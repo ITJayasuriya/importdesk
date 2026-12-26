@@ -505,7 +505,7 @@ export function ImportWorkbench() {
             </fieldset>
           </form>
         )}
-        {busy && (
+        {processing && (
           <button
             onClick={() => {
               if (active.current) send({ ...active.current, type: "CANCEL" });
