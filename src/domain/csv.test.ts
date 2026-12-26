@@ -44,6 +44,41 @@ describe("bounded CSV source", () => {
       ["2"],
     ]);
   });
+  it.each([",", ";", "\t"] as const)(
+    "preserves quoted delimiters, multiline records and duplicate headers across parser batches with %j",
+    async (delimiter) => {
+      const note = `quoted${delimiter}value\n"tail"`;
+      const text = [
+        ["id", "id", "note"].join(delimiter),
+        ...Array.from({ length: 1001 }, (_, index) =>
+          [`"000${index}"`, `"${note.replaceAll('"', '""')}"`, '""'].join(
+            delimiter,
+          ),
+        ),
+      ].join("\r\n");
+      const source = await parseCsv(new Blob([text]), {
+        delimiter,
+        header: true,
+      });
+      expect(source.headers).toEqual(["id", "id", "note"]);
+      expect(source.rows).toEqual(
+        Array.from({ length: 1001 }, (_, index) => ({
+          rowId: `row:${index + 1}`,
+          sourceLine: 2 + index * 2,
+          cells: [`000${index}`, note, ""],
+        })),
+      );
+    },
+  );
+  it("rejects malformed quotes followed by whitespace without publishing partial rows", async () => {
+    await expect(
+      parse(`id,note\n0001,"${'a" '.repeat(1000)}${" ".repeat(1000)},tail`),
+    ).rejects.toMatchObject({ code: "CSV" });
+    expect((await parse('id,note\n0001,"valid"')).rows[0]?.cells).toEqual([
+      "0001",
+      "valid",
+    ]);
+  });
   it.each(["", "id\n", 'id\n"unterminated'])(
     "rejects empty or malformed input %j",
     async (text) => {

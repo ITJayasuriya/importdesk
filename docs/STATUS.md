@@ -1425,3 +1425,12 @@ state; combined busy state still disables conflicting edits. The held-WebLock
 browser regression verifies the intended boundary before save/reload/history.
 Clean detached checkout atf2a9c13 installed326locked packages offline (31s), then
 passed check/125units/build. Browser/full final-tree verification follows this fix.
+
+Compatible parser security work from PR41 is integrated locally: PapaParse5.7.2
+and types5.5.3, exact reviewed pins/integrities, only2packages changed, no scripts
+executed. Compared actual installed source against the prior clean checkout;
+quote/whitespace and duplicate-header CPU fixes plus empty-delimiter fallback are
+compatible with our positional parser. New3delimiter/batched multiline-string
+cases and malformed-quote rejection pass;129units now pass. No timing/security
+certification claim. PR41 itself remains conflicting/unmerged; no remote mutation.
+Next advance the detached clean checkout and run the full suite/production journey.
