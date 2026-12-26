@@ -1,6 +1,6 @@
 # Status
 
-Stage: custom scalar and duplicate operator authoring plus explicit saved-session recovery implemented locally. Canonical previews, history and downloaded recipe replay verified. PR38 remote CI excludes local work. Live remains aa5fa66; integration approval and release gates remain open.
+Stage: custom scalar/duplicate authoring and saved-session recovery implemented locally; production privacy policy now tested. PR38 merged externally as687dd2b, but newer local work has no integration PR/CI. Live last verified aa5fa66; release gates remain open.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -1378,3 +1378,32 @@ guide commit follows; no further product changes. Three coherent daily commits
 against target4; count is secondary, no padding. Remaining integration/release
 blockers above persist. Last live deployment6December:19calendar days without
 new local features reaching the demo; deadline unchanged and delivery at risk.
+
+Final checkpoint 2026-12-25T01:40:40.332234+00:00: guide commit 97f2a59bae4fdeb01a1f466e6d8ef8afe78b97a3; three daily local commits, target4 retained. Only operational RUN-STATE/STATUS dirty for continuity. Own writer lock released on exit.
+
+## 26 December — production privacy boundary and release audit
+
+Daily target5 selected once; resumed unfinished release verification on the existing
+branch. PR38 is actually merged externally as687dd2b (25December), with main
+CI51730235948success. That CI excludes all newer local work; no open implementation
+PR covers it. Preserved existing operational edits. Prior branch-push/Cloudflare
+automatic-approval blockers remain; no retry or remote mutation was attempted.
+
+Whole-project Ponytail/Thermo review found the missing production CSP. Added
+default-deny resource/network/form/frame policy, explicit React style-attribute
+compatibility, no-referrer and HTML/hashed-asset caching. Shared early Zod
+configuration avoids eval probes without weakening script policy. Built app/worker
+import, safe download, explicit IDB save/reload/reopen/clear and blocked exfiltration/
+script/blob-worker probes pass in2local Chromium/WebKit production cases. Tests
+emulate built Pages headers on Vite preview; deployed enforcement is not yet tested.
+Linux all3engines added to existing required CI, but unrun on this local tree.
+125units/build pass; final check and full local regression run still to finish.
+
+Combined100k×20×100-step benchmark passed an initial sample perengine. Expanded
+full-row assertions/preparation passed Chromium; WebKit was interrupted by my
+configuration edit/Vite reload and must rerun on a stable tree. Sampled Chromium
+RSS is substantial; WebKit launcher-only RSS is explicitly incomplete. No final
+combined-envelope/peak-memory gate closure claimed yet. Review and remaining
+critical-path findings: review-2026-12-26.md. Next complete stable measurements,
+clean-checkout verification and contributor/release evidence.5January2027 remains
+the deadline,10calendar days away; fullv1is unfinished and delivery remains at risk.
