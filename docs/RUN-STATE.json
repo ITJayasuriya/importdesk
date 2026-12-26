@@ -93,12 +93,16 @@
     "authored-recipe-storage-export-replay-ui",
     "custom-duplicate-worker-pages-selection",
     "custom-duplicate-operator-history-storage-replay",
-    "custom-duplicate-contributor-walkthrough"
+    "custom-duplicate-contributor-walkthrough",
+    "restrictive-production-policy",
+    "built-policy-worker-export-storage-regression",
+    "combined-100k-100step-exact-roundtrip",
+    "scoped-process-rss-evidence"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["e7f5d13f5c97a46be8c7d069e1ae6d14b300a909"],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
-  "last_tested_sha": "ff2f2b6aec4d144360942bc097a01d0568809464",
+  "last_tested_sha": "e7f5d13f5c97a46be8c7d069e1ae6d14b300a909",
   "actual_test_results": {
     "local": "Final check125units/build pass; full66Chromium/WebKit and final2rejected-report cases pass; no localFirefox/manualAT/newscale",
     "live": "ReadonlyChromium sample aa5fa66729fb:5rows,2exact000123cells,dateintact,0errors,4sameoriginGET/no bodies,0IDB; no deployment",
@@ -106,14 +110,21 @@
     "ci": "PR38 verified merged 25Dec as687dd2b; main CI51730235948 success. Open PR41/42 old heads CI green but mergeable false; no merge. New local work not covered.",
     "labels": "Full label list has no codex or codex-automation; enhancement used",
     "merge": "Three local25Dec commits against retained target4; no push/merge/deploy. Daily operator goal delivered locally, remaining release work/integration blocked; not completed_day/v1.",
-    "performance": "Sequential 100k\u00d720 (12,889,063bytes) one fresh sample per engine on product52d98cf: Chromium save2771/load2810.6/restore4449.5ms; WebKit2144/2221/2936ms. Original bytes/counts/redo/finalrow pass. Chromium main tasks104/99ms; WebKit API unavailable. No peakmemory/100steps/statistics claim.",
+    "performance": "e7f5d13 final100k\u00d720/100steps/cursor99: ChromiumWebKit exactallrows/bytes/redo/undo/prepare/cancel pass. Restore5021.2/3637ms; cancel26.7/29ms; Chromium tasks165/153ms, aggregate sampledRSSpeak1838071808bytes incltest/shared pages. WebKitmemoryincomplete;1sampleperengine/nolowmemory/statisticsclaim.",
     "maximum_history": "New 100-step saved-history regression passes Chromium/WebKit; previous good storage retained after 101-step and corrupt final-redo saves. Exact export redo/undo roundtrip passes on 2 rows; not large-row/max-history performance.",
-    "operator": "Five scalar forms, request-bound preview origin, invalid record bound, parameter invalidation, redo consent, explicit saved-session reload and authored recipe replay produce identical exact CSV."
+    "operator": "Five scalar forms, request-bound preview origin, invalid record bound, parameter invalidation, redo consent, explicit saved-session reload and authored recipe replay produce identical exact CSV.",
+    "production": "2Chromium/WebKit built-policy journeys pass: workerimport/safeCSV/explicitIDBsave/reload/reopen/clear and fetch/inline/blobworker rejection. Pages headers emulated; not live deployment."
   },
-  "next_action": "Commit combined-envelope harness/evidence after checks; audit finding: enforce production CSP/cache headers and verify built worker/export/storage under exact shipped policy in all available engines",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit tested combined-envelope harness/raw evidence; run full local regression and clean-checkout contributor verification; document exact remaining release gaps",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "performance/history.spec.ts",
+    "performance/process-memory.ts",
+    "docs/evidence/combined-history-2026-12-26-chromium.json",
+    "docs/evidence/combined-history-2026-12-26-webkit.json"
+  ],
   "blocker": "Prior automatic approval rejection for exact branch push and Cloudflare destination remains unresolved; PR38 merge block reconciled (merged externally25Dec). New local work needs integration PR/current-head Linux CI; release gates remain.",
-  "updated_at": "2026-12-26T06:59:41.376596+00:00",
+  "updated_at": "2026-12-26T07:08:13.866969+00:00",
   "merge_sha": "687dd2b1eeb4257305ccc785589d6e1e4c95f2ca",
   "previous_unfinished_day": {
     "local_date": "2026-12-25",

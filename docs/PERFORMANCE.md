@@ -111,3 +111,63 @@ custom step authoring at the100-step cap. This is functional coverage, without
 instrumented timings. Combined100k×20×100-step responsiveness, peak memory and
 cancellation latency at that combined envelope remain release gates. Do not infer
 those from the separately measured single-step100kfixture above.
+
+## Combined row/history sample — 26 December
+
+```sh
+npm run test:performance -- performance/history.spec.ts --project=chromium --project=webkit
+```
+
+Measured product revision e7f5d13f5c97a46be8c7d069e1ae6d14b300a909. Apple M1,
+16GiB RAM, Darwin27.0.0 arm64, Node24.21.0, Playwright1.64.1, Vite development
+server, sequential headless engines. One final sample perengine, no throttling;
+background machine activity is uncontrolled. This is a reproducible correctness
+and lab timing sample, not a percentile, isolated-hardware or field measurement.
+An earlier expanded WebKit attempt was invalidated by a configuration edit/Vite
+reload; it is not reported as a product failure or a passing measurement.
+
+The synthetic original is100,000rows×20columns,12,589,050bytes. A custom destination
+maps2columns (unique string ID and required label), leaving18extras in the immutable
+source.99ordered exact mappings touch every label; the100th step targets the last
+record with UTF-8, quotes and a newline. Save atcursor99 retains one redo step.
+The harness validates saved originals byte-for-byte, restores fullhistory, reparses
+three100k-row exports and checks every exported cell against expected strings,
+with redo/undo in between. It prepares a fresh100-step snapshot, cancels another
+restore and checks that the prior revision and final original20-cell row survive.
+No payload-bearing request was observed; saved data is explicitly cleared afterward.
+
+| Operation                                | Chromium               | WebKit           |
+| ---------------------------------------- | ---------------------- | ---------------- |
+| Validated IndexedDB save                 | 3404.6ms               | 2837ms           |
+| Load and full validation                 | 3344.3ms               | 2829ms           |
+| Worker restore and active validation     | 5021.2ms               | 3637ms           |
+| Three revalidated exports                | 2060.5/2188.4/2068.5ms | 1939/2050/2010ms |
+| Redo / undo                              | 1246.9/1398.1ms        | 1426/1418ms      |
+| Worker snapshot preparation              | 3772.4ms               | 2281ms           |
+| Cancel restore, including20ms send delay | 26.7ms                 | 29ms             |
+| Observed main-thread tasks≥50ms          | 165ms,153ms            | API unavailable  |
+
+Fixture generation, its initial parse/digest and module loading precede long-task
+observation. Save/load validation and CSV round-trip comparisons are included.
+The observed Chromium tasks stay below the proposed200ms budget and cancellation
+below500ms in this sample. That does not pass every UI interaction, duplicate-heavy
+recipe,50-column export, near20MiB file or low-memory device. These operations still
+take seconds at the cap; there is no unlimited-scale claim or timing assertion in CI.
+
+The same harness samples the launched browser's process tree with numeric-only
+`ps` output after each previous sample plus100ms. Chromium baseline aggregate RSS
+was337,346,560bytes; sampled peak1,838,071,808bytes (about1.71GiB). This includes
+fixture/test allocations and shared resident pages counted perprocess; it is not
+unique allocated memory, exact peak memory or worker-only memory. Peaks between
+samples can be missed. The memory observation starts before fixture generation,
+unlike the long-task observation. Saved-session/digest buffers remain a significant
+memory cost; smaller-device suitability remains unverified.
+
+**WebKit memory remains unmeasured:** macOS reparents renderer/worker helpers outside
+the launcher tree. Its raw launcher RSS is retained and explicitly labeled incomplete;
+do not compare it with Chromium or claim a low WebKit footprint. Complete WebKit
+memory attribution and representative device testing remain release evidence gaps.
+Raw samples, timings, checks, revision, useragents and scope labels are in
+`evidence/combined-history-2026-12-26-chromium.json` and the corresponding WebKit file.
+The sampler has an assert-based process-tree isolation check and closes its browser
+even if sampling fails. It requires a POSIX host with `ps`.

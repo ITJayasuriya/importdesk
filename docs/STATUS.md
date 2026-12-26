@@ -1407,3 +1407,13 @@ combined-envelope/peak-memory gate closure claimed yet. Review and remaining
 critical-path findings: review-2026-12-26.md. Next complete stable measurements,
 clean-checkout verification and contributor/release evidence.5January2027 remains
 the deadline,10calendar days away; fullv1is unfinished and delivery remains at risk.
+
+Final stable combined-envelope run passes Chromium/WebKit at e7f5d13. Both engines
+verify all300,000exported rows/cells across99→100→99steps, original bytes,
+100-step snapshot preparation and cancellation preserving the prior revision.
+Restore5021.2/3637ms; cancellation26.7/29ms. Chromium tasks165/153ms and sampled
+aggregate RSS peak1,838,071,808bytes (~1.71GiB), including test allocations/shared
+pages; WebKit memory capture omits reparented renderers and is not a browser-memory
+result. Raw scope-labeled samples retained; no statistics/low-memory/worst-case
+duplicate-history claim. See PERFORMANCE.md. Sampler cleanup now closes the launch
+server even on sampling errors; no further product behavior changed.
