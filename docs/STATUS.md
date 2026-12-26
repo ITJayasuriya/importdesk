@@ -1467,3 +1467,43 @@ diagnostic download and worker crash/stuck recovery. Then manual accessibility,
 complete WebKit memory/device evidence, current-head Linux CI/integration, deployed
 journey/header verification and stable release. Human pilot evidence remains absent.
 State blocked_other, not completed_day/v1;5 January2027 deadline unchanged and at risk.
+
+26December finalized 2026-12-26T17:00:06.641182+00:00: fifth contributor/evidence commit296d984eed7e552ab3010d9ddddab539dff98bc1; actual5of5 daily commits. Tested product224db9d remains unchanged by the documentation commit. Only final operational RUN-STATE/STATUS records remain dirty for continuity. Owned clean worktree removed; own writer lock released on exit. No remote mutation, completed-day or full-v1 claim.
+
+Post-documentation final triage 2026-12-26T17:04:38.140980+00:00: PR #41/#42 now report mergeable. The reviewed parser PR #41 normal SHA-bound merge was rejected by GitHub405: required quality expected, despite old-head green CI; API confirmed behind main. Standard update-branch with expected1e315e0 succeeded, new head53588092ba615e2a02ce7787407d7a91f4b3bb36/base687dd2b. Re-reviewed unchanged2file pins/lockfile; fresh required CI51979575756 is in_progress. No PR41 merge, auto-merge, bypass or deployment. Next existing run must inspect exact head/check and merge normally only if current required CI succeeds. PR42 is mergeable but unreviewed/deferred. Earlier statements about conflicts/no remote mutation describe the pre-handoff state; this authorized PR41 branch update is the only successful remote mutation this run. Local feature branch remains unpushed under prior approval block. State awaiting_ci; daily local commits remain5, not incremented for branch synchronization. Own lock released after final atomic checkpoint.
+
+## 26 December recovery — parser security merge verified
+
+Recovery at 2026-12-26T17:44:36.812931+00:00 retained the day's target5 and five earlier local commits.
+No active writer existed; acquired the repository-specific lock before mutation.
+PR #41's unchanged head53588092ba615e2a02ce7787407d7a91f4b3bb36 passed
+required Linux CI [51979575756](https://github.com/ITJayasuriya/importdesk/actions/runs/51979575756):
+check,95units,build and66 browser cases across Chromium/Firefox/WebKit. These
+counts cover remote main's product, not the newer129-unit local feature tree.
+
+Ponytail/Thermo re-review confirmed the actual two-file dependency patch is exactly
+the PapaParse5.7.2/types5.5.3 versions and integrity values tested in local224db9d.
+No new scripts/dependencies, structural regression or unresolved review thread;
+no independent approval claimed. Rechecked head immediately before a normal,
+SHA-bound squash merge. PR #41 is merged as
+a7b52af5d19452fbfb98efa7ec2b8ce39a1df3fb. GitHub's returned result, closed/merged
+PR metadata and commit patch agree. No bypass or auto-merge was used.
+
+Read-only fetch reconciled origin/main at a7b52af; its lockfile and dependency maps
+exactly equal this feature checkout. Preserved the branch and all dirty records;
+no reset/switch/rebase or attempt to repush blocked feature work. Main CI
+[51984402044](https://github.com/ITJayasuriya/importdesk/actions/runs/51984402044)
+is running; check/unit/build steps passed at inspection, browser steps pending.
+The next existing run checks its final result; no monitoring task/poll loop added.
+
+Open PRs #42/#40/#29/#28/#1 remain deferred and unreviewed for merge; none is
+substituted for the required feature integration. Issues #4–9 remain open.
+No deployment or live verification was attempted in this recovery. Live URL remains
+https://isuru-importdesk.pages.dev (last observed aa5fa66, not this merge).
+Earlier automatic approval rejection still blocks exact feature push/Cloudflare
+destination because trusted authorization was not established. These actions were
+not retried. Next independent product work remains direct mapped-schema install,
+data-free diagnostics and worker recovery; current-head Linux CI/integration,
+manual accessibility/deployed verification and release remain open. Full v1 is
+unfinished;5January2027 remains at risk. This merge is not a second delivery day
+or an extra counted implementation commit.

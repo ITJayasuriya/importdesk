@@ -11,6 +11,11 @@ newer local commits. No open implementation PR currently covers them. Prior
 automatic approval review still blocks the exact branch push/Cloudflare destination;
 do not retry via another route. Integrate through a reviewed current-head PR/required
 CI, then deploy checked main once and verify actual headers/revision/sample/replay.
+Parser security PR41 subsequently merged normally26December as
+`a7b52af5d19452fbfb98efa7ec2b8ce39a1df3fb` after exact-head required CI passed
+(95units/66Linux browser cases). Main CI51984402044 is pending at the recovery
+handoff. Its dependency maps/lockfile match the newer tested local branch; this
+merge does not integrate that branch's newer features or deploy the demo.
 See STATUS.md and review-2026-12-26.md. The dated records below are historical.
 
 Build with npm run build. Deploy the checked revision using npm run deploy -- --project-name isuru-importdesk --branch main. Wrangler uses the owner-approved limited Pages OAuth sign-in in the Mac keychain. This local sign-in is not available to GitHub-hosted CI. No cloud token is committed.
