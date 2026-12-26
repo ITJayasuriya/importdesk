@@ -2,6 +2,17 @@
 
 Live development URL: https://isuru-importdesk.pages.dev
 
+Current live verification26December2026: aa5fa66729fb (last deployment6December),
+sample5rows/exact IDs/date intact, no payload requests or storage writes. The live
+response has no CSP. New custom destination/persistence/operator work and the
+26December privacy/parser/cancellation hardening are local, not deployed. PR38 was
+merged externally25December as687dd2b with main CI51730235948success, but excludes
+newer local commits. No open implementation PR currently covers them. Prior
+automatic approval review still blocks the exact branch push/Cloudflare destination;
+do not retry via another route. Integrate through a reviewed current-head PR/required
+CI, then deploy checked main once and verify actual headers/revision/sample/replay.
+See STATUS.md and review-2026-12-26.md. The dated records below are historical.
+
 Build with npm run build. Deploy the checked revision using npm run deploy -- --project-name isuru-importdesk --branch main. Wrangler uses the owner-approved limited Pages OAuth sign-in in the Mac keychain. This local sign-in is not available to GitHub-hosted CI. No cloud token is committed.
 
 Cloudflare account: 88caf19a7dd4ee5d8d2fbfeb8906f86b.

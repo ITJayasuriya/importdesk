@@ -6,7 +6,7 @@ The domain/worker tests cover string preservation, BOM, physical lines versus lo
 
 Browser tests cover explicit settings confirmation, keyboard activation, sample values, 50-row pagination, failure focus/recovery, offline sample import, no external requests in the observed sample journey, no localStorage/IndexedDB writes, axe on desktop/mobile and mobile document overflow. Screenshots are generated under ignored `test-results/`. On macOS WebKit, Option-Tab includes buttons in native keyboard navigation. This is accounted for in the test without changing application tab order.
 
-Not yet verified: VoiceOver/NVDA, zoom/forced colors, persistence journeys. See PERFORMANCE.md for the opt-in real-worker envelope harness and its dated measurement evidence; it is not complete UI or peak-memory coverage. Recipe replay evidence is recorded below. No field performance or pilot success claims.
+Not yet verified: VoiceOver/NVDA, manual zoom/forced colors and current local-head Linux CI. Persistence/recovery journeys now have automated browser coverage. See PERFORMANCE.md for the opt-in real-worker envelope harness and dated measurement/memory scope. No field performance or pilot success claims. See [the accessibility evaluation plan](accessibility.md).
 
 Day 2 mapping tests add positional ambiguity, invalid/reused mapping rejection, missing/whitespace rule codes, complete row/issue counts with bounded examples, unchanged source values and cancelled/replaced validation. Local browser suite now has 10 cases across Chromium/WebKit. Mapping checks also run offline, clear results on edits and retain identifiers/dates. Required Linux CI includes all three engines. See inventory-mapping.md and review-2026-11-26.md.
 
@@ -73,3 +73,16 @@ exact accepted/rejected cells and downloaded targeted recipe replay. Source IDs
 and lexical decimal strings remain intact. See review-2026-12-25.md for review
 findings and limits. Current-head Linux Firefox/CI, manual AT, combined100k×100
 history scale, peak memory and clean-checkout/release gates remain outstanding.
+
+## 26 December clean contributor verification
+
+Final product 224db9d passes a fresh locked install, check,129 units, production
+build,66 regular Chromium/WebKit cases and2built-policy journeys from an independent
+detached checkout. See [the exact commands and limitations](contributor-verification-2026-12-26.md).
+New parser regressions cover all three delimiters over1001quoted multiline records and
+malformed quotes/whitespace; the storage UI test holds the origin lock to verify
+worker cancellation does not pretend to cancel a queued saved-session transaction.
+Production CSP tests verify allowed worker/export/storage behavior plus blocked
+payload connections, inline scripts and blob workers. No current-head remote CI,
+localFirefox or manual AT result is claimed. Combined-scale evidence is separate in
+[PERFORMANCE.md](PERFORMANCE.md), including incomplete WebKit memory attribution.

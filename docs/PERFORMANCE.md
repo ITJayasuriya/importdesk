@@ -119,44 +119,44 @@ npm run test:performance -- performance/history.spec.ts --project=chromium --pro
 ```
 
 Measured product revision e7f5d13f5c97a46be8c7d069e1ae6d14b300a909. Apple M1,
-16GiB RAM, Darwin27.0.0 arm64, Node24.21.0, Playwright1.64.1, Vite development
-server, sequential headless engines. One final sample perengine, no throttling;
+16 GiB RAM, Darwin 27.0.0 arm64, Node 24.21.0, Playwright 1.64.1, Vite development
+server, sequential headless engines. One final sample per engine, no throttling;
 background machine activity is uncontrolled. This is a reproducible correctness
 and lab timing sample, not a percentile, isolated-hardware or field measurement.
 An earlier expanded WebKit attempt was invalidated by a configuration edit/Vite
 reload; it is not reported as a product failure or a passing measurement.
 
-The synthetic original is100,000rows×20columns,12,589,050bytes. A custom destination
-maps2columns (unique string ID and required label), leaving18extras in the immutable
-source.99ordered exact mappings touch every label; the100th step targets the last
-record with UTF-8, quotes and a newline. Save atcursor99 retains one redo step.
-The harness validates saved originals byte-for-byte, restores fullhistory, reparses
-three100k-row exports and checks every exported cell against expected strings,
+The synthetic original is 100,000 rows×20 columns,12,589,050 bytes. A custom destination
+maps 2 columns (unique string ID and required label), leaving18extras in the immutable
+source. 99 ordered exact mappings touch every label; the 100th step targets the last
+record with UTF-8, quotes and a newline. Save at cursor99 retains one redo step.
+The harness validates saved originals byte-for-byte, restores full history, reparses
+three 100k-row exports and checks every exported cell against expected strings,
 with redo/undo in between. It prepares a fresh100-step snapshot, cancels another
-restore and checks that the prior revision and final original20-cell row survive.
+restore and checks that the prior revision and final original 20-cell row survive.
 No payload-bearing request was observed; saved data is explicitly cleared afterward.
 
-| Operation                                | Chromium               | WebKit           |
-| ---------------------------------------- | ---------------------- | ---------------- |
-| Validated IndexedDB save                 | 3404.6ms               | 2837ms           |
-| Load and full validation                 | 3344.3ms               | 2829ms           |
-| Worker restore and active validation     | 5021.2ms               | 3637ms           |
-| Three revalidated exports                | 2060.5/2188.4/2068.5ms | 1939/2050/2010ms |
-| Redo / undo                              | 1246.9/1398.1ms        | 1426/1418ms      |
-| Worker snapshot preparation              | 3772.4ms               | 2281ms           |
-| Cancel restore, including20ms send delay | 26.7ms                 | 29ms             |
-| Observed main-thread tasks≥50ms          | 165ms,153ms            | API unavailable  |
+| Operation                                  | Chromium                | WebKit            |
+| ------------------------------------------ | ----------------------- | ----------------- |
+| Validated IndexedDB save                   | 3404.6 ms               | 2837 ms           |
+| Load and full validation                   | 3344.3 ms               | 2829 ms           |
+| Worker restore and active validation       | 5021.2 ms               | 3637 ms           |
+| Three revalidated exports                  | 2060.5/2188.4/2068.5 ms | 1939/2050/2010 ms |
+| Redo / undo                                | 1246.9/1398.1 ms        | 1426/1418 ms      |
+| Worker snapshot preparation                | 3772.4 ms               | 2281 ms           |
+| Cancel restore, including 20 ms send delay | 26.7 ms                 | 29 ms             |
+| Observed main-thread tasks≥50 ms           | 165 ms,153 ms           | API unavailable   |
 
 Fixture generation, its initial parse/digest and module loading precede long-task
 observation. Save/load validation and CSV round-trip comparisons are included.
-The observed Chromium tasks stay below the proposed200ms budget and cancellation
-below500ms in this sample. That does not pass every UI interaction, duplicate-heavy
-recipe,50-column export, near20MiB file or low-memory device. These operations still
+The observed Chromium tasks stay below the proposed 200 ms budget and cancellation
+below 500 ms in this sample. That does not pass every UI interaction, duplicate-heavy
+recipe, 50-column export, near 20 MiB file or low-memory device. These operations still
 take seconds at the cap; there is no unlimited-scale claim or timing assertion in CI.
 
 The same harness samples the launched browser's process tree with numeric-only
 `ps` output after each previous sample plus100ms. Chromium baseline aggregate RSS
-was337,346,560bytes; sampled peak1,838,071,808bytes (about1.71GiB). This includes
+was337,346,560 bytes; sampled peak1,838,071,808 bytes (about1.71 GiB). This includes
 fixture/test allocations and shared resident pages counted perprocess; it is not
 unique allocated memory, exact peak memory or worker-only memory. Peaks between
 samples can be missed. The memory observation starts before fixture generation,
@@ -171,3 +171,31 @@ Raw samples, timings, checks, revision, useragents and scope labels are in
 `evidence/combined-history-2026-12-26-chromium.json` and the corresponding WebKit file.
 The sampler has an assert-based process-tree isolation check and closes its browser
 even if sampling fails. It requires a POSIX host with `ps`.
+
+## Final parser revision recheck — 26 December
+
+The compatible PapaParse security patch changes quote/whitespace parsing, so the
+same combined harness was rerun from the clean checkout at final product revision
+224db9d3db6cea7a534a444a1e6b70b54eec8d92 (PapaParse 5.7.2/types 5.5.3). Both engines
+again pass original-byte equality, all 300,000 exported rows/cells across the three
+exports, history/cursor/prepare and cancelled-restore revision preservation.
+Method, fixture, environment and limitations are the same as above; one fresh
+sample per engine, with uncontrolled background activity. Do not infer a statistically
+meaningful speed/memory change from these two single-sample runs.
+
+| Operation                                  | Chromium                | WebKit            |
+| ------------------------------------------ | ----------------------- | ----------------- |
+| Save / load validation                     | 3458/3390.1 ms          | 2911/2965 ms      |
+| Restore / snapshot preparation             | 5002.2/3829.9 ms        | 3634/2299 ms      |
+| Three exports                              | 2009.5/2143.8/2044.3 ms | 1897/2018/1975 ms |
+| Redo / undo                                | 1371.1/1363 ms          | 1407/1381 ms      |
+| Cancel restore, including 20 ms send delay | 27.1 ms                 | 27 ms             |
+| Observed main-thread tasks≥50 ms           | 162 ms,157 ms           | API unavailable   |
+
+Chromium sampled aggregate process RSS peak was 1,922,203,648 bytes (~1.79 GiB),
+including test allocations/shared pages. WebKit launcher-only memory remains
+incomplete and is not a footprint comparison. Exact peak/unique worker memory,
+smaller-device suitability and worst-case duplicate/50-field histories are still
+unverified. Current raw evidence is `evidence/combined-history-2026-12-26-papaparse572-chromium.json`
+and the corresponding WebKit file; the earlier product-revision raw files remain
+available separately. No current-head Firefox timing or field metric is claimed.

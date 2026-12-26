@@ -1384,8 +1384,8 @@ Final checkpoint 2026-12-25T01:40:40.332234+00:00: guide commit 97f2a59bae4fdeb0
 ## 26 December — production privacy boundary and release audit
 
 Daily target5 selected once; resumed unfinished release verification on the existing
-branch. PR38 is actually merged externally as687dd2b (25December), with main
-CI51730235948success. That CI excludes all newer local work; no open implementation
+branch. PR #38 is actually merged externally as687dd2b (25 December), with main
+CI 51730235948success. That CI excludes all newer local work; no open implementation
 PR covers it. Preserved existing operational edits. Prior branch-push/Cloudflare
 automatic-approval blockers remain; no retry or remote mutation was attempted.
 
@@ -1396,23 +1396,23 @@ configuration avoids eval probes without weakening script policy. Built app/work
 import, safe download, explicit IDB save/reload/reopen/clear and blocked exfiltration/
 script/blob-worker probes pass in2local Chromium/WebKit production cases. Tests
 emulate built Pages headers on Vite preview; deployed enforcement is not yet tested.
-Linux all3engines added to existing required CI, but unrun on this local tree.
-125units/build pass; final check and full local regression run still to finish.
+Linux all three engines added to existing required CI, but unrun on this local tree.
+125 units/build pass; final check and full local regression run still to finish.
 
-Combined100k×20×100-step benchmark passed an initial sample perengine. Expanded
+Combined100k×20×100-step benchmark passed an initial sample per engine. Expanded
 full-row assertions/preparation passed Chromium; WebKit was interrupted by my
 configuration edit/Vite reload and must rerun on a stable tree. Sampled Chromium
 RSS is substantial; WebKit launcher-only RSS is explicitly incomplete. No final
 combined-envelope/peak-memory gate closure claimed yet. Review and remaining
 critical-path findings: review-2026-12-26.md. Next complete stable measurements,
-clean-checkout verification and contributor/release evidence.5January2027 remains
-the deadline,10calendar days away; fullv1is unfinished and delivery remains at risk.
+clean-checkout verification and contributor/release evidence.5 January2027 remains
+the deadline, 10 calendar days away; fullv1is unfinished and delivery remains at risk.
 
 Final stable combined-envelope run passes Chromium/WebKit at e7f5d13. Both engines
-verify all300,000exported rows/cells across99→100→99steps, original bytes,
+verify all 300,000 exported rows/cells across99→100→99 steps, original bytes,
 100-step snapshot preparation and cancellation preserving the prior revision.
-Restore5021.2/3637ms; cancellation26.7/29ms. Chromium tasks165/153ms and sampled
-aggregate RSS peak1,838,071,808bytes (~1.71GiB), including test allocations/shared
+Restore5021.2/3637 ms; cancellation26.7/29 ms. Chromium tasks165/153 ms and sampled
+aggregate RSS peak1,838,071,808 bytes (~1.71 GiB), including test allocations/shared
 pages; WebKit memory capture omits reparented renderers and is not a browser-memory
 result. Raw scope-labeled samples retained; no statistics/low-memory/worst-case
 duplicate-history claim. See PERFORMANCE.md. Sampler cleanup now closes the launch
@@ -1423,14 +1423,47 @@ worker “Cancel processing,” which could report a cancelled worker while the 
 still completed. One-line visibility correction uses existing worker processing
 state; combined busy state still disables conflicting edits. The held-WebLock
 browser regression verifies the intended boundary before save/reload/history.
-Clean detached checkout atf2a9c13 installed326locked packages offline (31s), then
-passed check/125units/build. Browser/full final-tree verification follows this fix.
+Clean detached checkout at f2a9c13 installed326locked packages offline (31 s), then
+passed check/125 units/build. Browser/full final-tree verification follows this fix.
 
-Compatible parser security work from PR41 is integrated locally: PapaParse5.7.2
-and types5.5.3, exact reviewed pins/integrities, only2packages changed, no scripts
+Compatible parser security work from PR #41 is integrated locally: PapaParse 5.7.2
+and types 5.5.3, exact reviewed pins/integrities, only2packages changed, no scripts
 executed. Compared actual installed source against the prior clean checkout;
 quote/whitespace and duplicate-header CPU fixes plus empty-delimiter fallback are
 compatible with our positional parser. New3delimiter/batched multiline-string
-cases and malformed-quote rejection pass;129units now pass. No timing/security
-certification claim. PR41 itself remains conflicting/unmerged; no remote mutation.
+cases and malformed-quote rejection pass;129 units now pass. No timing/security
+certification claim. PR #41 itself remains conflicting/unmerged; no remote mutation.
 Next advance the detached clean checkout and run the full suite/production journey.
+
+Final product 224db9d clean verification: npmci326packages/8 s (warm offline registry
+cache, separate node_modules), check129unitsbuild pass, all 66 local Chromium/WebKit
+cases pass in 48.1 s and2built-policy cases pass in 4.6 s. Both final post-parser
+combined-scale cases pass: every exported row/cell, bytes,99→100→99history,
+snapshot preparation and cancellation preserve counts/revision. Restore5002.2/
+3634 ms; cancel27.1/27 ms; Chromium tasks162/157 ms and sampled aggregate RSSpeak
+1,922,203,648 bytes (~1.79 GiB). Full WebKit memory/low-device/manualAT/Firefox remain
+unverified. Evidence and exact cache/engine/setup limitations are recorded, not
+described as a fresh-OS or human newcomer study. Desktop/360px WebKit session
+screenshots inspected after the cancellation correction.
+
+Contributor handoff adds architecture/accessibility/changelog and actual clean
+verification instructions/evidence. Fixed stale ADR worker-termination and testing/
+operations claims. Four committed units so far: e7f5d13,f2a9c13,7feb241,224db9d;
+the meaningful contributor/evidence commit follows against the retained daily5target.
+No product change follows224db9d. No codex label/PR/deployment was created.
+
+Readonly live still aa5fa66729fb:5 rows,2exact000123cells, ambiguousdate intact,
+0 errors,4same-originGET/no bodies,0 IDB/localStorage and no CSP header. It is20calendar
+days behind local feature delivery. PR #38 merged externally687dd2b/greenmainCI;
+newer local work has no integration PR/required CI. Existing automatic approval
+review rejected the exact branch push and Cloudflare destination authorization;
+those blocks were not retried or bypassed. Owner approval remains needed for those
+external mutations. Necessary PR #41/42 conflict; parser security pins are local,
+not a claimed PR41merge. PR #40 grouped tooling remains deferred.
+
+Next independent implementation: install newly mapped custom schemas through the
+canonical preview/commit flow without hand-written empty recipes; add a data-free
+diagnostic download and worker crash/stuck recovery. Then manual accessibility,
+complete WebKit memory/device evidence, current-head Linux CI/integration, deployed
+journey/header verification and stable release. Human pilot evidence remains absent.
+State blocked_other, not completed_day/v1;5 January2027 deadline unchanged and at risk.
