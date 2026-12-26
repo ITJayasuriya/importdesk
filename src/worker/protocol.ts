@@ -1,5 +1,5 @@
 import type { DuplicatePage, DuplicatePreview } from "../domain/duplicates";
-import type { InventoryExport } from "../domain/export";
+import type { ReviewedExport } from "../domain/export";
 import type { RepairPreview } from "../domain/repair";
 import type { InventoryResult } from "../domain/validation";
 import type { z } from "zod";
@@ -37,7 +37,7 @@ export type Reply = Identity &
           excluded: boolean;
         }[];
       }
-    | { type: "exported"; result: InventoryExport }
+    | { type: "exported"; result: ReviewedExport }
     | { type: "cancelled" }
     | { type: "error"; message: string }
   );

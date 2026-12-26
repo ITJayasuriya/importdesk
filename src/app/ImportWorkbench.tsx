@@ -6,7 +6,7 @@ import { RecipeReview } from "../features/history/RecipeReview";
 import { DuplicateReview } from "../features/review/DuplicateReview";
 import type { DuplicatePage, DuplicatePreview } from "../domain/duplicates";
 import { ExportReview } from "../features/export/ExportReview";
-import type { InventoryExport } from "../domain/export";
+import type { ReviewedExport } from "../domain/export";
 import { MappedValueRepair } from "../features/review/MappedValueRepair";
 import type { RepairPreview } from "../domain/repair";
 import { InventoryMapping } from "../features/import/InventoryMapping";
@@ -56,9 +56,7 @@ export function ImportWorkbench() {
     id: string;
     result: RepairPreview;
   } | null>(null);
-  const [exportResult, setExportResult] = useState<InventoryExport | null>(
-    null,
-  );
+  const [exportResult, setExportResult] = useState<ReviewedExport | null>(null);
   const [duplicates, setDuplicates] = useState<DuplicatePage | null>(null);
   const [duplicatePreview, setDuplicatePreview] = useState<{
     id: string;

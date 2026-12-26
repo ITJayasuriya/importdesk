@@ -68,6 +68,22 @@ test("offline export requires consent, downloads roundtrip strings and invalidat
   expect(report).toHaveLength(5);
   expect(report[1]![2]).toContain("DUPLICATE_ID");
   expect(JSON.parse(report[1]![3]!)[0]).toBe("000123");
+  const receiptEvent = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download receipt JSON" }).click();
+  const receiptDownload = await receiptEvent;
+  const receipt = JSON.parse(
+    await readFile((await receiptDownload.path())!, "utf8"),
+  );
+  expect(receipt.snapshot).toMatchObject({
+    version: 1,
+    revision: 0,
+    destination: { id: "inventory-v1" },
+    recipe: {
+      schema: "inventory-v1",
+      steps: [],
+      source: { digest: expect.stringMatching(/^[a-f0-9]{64}$/) },
+    },
+  });
   await page
     .getByRole("combobox", { name: "CSV safety mode" })
     .selectOption("raw");

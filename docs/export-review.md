@@ -11,7 +11,15 @@ This workflow is implemented on the local implementation branch. Check the foote
 
 Editing export choices or mappings, issuing another worker command or applying a repair removes the download links and revokes their object URLs. Prepare again for the current result. New source revisions reset export choices and consent. Downloaded files already on disk are ordinary files; later edits cannot update them.
 
-The current receipt v1 describes export counts and safety mode, not a replayable recipe or a cryptographic provenance record. Source hash, schema/recipe provenance and recipe download/import are still required v1 work. Original source cells are never overwritten by export.
+Receipt v1 now includes a versioned `snapshot` alongside counts and safety choices:
+
+- `revision` and `exportedAt` identify the worker revision and preparation time.
+- `destination` contains the constrained inventory schema, including exact field order, scalar types and required/unique rules. Presentation-only requirement text is omitted.
+- `recipe` is the same strict inventory recipe format as the recipe download: source headers and SHA-256 digest of original cells/IDs/source lines, positional mapping and only active ordered steps. Undone steps are absent.
+
+To inspect or replay the receipt, open its JSON locally and save the `snapshot.recipe` object as a separate JSON file. Reimport the original CSV with the same delimiter/header settings, then follow the [recipe walkthrough](recipes.md) to preview and confirm that file. Source-bound manual edits and duplicate choices require the identical original. Bulk-only recipes may be reused on compatible headers under the existing replay rules. The snapshot schema is evidence of the rules used; importing custom schemas through the operator UI remains unfinished.
+
+The receipt is local provenance, not a signature, tamper-proof proof, or hash of the CSV downloads. It contains source headers and literal repair values; handle it as sensitively as your source and keep it local. Spreadsheet-safe output can differ from validated source strings; the receipt records the safety mode and bounded examples. Current preparation validates replay before publishing any CSV/receipt; malformed mappings, cancellation, or the 4 MiB recipe limit publish no partial downloads. Original source cells are never overwritten by export.
 
 ## Reproduce the checks
 

@@ -180,3 +180,10 @@ it("round-trips explicit trim, exact-value mapping and source-bound manual cell 
       readRecipe(JSON.stringify({ ...valid, steps: [step] })),
     ).toThrow("Recipe");
 });
+
+it("honors cancellation for an empty recipe without hashing or publishing a reset", async () => {
+  const original = await source();
+  const empty = { ...readRecipe(JSON.stringify(await recipe())), steps: [] };
+  expect(await replayRecipe(empty, original, () => true)).toBeNull();
+  expect(await replayRecipe(empty, original, () => false)).toEqual([]);
+});
