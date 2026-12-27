@@ -118,6 +118,25 @@ test("built worker, export and opt-in storage work with the shipped restrictive 
   await expect(page.getByRole("status")).toContainText(
     "Saved session reopened: 5 rows",
   );
+  await page.getByRole("checkbox", { name: "I understand restarting" }).check();
+  await page
+    .getByRole("button", { name: "Restart processing", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toContainText(
+    "Local processing restarted",
+  );
+  await expect(page.locator("#source-heading")).toHaveCount(0);
+  await page.getByRole("button", { name: "Inspect saved session" }).click();
+  await expect(
+    page.getByText("Saved copy validated.", { exact: false }),
+  ).toBeVisible();
+  await page
+    .getByRole("checkbox", { name: "I confirm replacing the open workbench" })
+    .check();
+  await page.getByRole("button", { name: "Reopen saved session" }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "Saved session reopened: 5 rows",
+  );
   await page
     .getByRole("checkbox", { name: "I confirm deleting the saved copy" })
     .check();

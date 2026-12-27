@@ -20,7 +20,14 @@ cancel invalidates older work. Computation yields between bounded batches, and
 publication follows a final cancellation check. Imports/restores publish complete
 source/context/history together; failed replacements leave the old session intact.
 Cancellation is cooperative, not hard preemption of synchronous platform operations.
-Crash/stuck-worker restart without page reload remains an open release task.
+Confirmed restart remounts the in-memory workbench as one unit and replaces its
+worker. Cleanup invalidates command identity, detaches listeners and terminates
+the old instance; no long list of partial state resets is used. Fatal startup,
+worker error, message deserialization or send failures disable unavailable
+commands, remove source-dependent results and focus a bounded recovery error.
+The saved copy is outside this reset boundary. Restart waits for an in-flight
+saved-session operation; storage is never cleared as worker recovery. Static
+worker assets may need network retrieval before a restart succeeds offline.
 
 `repairedRow` derives current values from immutable originals plus the active history
 prefix. Undo/redo moves the cursor. A new branch requires redo-discard consent.

@@ -14,6 +14,12 @@ queued storage operation, and the reviewed PapaParse 5.7.2 security patch. A com
 See [STATUS.md](docs/STATUS.md), [PERFORMANCE.md](docs/PERFORMANCE.md) and the
 [release audit](docs/review-2026-12-26.md) for tested revisions and remaining gates.
 
+27 December recovery adds confirmed worker restart without a page reload,
+fatal/startup/message/send failure handling and obsolete-instance rejection.
+Saved original/recipe/cursor survive unchanged; unsaved work is explicitly cleared.
+See [the recovery walkthrough](docs/saved-sessions.md#worker-stopped-or-processing-stuck)
+for offline worker-script limitations and portable-file recovery.
+
 The latest verified live revision is recorded in
 [OPERATIONS.md](docs/OPERATIONS.md). No stable version/tag, human pilot result,
 current-head Linux CI or manual accessibility pass is implied by this changelog.

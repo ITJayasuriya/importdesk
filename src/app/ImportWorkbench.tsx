@@ -7,7 +7,12 @@ import { DestinationInspection } from "../features/import/DestinationInspection"
 import { INVENTORY_FIELDS } from "../domain/inventory";
 import { IssueReview } from "../features/review/IssueReview";
 import type { IssuePage } from "../domain/issues";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  SourcePreview,
+  type SourcePreviewData,
+} from "../features/import/SourcePreview";
+import { WorkerRecovery } from "../features/import/WorkerRecovery";
 import { RecipeHistory } from "../features/history/RecipeHistory";
 import { RecipeReview } from "../features/history/RecipeReview";
 import { DuplicateReview } from "../features/review/DuplicateReview";
@@ -20,7 +25,7 @@ import { InventoryMapping } from "../features/import/InventoryMapping";
 import type { Mapping } from "../domain/inventory";
 import type { InventoryResult } from "../domain/validation";
 import sample from "../../fixtures/inventory.csv?raw";
-import type { ImportOptions, SourceRow } from "../domain/csv";
+import type { ImportOptions } from "../domain/csv";
 import {
   matchesReply,
   type Identity,
@@ -32,6 +37,23 @@ import styles from "./workbench.module.css";
 // Inventory operators inspect exact source values before mapping; the table is the focal surface.
 // Paper/graphite, blue actions, border-led depth, system type and 4px spacing follow IMPLEMENTATION.md.
 export function ImportWorkbench() {
+  const [generation, setGeneration] = useState(0);
+  return (
+    <WorkbenchSession
+      key={generation}
+      restarted={generation > 0}
+      onRestart={() => setGeneration((value) => value + 1)}
+    />
+  );
+}
+
+function WorkbenchSession({
+  restarted,
+  onRestart,
+}: {
+  restarted: boolean;
+  onRestart: () => void;
+}) {
   const worker = useRef<Worker | null>(null);
   const active = useRef<Identity | null>(null);
   const commitFocus = useRef<string | null>(null);
@@ -44,23 +66,21 @@ export function ImportWorkbench() {
   const [confirmed, setConfirmed] = useState(false);
   const [processing, setBusy] = useState(false);
   const [storing, setStoring] = useState(false);
-  const busy = processing || storing;
+  const [workerFailed, setWorkerFailed] = useState(false);
+  const busy = processing || storing || workerFailed;
   const [sessionSnapshot, setSessionSnapshot] =
     useState<SessionSnapshot | null>(null);
   const [status, setStatus] = useState(
-    "Choose a CSV or try the synthetic inventory.",
+    restarted
+      ? "Local processing restarted. Reopen a saved copy, or select the original CSV and replay your downloaded recipe. Unsaved repairs were cleared."
+      : "Choose a CSV or try the synthetic inventory.",
   );
   const [error, setError] = useState("");
   const [diagnosticCode, setDiagnosticCode] =
     useState<DiagnosticErrorCode>("NONE");
-  const [source, setSource] = useState<{
-    identity: Identity;
-    name: string;
-    headers: string[];
-    total: number;
-    rows: SourceRow[];
-    page: number;
-  } | null>(null);
+  const [source, setSource] = useState<
+    (SourcePreviewData & { identity: Identity }) | null
+  >(null);
   const [destinationInspection, setDestinationInspection] = useState<
     | (Reply & {
         type: "destination_recipe_inspected" | "destination_schema_inspected";
@@ -106,11 +126,36 @@ export function ImportWorkbench() {
   const [redoCount, setRedoCount] = useState(0);
   const [discardRedo, setDiscardRedo] = useState(false);
 
-  useEffect(() => {
-    const instance = new Worker(
-      new URL("../worker/import.worker.ts", import.meta.url),
-      { type: "module" },
+  const failWorker = useCallback(() => {
+    active.current = null;
+    commitFocus.current = null;
+    worker.current?.terminate();
+    worker.current = null;
+    setBusy(false);
+    setWorkerFailed(true);
+    setSource(null);
+    setSessionSnapshot(null);
+    setError(
+      "Local processing is unavailable. Restart below to reopen a saved copy or re-import the original. Unsaved repairs cannot be recovered from this worker.",
     );
+    setDiagnosticCode("WORKER");
+    setStatus(
+      "Processing stopped. No result from this worker will be accepted.",
+    );
+  }, []);
+
+  useEffect(() => {
+    if (restarted) document.getElementById("import-heading")?.focus();
+    let instance: Worker;
+    try {
+      instance = new Worker(
+        new URL("../worker/import.worker.ts", import.meta.url),
+        { type: "module" },
+      );
+    } catch {
+      failWorker();
+      return;
+    }
     worker.current = instance;
     const fail = (message: string, code: DiagnosticErrorCode) => {
       commitFocus.current = null;
@@ -321,17 +366,20 @@ export function ImportWorkbench() {
         setStatus(`Source page ${reply.page + 1} ready.`);
       }
     };
-    instance.onerror = () =>
-      fail(
-        "The worker stopped unexpectedly. Reload and select the original file again; the saved copy, if any, is unchanged.",
-        "WORKER",
-      );
+    instance.onerror = (event) => {
+      event.preventDefault();
+      failWorker();
+    };
+    instance.addEventListener("messageerror", failWorker);
     return () => {
       active.current = null;
+      instance.onmessage = null;
+      instance.onerror = null;
+      instance.removeEventListener("messageerror", failWorker);
       instance.terminate();
       worker.current = null;
     };
-  }, []);
+  }, [failWorker, restarted]);
 
   useEffect(() => {
     if (error) errorFocus.current?.focus();
@@ -370,7 +418,12 @@ export function ImportWorkbench() {
     setDuplicatePreview(null);
     setError("");
     setBusy(true);
-    worker.current?.postMessage(request);
+    try {
+      if (!worker.current) throw new Error("Worker unavailable");
+      worker.current.postMessage(request);
+    } catch {
+      failWorker();
+    }
   }
   function select(blob: Blob, name: string) {
     setFile({ blob, name });
@@ -387,12 +440,6 @@ export function ImportWorkbench() {
       page,
     });
   }
-  const pages = source ? Math.ceil(source.total / 50) : 0;
-  const sourceWidth =
-    source?.rows.reduce(
-      (width, row) => Math.max(width, row.cells.length),
-      source.headers.length,
-    ) ?? 0;
   return (
     <main className={styles.workbench}>
       <header className={styles.header}>
@@ -412,7 +459,9 @@ export function ImportWorkbench() {
         Refreshing clears unsaved changes. Nothing is uploaded.
       </p>
       <section aria-labelledby="import-heading" className={styles.panel}>
-        <h2 id="import-heading">1. Confirm your source</h2>
+        <h2 id="import-heading" tabIndex={-1}>
+          1. Confirm your source
+        </h2>
         <p>
           UTF-8 CSV · up to 20 MiB, 100,000 rows, 50 columns and 64 KiB per
           cell.
@@ -512,7 +561,7 @@ export function ImportWorkbench() {
             </fieldset>
           </form>
         )}
-        {processing && (
+        {processing && !workerFailed && (
           <button
             onClick={() => {
               if (active.current) send({ ...active.current, type: "CANCEL" });
@@ -534,95 +583,7 @@ export function ImportWorkbench() {
         )}
       </section>
       {source && (
-        <section aria-labelledby="source-heading" className={styles.panel}>
-          <div className={styles.header}>
-            <div>
-              <h2 id="source-heading">2. Inspect original values</h2>
-              <p>
-                <bdi>{source.name}</bdi> · {source.total.toLocaleString()} rows
-                · original unchanged
-              </p>
-            </div>
-            <span className={styles.stamp}>Source only</span>
-          </div>
-          <p>
-            Whitespace and dates remain exactly as supplied. Empty cells show
-            “(empty)”; absent fields show “(missing)”. The original table stays
-            unchanged when repairs are applied.
-          </p>
-          <div
-            role="region"
-            aria-label="Scrollable source table"
-            tabIndex={0}
-            className={styles.tableScroll}
-          >
-            <table>
-              <caption>
-                Original source · rows {source.page * 50 + 1}–
-                {Math.min((source.page + 1) * 50, source.total)} of{" "}
-                {source.total}
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Record</th>
-                  <th scope="col">Source line</th>
-                  {Array.from(
-                    {
-                      length: sourceWidth,
-                    },
-                    (_, index) => (
-                      <th scope="col" key={index}>
-                        {source.headers[index] ?? `Extra column ${index + 1}`}{" "}
-                        <small>#{index + 1}</small>
-                      </th>
-                    ),
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {source.rows.map((row) => (
-                  <tr key={row.rowId}>
-                    <th scope="row">{row.rowId.slice(4)}</th>
-                    <td>{row.sourceLine}</td>
-                    {Array.from(
-                      {
-                        length: sourceWidth,
-                      },
-                      (_, index) => (
-                        <td key={index}>
-                          <bdi>
-                            {row.cells[index] === undefined
-                              ? "(missing)"
-                              : row.cells[index] === ""
-                                ? "(empty)"
-                                : row.cells[index]}
-                          </bdi>
-                        </td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <nav aria-label="Source pages" className={styles.actions}>
-            <button
-              disabled={busy || source.page === 0}
-              onClick={() => changePage(source.page - 1)}
-            >
-              Previous page
-            </button>
-            <span>
-              Page {source.page + 1} of {pages}
-            </span>
-            <button
-              disabled={busy || source.page + 1 === pages}
-              onClick={() => changePage(source.page + 1)}
-            >
-              Next page
-            </button>
-          </nav>
-        </section>
+        <SourcePreview source={source} busy={busy} onPage={changePage} />
       )}
       {source && (
         <DestinationInspection
@@ -947,6 +908,14 @@ export function ImportWorkbench() {
               commitFocus.current = "recipe-heading";
             }
           }}
+        />
+      )}
+      {(workerFailed || processing || source) && (
+        <WorkerRecovery
+          key={`${source?.identity.sessionId}:${source?.identity.revision}:${workerFailed}`}
+          failed={workerFailed}
+          storing={storing}
+          onRestart={onRestart}
         />
       )}
       <SavedSessionPanel

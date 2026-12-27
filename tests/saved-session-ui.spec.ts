@@ -88,6 +88,12 @@ test("operator explicitly saves, backs up, reopens redo history and clears witho
   await expect(
     page.getByRole("button", { name: "Try inventory sample" }),
   ).toBeDisabled();
+  await expect(
+    page.getByRole("checkbox", { name: "I understand restarting" }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Restart processing", exact: true }),
+  ).toBeDisabled();
   await page.evaluate(() =>
     (window as unknown as { releaseSaveLock: () => void }).releaseSaveLock(),
   );

@@ -86,3 +86,15 @@ Production CSP tests verify allowed worker/export/storage behavior plus blocked
 payload connections, inline scripts and blob workers. No current-head remote CI,
 localFirefox or manual AT result is claimed. Combined-scale evidence is separate in
 [PERFORMANCE.md](PERFORMANCE.md), including incomplete WebKit memory attribution.
+
+## 27 December worker recovery
+
+`tests/worker-recovery.spec.ts` wraps the real module worker only in browser test
+setup. Four journeys per engine cover stuck/CANCEL/explicit restart, late old
+callbacks, real uncaught worker exceptions, startup/messageerror/send failures,
+missing offline worker assets and reconnect/retry. A saved original, full recipe
+and cursor are compared exactly before/after crash/restart/reopen; redo still works.
+Fresh import/restart creates no IndexedDB or localStorage data. The storage UI
+regression holds a WebLock and checks restart is disabled until save completes.
+The built-policy journey also restarts/reopens without reload under the shipped
+CSP. These are local checks, not proof of deployed headers or remote Firefox CI.

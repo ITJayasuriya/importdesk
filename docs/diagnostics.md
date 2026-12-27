@@ -15,7 +15,7 @@ Version 1 reports only:
   **not** prove a storage operation will succeed or that quota is available.
 - Current worker processing error code: `NONE`, `LIMIT`, `UTF8`, `CSV`, `EMPTY`,
   `CANCELLED`, `REQUEST` or `WORKER`. `REQUEST` covers other validation/operation
-  errors; `WORKER` reports an unexpected worker error. Starting another worker
+  errors; `WORKER` reports an unavailable worker, including startup, exception, reply-deserialization and send failures. Starting another worker
   command clears the code to `NONE`. Storage-panel errors are not included.
 
 No filenames, source headers/cells/counts, field labels, rules, recipes, digests,

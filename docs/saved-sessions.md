@@ -25,8 +25,8 @@ optional and never automatic. Do not save confidential CSVs on a shared device.
    the open workbench and all undo/redo history, then **Reopen saved session**.
    The existing worker publishes the complete validated replacement together.
    Original rows, rules, issue browsing, undo/redo and safe exports are available.
-   Inventory saves reopen through the destination workflow; new custom-step
-   authoring controls remain unfinished. Re-import to use inventory authoring.
+   Inventory saves reopen through the destination workflow, including custom
+   scalar and duplicate authoring. Re-import to use the inventory-specific forms.
 
 The full recipe backup includes undone steps. To restore using portable files,
 import the original with the displayed delimiter/header settings, select the v2
@@ -64,6 +64,38 @@ If no original is recoverable, use your previously downloaded source/recipe.
 stored record only; open rows and downloaded files remain. Uncheck saving
 consent if you want to prevent another deliberate save. Nothing autosaves.
 
+## Worker stopped or processing stuck
+
+For slow work, choose **Cancel processing** first. Cancellation is cooperative;
+it does not cancel a saved-session transaction. If it remains stuck, use
+**Restart local processing**, read the loss boundary, check **I understand
+restarting clears the open workbench and unsaved repairs**, then choose
+**Restart processing**. The restart control waits for an active saved-session
+operation to finish. A source/revision change or worker failure clears restart
+consent, so a previous confirmation cannot clear newer work.
+
+A startup failure, worker exception, unreadable worker reply or failed message
+send focuses a processing error and disables unavailable commands. Active-source
+previews and download links are removed. Preparing a diagnostic report remains
+available, with only the bounded `WORKER` error code, never the exception message.
+
+Restart terminates the old worker, detaches its handlers and creates a fresh
+workbench without reloading the page. Late replies from the old instance cannot
+install rows or history. **The open source and unsaved undo/redo history are
+cleared.** Restart neither saves nor reads, rewrites or deletes the device copy;
+it does not change already downloaded files.
+
+Choose **Inspect saved session**, explicitly confirm replacement and **Reopen
+saved session** to restore the last saved original, destination, full history and
+cursor. Without a saved copy, select the original CSV again, confirm its import
+settings, then preview and replay the recipe you previously downloaded. Repairs
+since the last save/recipe backup cannot be reconstructed. Nothing autosaves.
+
+A new worker may need to retrieve the app's static script. If those assets are
+unavailable offline, restart shows the same recoverable error; reconnect and
+confirm another restart. The CSV stays local. V1 has no service worker and does
+not promise an offline app reload or offline script retrieval.
+
 ## Verification and limits
 
 Real Chromium/WebKit browser tests cover no database at startup, consent gates,
@@ -71,7 +103,13 @@ byte-for-byte downloaded source, full history download, reload/reopen with redo,
 exact strings, error focus, deletion, quota failure retaining the previous copy,
 corruption retention and original-byte recovery. Existing worker tests cover
 cancelled, stale and atomic restore; two-tab storage tests cover queued save and
-clear. Automated axe and desktop/360px checks passed. No local Firefox or manual assistive-technology claim. The [performance guide](PERFORMANCE.md) records one 100k×20 saved-session sample per local engine; peak memory and maximum history remain unverified.
+clear. Automated axe and desktop/360px checks passed. Worker recovery tests cover
+confirmed stuck-work restart, detached obsolete callbacks, real worker exceptions,
+startup/message/send failures, offline script failure/retry, exact saved original,
+recipe and cursor preservation, and fresh imports without storage writes. No local
+Firefox or manual assistive-technology claim. The [performance guide](PERFORMANCE.md)
+records scoped 100k×20/100-step samples and incomplete WebKit memory attribution;
+these are lab measurements, not a low-memory-device guarantee.
 
 ## Contributor storage contract
 

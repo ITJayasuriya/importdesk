@@ -1592,3 +1592,79 @@ No quota failure, new automation, force push or protection bypass occurred.
 
 Commits so far: `73830be`, `5e82d06`, `e216320`, `8303ef2`. The diagnostic operator,
 production regression and evidence commit follows as the fifth coherent unit.
+
+Final handoff 2026-12-27T10:05:29.886079+00:00: fifth commit `e17715c67e6bef3c38a801564e2d7045fef4eb95` saved. Exactly five coherent
+local commits against target five: 73830be, 5e82d06, e216320, 8303ef2, e17715c.
+Final e17715c check/build passed; unit/browser/built-policy suites ran on its
+identical program source before commit, with the then-current build marker e216320.
+The final rebuild stamps e17715c. No functional change followed those suites.
+Only final RUN-STATE/STATUS records remain dirty for continuity. State remains
+blocked_other for unresolved integration/deployment authorization; this is not a
+completed delivery day or full v1. Own writer lock is released at exit.
+
+## 27 December recovery — confirmed worker restart
+
+Resumed the saved next action on `feat/schema-driven-validation`; retained today's
+random target5 and all five earlier commits. No new target, branch, PR, schedule,
+push or deployment. This recovery adds one meaningful feature unit beyond that
+target; it does not count as another delivery day.
+
+### Delivered and reviewed
+
+- Explicit restart for a stuck or failed worker, without reloading the page.
+  The user confirms loss of the open workbench and unsaved undo/redo. Restart
+  replaces the complete volatile lifetime, detaches handlers and terminates the
+  old worker; old callbacks cannot populate the new workbench.
+- Startup, worker exception, reply-deserialization and synchronous send failures
+  share a closed recovery state: remove unavailable source/prepared snapshot,
+  disable commands, focus an error and keep diagnostics available with `WORKER`.
+- Saved data stays outside the reset boundary. Restart neither opens nor modifies
+  storage and is disabled while a saved-session operation is pending. The exact
+  saved source, full recipe and cursor survive crash/restart/reopen; redo works.
+  Source/revision/failure changes invalidate earlier restart consent.
+- Extracted the bounded original source table without changing its semantics;
+  app993→962lines. Ponytail/Thermo self-review found and resolved Chromium's missed
+  messageerror handler-property path by using a native event listener. No new
+  dependency, generic worker framework, persistence version or hosted service.
+- First dev-server tests exposed unavailable offline worker scripts. The recovery
+  guide now explains reconnect/retry and permanent unsaved-history loss, and a
+  regression verifies this state. No offline worker-asset availability is promised.
+  Interface Design/Better Typography preserve the inspection-workbench tokens;
+  actual desktop/360px WebKit stuck/fatal screenshots were inspected.
+
+### Verification
+
+134units, `npm run check` and build pass. All76local Chromium/WebKit cases pass
+(48.8s), including8new recovery cases, keyboard/focus, consent invalidation,
+no-startup-storage, offline asset failure/retry and exact saved-state comparisons.
+Both built-policy journeys pass (10.4s), including restart/reopen without reload,
+worker/export/diagnostic/storage support and blocked payload/script/blob-worker
+probes. Pages policy remains emulated locally. Final product source was built
+with the prior `e17715c` revision marker before this recovery commit. No behavior
+change followed these suites; final SHA check/build evidence follows in the
+checkpoint. Main153.81kBgzip/512.50kBraw; the raw chunk advisory remains.
+
+Read-only live verification again found `aa5fa66729fb`: five source rows, two exact
+`000123` identifiers, ambiguous date preserved, zero page errors, four same-origin
+GETs without bodies, zero IDB/localStorage entries and no360pxdocument overflow.
+CSP is still absent. https://isuru-importdesk.pages.dev was not deployed.
+
+Cheap PR triage: #42/#29 current-head CIgreen; #40red; #28/#1 oldgreen. All remain
+unreviewed/deferred, with no necessary reviewed PR awaiting CI; no merge attempted.
+The earlier parser security integration remains recorded separately. Issues4–9
+remain open. No remote mutation or independent approval was fabricated.
+
+### Remaining release work and blocker
+
+Prior automatic approval review rejected the exact feature push/Cloudflare
+mutation because trusted branch/destination authorization was not established.
+No retry or alternative mutation route was used. Owner resolution is still needed;
+current-head Linux CI/integration/deployment remain blocked. The demo remains21days
+behind local product work.5January2027deadline is unchanged and at risk.
+
+Next independent work: manual keyboard/assistive-technology, zoom/forced-colors
+review and complete WebKit/device memory evidence. Then integrate the current head
+through required Linux CI, verify deployed CSP/revision/repair/recipe/session
+journeys and release/tag. Human pilot evidence remains missing and disclosed.
+No localFirefox, manualAT, new scale/memory measurement or fullv1claim. Final
+operational records may remain dirty after the coherent commit for continuity.

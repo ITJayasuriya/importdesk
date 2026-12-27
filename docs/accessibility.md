@@ -16,6 +16,12 @@ Actual desktop/360px WebKit session screenshots were inspected: readable wrappin
 native consent labels and controls, no document overflow. These observations cover
 the named states, not every screen, zoom level or assistive technology combination.
 
+27 December recovery adds native checked confirmation before clearing an open
+workbench. Worker failures focus an alert, successful restarts focus source
+settings, and active storage disables restart. Actual desktop/360px WebKit
+stuck/fatal screenshots were inspected; keyboard and automated axe coverage are
+recorded in the recovery tests. Manual AT/zoom/forced-colors checks remain open.
+
 ## Unverified release work
 
 | Evaluation                   | Next reproducible check                                                                                                                   |
