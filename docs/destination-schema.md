@@ -1,11 +1,11 @@
 # Destination schema v1 contract
 
 This branch supports local schema-file loading, explicit mapping/rule confirmation,
-schema JSON download and paginated inspection of original source values. Custom
-schema inspection is separate from inventory repairs. It does not install a
-schema or enable operator custom recipe commits, history or CSV exports. The
-worker supports these contracts as documented in [recipes.md](recipes.md); their
-operator controls remain unfinished. The deployed site may lag this branch; consult
+schema JSON download and paginated inspection of original source values. Inspection
+leaves the active destination unchanged. **Preview mapped destination** can activate
+the confirmed schema and mappings after explicit replacement consent, without
+writing recipe JSON. Custom repair, history, CSV export and saved-session controls
+then use those rules. The deployed site may lag this branch; consult
 [STATUS.md](STATUS.md) for its tested revision.
 
 ## Try the synthetic parts inspection
@@ -34,6 +34,33 @@ operator controls remain unfinished. The deployed site may lag this branch; cons
 These fixtures are fictional and contain no personal information. Inspection,
 download and reload work offline after the app loads. They create no storage
 entries and send no file payload. Refresh still clears the session.
+
+## Activate the mapped rules and repair the parts fixture
+
+1. After confirming the rules and mappings above, review the replacement checkbox.
+   It replaces the active destination and **all repair history, including redo**,
+   with these mappings and zero repairs. Download existing recipes or save the
+   current session first if you need to keep that work.
+2. Check that consent and choose **Preview mapped destination**. Expect three
+   originals, one accepted row and two rejected rows. The before/after cells are
+   identical: activation applies rules, not automatic repairs. Notes remains
+   unmapped. No active destination or history has changed yet.
+3. Choose **Replace with 0 recipe steps**. Focus moves to **Repair custom
+   destination values**. For Status, preview/apply an exact mapping from `ready`
+   to `Ready`. For Cost, preview/apply a targeted cell edit of record 2 to `2.75`.
+   All three rows now pass. Undo/redo each change to inspect its effect.
+4. Prepare the default spreadsheet-safe export and download the three accepted
+   rows. Serial `000001` and Cost `1.234567890123456789` remain exact strings;
+   optional Notes exports as an empty cell. Prepare/download the custom recipe.
+5. Re-import the original parts CSV, choose the downloaded recipe under **Replay
+   a custom destination recipe**, confirm replacement, preview and apply its two
+   steps. Prepare the same export: its CSV must be byte-identical. Row-specific
+   edits require the identical original, not just matching headers.
+
+Changing a mapping or replacement consent clears the preview and requires a fresh
+preview. Inspection, paging, downloads or other worker commands also consume it;
+an obsolete preview cannot replace the current destination. Activation never
+writes browser storage; use [explicit saved sessions](saved-sessions.md) if desired.
 
 ## JSON contract
 
@@ -135,7 +162,13 @@ It never creates a committable preview. Every command invalidates old inspection
 results. `INSPECT_DESTINATION_RECIPE` separately inspects replayed v2 steps; see
 [recipes.md](recipes.md#worker-inspection-contract). Custom-schema recipe replacement/history and validated CSV downloads with bound
 receipts now have operator controls; see the custom operator walkthrough in recipes.md.
-Custom step authoring and opt-in persistence remain unfinished.
+`PREVIEW_DESTINATION_SCHEMA` accepts identity, bounded schema text and the exact
+mapping. The worker builds a v2 empty recipe using its original headers/digest,
+then shares recipe validation, replay, counts and single-use atomic commit. The
+preview's `origin` identifies the requesting capability so one preview cannot
+appear under another capability's Apply button. `COMMIT_DESTINATION_RECIPE` still
+requires `replaceCurrent: true`; cancelled/failed previews never install rules or
+discard redo. Custom step authoring and opt-in persistence are implemented locally.
 
 Contributor verification: `npm run check`, `npm test`, `npm run build`, then
 `npm run test:e2e:local` on this Mac. Schema tests cover roundtrips, byte/dimension

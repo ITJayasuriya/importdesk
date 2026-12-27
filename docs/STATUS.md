@@ -1542,3 +1542,9 @@ replaced redundant step-request state with the new preview origin; no unrelated
 Apply control renders a schema preview. Worker commit73830be; operator commit follows.
 Next implement the plan’s data-free diagnostic download; worker crash/stuck recovery,
 manualAT/current-head LinuxCI/integration/deployment/release remain open.
+
+Operator activation committed5e82d06. Contributor docs now explain direct mapped
+activation, replacement/redo implications, optional null fields, exact parts fixture
+repairs/export and downloaded recipe replay; removed stale claims that custom
+authoring and persistence are absent. Review findings/evidence are recorded in
+review-2026-12-27.md. Product5e82d06 is the tested activation revision.
