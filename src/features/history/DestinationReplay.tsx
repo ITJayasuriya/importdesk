@@ -1,6 +1,5 @@
 import { DestinationDuplicates } from "../review/DestinationDuplicates";
 import type { DuplicatePage } from "../../domain/duplicates";
-import { useState } from "react";
 import { DestinationStep } from "../review/DestinationStep";
 import type { Identity, Reply, Request } from "../../worker/protocol";
 import type { IssuePage } from "../../domain/issues";
@@ -49,9 +48,11 @@ export function DestinationReplay({
   onExportChange,
   onFocus,
 }: Props) {
-  const [stepRequestId, setStepRequestId] = useState<string | null>(null);
   const stepPreview =
-    customPreview?.requestId === stepRequestId ? customPreview : null;
+    customPreview?.origin === "PREVIEW_DESTINATION_STEP" ||
+    customPreview?.origin === "PREVIEW_DESTINATION_DUPLICATE"
+      ? customPreview
+      : null;
   const context = customPreview ?? customSession;
   return (
     <>
@@ -144,7 +145,6 @@ export function DestinationReplay({
               onChange={onChange}
               onPreview={(step, discardRedo) => {
                 const requestId = crypto.randomUUID();
-                setStepRequestId(requestId);
                 onSend({
                   ...source.identity,
                   requestId,
@@ -200,7 +200,6 @@ export function DestinationReplay({
             }
             onPreview={(column, retainedRowId, discardRedo) => {
               const requestId = crypto.randomUUID();
-              setStepRequestId(requestId);
               onSend({
                 ...source.identity,
                 requestId,

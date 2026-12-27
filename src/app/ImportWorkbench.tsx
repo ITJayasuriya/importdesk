@@ -136,7 +136,7 @@ export function ImportWorkbench() {
       ) {
         setDestinationInspection(reply);
         setStatus(
-          `Destination inspection ready: ${reply.issues.total} issues. Inventory repairs unchanged.`,
+          `Destination inspection ready: ${reply.issues.total} issues. Active destination and repairs unchanged.`,
         );
         return;
       }
@@ -622,8 +622,37 @@ export function ImportWorkbench() {
           key={`destination:${source.identity.sessionId}:${source.identity.revision}`}
           headers={source.headers}
           busy={busy}
+          stepCount={customSession?.stepCount ?? stepCount}
+          preview={
+            customPreview?.origin === "PREVIEW_DESTINATION_SCHEMA"
+              ? customPreview
+              : null
+          }
+          onPreview={(text, mapping) =>
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "PREVIEW_DESTINATION_SCHEMA",
+              text,
+              mapping,
+            })
+          }
+          onApply={() => {
+            if (customPreview?.origin !== "PREVIEW_DESTINATION_SCHEMA") return;
+            send({
+              ...source.identity,
+              requestId: crypto.randomUUID(),
+              type: "COMMIT_DESTINATION_RECIPE",
+              previewId: customPreview.requestId,
+              replaceCurrent: true,
+            });
+            commitFocus.current = "custom-step-heading";
+          }}
           result={destinationInspection}
-          onChange={() => setDestinationInspection(null)}
+          onChange={() => {
+            setDestinationInspection(null);
+            setCustomPreview(null);
+          }}
           onInspect={(text, mapping, page, filter) =>
             send({
               ...source.identity,
@@ -642,7 +671,11 @@ export function ImportWorkbench() {
           source={source}
           busy={busy}
           customSession={customSession}
-          customPreview={customPreview}
+          customPreview={
+            customPreview?.origin === "PREVIEW_DESTINATION_SCHEMA"
+              ? null
+              : customPreview
+          }
           customIssues={customIssues}
           customDuplicates={customDuplicates}
           onDuplicatesChange={() => {

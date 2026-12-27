@@ -41,31 +41,74 @@ test("custom scalar authoring previews exact values, branches with consent and s
     required: true,
     unique: false,
   });
-  recipe.mapping.date = 3;
-  recipe.steps = [];
   await page
-    .getByLabel("Choose custom destination recipe JSON", { exact: true })
+    .getByLabel("Choose destination schema JSON", { exact: true })
     .setInputFiles({
       name: "parts.json",
       mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(recipe)),
+      buffer: Buffer.from(JSON.stringify(recipe.destination)),
     });
   const imported = page.locator('[aria-labelledby="custom-recipe-heading"]');
-  await imported
+  const destination = page.locator('[aria-labelledby="destination-heading"]');
+  await destination
     .locator("label")
-    .filter({ hasText: "I confirm replacing" })
+    .filter({ hasText: "I confirm the custom destination" })
     .locator("input")
     .check();
+  const previewDestination = destination.getByRole("button", {
+    name: "Preview mapped destination",
+    exact: true,
+  });
+  await expect(previewDestination).toBeDisabled();
+  const replacementConsent = destination
+    .locator("label")
+    .filter({ hasText: "I confirm replacing" })
+    .locator("input");
+  await replacementConsent.check();
   await page.context().setOffline(true);
-  await imported
-    .getByRole("button", {
-      name: "Preview custom recipe replacement",
+  await previewDestination.click();
+  await expect(
+    destination.locator("#destination-preview-heading"),
+  ).toBeFocused();
+  const activate = destination.getByRole("button", {
+    name: "Replace with 0 recipe steps",
+    exact: true,
+  });
+  await expect(
+    imported.getByRole("button", {
+      name: "Replace with 0 recipe steps",
       exact: true,
-    })
-    .click();
-  await imported
-    .getByRole("button", { name: "Replace with 0 recipe steps", exact: true })
-    .click();
+    }),
+  ).toHaveCount(0);
+  await replacementConsent.uncheck();
+  await expect(activate).toHaveCount(0);
+  await replacementConsent.check();
+  await previewDestination.click();
+  await destination.screenshot({
+    path: `/tmp/importdesk-activation-${browserName}-desktop.png`,
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const select of await destination.locator("select").all()) {
+    expect(
+      await select.evaluate((node) => node.getBoundingClientRect().height),
+    ).toBeGreaterThanOrEqual(44);
+    expect(
+      await select.evaluate((node) =>
+        parseFloat(getComputedStyle(node).fontSize),
+      ),
+    ).toBeGreaterThanOrEqual(16);
+  }
+  await destination.screenshot({
+    path: `/tmp/importdesk-activation-${browserName}-mobile.png`,
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await activate.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#custom-step-heading")).toBeFocused();
   const panel = page.locator('[aria-labelledby="custom-step-heading"]');
   const operation = panel.getByRole("combobox", {
     name: "Custom repair operation",

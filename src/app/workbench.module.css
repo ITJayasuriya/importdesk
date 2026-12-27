@@ -114,6 +114,7 @@
   min-width: 0;
 }
 .mappingGrid select {
+  height: 2.75rem;
   margin-block-start: 0.5rem;
   width: 100%;
 }

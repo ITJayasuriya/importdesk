@@ -12,11 +12,16 @@ import {
 import type { IssueFilter } from "../../domain/issues";
 import type { Reply } from "../../worker/protocol";
 import { IssueReview } from "../review/IssueReview";
+import { RecipePreview } from "../history/RecipePreview";
 import styles from "../../app/workbench.module.css";
 
 type Props = {
   headers: string[];
   busy: boolean;
+  stepCount: number;
+  preview: Extract<Reply, { type: "destination_recipe_preview" }> | null;
+  onPreview: (text: string, mapping: DestinationMapping) => void;
+  onApply: () => void;
   result:
     | (Reply & {
         type: "destination_schema_inspected" | "destination_recipe_inspected";
@@ -34,6 +39,10 @@ type Props = {
 export function DestinationInspection({
   headers,
   busy,
+  stepCount,
+  preview,
+  onPreview,
+  onApply,
   result,
   onChange,
   onInspect,
@@ -55,6 +64,7 @@ export function DestinationInspection({
   }, [schema]);
   const [mapping, setMapping] = useState<DestinationMapping>({});
   const [confirmed, setConfirmed] = useState(false);
+  const [replaceConfirmed, setReplaceConfirmed] = useState(false);
   const [reading, setReading] = useState(false);
   const [error, setError] = useState("");
   const errorFocus = useRef<HTMLParagraphElement>(null);
@@ -81,9 +91,10 @@ export function DestinationInspection({
     >
       <h2 id="destination-heading">Inspect a custom destination</h2>
       <p>
-        Load a constrained schema JSON to inspect original source values against
-        its rules. This inspection does not apply repairs or enable
-        custom-destination exports. Inventory repairs below remain separate.
+        Load a constrained schema JSON and confirm its source columns. Inspect
+        original values, or preview activating these rules for repairs and
+        exports. Activation starts from the original and replaces all repair
+        history, including redo steps.
       </p>
       <label>
         Choose destination schema JSON
@@ -98,6 +109,7 @@ export function DestinationInspection({
             setSchema(null);
             setMapping({});
             setConfirmed(false);
+            setReplaceConfirmed(false);
             setError("");
             onChange();
             setReading(true);
@@ -175,6 +187,7 @@ export function DestinationInspection({
                               : Number(event.target.value),
                         });
                         setConfirmed(false);
+                        setReplaceConfirmed(false);
                         onChange();
                       }}
                     >
@@ -222,6 +235,7 @@ export function DestinationInspection({
                   disabled={problems.length > 0}
                   onChange={(event) => {
                     setConfirmed(event.target.checked);
+                    setReplaceConfirmed(false);
                     onChange();
                   }}
                 />
@@ -237,21 +251,56 @@ export function DestinationInspection({
             </fieldset>
           </form>
           {confirmed && (
-            <IssueReview
-              idPrefix="destination-issue"
-              fields={schema.fields}
-              destinationLabel={schema.label}
-              busy={busy}
-              result={
-                result?.type === "destination_schema_inspected"
-                  ? result.issues
-                  : null
-              }
-              onChange={onChange}
-              onPage={(page, filter) =>
-                onInspect(JSON.stringify(schema), mapping, page, filter)
-              }
-            />
+            <>
+              <label className={styles.check}>
+                <input
+                  type="checkbox"
+                  disabled={busy}
+                  checked={replaceConfirmed}
+                  onChange={(event) => {
+                    setReplaceConfirmed(event.target.checked);
+                    onChange();
+                  }}
+                />
+                I confirm replacing the active destination and all repair
+                history, including redo steps, with these mappings and no
+                repairs
+              </label>
+              <button
+                disabled={busy || !replaceConfirmed}
+                onClick={() => onPreview(JSON.stringify(schema), mapping)}
+              >
+                Preview mapped destination
+              </button>
+              {preview && (
+                <RecipePreview
+                  preview={preview}
+                  fields={schema.fields}
+                  mapping={mapping}
+                  headers={headers}
+                  stepCount={stepCount}
+                  idPrefix="destination"
+                  busy={busy}
+                  blocked={!replaceConfirmed}
+                  onApply={onApply}
+                />
+              )}
+              <IssueReview
+                idPrefix="destination-issue"
+                fields={schema.fields}
+                destinationLabel={schema.label}
+                busy={busy}
+                result={
+                  result?.type === "destination_schema_inspected"
+                    ? result.issues
+                    : null
+                }
+                onChange={onChange}
+                onPage={(page, filter) =>
+                  onInspect(JSON.stringify(schema), mapping, page, filter)
+                }
+              />
+            </>
           )}
         </>
       )}

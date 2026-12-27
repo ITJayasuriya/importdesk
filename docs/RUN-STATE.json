@@ -103,14 +103,15 @@
     "whole-project-release-audit-2026-12-26",
     "clean-contributor-setup-verification",
     "sha-bound-parser-security-integration",
-    "mapped-schema-canonical-worker-preview"
+    "mapped-schema-canonical-worker-preview",
+    "mapped-schema-operator-activation-roundtrip"
   ],
-  "actual_commit_shas": [],
+  "actual_commit_shas": ["73830be29c319e6dd3568b86ec45190e7839cc38"],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
   "last_tested_sha": "224db9d3db6cea7a534a444a1e6b70b54eec8d92",
   "actual_test_results": {
-    "local": "check/132units/build pass; 4 affected Chromium/WebKit cases pass before final select-height/preview-origin simplification",
+    "local": "Activation tree: check132unitsbuild pass; all66ChromiumWebKit cases pass40.2s; desktop360pxWebKit screenshots inspected; 44px/16px mapping assertions and offline/storage/CSV replay pass",
     "live": "Readonly Chromium live aa5fa66729fb:5rows,2exact000123,ambiguousdate,0errors,4sameoriginGET/no bodies,0IDB/localStorage; CSP absent; no deployment.",
     "review": "Ponytail/Thermo whole-project self-review docs/review-2026-12-26.md; resolved missing production CSP/earlyZod eval probe, storage-cancel confusion, reviewed parser security pins, stale ADR/testing/ops docs; Interface/BetterTypography and actualdesktop360pxWebKit inspection. No independent human approval.",
     "ci": "PR41 exact head53588092ba615e2a02ce7787407d7a91f4b3bb36 CI51979575756 qualitysuccess: npmci/check/95units/build/66LinuxChromiumFirefoxWebKit cases. Actual two-file patch rereviewed matches local224db9d parser/types exact versions and lock integrities. Newer local work still lacks remoteCI.",
@@ -125,10 +126,10 @@
     "post_merge_ci": "Main51984402044 completed success for a7b52af (GitHub connector verified27Dec)",
     "activation_worker": "3 focused unit cases pass: canonical empty recipe/source digest/export, consent/mappings/stale single-use, cancellation/supersession"
   },
-  "next_action": "Commit canonical worker activation contract; rerun browser suite after select-height/preview-origin review fixes",
+  "next_action": "Commit verified activation UI; implement bounded user-controlled diagnostics with exact allowlist excluding filenames/values/errors",
   "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected exact feature push/Cloudflare destination; do not retry or substitute mutation routes. Current-head feature Linux CI/integration/deploy remain blocked; independent local work proceeds.",
-  "updated_at": "2026-12-27T09:54:42.214783+00:00",
+  "updated_at": "2026-12-27T09:55:59.486973+00:00",
   "merge_sha": "a7b52af5d19452fbfb98efa7ec2b8ce39a1df3fb",
   "previous_unfinished_day": {
     "local_date": "2026-12-26",

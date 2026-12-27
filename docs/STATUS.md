@@ -1532,3 +1532,13 @@ localhost execution (sandbox listen EPERM). Actual desktop/360px WebKit screensh
 inspected; mapping selects still used WebKit intrinsic22px height despite min-height.
 Set existing mapping select rule to explicit44px height; regression asserts mobile
 16px type and44px height. Final browser rerun follows this correction.
+
+Final activation UI tree: check/132units/build and all66Chromium/WebKit cases pass
+(40.2s), including explicit schema activation, preview invalidation, keyboard apply/
+focus, all five scalar operations, branch consent, explicit IDB save/reload and
+downloaded recipe replay with exactCSV. Mobile mapping controls assert44px height
+and16px font. Actual desktop/360px WebKit screenshots inspected. Structural review
+replaced redundant step-request state with the new preview origin; no unrelated
+Apply control renders a schema preview. Worker commit73830be; operator commit follows.
+Next implement the plan’s data-free diagnostic download; worker crash/stuck recovery,
+manualAT/current-head LinuxCI/integration/deployment/release remain open.
