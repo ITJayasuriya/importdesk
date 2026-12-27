@@ -94,6 +94,14 @@ export const requestSchema = z.discriminatedUnion("type", [
   z
     .object({
       ...identity,
+      type: z.literal("PREVIEW_DESTINATION_SCHEMA"),
+      text: z.string().max(SCHEMA_BYTES),
+      mapping: z.record(z.string().min(1).max(64), column),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
       type: z.literal("PREVIEW_DESTINATION_RECIPE"),
       text: z.string().max(RECIPE_BYTES),
     })

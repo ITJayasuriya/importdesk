@@ -1507,3 +1507,28 @@ data-free diagnostics and worker recovery; current-head Linux CI/integration,
 manual accessibility/deployed verification and release remain open. Full v1 is
 unfinished;5January2027 remains at risk. This merge is not a second delivery day
 or an extra counted implementation commit.
+
+Recovery documentation committed as `ec319215015755d5ac8eafa88180b5fa0713c383` at 2026-12-26T17:45:37.753045+00:00. Six meaningful local commits today against the retained target of five; the remote squash merge is not counted again. Final RUN-STATE/STATUS handoff remains dirty for continuity. Main CI is pending, and v1 remains unfinished.
+
+## 27 December — direct mapped destination activation in progress
+
+Retained existing feature branch and operational files; acquired atomic writer lock.
+New daily target5 selected once. Parser merge a7b52af mainCI51984402044 is now
+completed/success. Open PR42/40/29/28/1 remain deferred; no implementationPR covers
+newer local work. Prior exact branch-push/Cloudflare automatic approval block remains;
+no retry or alternate mutation route.
+
+Mapped schemas now enter the canonical source-bound recipe preview/replay/atomic
+commit path as zero-step recipes, with explicit preview origin. No second mutation
+engine or storage format. Three focused worker tests pass for exact string export,
+source digest, optional null mappings, redo preservation before replacement, strict
+mappings, consent, single-use/stale previews and cancellation/supersession. UI
+integration is in progress; full checks and browser verification follow. Deadline
+5January2027 unchanged; fullv1/release/integration/deployment remain unfinished.
+
+Worker activation check/132units/build pass. Four affected Chromium/WebKit
+inspection/activation/scalar/history/storage/replay journeys pass after approved
+localhost execution (sandbox listen EPERM). Actual desktop/360px WebKit screenshots
+inspected; mapping selects still used WebKit intrinsic22px height despite min-height.
+Set existing mapping select rule to explicit44px height; regression asserts mobile
+16px type and44px height. Final browser rerun follows this correction.

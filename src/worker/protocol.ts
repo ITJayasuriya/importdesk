@@ -18,6 +18,11 @@ export type Reply = Identity &
       }
     | {
         type: "destination_recipe_preview";
+        origin:
+          | "PREVIEW_DESTINATION_SCHEMA"
+          | "PREVIEW_DESTINATION_RECIPE"
+          | "PREVIEW_DESTINATION_STEP"
+          | "PREVIEW_DESTINATION_DUPLICATE";
         duplicate?: DuplicatePreview;
         destination: import("../domain/destination-schema").DestinationSchema;
         mapping: import("../domain/recipe").DestinationRecipe["mapping"];

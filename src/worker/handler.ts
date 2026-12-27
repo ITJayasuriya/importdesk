@@ -243,11 +243,15 @@ export function createHandler(send: (reply: Reply) => void) {
         }
       }
       if (
+        request.type === "PREVIEW_DESTINATION_SCHEMA" ||
         request.type === "PREVIEW_DESTINATION_RECIPE" ||
         request.type === "PREVIEW_DESTINATION_STEP" ||
         request.type === "PREVIEW_DESTINATION_DUPLICATE"
       ) {
-        if (request.type !== "PREVIEW_DESTINATION_RECIPE") {
+        if (
+          request.type === "PREVIEW_DESTINATION_STEP" ||
+          request.type === "PREVIEW_DESTINATION_DUPLICATE"
+        ) {
           if (!session.destination)
             throw new Error("No custom destination recipe is active.");
           if (session.cursor < session.steps.length && !request.discardRedo)
@@ -271,24 +275,38 @@ export function createHandler(send: (reply: Reply) => void) {
           (!choice || cancelled())
         )
           return;
-        // Appending uses the same source-bound replay, preview and atomic commit as imported recipes.
-        const recipe = readDestinationRecipe(
-          request.type === "PREVIEW_DESTINATION_RECIPE"
-            ? request.text
-            : JSON.stringify({
-                ...session.destination,
-                source: {
-                  headers: session.source.headers,
-                  digest: await sourceDigest(session.source),
-                },
-                steps: [
-                  ...activeSteps,
-                  request.type === "PREVIEW_DESTINATION_DUPLICATE"
-                    ? choice!.step
-                    : request.step,
-                ],
-              }),
-        );
+        // Mapped schemas and appended repairs use the same validated recipe/atomic commit as imports.
+        let recipe: DestinationRecipe;
+        if (request.type === "PREVIEW_DESTINATION_RECIPE") {
+          recipe = readDestinationRecipe(request.text);
+        } else {
+          const content =
+            request.type === "PREVIEW_DESTINATION_SCHEMA"
+              ? {
+                  version: 2,
+                  destination: readDestinationSchema(request.text),
+                  mapping: request.mapping,
+                  steps: [],
+                }
+              : {
+                  ...session.destination,
+                  steps: [
+                    ...activeSteps,
+                    request.type === "PREVIEW_DESTINATION_DUPLICATE"
+                      ? choice!.step
+                      : request.step,
+                  ],
+                };
+          recipe = readDestinationRecipe(
+            JSON.stringify({
+              ...content,
+              source: {
+                headers: session.source.headers,
+                digest: await sourceDigest(session.source),
+              },
+            }),
+          );
+        }
         const steps = await replayDestinationRecipe(
           recipe,
           session.source,
@@ -313,6 +331,7 @@ export function createHandler(send: (reply: Reply) => void) {
         send({
           ...identity,
           type: "destination_recipe_preview",
+          origin: request.type,
           ...(choice ? { duplicate: choice.preview } : {}),
           destination: recipe.destination,
           mapping: recipe.mapping,
