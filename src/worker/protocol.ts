@@ -100,7 +100,11 @@ export type Reply = Identity &
         result: import("../domain/issues").IssuePage<string>;
       }
     | { type: "cancelled" }
-    | { type: "error"; message: string }
+    | {
+        type: "error";
+        message: string;
+        code: import("../domain/diagnostics").DiagnosticErrorCode;
+      }
   );
 export function matchesReply(reply: Identity, active: Identity): boolean {
   return (

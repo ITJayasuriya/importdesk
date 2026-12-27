@@ -1548,3 +1548,18 @@ activation, replacement/redo implications, optional null fields, exact parts fix
 repairs/export and downloaded recipe replay; removed stale claims that custom
 authoring and persistence are absent. Review findings/evidence are recorded in
 review-2026-12-27.md. Product5e82d06 is the tested activation revision.
+
+Diagnostic contract implemented: fixed version/bounds/capability projection, no
+file/session/recipe/Error serialization and strictrevision/codeallowlists. Worker
+errors now carry stable codes separately from private messages.15focused domain/
+worker tests pass;134full units/build pass. Initial fullcheck found test formatting;
+corrected and a final fullcheck remains required.2focused Chromium/WebKit diagnostic
+journeys pass offline, exactpreview/download, codes/Blobcleanup, preservedsource,
+nostorage/payloads/axe/360pxoverflow. Actualdesktop360pxWebKit screenshots inspected.
+Final68browser/builtpolicy suites and live readonlyverification follow.
+
+Final diagnostic source check/134units/build now pass after formatting correction.
+Main153.07kBgzip/509.89kBraw emits existing Vitechunkadvisory; gzip remains below
+250KiBproposedinitialbudget. Full68localbrowser suite running; builtpolicy follows.
+Diagnostic domain/errorcodecontract commit follows; operator files remain intact
+for its next coherent UI/regression commit. No push/merge/deploy attempted.

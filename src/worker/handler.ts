@@ -31,7 +31,7 @@ import {
   repairedRow,
   type RepairStep,
 } from "../domain/repair";
-import { parseCsv, type Source } from "../domain/csv";
+import { ImportError, parseCsv, type Source } from "../domain/csv";
 import { matchesReply, type Identity, type Reply } from "./protocol";
 import { requestSchema } from "./request-schema";
 
@@ -830,6 +830,7 @@ export function createHandler(send: (reply: Reply) => void) {
       send({
         ...identity,
         type: "error",
+        code: error instanceof ImportError ? error.code : "REQUEST",
         message:
           error instanceof Error
             ? error.message

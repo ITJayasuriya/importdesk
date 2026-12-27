@@ -8,6 +8,16 @@ const request = (text: string) => ({
   file: new Blob([text]),
   options: { delimiter: ",", header: true },
 });
+it("returns stable diagnostic codes while keeping private validation messages separate", async () => {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  await handle(request(""));
+  expect(replies.at(-1)).toMatchObject({ type: "error", code: "EMPTY" });
+  await handle(request('id\n"unclosed'));
+  expect(replies.at(-1)).toMatchObject({ type: "error", code: "CSV" });
+  await handle({ ...identity, type: "GET_ROWS", page: 0 });
+  expect(replies.at(-1)).toMatchObject({ type: "error", code: "REQUEST" });
+});
 it("returns only current page and refuses a different session or revision", async () => {
   const replies: Reply[] = [];
   const handle = createHandler((reply) => replies.push(reply));
