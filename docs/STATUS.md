@@ -1510,56 +1510,85 @@ or an extra counted implementation commit.
 
 Recovery documentation committed as `ec319215015755d5ac8eafa88180b5fa0713c383` at 2026-12-26T17:45:37.753045+00:00. Six meaningful local commits today against the retained target of five; the remote squash merge is not counted again. Final RUN-STATE/STATUS handoff remains dirty for continuity. Main CI is pending, and v1 remains unfinished.
 
-## 27 December — direct mapped destination activation in progress
+## 27 December — mapped destination activation and private diagnostics
 
-Retained existing feature branch and operational files; acquired atomic writer lock.
-New daily target5 selected once. Parser merge a7b52af mainCI51984402044 is now
-completed/success. Open PR42/40/29/28/1 remain deferred; no implementationPR covers
-newer local work. Prior exact branch-push/Cloudflare automatic approval block remains;
-no retry or alternate mutation route.
+Implemented locally on `feat/schema-driven-validation`; no integration PR or
+new deployment. Retained the existing branch and unfinished operational records.
+Acquired the exclusive repository writer lock. Daily target: 5, selected once.
+Full v1 remains unfinished; 5 January 2027 is unchanged and delivery is at risk.
 
-Mapped schemas now enter the canonical source-bound recipe preview/replay/atomic
-commit path as zero-step recipes, with explicit preview origin. No second mutation
-engine or storage format. Three focused worker tests pass for exact string export,
-source digest, optional null mappings, redo preservation before replacement, strict
-mappings, consent, single-use/stale previews and cancellation/supersession. UI
-integration is in progress; full checks and browser verification follow. Deadline
-5January2027 unchanged; fullv1/release/integration/deployment remain unfinished.
+### Delivered and reviewed
 
-Worker activation check/132units/build pass. Four affected Chromium/WebKit
-inspection/activation/scalar/history/storage/replay journeys pass after approved
-localhost execution (sandbox listen EPERM). Actual desktop/360px WebKit screenshots
-inspected; mapping selects still used WebKit intrinsic22px height despite min-height.
-Set existing mapping select rule to explicit44px height; regression asserts mobile
-16px type and44px height. Final browser rerun follows this correction.
+- Confirmed schema mappings can now activate through **Preview mapped destination**,
+  without hand-written empty recipe JSON. The worker computes real source metadata
+  and shares canonical v2 replay, validation, single-use preview and atomic commit.
+  Activation requires explicit replacement of the destination and all history,
+  including redo; preview leaves existing work intact. Original strings stay exact.
+- The existing before/after inspector shows counts and mappings. Mapping/consent
+  edits clear previews. Keyboard application focuses custom repair controls.
+  Preview origin replaces redundant request-ID state and keeps each Apply control
+  tied to its own capability. WebKit mapping selects now have explicit 44px height;
+  mobile tests assert both height and 16px text.
+- **Local diagnostics** explicitly prepares an inspectable JSON download containing
+  only versions, configured bounds, capability flags and processing error codes.
+  Fixed projection/allowlists exclude filenames, headers, cells, rules, recipes,
+  session IDs and Error messages. Preparing/download creates no browser storage
+  and sends nothing. Replaced/unmounted Blob URLs are revoked.
+- Updated the independent parts repair/replay walkthrough and diagnostic guide.
+  Ponytail/Thermo self-review resolved the findings above; Interface Design and
+  Better Typography preserve the existing workbench. No independent approval was
+  fabricated. See [review](review-2026-12-27.md), [schema walkthrough](destination-schema.md)
+  and [diagnostics](diagnostics.md). App/worker files remain below 1,000 lines;
+  decompose the app before substantial worker-recovery additions.
 
-Final activation UI tree: check/132units/build and all66Chromium/WebKit cases pass
-(40.2s), including explicit schema activation, preview invalidation, keyboard apply/
-focus, all five scalar operations, branch consent, explicit IDB save/reload and
-downloaded recipe replay with exactCSV. Mobile mapping controls assert44px height
-and16px font. Actual desktop/360px WebKit screenshots inspected. Structural review
-replaced redundant step-request state with the new preview origin; no unrelated
-Apply control renders a schema preview. Worker commit73830be; operator commit follows.
-Next implement the plan’s data-free diagnostic download; worker crash/stuck recovery,
-manualAT/current-head LinuxCI/integration/deployment/release remain open.
+### Verification
 
-Operator activation committed5e82d06. Contributor docs now explain direct mapped
-activation, replacement/redo implications, optional null fields, exact parts fixture
-repairs/export and downloaded recipe replay; removed stale claims that custom
-authoring and persistence are absent. Review findings/evidence are recorded in
-review-2026-12-27.md. Product5e82d06 is the tested activation revision.
+Final product source: `npm run check`, 134 unit tests and build pass. All 68 local
+Chromium/WebKit cases pass (40.7 s). Two built-policy cases pass (4.2 s), covering
+worker, formula-safe CSV, diagnostic download, explicit IDB save/reload/reopen/clear
+and blocked fetch/script/blob-worker probes. Pages headers are emulated locally;
+this does not establish deployed enforcement. Initial diagnostic-test formatting
+warning was corrected; the subsequent full check passed.
 
-Diagnostic contract implemented: fixed version/bounds/capability projection, no
-file/session/recipe/Error serialization and strictrevision/codeallowlists. Worker
-errors now carry stable codes separately from private messages.15focused domain/
-worker tests pass;134full units/build pass. Initial fullcheck found test formatting;
-corrected and a final fullcheck remains required.2focused Chromium/WebKit diagnostic
-journeys pass offline, exactpreview/download, codes/Blobcleanup, preservedsource,
-nostorage/payloads/axe/360pxoverflow. Actualdesktop360pxWebKit screenshots inspected.
-Final68browser/builtpolicy suites and live readonlyverification follow.
+New regressions cover real source digest, strict mappings and optional nulls,
+consent/stale/single-use previews, redo preservation until replacement, cancellation
+and supersession. The operator journey starts from schema activation, authors all
+five scalar operations, branches with consent, explicitly saves/reloads and replays
+a downloaded recipe to byte-identical CSV. Diagnostic tests compare displayed JSON
+with downloads, reject private sentinels, verify error codes/Blob cleanup and retain
+the original source. Offline, keyboard/focus, axe and no-overflow checks pass.
+Actual desktop/360px WebKit activation/diagnostic screenshots were inspected.
 
-Final diagnostic source check/134units/build now pass after formatting correction.
-Main153.07kBgzip/509.89kBraw emits existing Vitechunkadvisory; gzip remains below
-250KiBproposedinitialbudget. Full68localbrowser suite running; builtpolicy follows.
-Diagnostic domain/errorcodecontract commit follows; operator files remain intact
-for its next coherent UI/regression commit. No push/merge/deploy attempted.
+Build: 153.07 kB gzip main / 509.89 kB raw; Vite's existing raw chunk-size advisory
+remains. No local Firefox, manual assistive technology, new scale/memory sample or
+human pilot success is claimed. Yesterday's scoped 100k/history evidence remains
+separate. Final tested SHA and commit list are recorded in RUN-STATE.json.
+
+### Remote evidence and blockers
+
+Parser security merge `a7b52af` main CI
+[51984402044](https://github.com/ITJayasuriya/importdesk/actions/runs/51984402044)
+completed successfully. Open PRs #42/#29 have green checks but remain unreviewed;
+#40 is red; #28/#1 conflict with old green checks. None is a reviewed necessary PR
+awaiting CI. Issues #4–9 remain open. No remote mutation occurred this run.
+
+Read-only live Chromium verification still shows `aa5fa66729fb`: 5 rows, two exact
+`000123` cells, ambiguous date intact, zero errors, four same-origin GETs without
+bodies, no IDB/localStorage entries and no mobile overflow. Desktop/mobile screenshots
+were inspected. The live response still lacks CSP and is 21 calendar days behind
+local work since the 6 December deployment. URL: https://isuru-importdesk.pages.dev.
+
+Prior automatic approval review rejected the exact feature push and Cloudflare
+destination because trusted branch/destination authorization was not established.
+Those actions were not retried through any route. Owner resolution remains needed
+for integration/deployment; current-head Linux CI and deployed verification cannot
+be claimed. State remains `blocked_other`, not `completed_day` or full v1.
+
+Next independent work: explicit worker crash/stuck restart with safe state boundaries,
+then manual assistive technology/zoom/forced colors, complete WebKit/device memory
+evidence, current-head Linux CI/integration, deployed header/journey verification
+and stable release/tag. Human pilot validation remains absent and disclosed.
+No quota failure, new automation, force push or protection bypass occurred.
+
+Commits so far: `73830be`, `5e82d06`, `e216320`, `8303ef2`. The diagnostic operator,
+production regression and evidence commit follows as the fifth coherent unit.

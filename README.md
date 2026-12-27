@@ -46,4 +46,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report defects with synthetic data only.
 
 Targeted corrections: [edit one mapped cell](docs/manual-cell-edits.md) with preview, undo and source-bound recipe replay.
 
+For a bug report, [prepare and inspect local diagnostics](docs/diagnostics.md): versions, bounds, capability flags and processing error codes, without file contents or error messages.
+
 Custom destinations: [load a schema, confirm its mappings and activate its rules](docs/destination-schema.md#activate-the-mapped-rules-and-repair-the-parts-fixture) through a preview, without writing recipe JSON. Existing work is replaced only after explicit consent. Custom recipe replay, interactive [scalar authoring](docs/custom-step-authoring.md) and [duplicate review](docs/duplicate-review.md#custom-destinations) reuse canonical previews and history.

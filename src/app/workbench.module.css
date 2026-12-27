@@ -141,3 +141,8 @@
 .duplicateChoice {
   white-space: nowrap;
 }
+.diagnosticJson {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 70ch;
+}

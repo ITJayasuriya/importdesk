@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-27",
-  "state": "in_progress",
-  "planned_daily_goal": "Install confirmed custom destination mappings through existing recipe preview/commit; verify roundtrip and document release gaps",
+  "state": "blocked_other",
+  "planned_daily_goal": "Activate confirmed custom mappings through canonical recipe preview/commit and deliver explicit data-free diagnostics",
   "commit_target": 5,
   "completed_unit_ids": [
     "pure-date-conversion",
@@ -105,37 +105,52 @@
     "sha-bound-parser-security-integration",
     "mapped-schema-canonical-worker-preview",
     "mapped-schema-operator-activation-roundtrip",
-    "data-free-diagnostic-projection-error-codes"
+    "data-free-diagnostic-projection-error-codes",
+    "explicit-diagnostic-download-privacy-browser-policy"
   ],
   "actual_commit_shas": [
     "73830be29c319e6dd3568b86ec45190e7839cc38",
     "5e82d065bf9501e13398d4b6df24821ff773afc2",
-    "e216320f94a59d454c4d7a37d69018d5e2ff45ea"
+    "e216320f94a59d454c4d7a37d69018d5e2ff45ea",
+    "8303ef22dd1539020067d4eb4c173f7f27d17177"
   ],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
   "last_tested_sha": "5e82d065bf9501e13398d4b6df24821ff773afc2",
   "actual_test_results": {
-    "local": "Diagnostic tree final check134unitsbuild pass; full68ChromiumWebKit suite in_progress. Main153.07kBgzip/509.89kBraw Viteadvisory.",
-    "live": "Readonly Chromium live aa5fa66729fb:5rows,2exact000123,ambiguousdate,0errors,4sameoriginGET/no bodies,0IDB/localStorage; CSP absent; no deployment.",
-    "review": "Ponytail/Thermo whole-project self-review docs/review-2026-12-26.md; resolved missing production CSP/earlyZod eval probe, storage-cancel confusion, reviewed parser security pins, stale ADR/testing/ops docs; Interface/BetterTypography and actualdesktop360pxWebKit inspection. No independent human approval.",
+    "local": "Final product source: check134unitsbuild pass; full68ChromiumWebKit pass40.7s;2built-policy cases pass4.2s including diagnosticBlobdownload. Main153.07kBgzip/509.89kBraw Viteadvisory. No localFirefox/manualAT/newscale.",
+    "live": "Readonly27DecChromium liveaa5fa66729fb:5rows,2exact000123,ambiguousdateintact,0errors,4sameoriginGET/nobodies,0IDB/localStorage,nooverflow,desktop360pxscreenshots. CSPabsent;no deployment.",
+    "review": "PonytailThermo self-review27Dec: canonicalemptyrecipe nosecondengine, explicitprevieworigin deletesredundantsteprequeststate,44pxWebKitmappingselects,diagnosticallowlist excludesprivateError/state. InterfaceBetterTypography actualdesktop360pxWebKit screenshots/16px/44px/keyboardfocus/axe;no independentapproval.",
     "ci": "PR41 exact head53588092ba615e2a02ce7787407d7a91f4b3bb36 CI51979575756 qualitysuccess: npmci/check/95units/build/66LinuxChromiumFirefoxWebKit cases. Actual two-file patch rereviewed matches local224db9d parser/types exact versions and lock integrities. Newer local work still lacks remoteCI.",
     "labels": "No PR created this run; no label mutation.",
     "merge": "PR41 normal exact-head squashmerge succeeded a7b52af5d19452fbfb98efa7ec2b8ce39a1df3fb after head5358809 qualityCI51979575756 success; reviewthreads/reviews empty, no fabricated independent approval or bypass. Five earlier daily local commits retained; merge not double-counted. Recovery evidence committed asec319215015755d5ac8eafa88180b5fa0713c383; six meaningful local26Dec commits against retained target5; remote squashmerge not double-counted.",
     "performance": "224db9d final100k\u00d720/100steps/cursor99:2ChromiumWebKit samples pass all300k exportedrows/cells,bytes,redo/undo/prepare/cancel. Restore5002.2/3634ms; cancel27.1/27ms; Chromium tasks162/157ms, aggregate sampledRSSpeak1922203648bytes (~1.79GiB) includes test/shared pages. WebKitmemory incomplete;one sample/engine, no statistics/lowmemory claim. e7f5d13 baseline retained separately.",
     "maximum_history": "New 100-step saved-history regression passes Chromium/WebKit; previous good storage retained after 101-step and corrupt final-redo saves. Exact export redo/undo roundtrip passes on 2 rows; not large-row/max-history performance.",
     "operator": "Five scalar forms, request-bound preview origin, invalid record bound, parameter invalidation, redo consent, explicit saved-session reload and authored recipe replay produce identical exact CSV.",
-    "production": "224db9d clean checkout:2ChromiumWebKit built-policy journeys pass, including import/safeCSV/IDBsave/reload/reopen/clear and blocked fetch/inline/blobworker probes. Pages global headers emulated; live CSP absent.",
+    "production": "2ChromiumWebKit built Pages-header emulation cases pass: worker/safeCSV/diagnosticJSON/explicitIDBsave/reload/reopen/clear and blockedfetch/script/blobworker. Actual liveCSPstillabsent;notdeployed.",
     "reconciliation": "Fetched origin/main a7b52af read-only; exact lockfile and dependency maps equal local296d984. Only package script difference is existing local production-test command. Did not switch/reset/merge dirty feature checkout or discard any files.",
     "recovery_validation": "Recovery docs-only changes: npm run check and git diff --check passed. No local unit/build/browser rerun because product source unchanged; prior local224db9d evidence retained separately. PR41 current-head Linux quality95units/66browsercases passed.",
     "post_merge_ci": "Main51984402044 completed success for a7b52af (GitHub connector verified27Dec)",
     "activation_worker": "3 focused unit cases pass: canonical empty recipe/source digest/export, consent/mappings/stale single-use, cancellation/supersession",
-    "diagnostics": "15focused domain/worker tests and2ChromiumWebKit diagnostic cases pass. ExactJSON vs download, private-sentinel absence, CSV/NONE codes, blob cleanup, no storage/payloads. First fullcheck formatting warning fixed; fullcheck rerun required."
+    "diagnostics": "15focused domain/worker tests and2ChromiumWebKit diagnostic cases pass. ExactJSON vs download, private-sentinel absence, CSV/NONE codes, blob cleanup, no storage/payloads. First fullcheck formatting warning fixed; fullcheck rerun required.",
+    "triage": "Maina7b52af CI51984402044success. PR42e9e699b/CI51984697749green,29c8bd243/51984691920green,400be1e03/51984850111red;28b94255e/1=7aa2158conflicting oldgreen. Unreviewed/deferred;no necessaryreviewedPRawaitingCI. Issues4-9open;no mutations."
   },
-  "next_action": "Finish68browser suite then built-policy2engine regression; inspect readonly live and commit diagnostic UI/evidence",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Finish diagnostic operator/evidence commit and finalcheck/build; next existing run implement explicit worker crash/stuck restart without silent loss, then manual accessibility/current-head Linux integration/deployed verification/release. Exact feature push/Cloudflare remain prior approval-blocked; no retry/alternate routes.",
+  "dirty_files": [
+    "README.md",
+    "docs/OPERATIONS.md",
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/review-2026-12-27.md",
+    "docs/diagnostics.md",
+    "production/security.spec.ts",
+    "src/app/ImportWorkbench.tsx",
+    "src/app/workbench.module.css",
+    "src/features/diagnostics/DiagnosticDownload.tsx",
+    "tests/diagnostics.spec.ts"
+  ],
   "blocker": "Prior automatic approval review rejected exact feature push/Cloudflare destination; do not retry or substitute mutation routes. Current-head feature Linux CI/integration/deploy remain blocked; independent local work proceeds.",
-  "updated_at": "2026-12-27T10:01:46.836041+00:00",
+  "updated_at": "2026-12-27T10:03:26.260570+00:00",
   "merge_sha": "a7b52af5d19452fbfb98efa7ec2b8ce39a1df3fb",
   "previous_unfinished_day": {
     "local_date": "2026-12-26",

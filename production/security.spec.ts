@@ -84,6 +84,22 @@ test("built worker, export and opt-in storage work with the shipped restrictive 
   const csv = await readFile((await (await download).path())!, "utf8");
   expect(csv).toContain('"000126"');
   expect(csv).toContain("'=HYPERLINK");
+  await page
+    .getByRole("button", { name: "Prepare diagnostic report", exact: true })
+    .click();
+  const diagnosticDownload = page.waitForEvent("download");
+  await page
+    .getByRole("link", { name: "Download diagnostic JSON", exact: true })
+    .click();
+  const diagnostic = JSON.parse(
+    await readFile((await (await diagnosticDownload).path())!, "utf8"),
+  );
+  expect(diagnostic).toMatchObject({
+    version: 1,
+    application: "ImportDesk",
+    errorCode: "NONE",
+  });
+  expect(JSON.stringify(diagnostic)).not.toContain("asset_id");
   await page.getByRole("checkbox", { name: "I allow saving" }).check();
   await page.getByRole("button", { name: "Prepare session save" }).click();
   await page.getByRole("button", { name: "Save prepared session" }).click();

@@ -1,4 +1,6 @@
 import { SavedSessionPanel } from "../features/sessions/SavedSessionPanel";
+import { DiagnosticDownload } from "../features/diagnostics/DiagnosticDownload";
+import type { DiagnosticErrorCode } from "../domain/diagnostics";
 import type { SessionSnapshot } from "../storage/session-snapshot";
 import { DestinationReplay } from "../features/history/DestinationReplay";
 import { DestinationInspection } from "../features/import/DestinationInspection";
@@ -49,6 +51,8 @@ export function ImportWorkbench() {
     "Choose a CSV or try the synthetic inventory.",
   );
   const [error, setError] = useState("");
+  const [diagnosticCode, setDiagnosticCode] =
+    useState<DiagnosticErrorCode>("NONE");
   const [source, setSource] = useState<{
     identity: Identity;
     name: string;
@@ -108,10 +112,11 @@ export function ImportWorkbench() {
       { type: "module" },
     );
     worker.current = instance;
-    const fail = (message: string) => {
+    const fail = (message: string, code: DiagnosticErrorCode) => {
       commitFocus.current = null;
       setBusy(false);
       setError(message);
+      setDiagnosticCode(code);
     };
     instance.onmessage = (event: MessageEvent<Reply>) => {
       const reply = event.data;
@@ -122,7 +127,7 @@ export function ImportWorkbench() {
       }
       setBusy(false);
       if (reply.type === "error") {
-        fail(reply.message);
+        fail(reply.message, reply.code);
         return;
       }
       if (reply.type === "cancelled") {
@@ -319,6 +324,7 @@ export function ImportWorkbench() {
     instance.onerror = () =>
       fail(
         "The worker stopped unexpectedly. Reload and select the original file again; the saved copy, if any, is unchanged.",
+        "WORKER",
       );
     return () => {
       active.current = null;
@@ -339,6 +345,7 @@ export function ImportWorkbench() {
   }, [source?.identity.revision]);
 
   function send(request: Request) {
+    setDiagnosticCode("NONE");
     setSessionSnapshot(null);
     commitFocus.current = null;
     setCustomPreview(null);
@@ -976,6 +983,7 @@ export function ImportWorkbench() {
           })
         }
       />
+      <DiagnosticDownload key={diagnosticCode} code={diagnosticCode} />
       <footer>
         In development · Local processing, explicit choices, unchanged
         originals. Revision {__BUILD_REVISION__}.
