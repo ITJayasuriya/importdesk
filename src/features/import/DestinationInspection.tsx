@@ -89,7 +89,9 @@ export function DestinationInspection({
       aria-labelledby="destination-heading"
       className={`${styles.panel} ${styles.repairReview}`}
     >
-      <h2 id="destination-heading">Inspect a custom destination</h2>
+      <h2 id="destination-heading" tabIndex={-1}>
+        Inspect a custom destination
+      </h2>
       <p>
         Load a constrained schema JSON and confirm its source columns. Inspect
         original values, or preview activating these rules for repairs and

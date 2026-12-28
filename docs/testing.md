@@ -98,3 +98,19 @@ Fresh import/restart creates no IndexedDB or localStorage data. The storage UI
 regression holds a WebLock and checks restart is disabled until save completes.
 The built-policy journey also restarts/reopens without reload under the shipped
 CSP. These are local checks, not proof of deployed headers or remote Firefox CI.
+
+## 28 December keyboard, reflow and contrast
+
+`tests/accessibility.spec.ts` covers long filenames/schema labels at320px,200% root
+text plus WCAG spacing, native table scrolling, source/duplicate final-page focus
+and forced-color/reduced-motion media states. `tests/keyboard-workbench.spec.ts`
+uses real sequential Tab/Option+Tab and native keys through the documented inventory
+repair, issue review, duplicate choice, undo/redo, safe export, downloaded recipe
+and fresh-source replay. Only the OS file chooser uses its file API. Actual CSVs
+match byte-for-byte and source IDs/date/zero IDB remain. A second case verifies every
+state-derived navigation target, custom activation and clearing through restart.
+
+macOS WebKit uses Option+Tab for all controls; other engines/platforms use Tab.
+Native select type-ahead chooses dates; a100ms held arrow scrolls the bounded table.
+These tests do not verify OS400%zoom, high-contrast rendering, AT or real mobile
+text settings. See the dated review and accessibility report for honest limits.

@@ -21,7 +21,9 @@ export function DiagnosticDownload({ code }: { code: DiagnosticErrorCode }) {
       className={`${styles.panel} ${styles.exportReview}`}
       aria-labelledby="diagnostics-heading"
     >
-      <h2 id="diagnostics-heading">Local diagnostics</h2>
+      <h2 id="diagnostics-heading" tabIndex={-1}>
+        Local diagnostics
+      </h2>
       <p>
         Prepare a report to inspect before sharing with a bug report. It
         contains application versions, limits, browser capability flags and the

@@ -16,7 +16,9 @@ export function WorkerRecovery({
       className={`${styles.panel} ${styles.exportReview}`}
       aria-labelledby="worker-recovery-heading"
     >
-      <h2 id="worker-recovery-heading">Restart local processing</h2>
+      <h2 id="worker-recovery-heading" tabIndex={-1}>
+        Restart local processing
+      </h2>
       <p>
         {failed
           ? "The processing worker is unavailable."

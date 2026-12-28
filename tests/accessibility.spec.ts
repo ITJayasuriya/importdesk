@@ -56,7 +56,11 @@ test("source and duplicate pagination move focus to the updated results, includi
   ).toHaveCount(1);
   // macOS WebKit uses Option+Tab to include every control and link.
   // The updated heading precedes the table in sequential keyboard order.
-  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await page.keyboard.press(
+    browserName === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab",
+  );
   await expect(
     page.getByRole("button", { name: "Review duplicate rows" }),
   ).toBeFocused();
@@ -131,7 +135,11 @@ test("forced colors keep disabled controls distinct and keyboard focus visible",
   });
   await confirm.focus();
   await page.keyboard.press("Space");
-  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await page.keyboard.press(
+    browserName === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab",
+  );
   await expect(submit).toBeFocused();
   await expect(submit).toHaveCSS("outline-style", "solid");
   await expect(submit).toHaveCSS("outline-width", "3px");

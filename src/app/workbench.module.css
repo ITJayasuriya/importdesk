@@ -23,6 +23,17 @@
   max-width: 70ch;
   margin-block: 1.5rem 2rem;
 }
+.sectionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.sectionLinks a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);

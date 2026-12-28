@@ -56,3 +56,14 @@ Actual WebKit320px/enlarged-text and desktop/360px media-emulation screenshots w
 inspected. This does not verify actual browser400% zoom, OS high contrast, physical
 mobile settings or AT reading order. The unverified release table above still applies.
 See [the dated review](review-2026-12-28.md) for findings and limitations.
+
+Native “Workbench sections” links now jump to and focus mounted headings. A footer
+link returns to the navigation. Link targets update after inventory validation,
+custom activation, source replacement and worker restart; no stale hidden targets,
+keyboard shortcut interception or fixed overlay. Tests perform the complete sample
+repair/export/undo/redo/downloaded-recipe replay with sequential Tab/Option+Tab,
+Enter, Space and select type-ahead, using only the file API for the OS recipe chooser.
+Safe CSV before/after replay matches byte-for-byte with immutable originals and no
+saved database. Actual desktop/360px WebKit navigation screenshots inspected.
+This closes automated sequential-keyboard coverage, while human keyboard feedback,
+AT reading order and real OS/device evaluation remain unverified.

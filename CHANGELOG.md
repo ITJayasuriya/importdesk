@@ -23,3 +23,11 @@ for offline worker-script limitations and portable-file recovery.
 The latest verified live revision is recorded in
 [OPERATIONS.md](docs/OPERATIONS.md). No stable version/tag, human pilot result,
 current-head Linux CI or manual accessibility pass is implied by this changelog.
+
+28 December local accessibility fixes preserve keyboard focus after source and
+duplicate pagination, wrap long exact filenames/schema labels, improve control
+boundary contrast and respect system forced-color focus/disabled colors. Native
+section links focus current workbench headings. A sequential keyboard inventory
+repair, undo/redo, export and downloaded-recipe replay contract preserves exact
+CSV output offline. OS zoom/high-contrast, AT, current-head Linux CI and deployment
+remain release gates; see docs/review-2026-12-28.md.

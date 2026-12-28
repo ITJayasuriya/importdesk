@@ -133,7 +133,9 @@ export function ExportReview({
       className={`${styles.panel} ${styles.exportReview}`}
       aria-labelledby="export-heading"
     >
-      <h2 id="export-heading">6. Review export</h2>
+      <h2 id="export-heading" tabIndex={-1}>
+        6. Review export
+      </h2>
       <p>
         Exports are generated locally and revalidated before download. Complete
         export is blocked while issues remain. Nothing downloads until you

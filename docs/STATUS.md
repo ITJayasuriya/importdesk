@@ -1709,3 +1709,52 @@ also inspected; native color appearance differs by engine, so no OS high-contras
 pass is claimed. Live read-only28December: stillaa5fa66729fb,5rows/two000123/ambiguous
 date intact,0errors,4same-originGETs/no bodies,0IDB/localStorage/no360pxoverflow;
 CSP absent. Demo22days behind6December deployment. No push/PR/deployment.
+
+### Native keyboard workbench — 28 December continuation
+
+First coherent commit `8394d4e` closes result focus, long-value reflow and control
+contrast. Final134units/check/build passed on that product source;82local browser
+cases pass. No dependency, recipe/storage/protocol or network policy changed.
+
+Added a small state-derived native section navigation and footer return link.
+Every listed heading is mounted once and focusable; inventory links disappear on
+custom activation and source links disappear after restart. No custom router,
+keyboard interceptor, overlay or duplicate workflow state. App981lines; navigation
+62lines. Existing paper/graphite/blue, border-led surfaces and type scale retained.
+
+Both sequential keyboard journeys pass: Tab/Option+Tab, Space, Enter and native
+select type-ahead repair the actual inventory sample, browse issues, explicitly
+convert dates, retain one duplicate, undo/redo, export safeCSV and download a
+three-step recipe. Reimported original plus the actual downloaded recipe produces
+byte-identical safeCSV offline:5source=4accepted+1preserved rejected. Only the
+OS recipe chooser uses the file API; no click/focus/fill/check/selectOption bypass
+in that journey. Exact000123/originalambiguousdate remain and no database opens.
+Separate custom-activation/restart navigation tests pass;4focused cases6.7s.
+Actual desktop/360px WebKit navigation screenshots inspected. Initial End-key and
+parts-fixture step-count assumptions corrected; native type-ahead and one-step
+parts recipe used. No product behavior was weakened to satisfy those assumptions.
+
+Final full86local browser and2built-policy runs follow in the checkpoint.134units,
+check/build passed on final native navigation programsource. Main154.22kBgzip/
+514.01kBraw (existing rawchunkadvisory). No new memory/performance or localFirefox
+claim. Release is not v1-complete: current-head LinuxCI/integration/deployment,
+actual CSP/revision/live repair/replay/storage, full WebKit/device memory and
+manualAT/realOSzoom/highcontrast/mobile largertext remain. Missing human pilot
+evidence remains disclosed. Deadline5January2027unchanged/atrisk.
+
+Prior automatic approval review rejected the exact feature push/Cloudflare target
+because trusted branch/destination authorization was not established. Owner must
+resolve that rejection; no retry, alternative mutation route, new PR or deployment
+was attempted. The prepared local implementation is reviewable on the existing
+branch. No reviewed necessary PR awaits CI; unreviewed dependency PRs remain as
+triaged. Next independent work is real OS/device/AT and memory evidence; after
+approval resolution run current-head LinuxCI, integrate protected main, deploy
+once, verify live header/revision/repair/recipe/session journeys and release/tag.
+
+Final second-unit evidence: `npm run check`,134units and build passed;
+all86Chromium/WebKit cases passed55.4s and both built-policy cases passed5.2s.
+The final programsource build/test marker is8394d4e before this coherent commit;
+no functional change followed these checks. Pages policy is emulated locally,
+not deployed. Exact new-SHA rebuild and final handoff follow in RUN-STATE.
+Two meaningful local commits against retained target2; no fabricated approval,
+empty/padding commit, new branch/scheduler, push/PR/merge/deployment or quota failure.

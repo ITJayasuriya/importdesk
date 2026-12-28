@@ -30,7 +30,9 @@ export function InventoryMapping({
   );
   return (
     <section aria-labelledby="mapping-heading" className={styles.panel}>
-      <h2 id="mapping-heading">3. Map to inventory</h2>
+      <h2 id="mapping-heading" tabIndex={-1}>
+        3. Map to inventory
+      </h2>
       <p>
         Inventory schema v1 · All six fields are required. Suggestions match
         header names only. Confirm each source column before checking values.

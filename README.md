@@ -20,6 +20,8 @@ A browser-only CSV validation and repair workbench. The inventory alpha imports 
 
 File content stays in the browser. No accounts, upload endpoint, analytics or automatic persistence. Current rejection limits: 20 MiB, 100,000 data rows, 50 columns and 64 KiB UTF-8 per cell. The 100k parser boundary is unit-tested; [measured worker performance](docs/PERFORMANCE.md) has defined limits. The [combined 100k-row/100-step session sample](docs/PERFORMANCE.md#combined-rowhistory-sample--26-december) checks exact exports, history and cancellation in both local engines. Chromium sampled aggregate browser RSS reached about 1.79 GiB; complete WebKit memory attribution and smaller-device suitability remain unverified.
 
+Keyboard users can use the workbench section links to reach source, mapping, issues, repairs, history and export; each link focuses its heading. “Back to workbench sections” returns from the footer. On macOS Safari/WebKit, Option+Tab includes every control and link. Source and duplicate pages focus their updated heading. See [accessibility evidence and remaining checks](docs/accessibility.md).
+
 The [inventory acceptance contract](docs/research/2026-11-25-workflow.md) explains the deliberate exceptions and the eventual repair/replay journey. No pilot observations or success metrics are claimed.
 
 ## Local development

@@ -33,6 +33,7 @@ import {
   type Request,
 } from "../worker/protocol";
 import styles from "./workbench.module.css";
+import { WorkbenchNavigation } from "./WorkbenchNavigation";
 
 // Inventory operators inspect exact source values before mapping; the table is the focal surface.
 // Paper/graphite, blue actions, border-led depth, system type and 4px spacing follow IMPLEMENTATION.md.
@@ -460,6 +461,19 @@ function WorkbenchSession({
         browser’s memory unless you explicitly save on this device below.
         Refreshing clears unsaved changes. Nothing is uploaded.
       </p>
+      <WorkbenchNavigation
+        hasSource={!!source}
+        mode={
+          source
+            ? customSession
+              ? "custom"
+              : mapping && validation
+                ? "inventory"
+                : null
+            : null
+        }
+        canRestart={workerFailed || processing || !!source}
+      />
       <section aria-labelledby="import-heading" className={styles.panel}>
         <h2 id="import-heading" tabIndex={-1}>
           1. Confirm your source
@@ -956,6 +970,9 @@ function WorkbenchSession({
       />
       <DiagnosticDownload key={diagnosticCode} code={diagnosticCode} />
       <footer>
+        <p>
+          <a href="#workbench-sections">Back to workbench sections</a>
+        </p>
         In development · Local processing, explicit choices, unchanged
         originals. Revision {__BUILD_REVISION__}.
       </footer>
