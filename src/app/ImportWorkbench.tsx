@@ -340,6 +340,7 @@ function WorkbenchSession({
         return;
       }
       if (reply.type === "imported") {
+        commitFocus.current = "source-heading";
         setCustomSession(null);
         setValidation(null);
         setMapping(null);
@@ -359,6 +360,7 @@ function WorkbenchSession({
           `${reply.total.toLocaleString()} source rows ready. Values have not been repaired.`,
         );
       } else if (reply.type === "page") {
+        commitFocus.current = "source-heading";
         setSource(
           (previous) =>
             previous && { ...previous, rows: reply.rows, page: reply.page },
@@ -390,7 +392,7 @@ function WorkbenchSession({
       document.getElementById(commitFocus.current)?.focus();
       commitFocus.current = null;
     }
-  }, [source?.identity.revision]);
+  }, [source]);
 
   function send(request: Request) {
     setDiagnosticCode("NONE");

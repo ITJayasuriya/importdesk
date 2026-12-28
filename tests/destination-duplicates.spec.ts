@@ -252,6 +252,9 @@ test("custom duplicate review spans pages, excludes exact members and replays do
   await imported
     .getByRole("button", { name: "Replace with 1 recipe steps", exact: true })
     .click();
+  await expect(page.getByRole("status")).toContainText(
+    "Custom destination updated: 1 active steps; 54 rejected rows",
+  );
   await page
     .locator("label")
     .filter({ hasText: "Export accepted rows plus" })

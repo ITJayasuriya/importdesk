@@ -30,6 +30,10 @@ export function DuplicateReview({
   onPreview,
   onApply,
 }: Props) {
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (result) resultsHeading.current?.focus();
+  }, [result]);
   const focus = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (preview) focus.current?.focus();
@@ -98,7 +102,7 @@ export function DuplicateReview({
       aria-labelledby={`${idPrefix}-heading`}
       className={`${styles.panel} ${styles.repairReview}`}
     >
-      <h2 id={`${idPrefix}-heading`} tabIndex={-1}>
+      <h2 id={`${idPrefix}-heading`} tabIndex={-1} ref={resultsHeading}>
         5. Review duplicate identifiers
       </h2>
       <p>

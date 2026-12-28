@@ -1668,3 +1668,44 @@ through required Linux CI, verify deployed CSP/revision/repair/recipe/session
 journeys and release/tag. Human pilot evidence remains missing and disclosed.
 No localFirefox, manualAT, new scale/memory measurement or fullv1claim. Final
 operational records may remain dirty after the coherent commit for continuity.
+
+Final recovery handoff 2026-12-27T18:00:34.608Z: committed `700fb8363d482880ff2a07dc2fea33a021010e63`; six meaningful local
+27December commits against retained target5, including the five primary-run units.
+Exact700fb83check/134units/build passed; final rebuilt marker is700fb83. Full76local
+browser and2built-policy cases tested identical final program source precommit;
+no functional change followed. Only final RUN-STATE/STATUS records remain dirty.
+No remote mutation/deployment; prior approval block remains. Own lock releases at exit.
+
+## 28 December — accessibility release hardening, in progress
+
+Daily target2 selected once; existing feature branch and prior operational notes
+preserved. Read-only triage found no necessary reviewed PR awaiting CI. #40 remains
+red; #42/#29 green but unreviewed; #28/#1 old green, deferred. Issues4–9 remain open.
+The feature-push/Cloudflare automatic-approval block remains; no remote mutation.
+
+Reproduced long-filename overflow (320px page became1159px in Chromium/WebKit) and
+source pagination focus loss (body in Chromium; disabled last-page button in WebKit).
+Workbench text now wraps without altering raw values; flex children can shrink.
+Source and duplicate result headings receive focus on their new bounded pages.
+Control borders were1.31:1 against white; the dedicated graphite control token is
+4.76:1 against white/4.31:1 against button fill. Forced-color disabled controls use
+system GrayText without opacity reduction; focus uses system Highlight.
+
+`npm run check`,134units and build passed. Initial test assumptions were corrected:
+schema labels are bounded to100characters; macOS WebKit uses Option+Tab for full
+control traversal and a100ms held arrow for native scrolling. Both reflow checks
+pass at320px and200% root text plus WCAG text spacing; all-regression run pending.
+These are emulated/automated checks, not OS zoom, real mobile or manual AT passes.
+Actual WebKit320px/enlarged-text screenshots inspected. Next: full local regression,
+self-review/commit, native section navigation and keyboard repair/replay coverage.
+
+First-unit verification: all82Chromium/WebKit cases passed (1.6m), including all6
+new accessibility cases. Full regression caught a saved-session focus conflict;
+fixed by reusing canonical accepted-reply focus rather than a new source effect.
+Custom duplicate replay now waits for replacement commit before new export consent.
+Final check passed. Ponytail/Thermo findings and contrast calculations are in
+review-2026-12-28.md. Actual desktop/360px forced-color-media WebKit screenshots
+also inspected; native color appearance differs by engine, so no OS high-contrast
+pass is claimed. Live read-only28December: stillaa5fa66729fb,5rows/two000123/ambiguous
+date intact,0errors,4same-originGETs/no bodies,0IDB/localStorage/no360pxoverflow;
+CSP absent. Demo22days behind6December deployment. No push/PR/deployment.

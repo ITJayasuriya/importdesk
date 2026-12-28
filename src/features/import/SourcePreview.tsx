@@ -27,7 +27,9 @@ export function SourcePreview({
     <section aria-labelledby="source-heading" className={styles.panel}>
       <div className={styles.header}>
         <div>
-          <h2 id="source-heading">2. Inspect original values</h2>
+          <h2 id="source-heading" tabIndex={-1}>
+            2. Inspect original values
+          </h2>
           <p>
             <bdi>{source.name}</bdi> · {source.total.toLocaleString()} rows ·
             original unchanged
