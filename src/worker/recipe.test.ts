@@ -136,6 +136,54 @@ it("rejects bad or stale recipes and suppresses cancelled, superseded and replac
   expect(replies.some((r) => r.type === "repair_committed")).toBe(false);
 });
 
+it("suppresses cancelled and superseded downloads while large source serialization yields", async () => {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  await handle({
+    ...identity,
+    type: "IMPORT",
+    file: new Blob([
+      "asset_id,label,category,location,inspection_date,quantity\n" +
+        Array.from(
+          { length: 2001 },
+          (_, i) => `000${i},Label,gear,Hall,2026-02-01,1`,
+        ).join("\n"),
+    ]),
+    options: { delimiter: ",", header: true },
+  });
+  const download = {
+    ...identity,
+    requestId: "download",
+    type: "DOWNLOAD_RECIPE",
+    mapping,
+  };
+  let pending = handle(download);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  await handle({ ...download, type: "CANCEL" });
+  await pending;
+  expect(replies.at(-1)).toMatchObject({
+    type: "cancelled",
+    requestId: "download",
+  });
+  pending = handle(download);
+  await handle({ ...identity, requestId: "page", type: "GET_ROWS", page: 40 });
+  await pending;
+  expect(replies.at(-1)).toMatchObject({
+    type: "page",
+    rows: [
+      {
+        rowId: "row:2001",
+        cells: ["0002000", "Label", "gear", "Hall", "2026-02-01", "1"],
+      },
+    ],
+  });
+  expect(
+    replies.some(
+      (reply) => reply.type === "recipe_downloaded" || reply.type === "error",
+    ),
+  ).toBe(false);
+});
+
 it("applies explicit transforms through atomic recipe history and revalidates exports", async () => {
   const { replies, handle, empty, preview, commit } = await setup();
   const steps = [

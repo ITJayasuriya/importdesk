@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { parseCsv } from "./csv";
 import { readRecipe, replayRecipe, sourceDigest, RECIPE_BYTES } from "./recipe";
 import { repairedRow, excludedRowIds } from "./repair";
@@ -186,4 +186,54 @@ it("honors cancellation for an empty recipe without hashing or publishing a rese
   const empty = { ...readRecipe(JSON.stringify(await recipe())), steps: [] };
   expect(await replayRecipe(empty, original, () => true)).toBeNull();
   expect(await replayRecipe(empty, original, () => false)).toEqual([]);
+});
+
+it("retains existing source digest bytes across Unicode, escapes, missing cells and batch boundaries", async () => {
+  const original = await parseCsv(
+    new Blob([
+      "id,note\r\n" +
+        Array.from({ length: 2001 }, (_, i) =>
+          i % 2 ? `000${i},"é, ""quoted""\n界😀\\\t"` : `000${i}`,
+        ).join("\r\n"),
+    ]),
+    { delimiter: ",", header: true },
+  );
+  const legacy = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(JSON.stringify(original)),
+  );
+  const expected = Array.from(new Uint8Array(legacy), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+  expect(await sourceDigest(original)).toBe(expected);
+  expect(original.rows[0]!.cells).toEqual(["0000"]);
+  expect(original.rows.at(-1)!.rowId).toBe("row:2001");
+});
+
+it("lets queued UI events run during large source serialization, before submitting the digest", async () => {
+  const original = {
+    headers: ["id", "note"],
+    rows: Array.from({ length: 2001 }, (_, i) => ({
+      rowId: `row:${i + 1}`,
+      sourceLine: i + 2,
+      cells: [`000${i}`, "note"],
+    })),
+  };
+  let eventHandled = false;
+  const queued = setTimeout(() => {
+    eventHandled = true;
+  }, 0);
+  const digest = crypto.subtle.digest.bind(crypto.subtle);
+  const spy = vi
+    .spyOn(crypto.subtle, "digest")
+    .mockImplementation((...args) => {
+      expect(eventHandled).toBe(true);
+      return digest(...args);
+    });
+  try {
+    await sourceDigest(original);
+  } finally {
+    clearTimeout(queued);
+    spy.mockRestore();
+  }
 });

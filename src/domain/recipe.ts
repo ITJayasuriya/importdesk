@@ -114,7 +114,23 @@ export type DestinationRecipe = z.infer<typeof destinationRecipeSchema>;
 
 // Bind positional row selections to every original cell, header, ID and source line.
 export async function sourceDigest(source: Source): Promise<string> {
-  const bytes = new TextEncoder().encode(JSON.stringify(source));
+  // Preserve existing parsed-Source JSON bytes without one blocking full-data stringify.
+  const encoder = new TextEncoder();
+  const parts: BlobPart[] = [
+    encoder.encode(`{"headers":${JSON.stringify(source.headers)},"rows":[`),
+  ];
+  for (let start = 0; start < source.rows.length; start += 1000) {
+    parts.push(
+      encoder.encode(
+        (start ? "," : "") +
+          JSON.stringify(source.rows.slice(start, start + 1000)).slice(1, -1),
+      ),
+    );
+    if (start + 1000 < source.rows.length)
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  }
+  parts.push(encoder.encode("]}"));
+  const bytes = await new Blob(parts).arrayBuffer();
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(hash), (byte) =>
     byte.toString(16).padStart(2, "0"),

@@ -1804,3 +1804,19 @@ New Chromium longtask221ms exceeds proposed200ms (second184ms); this is a real
 open budget finding. Source serialization is the next investigation, not yet a
 proven attribution. Raw evidence is in docs/evidence/combined-history-2026-12-29-*.
 No Firefox/device/manualAT/fieldperformance/fullv1claim. Deadline5January at risk.
+
+### Bounded source serialization — 29 December continuation
+
+First commit0fe75ba retains original measured evidence, including the failed221ms
+budget sample. Source digest preparation previously performed one synchronous
+full-sourceJSON.stringify and UTF8encode before WebCrypto could yield. A queued
+UI-event regression fails against that implementation. Preparation now encodes
+1000-row chunks with an event-loop yield between batches, then submits the same
+bytes to the unchanged WebCryptoSHA-256. No recipe/storage/protocol version changes.
+A2001-row legacy-byte compatibility fixture includes Unicode,quotes,newlines and
+missing cells. Cancelled/superseded worker downloads cannot publish stale results;
+last original row remains exact. Focused12cases pass; fullverification follows.
+No performance improvement is claimed until the same envelope is remeasured.
+
+Final serialization unit verification:145units/check/build pass; main154.31kBgzip,
+existing rawchunkadvisory. No browser/performance result is inferred from unit tests.
