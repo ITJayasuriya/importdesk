@@ -1758,3 +1758,49 @@ no functional change followed these checks. Pages policy is emulated locally,
 not deployed. Exact new-SHA rebuild and final handoff follow in RUN-STATE.
 Two meaningful local commits against retained target2; no fabricated approval,
 empty/padding commit, new branch/scheduler, push/PR/merge/deployment or quota failure.
+
+Final handoff 2026-12-28T14:59:54.523602+00:00: committed8394d4e92f2637f9c559a5fd73b591c556788d59 and665eeefbe3cd2aa133b2e7b931448d4959b6e12d. Exact665eeefcheck/134units/build passed; final revision-stamped built-policy2cases pass4.9s. All86local cases55.4s tested identical final programsource precommit. No program change followed; main154.21kBgzip/514.01raw advisory. Only final RUN-STATE/STATUS operational records remain dirty. Checkpoint now keeps current-day units/results; historical acceptance evidence remains in committed STATUS, dated reviews and Git. Stateblocked_other due prior approval rejection; no fullv1claim. Own lock releases at exit.
+
+Recovery duplicate check 2026-12-28T17:50:30.354839+00:00: verified existing head `665eeef` and both
+28December commits against checkpoint; local daily goal complete, target2 retained.
+Only RUN-STATE/STATUS operational records were dirty; no active writer found.
+Read-only open-PR/CI triage: #42 e9e699b/51984697749 green,
+#40 0be1e03/51984850111 red, #29 c8bd243/51984691920 green,
+#28 b94255e/47704562073 and #1 7aa2158/45011800329 old green.
+All heads unchanged and unreviewed/deferred; no necessary reviewed PR awaits CI.
+Skipped duplicate implementation/tests/commits/deployment; no target reroll or
+additional completed delivery day. Prior local test/review evidence above remains
+unchanged. State remains blocked_other because the earlier automatic approval
+rejection of feature push/Cloudflare destination needs owner resolution.
+No retry or alternate mutation route. Next: outstanding real OS/device/AT and
+WebKit memory evidence, then current-head Linux CI/integration/deployment/release.
+5January2027 remains at risk; full v1 is not complete. Own short-lived checkpoint
+lock releases on exit.
+
+## 29 December — attributable WebKit memory, in progress
+
+Daily target3 selected once. Existing feature branch/operational notes preserved;
+no prior writer. Open PR42/29 current heads remain green/unreviewed,40 red,
+28/1 oldgreen; no necessary reviewed PR awaits CI. Issues4–9 remain open.
+Prior automatic-approval remote mutation block remains; no retry or alternate route.
+
+Implemented isolated installed-WebKit helper accounting after a synthetic probe
+confirmed renderer/network/GPU processes reparented to PID1. Read only PID/PPID,
+RSS and executable paths, never arguments/environment. Preflight rejects an
+occupied installation; every sample rejects a second launcher. Exact directory
+boundaries exclude system WebKit/adjacent installs, and in-tree helpers count once.
+Eight regression tests pass. Browser connect/page failures now share owned-server
+cleanup. Verified the WebKit helper pool is empty after close. Short-lived peer
+launches between samples can be missed; this is scoped lab RSS, not exact/unique
+or worker-only memory, and shared pages are counted perprocess.
+
+142units/check/build pass. Combined100k×20×100step harness passes both engines
+(31.8sChromium/28.5sWebKit;61.3stotal), with exact original bytes, all300kexported
+rows/cells, fullhistory/cursor/redo/undo, prepared snapshot, cancelledrestore and
+retained final original row. Productsource665eeef; only measurement tooling changed.
+WebKit176samples: baseline422608896B, sampledpeak1725382656B including3orphanhelpers;
+Chromium184samples:baseline341491712B,peak1736523776B. Both cancelrestore26ms.
+New Chromium longtask221ms exceeds proposed200ms (second184ms); this is a real
+open budget finding. Source serialization is the next investigation, not yet a
+proven attribution. Raw evidence is in docs/evidence/combined-history-2026-12-29-*.
+No Firefox/device/manualAT/fieldperformance/fullv1claim. Deadline5January at risk.

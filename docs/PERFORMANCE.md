@@ -199,3 +199,45 @@ smaller-device suitability and worst-case duplicate/50-field histories are still
 unverified. Current raw evidence is `evidence/combined-history-2026-12-26-papaparse572-chromium.json`
 and the corresponding WebKit file; the earlier product-revision raw files remain
 available separately. No current-head Firefox timing or field metric is claimed.
+
+## Isolated WebKit helper memory — 29 December
+
+The same combined history command now measures reparented macOS WebKit helpers
+from the exact Playwright installation directory. The pool must be empty before
+launch; every sample rejects a second launcher. System WebKit and adjacent
+installations are excluded, and helpers already in the launcher tree count once.
+The pool must be empty again after owned-browser shutdown. Process inspection
+reads executable paths and numeric PID/PPID/RSS, never arguments or environment;
+only aggregate numbers are retained in evidence. Eight unit cases cover tree
+ordering, helper inclusion, directory boundaries, concurrency and malformed data.
+
+Product revision665eeefbe3cd2aa133b2e7b931448d4959b6e12d, with the new sampler
+tooling; same Apple M1/16GiB, Darwin27.0.0arm64, Node24.21.0, Playwright1.64.1 and
+development-server method as26December. One fresh sample per engine. All original,
+100-step history,300k exported rows/cells and cancelled-restore checks pass. Raw
+samples are `evidence/combined-history-2026-12-29-chromium.json` and `-webkit.json`.
+
+| Measurement                        | Chromium                  | WebKit                    |
+| ---------------------------------- | ------------------------- | ------------------------- |
+| Sample count                       | 184                       | 176                       |
+| Baseline aggregate RSS             | 341,491,712B              | 422,608,896B              |
+| Sampled aggregate RSS peak         | 1,736,523,776B (~1.62GiB) | 1,725,382,656B (~1.61GiB) |
+| Reparented helpers included        | 0                         | 3                         |
+| Save/load validation               | 3361/3345ms               | 2878/3009ms               |
+| Restore/snapshot preparation       | 5662/3720ms               | 3920/2384ms               |
+| Three exports                      | 2199/2125/1972ms          | 1820/1977/1924ms          |
+| Cancel restore including20ms delay | 26ms                      | 26ms                      |
+| Main-thread tasks≥50ms             | 221ms,184ms               | API unavailable           |
+
+**The Chromium221ms task fails the proposed200ms budget in this sample.** Do not
+average it away or infer a pass from26December. Source serialization is under
+investigation; the timing alone does not identify its cause. This observation is
+included in save/load work, not just worker processing.
+
+The new WebKit result closes the launcher-only attribution gap for this isolated
+installation on this Mac. It does not prove unique allocations, an exact peak,
+worker-only memory or suitability on a smaller device. RSS includes fixture/test
+allocations and shared resident pages counted perprocess. Samples are taken after
+the previous sample plus100ms; short-lived peer launches or peaks between samples
+can be missed. Stop competing benchmarks/browsers before reproducing. No forced GC,
+CPU throttling, controlled background load, distribution or field metric is claimed.

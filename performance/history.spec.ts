@@ -2,25 +2,32 @@ import { expect, test } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import os from "node:os";
 import type { Reply, Request } from "../src/worker/protocol";
-import { sampleProcessMemory } from "./process-memory";
+import { isolatedWebKitDirectory, sampleProcessMemory } from "./process-memory";
 
 test("measure combined 100k-row 100-step saved history and exact exports", async ({
   playwright,
   browserName,
 }, testInfo) => {
   test.setTimeout(240_000);
+  const webkitDirectory =
+    browserName === "webkit" && os.platform() === "darwin"
+      ? await isolatedWebKitDirectory(playwright.webkit.executablePath())
+      : undefined;
   const server = await playwright[browserName].launchServer();
-  const browser = await playwright[browserName].connect(server.wsEndpoint());
-  const page = await browser.newPage();
-  const payloads: string[] = [];
-  page.on("request", (request) => {
-    if (request.postData() || !["GET", "HEAD"].includes(request.method()))
-      payloads.push(request.url());
-  });
   let stopMemory: Awaited<ReturnType<typeof sampleProcessMemory>> | undefined;
   try {
+    const browser = await playwright[browserName].connect(server.wsEndpoint());
+    const page = await browser.newPage();
+    const payloads: string[] = [];
+    page.on("request", (request) => {
+      if (request.postData() || !["GET", "HEAD"].includes(request.method()))
+        payloads.push(request.url());
+    });
     await page.goto("http://127.0.0.1:4171");
-    stopMemory = await sampleProcessMemory(server.process().pid!);
+    stopMemory = await sampleProcessMemory(
+      server.process().pid!,
+      webkitDirectory,
+    );
     const sample = await page.evaluate(async () => {
       const csv = [
         "id,label," +
@@ -290,6 +297,22 @@ test("measure combined 100k-row 100-step saved history and exact exports", async
     });
     const memory = await stopMemory();
     stopMemory = undefined;
+    const userAgent = await page.evaluate(() => navigator.userAgent);
+    await server.close();
+    if (webkitDirectory) {
+      await expect
+        .poll(
+          async () => {
+            await isolatedWebKitDirectory(playwright.webkit.executablePath());
+            return true;
+          },
+          {
+            timeout: 5000,
+            message: "Owned WebKit helpers must exit after browser close",
+          },
+        )
+        .toBe(true);
+    }
     await testInfo.attach("combined-history-performance.json", {
       contentType: "application/json",
       body: JSON.stringify(
@@ -306,15 +329,12 @@ test("measure combined 100k-row 100-step saved history and exact exports", async
             totalMemory: os.totalmem(),
             node: process.version,
             browserName,
-            userAgent: await page.evaluate(() => navigator.userAgent),
+            userAgent,
           },
           sample,
           memory: {
             ...memory,
-            coverage:
-              browserName === "webkit" && os.platform() === "darwin"
-                ? "Incomplete: launcher descendants omit reparented WebKit renderer/worker helpers. Do not use this value as browser memory evidence."
-                : "Launched browser and descendants; aggregate sampled RSS, not unique allocated or exact peak memory.",
+            isolatedWebKitPoolEmptyAfterClose: webkitDirectory ? true : null,
           },
         },
         null,

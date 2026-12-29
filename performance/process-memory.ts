@@ -1,18 +1,39 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import assert from "node:assert/strict";
+import { dirname, join, sep } from "node:path";
 
 const run = promisify(execFile);
 
-// RSS sums include shared pages more than once and omit reparented OS helpers.
-function processTree(text: string, root: number) {
-  const processes = text
+export function readProcessList(text: string) {
+  return text
     .trim()
     .split("\n")
     .map((line) => {
-      const [pid, parent, rss] = line.trim().split(/\s+/).map(Number);
-      return { pid: pid!, parent: parent!, rss: rss! * 1024 };
+      const match = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.+)$/.exec(line);
+      if (!match) throw new Error("Invalid process memory sample");
+      return {
+        pid: Number(match[1]),
+        parent: Number(match[2]),
+        rss: Number(match[3]) * 1024,
+        executable: match[4]!,
+      };
     });
+}
+type ProcessInfo = ReturnType<typeof readProcessList>[number];
+
+async function processes() {
+  // Executable paths only: never read command arguments or environment variables.
+  const { stdout } = await run("ps", ["-axo", "pid=,ppid=,rss=,comm="]);
+  return readProcessList(stdout);
+}
+
+export function browserProcesses(
+  processes: ProcessInfo[],
+  root: number,
+  webkitDirectory?: string,
+) {
+  if (!processes.some(({ pid }) => pid === root))
+    throw new Error("Browser process tree is unavailable");
   const ids = new Set([root]);
   let size;
   do {
@@ -20,28 +41,69 @@ function processTree(text: string, root: number) {
     for (const process of processes)
       if (ids.has(process.parent)) ids.add(process.pid);
   } while (ids.size !== size);
-  return processes.filter(({ pid }) => ids.has(pid));
+  if (webkitDirectory) {
+    const launcher = join(
+      webkitDirectory,
+      "Playwright.app/Contents/MacOS/Playwright",
+    );
+    if (
+      processes.some(
+        ({ pid, executable }) => executable === launcher && !ids.has(pid),
+      )
+    )
+      throw new Error(
+        "Concurrent WebKit launcher would contaminate memory evidence",
+      );
+  }
+  return processes
+    .filter(
+      ({ pid, executable }) =>
+        ids.has(pid) ||
+        (webkitDirectory && executable.startsWith(webkitDirectory + sep)),
+    )
+    .map((process) => ({ ...process, reparented: !ids.has(process.pid) }));
 }
-assert.deepEqual(processTree("3 2 30\n1 0 10\n2 1 20\n9 0 90", 1), [
-  { pid: 3, parent: 2, rss: 30 * 1024 },
-  { pid: 1, parent: 0, rss: 10 * 1024 },
-  { pid: 2, parent: 1, rss: 20 * 1024 },
-]);
 
-export async function sampleProcessMemory(root: number) {
-  const samples: { elapsedMs: number; rssBytes: number; processes: number }[] =
-    [];
+// Run before launching: a directory-wide pool is attributable only when isolated.
+export async function isolatedWebKitDirectory(executablePath: string) {
+  const directory = dirname(executablePath);
+  if (
+    (await processes()).some(({ executable }) =>
+      executable.startsWith(directory + sep),
+    )
+  )
+    throw new Error(
+      "Close other Playwright WebKit processes before measuring memory",
+    );
+  return directory;
+}
+
+export async function sampleProcessMemory(
+  root: number,
+  webkitDirectory?: string,
+) {
+  const samples: {
+    elapsedMs: number;
+    rssBytes: number;
+    processes: number;
+    reparentedHelpers: number;
+    reparentedHelperBytes: number;
+  }[] = [];
   const started = performance.now();
   let stopped = false;
   let timer: ReturnType<typeof setTimeout>;
   async function sample() {
-    const { stdout } = await run("ps", ["-axo", "pid=,ppid=,rss="]);
-    const tree = processTree(stdout, root);
-    if (!tree.length) throw new Error("Browser process tree is unavailable");
+    const tree = browserProcesses(await processes(), root, webkitDirectory);
+    const helpers = tree.filter(({ reparented }) => reparented);
     samples.push({
       elapsedMs: performance.now() - started,
       rssBytes: tree.reduce((sum, process) => sum + process.rss, 0),
       processes: tree.length,
+      reparentedHelpers: helpers.length,
+      reparentedHelperBytes: helpers.reduce(
+        (sum, process) => sum + process.rss,
+        0,
+      ),
     });
   }
   await sample();
@@ -67,7 +129,10 @@ export async function sampleProcessMemory(root: number) {
     await sample();
     return {
       method:
-        "ps RSS sum of launched browser PID and descendants, sampled after each prior sample plus 100ms; shared pages double-counted; reparented helpers excluded; peaks between samples may be missed",
+        "ps RSS sum sampled after each prior sample plus 100ms; shared pages double-counted; peaks between samples may be missed",
+      coverage: webkitDirectory
+        ? "Launched browser tree plus reparented helpers from the isolated Playwright WebKit installation; prelaunch pool empty and concurrent launchers rejected. Other launches between samples can go undetected. Not unique allocated, exact peak or worker-only memory."
+        : "Launched browser and descendants only; reparented helpers excluded. Not unique allocated, exact peak or worker-only memory.",
       baselineBytes: samples[0]!.rssBytes,
       sampledPeakBytes: Math.max(...samples.map(({ rssBytes }) => rssBytes)),
       samples,
