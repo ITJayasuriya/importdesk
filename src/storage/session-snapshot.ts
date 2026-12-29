@@ -52,8 +52,14 @@ export async function restoreSnapshot(
   });
   if (!source) return null;
   if (cancelled()) return null;
-  const digest = await sourceDigest(source);
-  if (cancelled()) return null;
+  const digest = await sourceDigest(source, cancelled).catch(
+    (error: unknown) => {
+      if (error instanceof ImportError && error.code === "CANCELLED")
+        return null;
+      throw error;
+    },
+  );
+  if (!digest || cancelled()) return null;
   if (digest !== snapshot.recipe.source.digest)
     throw new Error("Saved session original does not match its recipe.");
   // Validate redo as well: a later redo must not reveal a corrupt step.

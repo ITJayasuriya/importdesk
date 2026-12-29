@@ -46,13 +46,12 @@ export function browserProcesses(
       webkitDirectory,
       "Playwright.app/Contents/MacOS/Playwright",
     );
-    if (
-      processes.some(
-        ({ pid, executable }) => executable === launcher && !ids.has(pid),
-      )
-    )
+    const peer = processes.find(
+      ({ pid, executable }) => executable === launcher && !ids.has(pid),
+    );
+    if (peer)
       throw new Error(
-        "Concurrent WebKit launcher would contaminate memory evidence",
+        `Concurrent WebKit launcher would contaminate memory evidence (PID ${peer.pid}, parent ${peer.parent}, observed root ${root})`,
       );
   }
   return processes

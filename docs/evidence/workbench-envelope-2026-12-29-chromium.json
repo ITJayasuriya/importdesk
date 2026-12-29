@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-12-29T15:39:44.865Z",
+  "revision": "800820549af114fc11092952c16b2657e21bfaea",
+  "environment": {
+    "platform": "darwin",
+    "release": "27.0.0",
+    "cpu": "Apple M1",
+    "totalMemory": 17179869184,
+    "node": "v24.21.0",
+    "browserName": "chromium",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+  },
+  "method": "One actual UI journey per engine; Node-generated synthetic file before timing; Playwright action/assert/download wall times, including scroll/automation overhead; no isolated RSS, long-task or field timing claim.",
+  "sample": {
+    "rows": 100000,
+    "columns": 20,
+    "bytes": 13389122,
+    "mountedSourceRows": 50,
+    "accepted": 99999,
+    "rejected": 1,
+    "allAcceptedCellsExact": true,
+    "rejectedOriginalExact": true,
+    "replayedCsvByteIdentical": true,
+    "noPersistence": true,
+    "timings": {
+      "firstImportAndValidationMs": 5896.5545,
+      "fillPreviewAndApplyMs": 2889.81775,
+      "datePreviewAndApplyMs": 2863.2938329999997,
+      "duplicateReviewAndApplyMs": 4729.690374999998,
+      "undoRedoMs": 2841.8520830000016,
+      "cancelExportUiMs": 76.13829199999964,
+      "firstReviewedExportDownloadMs": 3773.611458000003,
+      "offlineReimportAndValidationMs": 5983.578041999997,
+      "recipePreviewAndApplyMs": 4252.616374999998,
+      "replayedReviewedExportDownloadMs": 3742.767082999999
+    }
+  }
+}

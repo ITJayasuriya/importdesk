@@ -237,3 +237,31 @@ it("lets queued UI events run during large source serialization, before submitti
     spy.mockRestore();
   }
 });
+
+it("stops serialization before hashing when cancellation arrives between batches", async () => {
+  const original = {
+    headers: ["id"],
+    rows: Array.from({ length: 2001 }, (_, i) => ({
+      rowId: `row:${i + 1}`,
+      sourceLine: i + 2,
+      cells: [`000${i}`],
+    })),
+  };
+  const spy = vi.spyOn(crypto.subtle, "digest");
+  let cancelled = false;
+  const queued = setTimeout(() => {
+    cancelled = true;
+  }, 0);
+  try {
+    await expect(sourceDigest(original, () => cancelled)).rejects.toMatchObject(
+      { code: "CANCELLED" },
+    );
+    expect(spy).not.toHaveBeenCalled();
+    await expect(sourceDigest(original, () => true)).rejects.toMatchObject({
+      code: "CANCELLED",
+    });
+  } finally {
+    clearTimeout(queued);
+    spy.mockRestore();
+  }
+});

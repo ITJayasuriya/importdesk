@@ -321,6 +321,14 @@ test("measure combined 100k-row 100-step saved history and exact exports", async
           revision: execFileSync("git", ["rev-parse", "HEAD"], {
             encoding: "utf8",
           }).trim(),
+          uncommittedProgramFiles: execFileSync(
+            "git",
+            ["diff", "--name-only", "--", "src"],
+            { encoding: "utf8" },
+          )
+            .trim()
+            .split("\n")
+            .filter(Boolean),
           environment: {
             platform: os.platform(),
             release: os.release(),

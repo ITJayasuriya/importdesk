@@ -1820,3 +1820,38 @@ No performance improvement is claimed until the same envelope is remeasured.
 
 Final serialization unit verification:145units/check/build pass; main154.31kBgzip,
 existing rawchunkadvisory. No browser/performance result is inferred from unit tests.
+
+### Cooperative cancellation and actual100k UI acceptance
+
+Serialization now observes the canonical cancellation callback before allocation,
+between batches and before/after WebCrypto. All worker preparation/export/replay
+callers pass their job guard; replay/snapshot helpers preserve their existing null
+cancellation contract. A regression verifies abandoned serialization never submits
+a digest.146units/check/build pass; main154.37kBgzip,existingrawchunkadvisory.
+
+New opt-in performance/workbench.spec.ts repairs the actual inventory fixture
+expanded to100000rows×20columns/13389122bytes. Both engines exercise actual UI,
+not direct worker commands: mapping,issues,fill/date/duplicatepreview+commit,
+undo/redo,exportcancellation,explicitpartial+safemode,accepted/rejected/receipt/
+recipe downloads,reimport and downloaded3-steprecipe replay offline. All99999
+accepted rows/cells and the excluded row's20originalcells are exact;source100000
+=99999accepted+1preservedrejected. ReplayedCSV is byte-identical,originalIDs/date
+remain,only50source rowsmount,noIDB opens,no page errors or external/payload
+requests. Chromium42.5s;WebKit38.9s after correcting the harness's misclassification
+of local Blob downloads as network requests. The first50.5sWebKit attempt passed
+all data assertions but failed that classification; it is not counted as a pass.
+Actual desktop/360pxWebKit screenshots inspected; no document overflow.
+
+Raw workbench-envelope-2026-12-29 JSON files record wall timings including Playwright
+scroll/selection/assert/download overhead, not field/UIprocessing-only metrics.
+Their revision8008205 is checkoutHEAD; cooperative cancellation and the new harness
+were uncommitted during these runs and are included in the next coherent commit.
+Future harness reports also list uncommitted program files. No isolation/RSS/longtask
+or Firefox/manualAT/humanpilot claim is inferred from the UI journey.
+
+Separate8008205Chromium combinedhistory sample passes39.3s with no50mslongtasks;
+save/load4232/4222ms andprepare6757ms show the elapsed yield cost. The WebKit sample
+was invalidated by a detected concurrentlauncher; the next attempt failed preflight
+in51ms. These are retained in explicit invalidation evidence, not passing memory
+samples. Unrelated processes were left alone. Next: exacthead cleancheckout/full
+local suites and one isolated memory recheck if available, plus readonlylivecheck.

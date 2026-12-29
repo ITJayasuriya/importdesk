@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LIMITS, type Source } from "./csv";
+import { ImportError, LIMITS, type Source } from "./csv";
 import { selectDuplicate } from "./duplicates";
 import { INVENTORY_SCHEMA } from "./inventory";
 import { SCHEMA_BYTES, destinationSchema } from "./destination-schema";
@@ -113,13 +113,22 @@ export const destinationRecipeSchema = z
 export type DestinationRecipe = z.infer<typeof destinationRecipeSchema>;
 
 // Bind positional row selections to every original cell, header, ID and source line.
-export async function sourceDigest(source: Source): Promise<string> {
+export async function sourceDigest(
+  source: Source,
+  cancelled: () => boolean = () => false,
+): Promise<string> {
+  const checkCancelled = () => {
+    if (cancelled())
+      throw new ImportError("CANCELLED", "Source preparation cancelled.");
+  };
+  checkCancelled();
   // Preserve existing parsed-Source JSON bytes without one blocking full-data stringify.
   const encoder = new TextEncoder();
   const parts: BlobPart[] = [
     encoder.encode(`{"headers":${JSON.stringify(source.headers)},"rows":[`),
   ];
   for (let start = 0; start < source.rows.length; start += 1000) {
+    checkCancelled();
     parts.push(
       encoder.encode(
         (start ? "," : "") +
@@ -131,7 +140,9 @@ export async function sourceDigest(source: Source): Promise<string> {
   }
   parts.push(encoder.encode("]}"));
   const bytes = await new Blob(parts).arrayBuffer();
+  checkCancelled();
   const hash = await crypto.subtle.digest("SHA-256", bytes);
+  checkCancelled();
   return Array.from(new Uint8Array(hash), (byte) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
@@ -208,8 +219,14 @@ export async function replayDestinationRecipe(
         ("operation" in step && step.operation === "set-cell"),
     )
   ) {
-    const digest = await sourceDigest(source);
-    if (cancelled()) return null;
+    const digest = await sourceDigest(source, cancelled).catch(
+      (error: unknown) => {
+        if (error instanceof ImportError && error.code === "CANCELLED")
+          return null;
+        throw error;
+      },
+    );
+    if (!digest || cancelled()) return null;
     if (digest !== recipe.source.digest)
       throw new Error(
         "Row selections require the identical original source. Review selected rows on this file instead.",

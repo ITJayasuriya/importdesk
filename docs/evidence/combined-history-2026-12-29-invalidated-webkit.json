@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-12-29T15:48:08.457613+00:00",
+  "product_revision": "800820549af114fc11092952c16b2657e21bfaea",
+  "attempts": [
+    {
+      "run_started_at": "2026-12-29T15:32:43.686Z",
+      "test_duration_ms_rounded": 40300,
+      "disposition": "invalidated",
+      "reason": "Concurrent WebKit launcher would contaminate memory evidence",
+      "passing_measurement": false
+    },
+    {
+      "test_duration_ms_rounded": 51,
+      "disposition": "preflight_blocked",
+      "reason": "Close other Playwright WebKit processes before measuring memory",
+      "benchmark_started": false,
+      "passing_measurement": false
+    }
+  ],
+  "response": "Left unrelated processes alone. Single subsequent numeric/path-only reads found the installation pool empty; intermittent contention remains a measurement limit. Retain invalidations rather than count them as passes."
+}

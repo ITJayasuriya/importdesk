@@ -181,7 +181,7 @@ export function createHandler(send: (reply: Reply) => void) {
             mapping: session.destination?.mapping ?? request.mapping,
             source: {
               headers: session.source.headers,
-              digest: await sourceDigest(session.source),
+              digest: await sourceDigest(session.source, cancelled),
             },
             steps: session.steps,
           }),
@@ -302,7 +302,7 @@ export function createHandler(send: (reply: Reply) => void) {
               ...content,
               source: {
                 headers: session.source.headers,
-                digest: await sourceDigest(session.source),
+                digest: await sourceDigest(session.source, cancelled),
               },
             }),
           );
@@ -505,7 +505,7 @@ export function createHandler(send: (reply: Reply) => void) {
           destination,
           source: {
             headers: session.source.headers,
-            digest: await sourceDigest(session.source),
+            digest: await sourceDigest(session.source, cancelled),
           },
           mapping,
           steps: activeSteps,
@@ -563,7 +563,7 @@ export function createHandler(send: (reply: Reply) => void) {
           schema: "inventory-v1",
           source: {
             headers: session.source.headers,
-            digest: await sourceDigest(session.source),
+            digest: await sourceDigest(session.source, cancelled),
           },
           mapping: request.mapping,
           steps: activeSteps,
