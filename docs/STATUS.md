@@ -1,6 +1,6 @@
 # Status
 
-Stage: custom scalar/duplicate authoring and saved-session recovery implemented locally; production privacy policy now tested. PR38 merged externally as687dd2b, but newer local work has no integration PR/CI. Live last verified aa5fa66; release gates remain open.
+Stage: inventory/custom repair, recipe replay, saved-session recovery and keyboard workflows are implemented locally. Frozen product `1faef25` passes fresh-checkout verification and actual 100k-row acceptance; release gates remain open. Current work has no integration PR/current-head Linux CI. Live `aa5fa66729fb` remains unchanged without CSP. See the [29 December release assessment](release-readiness-2026-12-29.md); this is not a v1 completion claim.
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -1855,3 +1855,46 @@ was invalidated by a detected concurrentlauncher; the next attempt failed prefli
 in51ms. These are retained in explicit invalidation evidence, not passing memory
 samples. Unrelated processes were left alone. Next: exacthead cleancheckout/full
 local suites and one isolated memory recheck if available, plus readonlylivecheck.
+
+### Frozen-source verification and calendar week-five pace
+
+Frozen product `1faef251e06ebb6a955e7259efefc3e40df76a7f` passes a fresh
+ordinary-directory checkout: npm ci (326 packages, 14 s, warm cache), check,
+146 units, build, all 86 Chromium/WebKit cases (2.1 min) and both built-policy
+journeys (6.3 s). Main JS is 154.36 kB gzip; existing raw chunk advisory remains.
+The first .git-hosted checkout browser attempt was invalidated by Vite's normal
+security denial, stopped, relocated and rerun without relaxing that policy.
+The owned clean checkout was removed after verification; no unrelated worktree changed.
+
+Final combined history samples on exact 1faef25 report no dirty program files.
+Both engines pass 100k rows × 20 source columns × 100 saved steps and all exact
+round trips, history, prepare and cancelled-restore assertions (39.1/36.3 s).
+Chromium observed no tasks ≥50 ms; WebKit lacks that API. Sampled aggregate RSS
+peaks are 1,972,027,392 B (~1.84 GiB) and 2,237,628,416 B (~2.08 GiB), respectively.
+WebKit includes three reparented helpers and its pool is empty after shutdown.
+Full buffer allocation, shared pages, fixture/test allocations and sampling gaps
+remain; no smaller-device, exact-peak or universal responsiveness claim. Original
+221 ms baseline and invalidated contention attempts remain in evidence.
+
+Read-only live Chromium still finds aa5fa66729fb: five rows, two exact 000123 IDs,
+ambiguous date preserved, four same-origin GETs without bodies, no errors/storage
+writes/mobile overflow. Actual desktop/360px screenshots inspected. CSP is absent.
+No push, PR, merge, deployment, tag, new scheduler or quota failure occurred.
+
+Ponytail/Thermo review resolves helper undercounting, synchronous serialization,
+abandoned batch work and browser cleanup paths. No new dependency, format/version,
+controller or UI state was introduced. No independent approval is claimed.
+Three implementation/tooling commits meet retained target 3: 0fe75ba, 8008205,
+1faef25. A separate fourth coherent evidence commit follows with frozen-source
+performance, contributor verification and the week-five release assessment.
+
+Seven calendar days remain to 5 January; v1 is not complete and delivery is at risk.
+Remote integration/feedback is materially delayed: live is 23 days behind 6 December.
+The prior automatic approval rejection of the exact feature push/Cloudflare target
+requires owner resolution because trusted branch/destination authorization was not
+established. No rejected action or alternate mutation route was retried.
+Current-head Linux CI/protected integration, one checked deployment with actual CSP/
+revision/repair/recipe/session verification, real OS/device/AT checks, final audit
+and stable release/tag remain. Human pilot evidence is absent and disclosed.
+See release-readiness-2026-12-29.md. Next weekly whole-project audit is due by
+2 January or during final release; no mandatory scope or deadline was changed.

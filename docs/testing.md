@@ -1,5 +1,14 @@
 # Verification
 
+29 December frozen product `1faef25`: a fresh dependency/source checkout passes
+checks, all 146 units, build, 86 Chromium/WebKit cases and two built-policy cases.
+Actual 100k-row inventory UI repair/export/downloaded-recipe replay and combined
+100k-row/100-step history also pass both engines. See
+[clean-checkout evidence](contributor-verification-2026-12-29.md) and
+[performance methods/raw samples](PERFORMANCE.md). Invalidated setup and WebKit
+contention attempts remain disclosed. No current-head Linux/Firefox, manual
+AT/device, field metric or production-header pass is implied.
+
 Run `npm ci`, `npm run check`, `npm test`, `npm run build`. Install browsers with `npx playwright install`. On this Mac run `npm run test:e2e:local` (Chromium/WebKit); Linux CI runs `npm run test:e2e` including Firefox. Local Firefox's known startup failure is not a product pass.
 
 The domain/worker tests cover string preservation, BOM, physical lines versus logical row IDs, empty/missing values, malformed CSV, fatal UTF-8, every input limit, 100k-row acceptance, cooperative cancellation, stale reply identity, page isolation and failed replacement recovery. The 100k unit case is not a browser performance benchmark.

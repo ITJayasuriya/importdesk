@@ -1,0 +1,1826 @@
+{
+  "recordedAt": "2026-12-29T15:56:43.627Z",
+  "revision": "1faef251e06ebb6a955e7259efefc3e40df76a7f",
+  "uncommittedProgramFiles": [],
+  "environment": {
+    "platform": "darwin",
+    "release": "27.0.0",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "totalMemory": 17179869184,
+    "node": "v24.21.0",
+    "browserName": "webkit",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+  },
+  "sample": {
+    "bytes": 12589050,
+    "rows": 100000,
+    "columns": 20,
+    "historyLength": 100,
+    "cursor": 99,
+    "bytesEqual": true,
+    "timings": {
+      "saveMs": 4378,
+      "loadValidateMs": 4337,
+      "restoreMs": 4562,
+      "export1Ms": 2361,
+      "redoMs": 1345,
+      "export2Ms": 2907,
+      "undoMs": 1330,
+      "export3Ms": 2401,
+      "prepareMs": 3749,
+      "cancelRestoreMs": 27
+    },
+    "longTasks": null,
+    "restored": {
+      "total": 100000,
+      "valid": 100000,
+      "stepCount": 99,
+      "redoCount": 1
+    },
+    "exports": [
+      {
+        "total": 100000,
+        "accepted": 100000,
+        "rejected": 0,
+        "rows": 100000,
+        "allRowsExact": true,
+        "first": ["0000", " Changed "],
+        "last": ["00099999", " Changed "]
+      },
+      {
+        "total": 100000,
+        "accepted": 100000,
+        "rejected": 0,
+        "rows": 100000,
+        "allRowsExact": true,
+        "first": ["0000", " Changed "],
+        "last": ["00099999", "\u00e9, \"quoted\"\n=literal"]
+      },
+      {
+        "total": 100000,
+        "accepted": 100000,
+        "rejected": 0,
+        "rows": 100000,
+        "allRowsExact": true,
+        "first": ["0000", " Changed "],
+        "last": ["00099999", " Changed "]
+      }
+    ],
+    "cancelled": "cancelled",
+    "prepared": {
+      "cursor": 99,
+      "historyLength": 100
+    },
+    "lastOriginal": {
+      "rowId": "row:100000",
+      "sourceLine": 100001,
+      "cells": [
+        "00099999",
+        " Label ",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value",
+        "value"
+      ]
+    }
+  },
+  "memory": {
+    "method": "ps RSS sum sampled after each prior sample plus 100ms; shared pages double-counted; peaks between samples may be missed",
+    "coverage": "Launched browser tree plus reparented helpers from the isolated Playwright WebKit installation; prelaunch pool empty and concurrent launchers rejected. Other launches between samples can go undetected. Not unique allocated, exact peak or worker-only memory.",
+    "baselineBytes": 421773312,
+    "sampledPeakBytes": 2237628416,
+    "samples": [
+      {
+        "elapsedMs": 93.31162500000005,
+        "rssBytes": 421773312,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 299859968
+      },
+      {
+        "elapsedMs": 243.38733300000013,
+        "rssBytes": 678051840,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 555925504
+      },
+      {
+        "elapsedMs": 386.422333,
+        "rssBytes": 725008384,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 602865664
+      },
+      {
+        "elapsedMs": 528.941125,
+        "rssBytes": 728760320,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 606584832
+      },
+      {
+        "elapsedMs": 670.934,
+        "rssBytes": 732856320,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 610680832
+      },
+      {
+        "elapsedMs": 815.1415,
+        "rssBytes": 738066432,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 615841792
+      },
+      {
+        "elapsedMs": 969.2926670000002,
+        "rssBytes": 743243776,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 621019136
+      },
+      {
+        "elapsedMs": 1122.207292,
+        "rssBytes": 763412480,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 641187840
+      },
+      {
+        "elapsedMs": 1263.815083,
+        "rssBytes": 771932160,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 649723904
+      },
+      {
+        "elapsedMs": 1405.071375,
+        "rssBytes": 783171584,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 660963328
+      },
+      {
+        "elapsedMs": 1546.7202499999999,
+        "rssBytes": 797065216,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 674856960
+      },
+      {
+        "elapsedMs": 1685.0133329999999,
+        "rssBytes": 803799040,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 681590784
+      },
+      {
+        "elapsedMs": 1824.201958,
+        "rssBytes": 818692096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 696483840
+      },
+      {
+        "elapsedMs": 1963.916875,
+        "rssBytes": 825278464,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 703070208
+      },
+      {
+        "elapsedMs": 2104.861125,
+        "rssBytes": 846938112,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 724729856
+      },
+      {
+        "elapsedMs": 2260.267,
+        "rssBytes": 851968000,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 729759744
+      },
+      {
+        "elapsedMs": 2407.326208,
+        "rssBytes": 864813056,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 742604800
+      },
+      {
+        "elapsedMs": 2554.0329580000002,
+        "rssBytes": 878395392,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 756187136
+      },
+      {
+        "elapsedMs": 2698.145208,
+        "rssBytes": 890241024,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 768032768
+      },
+      {
+        "elapsedMs": 2844.900625,
+        "rssBytes": 897204224,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 774995968
+      },
+      {
+        "elapsedMs": 2992.8493750000002,
+        "rssBytes": 1011351552,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 889126912
+      },
+      {
+        "elapsedMs": 3131.205875,
+        "rssBytes": 1056882688,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 934526976
+      },
+      {
+        "elapsedMs": 3267.820792,
+        "rssBytes": 1061289984,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 938934272
+      },
+      {
+        "elapsedMs": 3409.1935829999998,
+        "rssBytes": 1086586880,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 964231168
+      },
+      {
+        "elapsedMs": 3547.6389999999997,
+        "rssBytes": 1091256320,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 968900608
+      },
+      {
+        "elapsedMs": 3689.0923749999997,
+        "rssBytes": 1099726848,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 977371136
+      },
+      {
+        "elapsedMs": 3830.9703329999998,
+        "rssBytes": 1115062272,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 992706560
+      },
+      {
+        "elapsedMs": 3972.061583,
+        "rssBytes": 1119895552,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 997539840
+      },
+      {
+        "elapsedMs": 4117.105541999999,
+        "rssBytes": 1150533632,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1028177920
+      },
+      {
+        "elapsedMs": 4256.844666999999,
+        "rssBytes": 1152090112,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1029734400
+      },
+      {
+        "elapsedMs": 4394.502082999999,
+        "rssBytes": 1152155648,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1029799936
+      },
+      {
+        "elapsedMs": 4531.229042000001,
+        "rssBytes": 1152499712,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1030127616
+      },
+      {
+        "elapsedMs": 4672.537208,
+        "rssBytes": 1152368640,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1030160384
+      },
+      {
+        "elapsedMs": 4811.915417,
+        "rssBytes": 1152368640,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1030160384
+      },
+      {
+        "elapsedMs": 4948.405375,
+        "rssBytes": 1154760704,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1032552448
+      },
+      {
+        "elapsedMs": 5092.013917,
+        "rssBytes": 1154662400,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1032503296
+      },
+      {
+        "elapsedMs": 5239.8060829999995,
+        "rssBytes": 1154662400,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1032503296
+      },
+      {
+        "elapsedMs": 5390.004457999999,
+        "rssBytes": 1154678784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1032519680
+      },
+      {
+        "elapsedMs": 5539.96925,
+        "rssBytes": 1154875392,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1032716288
+      },
+      {
+        "elapsedMs": 5691.554375,
+        "rssBytes": 1154711552,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1032601600
+      },
+      {
+        "elapsedMs": 5831.449167000001,
+        "rssBytes": 1154695168,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1032585216
+      },
+      {
+        "elapsedMs": 5978.3971249999995,
+        "rssBytes": 1160970240,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1038860288
+      },
+      {
+        "elapsedMs": 6128.858375,
+        "rssBytes": 1165099008,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1042989056
+      },
+      {
+        "elapsedMs": 6278.11325,
+        "rssBytes": 1169014784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1046904832
+      },
+      {
+        "elapsedMs": 6427.783917000001,
+        "rssBytes": 1173241856,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1051131904
+      },
+      {
+        "elapsedMs": 6583.712083,
+        "rssBytes": 1194262528,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1072152576
+      },
+      {
+        "elapsedMs": 6729.407083,
+        "rssBytes": 1223376896,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1101266944
+      },
+      {
+        "elapsedMs": 6879.658583,
+        "rssBytes": 1223409664,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1101299712
+      },
+      {
+        "elapsedMs": 7029.778624999999,
+        "rssBytes": 1223409664,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1101299712
+      },
+      {
+        "elapsedMs": 7178.906666999999,
+        "rssBytes": 1223245824,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1101135872
+      },
+      {
+        "elapsedMs": 7333.749082999999,
+        "rssBytes": 1223245824,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1101135872
+      },
+      {
+        "elapsedMs": 7478.306624999999,
+        "rssBytes": 1270366208,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1148207104
+      },
+      {
+        "elapsedMs": 7617.698582999999,
+        "rssBytes": 1279180800,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1157021696
+      },
+      {
+        "elapsedMs": 7754.8745,
+        "rssBytes": 1322631168,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1200472064
+      },
+      {
+        "elapsedMs": 7895.953041999999,
+        "rssBytes": 1392394240,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1270235136
+      },
+      {
+        "elapsedMs": 8034.658292,
+        "rssBytes": 1453965312,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1331806208
+      },
+      {
+        "elapsedMs": 8183.2495,
+        "rssBytes": 1519091712,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1396981760
+      },
+      {
+        "elapsedMs": 8319.717458,
+        "rssBytes": 1519091712,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1396981760
+      },
+      {
+        "elapsedMs": 8458.320333,
+        "rssBytes": 1519091712,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1396981760
+      },
+      {
+        "elapsedMs": 8595.6485,
+        "rssBytes": 1519583232,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1397473280
+      },
+      {
+        "elapsedMs": 8732.48525,
+        "rssBytes": 1519583232,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1397473280
+      },
+      {
+        "elapsedMs": 8871.424041999999,
+        "rssBytes": 1519583232,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1397473280
+      },
+      {
+        "elapsedMs": 9006.892042,
+        "rssBytes": 1532444672,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1410334720
+      },
+      {
+        "elapsedMs": 9143.771958,
+        "rssBytes": 1532444672,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1410334720
+      },
+      {
+        "elapsedMs": 9290.033292,
+        "rssBytes": 1532444672,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1410334720
+      },
+      {
+        "elapsedMs": 9426.979083,
+        "rssBytes": 1532444672,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1410334720
+      },
+      {
+        "elapsedMs": 9578.354874999999,
+        "rssBytes": 1532444672,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1410334720
+      },
+      {
+        "elapsedMs": 9727.185833,
+        "rssBytes": 1532444672,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1410334720
+      },
+      {
+        "elapsedMs": 9885.878083,
+        "rssBytes": 1532444672,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1410334720
+      },
+      {
+        "elapsedMs": 10028.467208,
+        "rssBytes": 1532706816,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1410596864
+      },
+      {
+        "elapsedMs": 10165.778624999999,
+        "rssBytes": 1540685824,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1418575872
+      },
+      {
+        "elapsedMs": 10300.302749999999,
+        "rssBytes": 1550745600,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1428635648
+      },
+      {
+        "elapsedMs": 10434.559667,
+        "rssBytes": 1558347776,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1436237824
+      },
+      {
+        "elapsedMs": 10568.606042,
+        "rssBytes": 1565949952,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1443840000
+      },
+      {
+        "elapsedMs": 10726.716542,
+        "rssBytes": 1573568512,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1451458560
+      },
+      {
+        "elapsedMs": 10895.506792,
+        "rssBytes": 1582514176,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1460404224
+      },
+      {
+        "elapsedMs": 11036.103667,
+        "rssBytes": 1587445760,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1465335808
+      },
+      {
+        "elapsedMs": 11183.592208,
+        "rssBytes": 1587445760,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1465335808
+      },
+      {
+        "elapsedMs": 11330.108,
+        "rssBytes": 1587445760,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1465335808
+      },
+      {
+        "elapsedMs": 11483.867667,
+        "rssBytes": 1587445760,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1465335808
+      },
+      {
+        "elapsedMs": 11630.896625,
+        "rssBytes": 1587445760,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1465335808
+      },
+      {
+        "elapsedMs": 11776.760291999999,
+        "rssBytes": 1617526784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1495416832
+      },
+      {
+        "elapsedMs": 11918.414042,
+        "rssBytes": 1617575936,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1495465984
+      },
+      {
+        "elapsedMs": 12055.760167,
+        "rssBytes": 1618329600,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1496219648
+      },
+      {
+        "elapsedMs": 12195.928333,
+        "rssBytes": 1618329600,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1496219648
+      },
+      {
+        "elapsedMs": 12336.394083,
+        "rssBytes": 1618739200,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1496629248
+      },
+      {
+        "elapsedMs": 12477.365749999999,
+        "rssBytes": 1618739200,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1496629248
+      },
+      {
+        "elapsedMs": 12616.13425,
+        "rssBytes": 1618690048,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1496580096
+      },
+      {
+        "elapsedMs": 12760.167542,
+        "rssBytes": 1625112576,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1503002624
+      },
+      {
+        "elapsedMs": 12895.413499999999,
+        "rssBytes": 1635991552,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1513881600
+      },
+      {
+        "elapsedMs": 13032.720083,
+        "rssBytes": 1643429888,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1521319936
+      },
+      {
+        "elapsedMs": 13169.406958,
+        "rssBytes": 1650130944,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1528020992
+      },
+      {
+        "elapsedMs": 13319.968583,
+        "rssBytes": 1657749504,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1535639552
+      },
+      {
+        "elapsedMs": 13460.147832999999,
+        "rssBytes": 1664024576,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1541914624
+      },
+      {
+        "elapsedMs": 13595.605625,
+        "rssBytes": 1676197888,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1554087936
+      },
+      {
+        "elapsedMs": 13730.945625,
+        "rssBytes": 1693646848,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1571536896
+      },
+      {
+        "elapsedMs": 13890.319958,
+        "rssBytes": 1711783936,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1589673984
+      },
+      {
+        "elapsedMs": 14025.584958,
+        "rssBytes": 1816035328,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1693925376
+      },
+      {
+        "elapsedMs": 14159.472249999999,
+        "rssBytes": 1822277632,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1700167680
+      },
+      {
+        "elapsedMs": 14309.316125,
+        "rssBytes": 1826635776,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1704525824
+      },
+      {
+        "elapsedMs": 14465.531292,
+        "rssBytes": 1826701312,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1704591360
+      },
+      {
+        "elapsedMs": 14613.285042,
+        "rssBytes": 1872297984,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1750188032
+      },
+      {
+        "elapsedMs": 14762.362374999999,
+        "rssBytes": 1872330752,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1750220800
+      },
+      {
+        "elapsedMs": 14914.236917,
+        "rssBytes": 1872330752,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1750220800
+      },
+      {
+        "elapsedMs": 15049.469417,
+        "rssBytes": 1872429056,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1750319104
+      },
+      {
+        "elapsedMs": 15184.194333000001,
+        "rssBytes": 1872429056,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1750319104
+      },
+      {
+        "elapsedMs": 15332.744042,
+        "rssBytes": 1873494016,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751384064
+      },
+      {
+        "elapsedMs": 15475.551582999999,
+        "rssBytes": 1873543168,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751433216
+      },
+      {
+        "elapsedMs": 15616.235167,
+        "rssBytes": 1873559552,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751449600
+      },
+      {
+        "elapsedMs": 15758.500708000001,
+        "rssBytes": 1873903616,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751793664
+      },
+      {
+        "elapsedMs": 15901.665707999999,
+        "rssBytes": 1873920000,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751810048
+      },
+      {
+        "elapsedMs": 16045.553792,
+        "rssBytes": 1873936384,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751826432
+      },
+      {
+        "elapsedMs": 16189.373417,
+        "rssBytes": 1873936384,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751826432
+      },
+      {
+        "elapsedMs": 16331.613292,
+        "rssBytes": 1873985536,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751875584
+      },
+      {
+        "elapsedMs": 16471.424708000002,
+        "rssBytes": 1873985536,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751875584
+      },
+      {
+        "elapsedMs": 16606.605458,
+        "rssBytes": 1873985536,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1751875584
+      },
+      {
+        "elapsedMs": 16765.248375000003,
+        "rssBytes": 1875771392,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1753661440
+      },
+      {
+        "elapsedMs": 16907.788708,
+        "rssBytes": 1907245056,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1785135104
+      },
+      {
+        "elapsedMs": 17057.804042,
+        "rssBytes": 1907245056,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1785135104
+      },
+      {
+        "elapsedMs": 17207.505875000003,
+        "rssBytes": 1907245056,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1785135104
+      },
+      {
+        "elapsedMs": 17354.360375,
+        "rssBytes": 1907277824,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1785167872
+      },
+      {
+        "elapsedMs": 17497.737042,
+        "rssBytes": 1907277824,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1785167872
+      },
+      {
+        "elapsedMs": 17642.337167,
+        "rssBytes": 1907277824,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1785167872
+      },
+      {
+        "elapsedMs": 17785.060792,
+        "rssBytes": 1907277824,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1785167872
+      },
+      {
+        "elapsedMs": 17928.903292000003,
+        "rssBytes": 1907277824,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1785167872
+      },
+      {
+        "elapsedMs": 18066.455292000002,
+        "rssBytes": 1909456896,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1787379712
+      },
+      {
+        "elapsedMs": 18208.58525,
+        "rssBytes": 1912569856,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1790492672
+      },
+      {
+        "elapsedMs": 18350.204708,
+        "rssBytes": 1915125760,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1793048576
+      },
+      {
+        "elapsedMs": 18491.782292,
+        "rssBytes": 1920139264,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1798062080
+      },
+      {
+        "elapsedMs": 18637.848042,
+        "rssBytes": 1939243008,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1817165824
+      },
+      {
+        "elapsedMs": 18782.924625,
+        "rssBytes": 1949630464,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1827553280
+      },
+      {
+        "elapsedMs": 18930.482875,
+        "rssBytes": 1956659200,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1834582016
+      },
+      {
+        "elapsedMs": 19075.338375000003,
+        "rssBytes": 1964179456,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1842102272
+      },
+      {
+        "elapsedMs": 19223.072167000002,
+        "rssBytes": 1972043776,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1849966592
+      },
+      {
+        "elapsedMs": 19372.695583,
+        "rssBytes": 1981267968,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1859190784
+      },
+      {
+        "elapsedMs": 19518.928333,
+        "rssBytes": 1989328896,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1867251712
+      },
+      {
+        "elapsedMs": 19668.643417000003,
+        "rssBytes": 1997471744,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1875394560
+      },
+      {
+        "elapsedMs": 19818.131375,
+        "rssBytes": 2005401600,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1883324416
+      },
+      {
+        "elapsedMs": 19967.127833000002,
+        "rssBytes": 2013839360,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1891762176
+      },
+      {
+        "elapsedMs": 20115.185583000002,
+        "rssBytes": 2022146048,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1900068864
+      },
+      {
+        "elapsedMs": 20253.23775,
+        "rssBytes": 2044002304,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1921925120
+      },
+      {
+        "elapsedMs": 20420.417958,
+        "rssBytes": 2053636096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1931558912
+      },
+      {
+        "elapsedMs": 20566.613667,
+        "rssBytes": 2063351808,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1941274624
+      },
+      {
+        "elapsedMs": 20703.143167000002,
+        "rssBytes": 2072379392,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1950302208
+      },
+      {
+        "elapsedMs": 20838.18575,
+        "rssBytes": 2080980992,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1958903808
+      },
+      {
+        "elapsedMs": 20972.944333000003,
+        "rssBytes": 2083127296,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1961050112
+      },
+      {
+        "elapsedMs": 21114.500667,
+        "rssBytes": 2083553280,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1961476096
+      },
+      {
+        "elapsedMs": 21261.594083,
+        "rssBytes": 2083553280,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1961476096
+      },
+      {
+        "elapsedMs": 21405.188375,
+        "rssBytes": 2083553280,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1961476096
+      },
+      {
+        "elapsedMs": 21553.970792,
+        "rssBytes": 2083553280,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1961476096
+      },
+      {
+        "elapsedMs": 21700.757125,
+        "rssBytes": 2085601280,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1963524096
+      },
+      {
+        "elapsedMs": 21852.934500000003,
+        "rssBytes": 2085601280,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1963524096
+      },
+      {
+        "elapsedMs": 22001.242083,
+        "rssBytes": 2085584896,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1963507712
+      },
+      {
+        "elapsedMs": 22149.466167000002,
+        "rssBytes": 2116845568,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1994768384
+      },
+      {
+        "elapsedMs": 22291.201792,
+        "rssBytes": 2117025792,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1994948608
+      },
+      {
+        "elapsedMs": 22438.50125,
+        "rssBytes": 2117025792,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 1994948608
+      },
+      {
+        "elapsedMs": 22573.70975,
+        "rssBytes": 2145796096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023718912
+      },
+      {
+        "elapsedMs": 22719.005458,
+        "rssBytes": 2145796096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023718912
+      },
+      {
+        "elapsedMs": 22867.491458,
+        "rssBytes": 2145796096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023718912
+      },
+      {
+        "elapsedMs": 23016.63675,
+        "rssBytes": 2145796096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023718912
+      },
+      {
+        "elapsedMs": 23175.329958000002,
+        "rssBytes": 2145796096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023718912
+      },
+      {
+        "elapsedMs": 23321.149708,
+        "rssBytes": 2145796096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023718912
+      },
+      {
+        "elapsedMs": 23462.309,
+        "rssBytes": 2145796096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023718912
+      },
+      {
+        "elapsedMs": 23603.216958,
+        "rssBytes": 2145796096,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023718912
+      },
+      {
+        "elapsedMs": 23744.7045,
+        "rssBytes": 2145845248,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023768064
+      },
+      {
+        "elapsedMs": 23883.925875,
+        "rssBytes": 2145845248,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023768064
+      },
+      {
+        "elapsedMs": 24023.43125,
+        "rssBytes": 2145845248,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2023768064
+      },
+      {
+        "elapsedMs": 24161.992042,
+        "rssBytes": 2146533376,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2024456192
+      },
+      {
+        "elapsedMs": 24302.677750000003,
+        "rssBytes": 2146533376,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2024456192
+      },
+      {
+        "elapsedMs": 24445.849375,
+        "rssBytes": 2146533376,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2024456192
+      },
+      {
+        "elapsedMs": 24593.061417,
+        "rssBytes": 2147811328,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2025734144
+      },
+      {
+        "elapsedMs": 24744.862292,
+        "rssBytes": 2148761600,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2026684416
+      },
+      {
+        "elapsedMs": 24901.183875000002,
+        "rssBytes": 2149629952,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2027552768
+      },
+      {
+        "elapsedMs": 25047.341500000002,
+        "rssBytes": 2150596608,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2028519424
+      },
+      {
+        "elapsedMs": 25195.936,
+        "rssBytes": 2151464960,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2029387776
+      },
+      {
+        "elapsedMs": 25345.305375,
+        "rssBytes": 2152415232,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2030338048
+      },
+      {
+        "elapsedMs": 25494.893792000003,
+        "rssBytes": 2153332736,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2031255552
+      },
+      {
+        "elapsedMs": 25642.772917000002,
+        "rssBytes": 2154201088,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2032123904
+      },
+      {
+        "elapsedMs": 25804.935917000003,
+        "rssBytes": 2155134976,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2033057792
+      },
+      {
+        "elapsedMs": 25952.483167000002,
+        "rssBytes": 2156101632,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2034024448
+      },
+      {
+        "elapsedMs": 26091.123333000003,
+        "rssBytes": 2162835456,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040758272
+      },
+      {
+        "elapsedMs": 26234.468167000003,
+        "rssBytes": 2162835456,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040758272
+      },
+      {
+        "elapsedMs": 26376.196042000003,
+        "rssBytes": 2162835456,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040758272
+      },
+      {
+        "elapsedMs": 26516.552917,
+        "rssBytes": 2162835456,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040758272
+      },
+      {
+        "elapsedMs": 26657.191375000002,
+        "rssBytes": 2162835456,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040758272
+      },
+      {
+        "elapsedMs": 26799.183708,
+        "rssBytes": 2162851840,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040774656
+      },
+      {
+        "elapsedMs": 26940.859833000002,
+        "rssBytes": 2162851840,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040774656
+      },
+      {
+        "elapsedMs": 27080.404667000003,
+        "rssBytes": 2162851840,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040774656
+      },
+      {
+        "elapsedMs": 27223.114208000003,
+        "rssBytes": 2162851840,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040774656
+      },
+      {
+        "elapsedMs": 27361.578083,
+        "rssBytes": 2162884608,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040807424
+      },
+      {
+        "elapsedMs": 27509.887833,
+        "rssBytes": 2162933760,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040856576
+      },
+      {
+        "elapsedMs": 27657.61875,
+        "rssBytes": 2162917376,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040840192
+      },
+      {
+        "elapsedMs": 27808.603625,
+        "rssBytes": 2162917376,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2040840192
+      },
+      {
+        "elapsedMs": 27951.6555,
+        "rssBytes": 2213314560,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2091237376
+      },
+      {
+        "elapsedMs": 28090.723167,
+        "rssBytes": 2213314560,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2091237376
+      },
+      {
+        "elapsedMs": 28234.000333,
+        "rssBytes": 2213314560,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2091237376
+      },
+      {
+        "elapsedMs": 28377.653875,
+        "rssBytes": 2213314560,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2091237376
+      },
+      {
+        "elapsedMs": 28518.364167,
+        "rssBytes": 2213314560,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2091237376
+      },
+      {
+        "elapsedMs": 28660.42625,
+        "rssBytes": 2213314560,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2091237376
+      },
+      {
+        "elapsedMs": 28806.231417000003,
+        "rssBytes": 2213314560,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2091237376
+      },
+      {
+        "elapsedMs": 28945.563542,
+        "rssBytes": 2213314560,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2091237376
+      },
+      {
+        "elapsedMs": 29080.242125,
+        "rssBytes": 2215477248,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2093400064
+      },
+      {
+        "elapsedMs": 29222.423333000002,
+        "rssBytes": 2215542784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2093465600
+      },
+      {
+        "elapsedMs": 29360.669792,
+        "rssBytes": 2215542784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2093465600
+      },
+      {
+        "elapsedMs": 29499.966,
+        "rssBytes": 2215575552,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2093481984
+      },
+      {
+        "elapsedMs": 29638.124833,
+        "rssBytes": 2215575552,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2093481984
+      },
+      {
+        "elapsedMs": 29774.338792000002,
+        "rssBytes": 2218311680,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2096218112
+      },
+      {
+        "elapsedMs": 29910.118708,
+        "rssBytes": 2219098112,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097004544
+      },
+      {
+        "elapsedMs": 30052.483042,
+        "rssBytes": 2219638784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097545216
+      },
+      {
+        "elapsedMs": 30195.553125000002,
+        "rssBytes": 2219638784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097545216
+      },
+      {
+        "elapsedMs": 30343.115958000002,
+        "rssBytes": 2219638784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097545216
+      },
+      {
+        "elapsedMs": 30488.948458000003,
+        "rssBytes": 2219638784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097545216
+      },
+      {
+        "elapsedMs": 30632.217125000003,
+        "rssBytes": 2219638784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097545216
+      },
+      {
+        "elapsedMs": 30787.881542000003,
+        "rssBytes": 2219638784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097545216
+      },
+      {
+        "elapsedMs": 30931.412417000003,
+        "rssBytes": 2219638784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097545216
+      },
+      {
+        "elapsedMs": 31070.01275,
+        "rssBytes": 2219638784,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097545216
+      },
+      {
+        "elapsedMs": 31204.392792000002,
+        "rssBytes": 2219999232,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097905664
+      },
+      {
+        "elapsedMs": 31341.456292000003,
+        "rssBytes": 2220064768,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2097971200
+      },
+      {
+        "elapsedMs": 31490.272625,
+        "rssBytes": 2220130304,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098036736
+      },
+      {
+        "elapsedMs": 31631.914833,
+        "rssBytes": 2220130304,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098036736
+      },
+      {
+        "elapsedMs": 31777.559624999998,
+        "rssBytes": 2220130304,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098036736
+      },
+      {
+        "elapsedMs": 31915.084333000003,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 32053.022917,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 32189.161167000002,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 32325.328583,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 32462.935875,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 32637.11775,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 32775.562999999995,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 32916.068457999994,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 33054.699792,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 33193.061875,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 33341.646375,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 33480.141666999996,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 33616.247041999995,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 33763.649083,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 33922.316249999996,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 34078.371125,
+        "rssBytes": 2220163072,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098069504
+      },
+      {
+        "elapsedMs": 34225.735,
+        "rssBytes": 2220392448,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098298880
+      },
+      {
+        "elapsedMs": 34367.618875,
+        "rssBytes": 2220408832,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098315264
+      },
+      {
+        "elapsedMs": 34520.433,
+        "rssBytes": 2220670976,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098577408
+      },
+      {
+        "elapsedMs": 34657.6325,
+        "rssBytes": 2220670976,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098577408
+      },
+      {
+        "elapsedMs": 34795.898582999995,
+        "rssBytes": 2220670976,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098577408
+      },
+      {
+        "elapsedMs": 34940.353082999995,
+        "rssBytes": 2220670976,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098577408
+      },
+      {
+        "elapsedMs": 35109.745292,
+        "rssBytes": 2220670976,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2098577408
+      },
+      {
+        "elapsedMs": 35197.593292,
+        "rssBytes": 2237628416,
+        "processes": 5,
+        "reparentedHelpers": 3,
+        "reparentedHelperBytes": 2115518464
+      }
+    ],
+    "isolatedWebKitPoolEmptyAfterClose": true
+  }
+}

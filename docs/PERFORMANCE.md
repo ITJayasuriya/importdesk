@@ -241,3 +241,94 @@ allocations and shared resident pages counted perprocess. Samples are taken afte
 the previous sample plus100ms; short-lived peer launches or peaks between samples
 can be missed. Stop competing benchmarks/browsers before reproducing. No forced GC,
 CPU throttling, controlled background load, distribution or field metric is claimed.
+
+## Final frozen-source measurement — 29 December
+
+Exact product/harness revision `1faef251e06ebb6a955e7259efefc3e40df76a7f`;
+both reports record no uncommitted program files. SameM1/16GiB/Node24.21.0/
+Playwright1.64.1/Darwin27.0.0 development-lab method. Run the same history command
+above; one fresh sample per engine, sequential,76.4stotal. All original-byte,
+100-step-history/cursor,300k-exported-row/cell,redo/undo,preparedsnapshot and
+cancelled-restore checks pass. No payload requests; saved test data cleared.
+
+| Measurement                           | Chromium                  | WebKit                    |
+| ------------------------------------- | ------------------------- | ------------------------- |
+| Aggregate RSS baseline                | 338,968,576B              | 421,773,312B              |
+| Sampled aggregate RSS peak            | 1,972,027,392B (~1.84GiB) | 2,237,628,416B (~2.08GiB) |
+| Samples / reparented helpers included | 254/0                     | 245/3                     |
+| Save / load validation                | 4698/4546ms               | 4378/4337ms               |
+| Restore / snapshot preparation        | 6328/5192ms               | 4562/3749ms               |
+| Three exports                         | 2482/3047/2532ms          | 2361/2907/2401ms          |
+| Redo / undo                           | 1319/1326ms               | 1345/1330ms               |
+| Cancel restore including20ms delay    | 26.2ms                    | 27ms                      |
+| Main-thread tasks≥50ms                | None observed             | API unavailable           |
+
+Source serialization now yields between1000-row JSON/UTF8 batches. It retains the
+same canonical parsed-Source JSON bytes and unchanged WebCryptoSHA-256, including
+Unicode/quotes/newlines/missingcells across batch boundaries. Existing recipes and
+saved sessions keep their format/version. A queued-event regression fails on the
+old synchronous implementation; cancellation now stops abandoned batches before
+hash submission. Final146units and86local/2built-policy cases pass from a fresh
+checkout; see [setup evidence](contributor-verification-2026-12-29.md).
+
+The earlier221ms observation remains a failed baseline. No≥50ms task was observed
+in this final Chromium sample; that closes the observed budget finding for this
+fixture on this machine, not every interaction/input. Elapsed operations are
+slower with deliberate yields. RSS also reaches higher values here; a single
+uncontrolled-background sample per revision cannot establish a causal memory
+change. Full digest buffers still allocate, and1000 rows is not a time guarantee
+for near-limit large/control-heavy cells. Do not claim constant memory, universal
+200ms responsiveness,50-column worst-case coverage or low-memory-device support.
+
+The final isolated WebKit helper pool was empty before launch and after shutdown;
+all3reparented helpers are included. Earlier8008205 WebKit attempts detected a
+concurrent launcher or occupied preflight pool. Those runs are invalidations,
+retained in `evidence/combined-history-2026-12-29-invalidated-webkit.json`, not passes.
+No other browser was stopped. Original29December baseline,intermediate Chromium
+and final raw evidence remain separate. Final samples are
+`evidence/combined-history-2026-12-29-final-chromium.json` and `-webkit.json`.
+Sampling/shared-pages/fixture-allocation/peer-between-samples caveats still apply.
+No Firefox/field/representative smaller-device result is available.
+
+### Actual100k inventory UI workflow
+
+```sh
+npm run test:performance -- performance/workbench.spec.ts --project=chromium --project=webkit
+```
+
+The actual inventory fixture is extended with clean synthetic rows and14extra
+columns:100000×20,13,389,122bytes,generated inNode before timing. The operator
+confirms mapping,browses issues,previews/applies fill/date/duplicate choices,
+undoes/redoes,cancels an export,downloads safe accepted/rejected/receipt/recipe
+files,reimports the original and replays the actual downloaded3-step recipe offline.
+All99999accepted rows/cells and the excluded row's20originalcells match expectations;
+100000=99999accepted+1preservedrejected. ReplayedCSV is byte-identical. Exact IDs,
+ambiguous original date,50mountedsource rows,noIDB,no page errors and no external/
+payload requests are checked. Actual desktop/360pxWebKit screenshots were inspected.
+
+| UI action plus automation/assert/download wall time | Chromium | WebKit |
+| --------------------------------------------------- | -------- | ------ |
+| First import + validation                           | 5897ms   | 3892ms |
+| Fill preview + apply                                | 2890ms   | 2770ms |
+| Date preview + apply                                | 2863ms   | 2780ms |
+| Duplicate review + apply                            | 4730ms   | 4662ms |
+| Undo + redo                                         | 2842ms   | 2731ms |
+| Cancel export UI acknowledgement                    | 76ms     | 67ms   |
+| First reviewed CSV download                         | 3774ms   | 3811ms |
+| Offline reimport + validation                       | 5984ms   | 4368ms |
+| Recipe preview + apply                              | 4253ms   | 4268ms |
+| Replayed reviewed CSV download                      | 3743ms   | 3784ms |
+
+Chromium42.5s and correctedWebKit38.9s pass. The firstWebKit50.5s attempt passed
+data assertions but incorrectly classified9localBlob download reads as external
+requests. The corrected guard allows only this origin's Blob GET/HEAD reads and
+still rejects bodies,other methods and external URLs. It does not permit uploads.
+The earlier failed assertion is not counted as a pass.
+
+Raw files are `evidence/workbench-envelope-2026-12-29-chromium.json` and `-webkit.json`.
+Their revision8008205 is checkoutHEAD: cooperative cancellation and the new UI
+harness were uncommitted during measurement, then committed together as1faef25.
+This provenance is distinct from the clean exact-head combined measurement above.
+Later harness reports list uncommitted program files. One sample perengine and
+Playwright walltime, including file transfer/scroll/assert/download overhead, is
+not processing-only latency, a distribution, isolated RSS or field performance.

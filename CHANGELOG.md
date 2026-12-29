@@ -31,3 +31,11 @@ section links focus current workbench headings. A sequential keyboard inventory
 repair, undo/redo, export and downloaded-recipe replay contract preserves exact
 CSV output offline. OS zoom/high-contrast, AT, current-head Linux CI and deployment
 remain release gates; see docs/review-2026-12-28.md.
+
+29 December local hardening batches source JSON/UTF8 preparation while preserving
+existing recipe/saved-session identity bytes. Cancellation stops abandoned batches
+before WebCrypto. Actual100k-row UI repair, safe export and downloaded-recipe replay
+pass in Chromium/WebKit; isolated WebKit RSS now includes reparented helpers.
+See [measurements and limits](docs/PERFORMANCE.md) and the
+[fresh-checkout evidence](docs/contributor-verification-2026-12-29.md).
+No stable release or deployment is implied.

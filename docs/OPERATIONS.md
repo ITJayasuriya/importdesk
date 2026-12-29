@@ -2,6 +2,17 @@
 
 Live development URL: https://isuru-importdesk.pages.dev
 
+29 December read-only Chromium verification: live `aa5fa66729fb` imports the
+five-row synthetic sample, preserving both `000123` IDs and the ambiguous date.
+Four same-origin GETs without bodies, no page errors/storage writes or 360px
+document overflow. Actual desktop/mobile screenshots inspected. The response has
+no CSP; no deployment was attempted. Local frozen `1faef25` passes clean-checkout,
+built-policy and 100k UI/history acceptance, including isolated WebKit helpers.
+Prior automatic approval rejection blocks feature push/Cloudflare mutation until
+owner resolution. Current-head Linux CI, protected integration, one checked-main
+deployment and actual live policy/journey checks remain required.
+See [release readiness](release-readiness-2026-12-29.md). Older records are historical.
+
 Current live verification26December2026: aa5fa66729fb (last deployment6December),
 sample5rows/exact IDs/date intact, no payload requests or storage writes. The live
 response has no CSP. New custom destination/persistence/operator work and the

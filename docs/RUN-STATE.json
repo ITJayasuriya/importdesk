@@ -1,37 +1,53 @@
 {
   "schema_version": 1,
   "local_date": "2026-12-29",
-  "state": "in_progress",
+  "state": "blocked_other",
   "planned_daily_goal": "Close attributable WebKit helper-memory evidence and bounded workbench release verification gaps",
   "commit_target": 3,
   "completed_unit_ids": [
     "isolated-webkit-helper-memory-sampler",
     "yielding-source-serialization-with-legacy-recipe-bytes",
-    "cooperative-serialization-cancellation-and-100k-ui-replay"
+    "cooperative-serialization-cancellation-and-100k-ui-replay",
+    "frozen-checkout-performance-and-release-evidence"
   ],
   "actual_commit_shas": [
     "0fe75ba1a5d00670cbefa11e25ebc6949999ae2e",
-    "800820549af114fc11092952c16b2657e21bfaea"
+    "800820549af114fc11092952c16b2657e21bfaea",
+    "1faef251e06ebb6a955e7259efefc3e40df76a7f"
   ],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
-  "last_tested_sha": "665eeefbe3cd2aa133b2e7b931448d4959b6e12d",
+  "last_tested_sha": "1faef251e06ebb6a955e7259efefc3e40df76a7f",
   "actual_test_results": {
-    "prior_local": "See 28 December committed STATUS and checkpoint; no new tests yet.",
-    "triage": "42/29 green;40 red;28/1 old green. Heads unchanged; no necessary reviewed PR awaiting CI; issues4-9open.",
-    "memory_sampler": "Eight focused unit tests pass. Sandbox WebKit aborts; approved elevated synthetic probe confirms three installation-specific reparented helpers and excludes system WebKit. Initial full check found only operational docs formatting; correcting before rerun.",
-    "local": "check/142units/build pass; combinedhistory Chromium31.8s/WebKit28.5s pass. Programsource665eeef; sampler uncommitted tooling changes. Existing rawchunkadvisory.",
-    "memory": "Chromium184samples baseline341491712 peak1736523776B; WebKit176samples baseline422608896 peak1725382656B incl3reparentedhelpers; pool emptyafterclose. RSS/sharedpages/interval/fixture caveats retained.",
-    "performance_gap": "Chromium mainthread221ms task exceeds proposed200ms; second184ms. Source serialization suspected, not yet isolated. No performance pass claim.",
-    "serialization": "Final146units/check/build pass; cancellation now stops batches before WebCrypto and all canonical worker/replay/snapshot callers retain null/cancelled semantics. No schema/storage/protocol/dependency change.",
-    "remeasurement": "Exact8008205 Chromium combinedhistory pass39.3s, longtasks=[], RSSsampledpeak1857290240B. WebKit attempt invalidated40.3s by concurrent launcher guard; no passing memory claim/raw sample. Postfailure processpool empty; untouched others.",
-    "webkit_retry": "Fresh attempt failed preflight in51ms because WebKit installation was occupied. No benchmark ran; no other processes touched. Subsequent single read found pool empty, indicating intermittent contention; defer further memory retry until independent verification finishes.",
-    "workbench_envelope": "Actual100k\u00d720 UI:Chromium42.5s and correctedWebKit38.9s pass;13389122B fixture,99999accepted+1rejected,allcells/rejectoriginal20fields/3steprecipe/byteidenticalofflineCSV/undo-redo/cancel/noIDB/noerrors.50mountedrows;desktop360pxWebKit screenshots inspected. FirstWebKit attempt50.5s passedall data but testmisclassified9localBlobGETs; correctedlocaloriginBloballowance retains method/body/external failures."
+    "local": "Exact1faef25 clean ordinary-directory checkout: npmci14s/326packages warmcache,check146unitsbuildpass;86ChromiumWebKit2.1m and2builtpolicy6.3s pass. Main154.36kBgzip/514.55raw advisory. Initial.git-hosted browser run invalidated/stopped; Vite denial retained; relocated and fully rerun; owncheckout removed cleanly.",
+    "serialization": "Legacy canonical JSON bytes retained across2001rowUnicode/quotes/newlines/missingcells; queued-event regression fails oldsource and passes yielding; cancellation stops beforeWebCrypto; worker cancellation/supersession retain originals/no late download. SameWebCryptoSHA256/recipe/storage/protocol versions; no dependency/UI model changes.",
+    "ui_envelope": "Actual100k×20/13389122B fixture UI: Chromium42.5s and correctedWebKit38.9s pass, all99999acceptedcells+1rejected20celloriginal, safeformula mode/3stepdownloadedrecipe/offlinebyteidenticalCSV/undo-redo/cancel/noIDB/noerrors/50mountedrows. CheckoutHEAD8008205 with cancellation+newharness uncommitted, committed1faef25. FirstWebKit test misclassified9localBlobGETs; data passed but attemptnotcounted.",
+    "combined_envelope": "Exact1faef25 and no dirtyprogramfiles; Chromium39.1s/WebKit36.3s bothpass100k×20×100history,originalbytes,300kexportrows/cells,undo/redo/prepare/cancelrestore/finaloriginal. Cancel26.2/27ms incl20msdelay. Both clear savedtestdata; no payloadrequests.",
+    "memory": "Final254Chromiumsamples baseline338968576B peak1972027392B~1.84GiB;245WebKitsamples baseline421773312B peak2237628416B~2.08GiB incl3reparentedhelpers,emptyafterclose. Sharedpages/fixture/testallocations/interval caveats; no exactpeak/lowmemoryclaim. Earlier8008205 WebKit contention invalidation/preflight refusal retained; others untouched.",
+    "responsiveness": "Original221ms Chromium failed200msproposal retained. FinalChromium no>=50ms tasks observed;WebKit APIunavailable. Deliberateyields increase elapsedtime and fullbuffersremain. No universal/50columnlargecell/fieldmetricclaim.",
+    "review": "Ponytail/Thermo self-review resolves helperundercount,synchronousserialization,abandonedbatchwork and cleanup. ActualWebKit desktop360px UIreceipt and liveChromium screenshots inspected. No independentapproval; App981/worker841lines. Weeklywholeprojectaudit due2Jan or finalrelease.",
+    "live": "Readonly29DecChromium aa5fa66729fb:5rows/twoexact000123/ambiguousdate,0errors,4sameoriginGETs/no bodies,0IDB/localStorage,no360pxoverflow,CSPabsent. No deployment;23daysbehind6Dec.",
+    "ci": "OpenPR42e9e699b/51984697749 and29c8bd243/51984691920 green;400be1e03/51984850111 red;28b94255e/47704562073 and1=7aa2158/45011800329 oldgreen. Unreviewed/deferred;none necessaryreviewedawaitingCI. Issues4-9open. CurrentfeatureheadLinuxCI unavailable under prior featurepush block.",
+    "limits": "No localFirefox/currentheadLinuxCI/realOSzoomhighcontrast/manualAT/physicalmobile/pilot/stabletag/fullv1 claim. No push/PR/merge/deploy/extraautomation/quota failure. Seven calendar days to5Jan; integration/feedback delay material."
   },
-  "next_action": "Commit cooperative cancellation, actual100k UI acceptance and evidence. Then advance owned detached checkout to exactnewhead, freshnpmci/check/146units/build/86local/2builtpolicy. After browsers close, one isolated combinedhistory remeasurement if pool permits. Readonlyliveverification and final release-gate evidence; remote mutation remains blocked.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
+  "next_action": "Commit frozen-source performance/live/contributor/release evidence as a fourth meaningful unit (target3 retained), then record actualSHA and release ownlock. Same-day recovery: cheap reconcile/necessaryPRtriage; skip duplicate local implementation if unchanged. Next existing run: realOS/device/AT acceptance; owner must resolve prior automatic approval rejection before exactbranchpush/currentheadLinuxCI/protectedintegration/onecheckedCloudflaredeployment/liveCSP+repair+recipe+session verification/finalaudit/stablerelease. Deadline5Jan unchanged and at risk.",
+  "dirty_files": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/OPERATIONS.md",
+    "docs/PERFORMANCE.md",
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/review-2026-12-29.md",
+    "docs/testing.md",
+    "docs/contributor-verification-2026-12-29.md",
+    "docs/evidence/combined-history-2026-12-29-final-chromium.json",
+    "docs/evidence/combined-history-2026-12-29-final-webkit.json",
+    "docs/evidence/live-2026-12-29.json",
+    "docs/release-readiness-2026-12-29.md"
+  ],
   "blocker": "Prior automatic approval review rejected exact feature-branch push and Cloudflare mutation because trusted branch/destination authorization was not established. No retry or alternate route; owner resolution needed. CurrentheadLinuxCI/integration/deployment blocked.",
-  "updated_at": "2026-12-29T15:49:35.133889+00:00",
+  "updated_at": "2026-12-29T16:01:46.704Z",
   "previous_unfinished_day": {
     "local_date": "2026-12-28",
     "state": "blocked_other",
@@ -40,5 +56,6 @@
       "665eeefbe3cd2aa133b2e7b931448d4959b6e12d"
     ],
     "next_action": "Next existing run resume release acceptance work: real OS/device/assistive-technology evaluation and complete WebKit memory evidence. Retain 28Dec target2 and two completed local commits; no duplicate work. Owner resolution of prior automatic approval rejection is needed before feature push/current-head Linux CI/protected integration/one Cloudflare deployment. Then verify live CSP/revision/repair/recipe/session, clean checkout and stable release/tag. Deadline5Jan2027 unchanged and at risk."
-  }
+  },
+  "daily_local_goal_completed": true
 }
