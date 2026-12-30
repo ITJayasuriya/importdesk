@@ -277,3 +277,16 @@ use the supplied fixture, then preview it. Neither workflow persists across refr
 
 Worker-side custom step authoring and the remaining operator integration contract
 are documented in [custom-step-authoring.md](custom-step-authoring.md).
+
+## Headerless files with varying record widths
+
+Generated names cover every column present in any record, including columns first
+seen on a later source page. Missing cells remain absent; the parser does not pad
+or shift rows. Explicit header rows are preserved without adding invented headers.
+
+Before the 30 December correction, generated names used only the first record.
+Old recipes or local saved copies for a headerless file with later wider records
+can fail header/source validation on the corrected build. The old saved record is
+retained: download its original and recipe backups, re-import with headers disabled,
+remap and preview the intended repairs. Do not bypass the source check for targeted
+row steps. Uniform-width and explicitly headed sources keep their identity bytes.

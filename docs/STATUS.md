@@ -1898,3 +1898,67 @@ revision/repair/recipe/session verification, real OS/device/AT checks, final aud
 and stable release/tag remain. Human pilot evidence is absent and disclosed.
 See release-readiness-2026-12-29.md. Next weekly whole-project audit is due by
 2 January or during final release; no mandatory scope or deadline was changed.
+
+Final handoff 2026-12-29T16:03:09.855Z: four meaningful local commits against retained
+target 3: 0fe75ba1a5d00670cbefa11e25ebc6949999ae2e,
+800820549af114fc11092952c16b2657e21bfaea,
+1faef251e06ebb6a955e7259efefc3e40df76a7f and d10af87678ee4c5bd99ae5837fb3b18cdedc35c1.
+The fourth commits frozen-source release evidence; product source remains tested
+1faef25. Final check/build pass with that revision marker. Only this final
+STATUS/RUN-STATE operational handoff remains dirty. State is blocked_other for
+the recorded remote approval rejection, not full v1/completed delivery. Local
+daily goal is complete; same-day recovery should reconcile and skip duplicate
+implementation except necessary ready PR action. Own lock releases at exit.
+
+## 29 December recovery — duplicate local work skipped
+
+Recovery checked at 2026-12-29T17:47:10.642791+00:00. No active writer was present; this short record
+update owns and releases an exclusive repository lock. HEAD remains `d10af87`;
+all four recorded daily commits exist in its ancestry. Only operational STATUS/
+RUN-STATE files are dirty. The final commit changes documentation, including
+README/CHANGELOG, after tested product `1faef25`. Retained target 3; no reroll
+or additional completed delivery day.
+
+Read-only GitHub triage confirms unchanged open heads/checks: PR42 `e9e699b`
+run51984697749 green; PR29 `c8bd243` run51984691920 green; PR40 `0be1e03`
+run51984850111 red; PR28 `b94255e` run47704562073 and PR1 `7aa2158`
+run45011800329 retain older green runs. These remain unreviewed/deferred; no
+necessary previously reviewed PR awaits CI or becomes ready for integration.
+
+Skipped duplicate implementation, tests, commits and live verification/deployment.
+No new skill application, review approval, performance result or v1 completion
+is claimed. Prior exact feature-push/Cloudflare automatic-approval rejection
+remains unresolved; no retry or alternate mutation route. State: blocked_other.
+Next: owner resolves trusted branch/destination authorization, then current-head
+Linux CI/protected integration/checked deployment/live CSP and workflow checks.
+Real OS/device/assistive-technology acceptance and final audit/release gates
+remain. The 5 January 2027 deadline is unchanged and at risk.
+
+## 30 December — headerless mapping preservation
+
+On existing feat/schema-driven-validation, fixed a reproduced mapping gap:
+headerless files with a short first record now expose all later columns to explicit
+mapping. One maximum-width integer in the canonical parse loop replaces first-row
+width; originals, absent/empty cells, IDs and physical lines remain unchanged.
+Three delimiter regressions cover a late 50-cell record beyond parser batches.
+Worker repair/export/saved-restore produces byte-identical CSV and original CRLF
+bytes; two browser regressions map a late sixth column across source pages.
+
+150 units/build and six affected Chromium/WebKit import cases pass (7.4 s).
+Check initially found only operational-doc formatting; recheck before commit.
+Product tests ran on d10af87 plus this patch. Ponytail/Thermo review documented in
+review-2026-12-30.md, including fail-closed compatibility for old variable-width
+headerless recipes/saved copies. No row padding, dependency/protocol/version change.
+
+Daily target randomly selected once: 5; correctness takes priority over count.
+Prior29December local goal completed; no unfinished implementation was restarted.
+New PR43 minimatch5953594 / CI52769463873 green, actual three-package lock-only
+patch read; necessity/package-hook review still open, no merge. Other PRs unchanged
+(40 red;42/29/28/1 green/deferred), no previously reviewed necessary PR awaiting CI.
+Next: explicit fresh consent before another import replaces source/history; test
+revision/file/settings invalidation, failed/cancelled replacement and saved-copy
+preservation. Remote feature publication/deployment remain blocked by prior
+automatic-approval trust rejection; no retry or alternate route. Six calendar days
+to5January2027; release remains at risk and no fullv1/stable-tag claim.
+
+Final precommit check and diff whitespace check pass after formatting.

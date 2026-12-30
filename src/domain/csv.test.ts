@@ -45,6 +45,29 @@ describe("bounded CSV source", () => {
     ]);
   });
   it.each([",", ";", "\t"] as const)(
+    "names every headerless column even when the widest record appears after a parser batch with %j",
+    async (delimiter) => {
+      const records = [
+        ...Array.from({ length: 1000 }, (_, index) => [`000${index}`]),
+        Array.from({ length: 50 }, (_, index) => `exact-${index}`),
+        ["tail", ""],
+      ];
+      const source = await parseCsv(
+        new Blob([records.map((cells) => cells.join(delimiter)).join("\r\n")]),
+        { delimiter, header: false },
+      );
+      expect(source.headers).toEqual(
+        Array.from({ length: 50 }, (_, index) => `Column ${index + 1}`),
+      );
+      expect(source.rows.map(({ cells }) => cells)).toEqual(records);
+      expect(source.rows.at(-1)).toMatchObject({
+        rowId: "row:1002",
+        sourceLine: 1002,
+        cells: ["tail", ""],
+      });
+    },
+  );
+  it.each([",", ";", "\t"] as const)(
     "preserves quoted delimiters, multiline records and duplicate headers across parser batches with %j",
     async (delimiter) => {
       const note = `quoted${delimiter}value\n"tail"`;
