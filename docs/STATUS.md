@@ -1991,3 +1991,37 @@ mutation, dependency change, deployment or quota failure. Continue exact-commit
 gates. Prior feature-push/Cloudflare trust block remains unresolved.
 
 Both final built-policy journeys pass8.1s (Chromium/WebKit), including consent-bound replacement, safe export, saved reload/reopen, restart and deliberate CSP probes. Headers are locally emulated; actual deployed enforcement remains unverified.
+
+### Native Safari zoom and clear repair labels
+
+NativeSafari27.0.1 site preferences verified200%/300% on local e8fd57d. Actual sample
+import/mapping/fillpreview/apply,undo/redo and partial-export receipt worked across
+these levels;5=2accepted+3rejected/oneformula prefix. UI automation/visual review,
+not humanAT/pilot/fullkeyboard. Original100%restored and only own tasktabclosed;
+otherfour tabs unchanged.400%is not listed in this Safari menu and remains untested.
+Native table focus was visible, but heldRight horizontal movement inconclusive;
+keep the native scrolling check open despite passing automatedWebKit coverage.
+
+Native focused repair input crowded its label. Reproduced by negative glyph/focus
+clearance in both local engines with enlarged text. Extended the existing canonical
+label spacing to sibling/nested text and number fields; no added abstraction or
+focus suppression. Targeted inventory/custom controls pass and actual enlarged
+WebKit screenshots inspected.150units/check/build pass; full94browser verification
+pending. Source/data logic remains exacte8fd57d, which passed100k×20 UIrepair/export/
+recipe replay45.5sChromium/39.7sWebKit; rawfiles copied underdocs/evidence. Read-only
+live sample stillaa5fa66729fb,24days behind6Dec and noCSP. No deployment or remote
+mutation; registry approval remains unanswered and PR43deferred.
+
+### Preview focus publication regression
+
+Full94run93passed/1WebKitcustom-edit failure: attemptededit left oldinputvalue.
+Six bounded repeats passed; a new publication observer then deterministically
+showed both engines exposed the preview before its passive heading-focus effect.
+Changed only the shared RecipePreview focus hook to layout timing, closing the
+editable-before-focus window without extra state/controllers/timers. Existing
+immediate-edit regression now asserts the changed value as well as invalidation.
+12bounded cases(three repetitions each journey/engine)pass33.4s,150units/check/build
+pass. Final96localcases/built-policy pending below. No conditionally skipped engine,
+removed assertion, data change or scope expansion.
+
+Final unchanged program source passes all96Chromium/WebKit cases1.0min and bothbuilt-policy cases9.9s, plus150units/check/build. Native label recheck and final source/evidence SHAs follow in the release record.

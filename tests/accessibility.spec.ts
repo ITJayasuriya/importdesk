@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 
@@ -153,4 +153,93 @@ test("forced colors keep disabled controls distinct and keyboard focus visible",
   });
   await page.keyboard.press("Enter");
   await expect(page.locator("#source-heading")).toBeFocused();
+});
+
+test("focused repair inputs leave their labels clear at enlarged text sizes", async ({
+  page,
+  browserName,
+}) => {
+  async function clearLabel(input: Locator) {
+    await input.focus();
+    await expect(input).toBeInViewport();
+    const gap = await input.evaluate((element: HTMLInputElement) => {
+      const range = document.createRange();
+      range.selectNodeContents(element.labels![0]!.firstChild!);
+      const style = getComputedStyle(element);
+      return (
+        element.getBoundingClientRect().top -
+        parseFloat(style.outlineWidth) -
+        parseFloat(style.outlineOffset) -
+        range.getBoundingClientRect().bottom
+      );
+    });
+    expect(
+      gap,
+      "Focus outline must clear the visible input label",
+    ).toBeGreaterThanOrEqual(0);
+  }
+  await importRows(page, "label-spacing.csv", 1);
+  await page.getByRole("checkbox", { name: "I confirm all inventory" }).check();
+  await page.getByRole("button", { name: "Check inventory values" }).click();
+  await page.addStyleTag({ content: ":root { font-size: 200%; }" });
+  const operation = page.getByRole("combobox", {
+    name: "Repair operation",
+    exact: true,
+  });
+  for (const [value, inputIds] of [
+    ["fill", ["repair-value"]],
+    ["map-value", ["repair-from", "repair-value"]],
+    ["set-cell", ["repair-record", "repair-value"]],
+  ] as const) {
+    await operation.selectOption(value);
+    for (const id of inputIds) await clearLabel(page.locator(`#${id}`));
+  }
+  await page
+    .locator("#repair-heading")
+    .locator("..")
+    .screenshot({ path: `/tmp/importdesk-label-spacing-${browserName}.png` });
+  await page.goto("/");
+  await page
+    .getByLabel("Choose CSV", { exact: true })
+    .setInputFiles("fixtures/parts.csv");
+  await page.getByRole("checkbox", { name: "I confirm the delimiter" }).check();
+  await page.getByRole("button", { name: "Import source preview" }).click();
+  await page
+    .getByLabel("Choose custom destination recipe JSON")
+    .setInputFiles("fixtures/parts-recipe.json");
+  await page
+    .getByRole("checkbox", {
+      name: "I confirm replacing the active destination",
+    })
+    .check();
+  await page
+    .getByRole("button", { name: "Preview custom recipe replacement" })
+    .click();
+  await page
+    .getByRole("button", { name: "Replace with 1 recipe steps" })
+    .click();
+  await page.addStyleTag({ content: ":root { font-size: 200%; }" });
+  const customOperation = page.getByRole("combobox", {
+    name: "Custom repair operation",
+  });
+  await customOperation.selectOption("map-value");
+  await clearLabel(
+    page.getByRole("textbox", { name: "Exact current value", exact: true }),
+  );
+  await clearLabel(
+    page.getByRole("textbox", { name: "Custom replacement value" }),
+  );
+  await customOperation.selectOption("set-cell");
+  await clearLabel(
+    page.getByRole("spinbutton", { name: "Stable source record number" }),
+  );
+  await clearLabel(
+    page.getByRole("textbox", { name: "Custom replacement value" }),
+  );
+  await page
+    .locator("#custom-step-heading")
+    .locator("..")
+    .screenshot({
+      path: `/tmp/importdesk-custom-label-spacing-${browserName}.png`,
+    });
 });

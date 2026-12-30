@@ -6,29 +6,30 @@
   "commit_target": 5,
   "completed_unit_ids": [
     "headerless-late-column-mapping",
-    "confirmed-source-replacement-and-cohesive-form"
+    "confirmed-source-replacement-and-cohesive-form",
+    "native-zoom-label-focus-clearance",
+    "preview-focus-published-before-edit"
   ],
-  "actual_commit_shas": ["a54145f"],
+  "actual_commit_shas": [
+    "a54145f8efa678b90c962cfd082a5cdde25c70db",
+    "e8fd57d2d1d728867eb143bb64de42e17c14f275"
+  ],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
-  "last_tested_sha": "a54145f",
+  "last_tested_sha": "e8fd57d2d1d728867eb143bb64de42e17c14f275",
   "actual_test_results": {
     "triage": "PR43 minimatch5953594 CI52769463873 green; actual lock-only patch changes minimatch/nonrecursive-glob-match/brace-expansion. Not yet reviewed for necessity or installation hook. Prior PR heads/checks unchanged;40 red, others green/deferred. No current feature PR/remote writes.",
     "headerless": "150 units/build pass;6 affected Chromium/WebKit7.4s pass;late50columns beyond1000rows all3delimiters,repair/export/snapshot byte roundtrip. Initial localhost EPERM resolved through approved elevation. Check doc-format failure pending correction. Final check/diff whitespace pass after formatting.",
-    "replacement": "Missingconsent reproduced both engines. Final150units/check/build pass;92ChromiumWebKit1.7min pass after initial90/92diagnostics fixture consent correction. Failed/cancelled100kinput preserves exactrecipe/redo;success keepssavedoriginal/history. App872/SourceImport198. ActualfinalWebKitdesktop360pxscreenshots inspected,70ch/noreflow/axe/keyboards. Builtpolicy pending. Bothfinalbuiltpolicy8.1s pass inclreplacement/storage/restart/probes;localheadersemulation only."
+    "replacement": "Missingconsent reproduced both engines. Final150units/check/build pass;92ChromiumWebKit1.7min pass after initial90/92diagnostics fixture consent correction. Failed/cancelled100kinput preserves exactrecipe/redo;success keepssavedoriginal/history. App872/SourceImport198. ActualfinalWebKitdesktop360pxscreenshots inspected,70ch/noreflow/axe/keyboards. Builtpolicy pending. Bothfinalbuiltpolicy8.1s pass inclreplacement/storage/restart/probes;localheadersemulation only.",
+    "scale": "Exacte8fd57d100k\u00d720UIjourneys Chromium45.5s/WebKit39.7spass;all99999acceptedcells+1rejected original,byteidenticalsafeCSV,reimport/replay/undo/redo/cancel,noIDB/payloaderrors. Rawreport pendingcopy;readonlylivebrowser concurrent earlyChromium so walltimes not isolatedbenchmark.",
+    "live": "30DecChromium aa5fa66729fb5rows/two000123/ambiguousdate,0errors/4sameoriginGETnoBodies/0storage/no360overflow;CSPabsent,24days behind6Decdeployment. Actualscreenshotsinspected.",
+    "native_safari": "27.0.1(22625.1.29.11.28),native1440ptwindow/2880pxretina. Observed175thenexplicit200/300settings. 5source/2exactIDs/date;1fillchanged4to3rejected;undo0active1redo/repeat1active;300partialreceipt5=2+3/1safetycell/925bytes/noactualdownload. UsedAX/pointer+keyboard,notAT/humanpilot/fullkeyboard;horizontalRightnotconfirmed. Labeloutlineoverlapobservedforfix. Original100restoredandtasktabclosed.",
+    "label_spacing": "NativeSafari27.0.1 inputfocuscrowding observed;geometryregression negativeChromium-0.20px/WebKit-1.09px at200%roottext. Canonical0.5remspacing coversnested/siblingtext+number;target2cases3.2spass acrossinventory/custom controls.150units/check/buildpass;full94pending. Full94initial93passed/1WebKitcustomeditfailed:inputremainedReady,notOther.6boundedrepeatspassed,but2newpublicationobservercasesbothfailoldsharedpassivefocus;rootfocuswindowconfirmed,fixunderverification. Final96suite green afterfocusfix; no remaininglabelgeometry failure.",
+    "preview_focus": "Bothpublicationobserver cases failoldpassivefocus (falsebeforeeditables). SharedRecipePreview usesoneuseLayoutEffect;12boundedcases33.4spass inclimmediateOthereditvalueassert,recipe/history/reload.150units/check/buildpass;96suite+policy pending. No newcontroller/replymodel/timeouts/engineremoval. Final96ChromiumWebKit1.0min and2builtpolicy9.9s pass on unchangedprogramsource,150units/check/build green."
   },
-  "next_action": "Commit fully checked source-replacement fix. Run actual100kUI repair/replay on exact commit and read-only deployed sample; do not run registry checks or remote mutation without owner resolution.",
-  "dirty_files": [
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "docs/recipes.md",
-    "docs/review-2026-12-30.md",
-    "src/domain/csv.ts",
-    "src/domain/csv.test.ts",
-    "src/worker/headerless.test.ts",
-    "tests/import.spec.ts"
-  ],
+  "next_action": "Commit reviewed label-spacing/atomic-preview-focus fixes with final96browser/150unit/2policy evidence. Then nativeSafari200focused-label recheck on exactcommit, restorezoom/closetasktab, final scale/live/release documentation commit. No registry/remote mutation without owner.",
+  "dirty_files": ["docs/RUN-STATE.json"],
   "blocker": "Prior automatic approval review rejected exact feature-branch push and Cloudflare mutation because trusted branch/destination authorization was not established. No retry or alternate route; owner resolution needed. CurrentheadLinuxCI/integration/deployment blocked. This run automatic approval review also rejected npm audit (dependency metadata payload to untrusted registry) and chained exact-version npm view requests (network authorization). Owner approval requested asynchronously; PR43 deferred pending package safety/necessity review. No workaround/retry.",
-  "updated_at": "2026-12-30T16:41:39.350511+00:00",
+  "updated_at": "2026-12-30T17:06:34.265689+00:00",
   "previous_daily_goal_completed": true
 }

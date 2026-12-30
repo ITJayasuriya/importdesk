@@ -67,3 +67,29 @@ Safe CSV before/after replay matches byte-for-byte with immutable originals and 
 saved database. Actual desktop/360px WebKit navigation screenshots inspected.
 This closes automated sequential-keyboard coverage, while human keyboard feedback,
 AT reading order and real OS/device evaluation remain unverified.
+
+## 30 December native Safari and focus clearance
+
+Native Safari27.0.1(22625.1.29.11.28) was operated in a separate task tab on local
+e8fd57d. Site preferences explicitly confirmed200%and300%page zoom. At200%, source
+import, exact ID/date inspection, explicit mapping and one fill preview/application
+worked; at300%, undo/redo and explicit partial-export review produced5=2accepted+
+3rejected with one safety prefix. Controls/status/receipt wrapping in those displayed
+views was inspected. This was native UI automation with pointer and keyboard, not
+VoiceOver, a human-only keyboard journey or an independent usability session.
+
+The focused replacement input crowded its label. Both browser engines reproduced
+negative glyph-to-focus-outline clearance under enlarged text. The shared spacing
+rule now gives sibling/nested text and number inputs the existing0.5rem separation.
+Tests cover inventory fill/map/cell/record and custom map/cell controls; actual
+WebKit enlarged inventory/custom screenshots were inspected. Recipe preview focus
+also moves in the layout phase so it is committed before the result becomes
+interactive, closing a reproduced focus timing window.
+
+Safari's zoom menu lists up to300%;400%remains unverified. The source table showed
+keyboard focus, but horizontal movement through native CUA Right input was
+inconclusive. Keep native Safari keyboard scrolling open for evaluation; automated
+WebKit held-arrow assertions remain distinct. OS high contrast, physical mobile,
+VoiceOver/NVDA reading order and the other unverified release combinations remain.
+Original100%was verified again, only the task tab closed, and four existing tabs
+were preserved. No storage setting, system volume or accessibility preference changed.

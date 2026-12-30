@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { Reply } from "../../worker/protocol";
 import styles from "../../app/workbench.module.css";
 
@@ -31,7 +31,7 @@ export function RecipePreview({
   onApply,
 }: Props) {
   const previewFocus = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     previewFocus.current?.focus();
   }, [preview]);
   const previewMapping: Record<string, number | null> = preview.mapping;

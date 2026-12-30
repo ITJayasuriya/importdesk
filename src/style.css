@@ -90,7 +90,11 @@ label {
   display: block;
 }
 label select,
-label input[type="file"] {
+label input[type="file"],
+label input[type="text"],
+label input[type="number"],
+label + input[type="text"],
+label + input[type="number"] {
   display: block;
   margin-block-start: 0.5rem;
 }

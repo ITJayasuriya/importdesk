@@ -151,6 +151,7 @@ test("custom scalar authoring previews exact values, branches with consent and s
   await value.fill("Ready");
   await preview.click();
   await value.fill("Other");
+  await expect(value).toHaveValue("Other");
   await expect(apply).toHaveCount(0);
   await value.fill("Ready");
   await inspectApply();
