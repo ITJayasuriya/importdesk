@@ -1962,3 +1962,32 @@ automatic-approval trust rejection; no retry or alternate route. Six calendar da
 to5January2027; release remains at risk and no fullv1/stable-tag claim.
 
 Final precommit check and diff whitespace check pass after formatting.
+
+### Source replacement and state-boundary review
+
+New native consent prevents a second import from discarding mapping/repairs/redo
+without an explicit scope choice. File/settings/source/revision changes invalidate
+it; first imports need only the existing settings confirmation. Failed/cancelled
+imports preserve original/current recipe/redo. Successful replacement clears the
+open history while the separately saved copy remains exact and recoverable.
+
+Extracted cohesive source UI: workbench981→872lines, SourceImport198lines. Kept
+candidate ownership for saved-restore cleanup; no worker/storage/protocol/version
+change. Ponytail/Thermo review resolved cleanup and truthful prepared-link wording.
+Interface/typography review reused native controls,70ch reading measure and bidi;
+actual final WebKit desktop360px screenshots inspected. No humanAT/OSzoom claim.
+
+150units/check/build and all92Chromium/WebKit cases pass1.7min on a54145f plus
+this patch. Firstfull90/92passed; diagnostics helper now explicitly grants required
+replacement consent; full rerun passed. Added built-policy replacement coverage;
+final result pending below. Main154.70kBgzip/515.74raw advisory remains.
+
+Automatic approval review rejected read-only npm audit/exact-version metadata
+requests: dependency metadata transmission and registry network destination were
+not specifically authorized. Owner approval requested; PR43 remains deferred,
+package/install-hook/necessity review incomplete. No registry workaround, remote
+mutation, dependency change, deployment or quota failure. Continue exact-commit
+100kUI verification and read-only live check, then remaining OS/device/AT release
+gates. Prior feature-push/Cloudflare trust block remains unresolved.
+
+Both final built-policy journeys pass8.1s (Chromium/WebKit), including consent-bound replacement, safe export, saved reload/reopen, restart and deliberate CSP probes. Headers are locally emulated; actual deployed enforcement remains unverified.

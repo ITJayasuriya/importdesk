@@ -121,6 +121,10 @@ test("confirmed stuck-worker restart ignores old callbacks and permits a fresh i
   await page.evaluate(() => {
     window.recoveryProbe.hold = true;
   });
+  await page.getByRole("checkbox", { name: "I confirm the delimiter" }).check();
+  await page
+    .getByRole("checkbox", { name: "I understand importing replaces" })
+    .check();
   await page
     .getByRole("button", { name: "Import source preview", exact: true })
     .click();

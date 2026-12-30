@@ -2,13 +2,20 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 
-async function openSample(page: import("@playwright/test").Page) {
+async function openSample(
+  page: import("@playwright/test").Page,
+  replacing = false,
+) {
   await page.getByText("Try inventory sample", { exact: true }).click();
   await page
     .locator("label")
     .filter({ hasText: "I confirm the delimiter" })
     .locator("input")
     .check();
+  if (replacing)
+    await page
+      .getByRole("checkbox", { name: "I understand importing replaces" })
+      .check();
   await page.getByText("Import source preview", { exact: true }).click();
   await expect(page.locator('[role="status"]')).toContainText(
     "5 source rows ready",
@@ -46,7 +53,7 @@ test("operator downloads, reopens and explicitly replaces recipe offline without
   const text = await readFile((await download.path())!, "utf8");
   const recipe = JSON.parse(text);
   expect(recipe.steps).toEqual([{ column: 1, value: "Spare stool" }]);
-  await openSample(page);
+  await openSample(page, true);
   expect(
     await page.evaluate(async (url) => {
       try {

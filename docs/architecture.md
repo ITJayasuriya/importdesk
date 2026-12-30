@@ -58,3 +58,10 @@ See [IMPLEMENTATION.md](IMPLEMENTATION.md) for rejection limits,
 [review-2026-12-26.md](review-2026-12-26.md) for the latest whole-project audit,
 and [STATUS.md](STATUS.md) for the difference between local, integrated and deployed
 work. Boundaries are implemented; v1 release gates remain open.
+
+Source replacement uses the same atomic worker installation as the first import.
+The extracted SourceImport view owns settings/confirmation; its settings lifetime
+is keyed to selected file and source/revision. Workbench retains the candidate file
+for accepted-restore cleanup. New source installation needs explicit replacement
+consent in the UI; failed/cancelled parsing retains the previous confirmed worker
+session. Saved storage is never an import side effect.

@@ -39,10 +39,14 @@ test("sequential keyboard repairs the inventory fixture and replays its download
     page.getByRole("button", { name, exact: true });
   const consent = (text: string) =>
     page.locator("label").filter({ hasText: text }).locator("input");
-  async function importSample() {
+  async function importSample(replacing = false) {
     await activate(button("Try inventory sample"));
     await reach(consent("I confirm the delimiter"));
     await page.keyboard.press("Space");
+    if (replacing) {
+      await reach(consent("I understand importing replaces"));
+      await page.keyboard.press("Space");
+    }
     await activate(button("Import source preview"));
     await expect(page.locator("#source-heading")).toBeFocused();
     await jump("mapping-heading");
@@ -130,7 +134,7 @@ test("sequential keyboard repairs the inventory fixture and replays its download
   const recipe = await readFile((await (await recipeEvent).path())!);
   expect(JSON.parse(recipe.toString()).steps).toHaveLength(3);
   await jump("import-heading");
-  await importSample();
+  await importSample(true);
   await jump("recipe-heading");
   // The native OS file chooser is outside browser automation; only this selection uses its file API.
   await page.getByLabel("Choose recipe JSON", { exact: true }).setInputFiles({

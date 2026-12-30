@@ -106,6 +106,17 @@ test("built worker, export and opt-in storage work with the shipped restrictive 
   await expect(
     page.getByText("Save completed.", { exact: false }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Try inventory sample" }).click();
+  await page.getByRole("checkbox", { name: "I confirm the delimiter" }).check();
+  const replaceSource = page.getByRole("checkbox", {
+    name: "I understand importing replaces",
+  });
+  const reimport = page.getByRole("button", { name: "Import source preview" });
+  await expect(reimport).toBeDisabled();
+  await replaceSource.check();
+  await reimport.click();
+  await expect(page.getByRole("status")).toContainText("5 source rows ready");
+  await expect(replaceSource).not.toBeChecked();
   await page.reload();
   await page.getByRole("button", { name: "Inspect saved session" }).click();
   await expect(

@@ -24,7 +24,7 @@ test("explicit diagnostic downloads exclude private file content and messages, r
     exact: true,
   });
   await expect(link).toHaveCount(0);
-  const importCsv = async (csv: string) => {
+  const importCsv = async (csv: string, replacing = false) => {
     await page.getByLabel("Choose CSV", { exact: true }).setInputFiles({
       name: "private-filename.csv",
       mimeType: "text/csv",
@@ -35,6 +35,10 @@ test("explicit diagnostic downloads exclude private file content and messages, r
       .filter({ hasText: "I confirm the delimiter" })
       .locator("input")
       .check();
+    if (replacing)
+      await page
+        .getByRole("checkbox", { name: "I understand importing replaces" })
+        .check();
     await page
       .getByRole("button", { name: "Import source preview", exact: true })
       .click();
@@ -92,7 +96,7 @@ test("explicit diagnostic downloads exclude private file content and messages, r
       }
     }, oldUrl),
   ).toBe(true);
-  await importCsv('private-header\n"private-unclosed');
+  await importCsv('private-header\n"private-unclosed', true);
   await expect(page.getByRole("alert")).toBeFocused();
   await expect(link).toHaveCount(0);
   await prepare.click();

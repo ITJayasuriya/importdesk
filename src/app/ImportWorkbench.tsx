@@ -24,8 +24,10 @@ import type { RepairPreview } from "../domain/repair";
 import { InventoryMapping } from "../features/import/InventoryMapping";
 import type { Mapping } from "../domain/inventory";
 import type { InventoryResult } from "../domain/validation";
-import sample from "../../fixtures/inventory.csv?raw";
-import type { ImportOptions } from "../domain/csv";
+import {
+  SourceImport,
+  type SelectedSource,
+} from "../features/import/SourceImport";
 import {
   matchesReply,
   type Identity,
@@ -58,13 +60,7 @@ function WorkbenchSession({
   const worker = useRef<Worker | null>(null);
   const active = useRef<Identity | null>(null);
   const commitFocus = useRef<string | null>(null);
-  const errorFocus = useRef<HTMLParagraphElement>(null);
-  const [file, setFile] = useState<{ blob: Blob; name: string } | null>(null);
-  const [options, setOptions] = useState<ImportOptions>({
-    delimiter: ",",
-    header: true,
-  });
-  const [confirmed, setConfirmed] = useState(false);
+  const [file, setFile] = useState<SelectedSource | null>(null);
   const [processing, setBusy] = useState(false);
   const [storing, setStoring] = useState(false);
   const [workerFailed, setWorkerFailed] = useState(false);
@@ -206,11 +202,10 @@ function WorkbenchSession({
         return;
       }
       if (reply.type === "session_restored") {
+        setFile(null);
         setCustomSession({ ...reply, type: "destination_recipe_committed" });
         setMapping(null);
         setValidation(null);
-        setFile(null);
-        setConfirmed(false);
         setStepCount(reply.stepCount);
         setRedoCount(reply.redoCount);
         setDiscardRedo(false);
@@ -385,10 +380,6 @@ function WorkbenchSession({
   }, [failWorker, restarted]);
 
   useEffect(() => {
-    if (error) errorFocus.current?.focus();
-  }, [error]);
-
-  useEffect(() => {
     if (commitFocus.current) {
       document.getElementById(commitFocus.current)?.focus();
       commitFocus.current = null;
@@ -427,12 +418,6 @@ function WorkbenchSession({
     } catch {
       failWorker();
     }
-  }
-  function select(blob: Blob, name: string) {
-    setFile({ blob, name });
-    setConfirmed(false);
-    setError("");
-    setStatus("Confirm the delimiter and first-row setting before importing.");
   }
   function changePage(page: number) {
     if (!source) return;
@@ -474,130 +459,36 @@ function WorkbenchSession({
         }
         canRestart={workerFailed || processing || !!source}
       />
-      <section aria-labelledby="import-heading" className={styles.panel}>
-        <h2 id="import-heading" tabIndex={-1}>
-          1. Confirm your source
-        </h2>
-        <p>
-          UTF-8 CSV · up to 20 MiB, 100,000 rows, 50 columns and 64 KiB per
-          cell.
-        </p>
-        <div className={styles.actions}>
-          <label>
-            Choose CSV
-            <input
-              type="file"
-              accept=".csv,.tsv,text/csv,text/tab-separated-values"
-              disabled={busy}
-              onChange={(event) => {
-                const selected = event.target.files?.[0];
-                if (selected) select(selected, selected.name);
-              }}
-            />
-          </label>
-          <button
-            disabled={busy}
-            onClick={() => select(new Blob([sample]), "inventory.csv")}
-          >
-            Try inventory sample
-          </button>
-        </div>
-        {file && (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (!confirmed) return;
-              importingName.current = file.name;
-              setStatus("Reading source…");
-              send({
-                type: "IMPORT",
-                sessionId: crypto.randomUUID(),
-                requestId: crypto.randomUUID(),
-                revision: 0,
-                file: file.blob,
-                options,
-              });
-            }}
-          >
-            <p className={styles.filename}>
-              Selected: <bdi>{file.name}</bdi>
-            </p>
-            <fieldset disabled={busy}>
-              <legend>
-                Import settings — explicitly confirm these for this file
-              </legend>
-              <div className={styles.actions}>
-                <label>
-                  Delimiter
-                  <select
-                    value={options.delimiter}
-                    onChange={(event) => {
-                      const delimiter = event.target.value;
-                      if (
-                        delimiter === "," ||
-                        delimiter === ";" ||
-                        delimiter === "\t"
-                      )
-                        setOptions({ ...options, delimiter });
-                      setConfirmed(false);
-                    }}
-                  >
-                    <option value=",">Comma</option>
-                    <option value=";">Semicolon</option>
-                    <option value={"\t"}>Tab</option>
-                  </select>
-                </label>
-                <label className={styles.check}>
-                  <input
-                    type="checkbox"
-                    checked={options.header}
-                    onChange={(event) => {
-                      setOptions({ ...options, header: event.target.checked });
-                      setConfirmed(false);
-                    }}
-                  />
-                  First row contains headers
-                </label>
-              </div>
-              <label className={styles.check}>
-                <input
-                  type="checkbox"
-                  checked={confirmed}
-                  onChange={(event) => setConfirmed(event.target.checked)}
-                />
-                I confirm the delimiter and first-row setting
-              </label>
-              <button
-                className={styles.primary}
-                disabled={!confirmed}
-                type="submit"
-              >
-                Import source preview
-              </button>
-            </fieldset>
-          </form>
-        )}
-        {processing && !workerFailed && (
-          <button
-            onClick={() => {
-              if (active.current) send({ ...active.current, type: "CANCEL" });
-            }}
-          >
-            Cancel processing
-          </button>
-        )}
-        <p role="status">{status}</p>
-        {error && (
-          <p
-            role="alert"
-            tabIndex={-1}
-            ref={errorFocus}
-            className={styles.error}
-          >
-            {error}
-          </p>
-        )}
-      </section>
+      <SourceImport
+        file={file}
+        source={source}
+        busy={busy}
+        processing={processing && !workerFailed}
+        status={status}
+        error={error}
+        onSelect={(blob, name) => {
+          setFile({ blob, name, selectionId: crypto.randomUUID() });
+          setError("");
+          setStatus(
+            "Confirm the delimiter and first-row setting before importing.",
+          );
+        }}
+        onImport={(file, options) => {
+          importingName.current = file.name;
+          setStatus("Reading source…");
+          send({
+            type: "IMPORT",
+            sessionId: crypto.randomUUID(),
+            requestId: crypto.randomUUID(),
+            revision: 0,
+            file: file.blob,
+            options,
+          });
+        }}
+        onCancel={() => {
+          if (active.current) send({ ...active.current, type: "CANCEL" });
+        }}
+      />
       {source && (
         <SourcePreview source={source} busy={busy} onPage={changePage} />
       )}

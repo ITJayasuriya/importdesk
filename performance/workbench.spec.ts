@@ -48,7 +48,7 @@ test("repair and replay 100k inventory rows through the actual offline workbench
     timings[name] = performance.now() - start;
     return result;
   }
-  async function importSource() {
+  async function importSource(replacing = false) {
     await page.getByLabel("Choose CSV", { exact: true }).setInputFiles({
       name: "inventory-100k.csv",
       mimeType: "text/csv",
@@ -57,6 +57,10 @@ test("repair and replay 100k inventory rows through the actual offline workbench
     await page
       .getByRole("checkbox", { name: "I confirm the delimiter" })
       .check();
+    if (replacing)
+      await page
+        .getByRole("checkbox", { name: "I understand importing replaces" })
+        .check();
     await button("Import source preview").click();
     await expect(status).toContainText("100,000 source rows ready", {
       timeout: 30_000,
@@ -186,7 +190,7 @@ test("repair and replay 100k inventory rows through the actual offline workbench
     .click();
   const recipe = await readFile((await (await recipeEvent).path())!);
   expect(JSON.parse(recipe.toString()).steps).toHaveLength(3);
-  await time("offlineReimportAndValidationMs", importSource);
+  await time("offlineReimportAndValidationMs", () => importSource(true));
   await page.getByLabel("Choose recipe JSON", { exact: true }).setInputFiles({
     name: "replay.json",
     mimeType: "application/json",

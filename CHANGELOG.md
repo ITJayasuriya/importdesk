@@ -39,3 +39,8 @@ pass in Chromium/WebKit; isolated WebKit RSS now includes reparented helpers.
 See [measurements and limits](docs/PERFORMANCE.md) and the
 [fresh-checkout evidence](docs/contributor-verification-2026-12-29.md).
 No stable release or deployment is implied.
+
+30 December local fixes expose late headerless columns to mapping without padding
+original rows, and require fresh source-replacement consent. Failed/cancelled imports
+preserve repairs/redo; a successful replacement leaves the saved copy intact.
+See [review and headerless compatibility notes](docs/review-2026-12-30.md).

@@ -61,6 +61,9 @@ test("explicit sample confirmation preserves source, keyboard controls and priva
   await page.context().setOffline(true);
   await page.getByRole("button", { name: "Try inventory sample" }).click();
   await page.getByRole("checkbox", { name: "I confirm the delimiter" }).check();
+  await page
+    .getByRole("checkbox", { name: "I understand importing replaces" })
+    .check();
   await importButton.click();
   await expect(page.getByRole("status")).toContainText("5 source rows ready");
 });
@@ -94,6 +97,9 @@ test("pagination and recoverable errors keep confirmed source", async ({
     buffer: Buffer.from([255]),
   });
   await page.getByRole("checkbox", { name: "I confirm the delimiter" }).check();
+  await page
+    .getByRole("checkbox", { name: "I understand importing replaces" })
+    .check();
   await page.getByRole("button", { name: "Import source preview" }).click();
   await expect(page.getByRole("alert")).toContainText("UTF-8");
   await expect(page.getByRole("alert")).toBeFocused();

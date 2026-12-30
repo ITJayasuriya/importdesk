@@ -4,16 +4,20 @@
   "state": "in_progress",
   "planned_daily_goal": "Close release data-preservation/recovery gaps and review necessary dependency patches",
   "commit_target": 5,
-  "completed_unit_ids": ["headerless-late-column-mapping"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "headerless-late-column-mapping",
+    "confirmed-source-replacement-and-cohesive-form"
+  ],
+  "actual_commit_shas": ["a54145f"],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
-  "last_tested_sha": "1faef251e06ebb6a955e7259efefc3e40df76a7f",
+  "last_tested_sha": "a54145f",
   "actual_test_results": {
     "triage": "PR43 minimatch5953594 CI52769463873 green; actual lock-only patch changes minimatch/nonrecursive-glob-match/brace-expansion. Not yet reviewed for necessity or installation hook. Prior PR heads/checks unchanged;40 red, others green/deferred. No current feature PR/remote writes.",
-    "headerless": "150 units/build pass;6 affected Chromium/WebKit7.4s pass;late50columns beyond1000rows all3delimiters,repair/export/snapshot byte roundtrip. Initial localhost EPERM resolved through approved elevation. Check doc-format failure pending correction. Final check/diff whitespace pass after formatting."
+    "headerless": "150 units/build pass;6 affected Chromium/WebKit7.4s pass;late50columns beyond1000rows all3delimiters,repair/export/snapshot byte roundtrip. Initial localhost EPERM resolved through approved elevation. Check doc-format failure pending correction. Final check/diff whitespace pass after formatting.",
+    "replacement": "Missingconsent reproduced both engines. Final150units/check/build pass;92ChromiumWebKit1.7min pass after initial90/92diagnostics fixture consent correction. Failed/cancelled100kinput preserves exactrecipe/redo;success keepssavedoriginal/history. App872/SourceImport198. ActualfinalWebKitdesktop360pxscreenshots inspected,70ch/noreflow/axe/keyboards. Builtpolicy pending. Bothfinalbuiltpolicy8.1s pass inclreplacement/storage/restart/probes;localheadersemulation only."
   },
-  "next_action": "Format current docs, rerun check, commit tested headerless mapping fix and evidence. Then reproduce/implement explicit source-replacement consent; no remote mutation.",
+  "next_action": "Commit fully checked source-replacement fix. Run actual100kUI repair/replay on exact commit and read-only deployed sample; do not run registry checks or remote mutation without owner resolution.",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -24,7 +28,7 @@
     "src/worker/headerless.test.ts",
     "tests/import.spec.ts"
   ],
-  "blocker": "Prior automatic approval review rejected exact feature-branch push and Cloudflare mutation because trusted branch/destination authorization was not established. No retry or alternate route; owner resolution needed. CurrentheadLinuxCI/integration/deployment blocked.",
-  "updated_at": "2026-12-30T16:31:21.579050+00:00",
+  "blocker": "Prior automatic approval review rejected exact feature-branch push and Cloudflare mutation because trusted branch/destination authorization was not established. No retry or alternate route; owner resolution needed. CurrentheadLinuxCI/integration/deployment blocked. This run automatic approval review also rejected npm audit (dependency metadata payload to untrusted registry) and chained exact-version npm view requests (network authorization). Owner approval requested asynchronously; PR43 deferred pending package safety/necessity review. No workaround/retry.",
+  "updated_at": "2026-12-30T16:41:39.350511+00:00",
   "previous_daily_goal_completed": true
 }

@@ -146,3 +146,16 @@ that source for active validation, publishing one atomic replacement with a new
 revision and at most 50 original rows. Invalid/cancelled/superseded restores leave
 the prior source/history/revision intact. Inventory snapshots restore through the
 same destination-command path as other embedded schemas. These commands are now connected to the controls above. Offline operation requires loading the app first; there is no offline navigation cache or service worker.
+
+## Importing a replacement source
+
+Choosing another CSV or the sample does not replace the open source by itself.
+After confirming its delimiter/header settings, grant the separate import replacement
+consent. Save or download backups first. The new source is installed only when its
+parse succeeds; a failed or cancelled import keeps the open original, repairs and
+undo/redo history. Commands invalidate prepared download links, so prepare them
+again if needed. Source/settings/selected-file changes require fresh consent.
+
+A successful import replaces open mapping and history but never reads, overwrites
+or deletes the saved copy. Inspect/reopen the saved copy separately to recover its
+original and complete history, including redo. Files already downloaded are unaffected.

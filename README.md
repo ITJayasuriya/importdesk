@@ -7,7 +7,7 @@ A browser-only CSV validation and repair workbench. The inventory alpha imports 
 ## Try the inventory preview
 
 1. Choose **Try inventory sample** (synthetic data) or select a local UTF-8 CSV.
-2. Select comma, semicolon or tab and whether the first row is a header. Confirm both settings, then choose **Import source preview**.
+2. Select comma, semicolon or tab and whether the first row is a header. Confirm both settings, then choose **Import source preview**. If a source is already open, separately confirm replacing its mapping, repairs and undo/redo history. Back up or save first; the saved copy stays unchanged.
 3. Inspect raw values and source line numbers. Leading zeroes, whitespace, quoted newlines, duplicate IDs and ambiguous dates stay unchanged. Use Previous/Next page for longer files.
 4. Inspect the six destination mappings, confirm them, then choose **Check inventory values**. The sample reports four rows needing attention: two sharing an Asset ID, one ambiguous date and one empty label. Export revalidates the chosen revision and separately checks spreadsheet safety. See [mapping contract](docs/inventory-mapping.md).
 5. Preview and apply a missing Label replacement such as `Spare stool`. Inspect the exact before/after value first. Applied repairs update inventory rule counts while originals stay unchanged; see the [repair walkthrough and contract](docs/missing-value-repair.md).
