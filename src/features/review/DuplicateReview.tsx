@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import type { SourceRow } from "../../domain/csv";
 import type { DuplicatePage, DuplicatePreview } from "../../domain/duplicates";
 import styles from "../../app/workbench.module.css";
@@ -31,11 +31,11 @@ export function DuplicateReview({
   onApply,
 }: Props) {
   const resultsHeading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (result) resultsHeading.current?.focus();
   }, [result]);
   const focus = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (preview) focus.current?.focus();
   }, [preview]);
   function table(rows: SourceRow[], caption: string, selectable = false) {

@@ -102,6 +102,9 @@
 .tableScroll thead {
   background: var(--paper);
 }
+.tableScroll th {
+  min-width: 6rem;
+}
 .tableScroll td {
   font-family: ui-monospace, monospace;
   white-space: pre-wrap;

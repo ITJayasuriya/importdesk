@@ -1,6 +1,6 @@
 # Status
 
-Stage: inventory/custom repair, recipe replay, saved-session recovery and keyboard workflows are implemented locally. Frozen product `1faef25` passes fresh-checkout verification and actual 100k-row acceptance; release gates remain open. Current work has no integration PR/current-head Linux CI. Live `aa5fa66729fb` remains unchanged without CSP. See the [29 December release assessment](release-readiness-2026-12-29.md); this is not a v1 completion claim.
+Stage: inventory/custom repair, recipe replay, saved-session recovery and keyboard workflows are implemented locally. Current product is based on `50b9340`; 31 December closes reproduced duplicate/export focus publication gaps, with final verification pending. The interrupted 30 December run's three commits and raw evidence are preserved. Current work has no integration PR/current-head Linux CI; live evidence dated 30 December remains `aa5fa66729fb` without CSP. V1 is not released. See the [release assessment](release-readiness-2026-12-29.md) and [31 December review](review-2026-12-31.md).
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -2025,3 +2025,60 @@ pass. Final96localcases/built-policy pending below. No conditionally skipped eng
 removed assertion, data change or scope expansion.
 
 Final unchanged program source passes all96Chromium/WebKit cases1.0min and bothbuilt-policy cases9.9s, plus150units/check/build. Native label recheck and final source/evidence SHAs follow in the release record.
+
+## 31 December — resume interrupted release hardening
+
+Verified the recorded 30 December writer PID10208 no longer exists before replacing
+its lock. Preserved three implementation commits (`a54145f`, `e8fd57d`, `50b9340`)
+and three uncommitted synthetic evidence files; retained unfinished target5 rather
+than rerolling or backdating commits. New commits use actual31December dates.
+
+Read-only triage: PR43 exact5953594 retains green52769463873; PR42e9e699b retains
+green51984697749. PR29 headc8bd243 is unchanged but its workflow request failed in
+transit; PR40/28/1 metadata requests also failed in transit. Search confirms the
+same six open dependency PRs and issues4–9. No necessary reviewed implementation
+PR awaits merge. PR43 package/install-hook review and prior registry permission
+remain unresolved; no package, registry or remote mutation was attempted.
+
+Native Safari was changed by the user during task-tab setup, before navigating to
+localhost. Stopped native interaction immediately; no new zoom/focus/scrolling/AT
+result is claimed. The new tab had become user content and was left intact.
+
+Extended the existing DOM-publication regression to duplicate members, duplicate
+choice previews and export receipts. All six new cases fail on50b9340: result DOM
+exists before its passive focus move. Existing eventual-focus assertions pass, so
+those alone missed the interaction window. Both shared DuplicateReview focus hooks
+now use layout timing; ExportDownloads moves only heading focus into a layout
+effect and keeps Blob creation/revocation in its existing passive effect. No state,
+controller, timer, worker/data model, styling or dependency was added. The canonical
+duplicate component covers inventory and custom destinations.
+
+All24focus cases (four journeys × two engines × three repetitions) pass9.8s.
+Fullcheck/unit/build,102localbrowser cases, built-policy and visual verification
+follow before committing. Review/limits: [31December review](review-2026-12-31.md).
+
+The focus-only tree passes all102Chromium/WebKit cases58.5s and both built-policy
+journeys5.4s, plus150units/check/build. Actual WebKit desktop/360px screenshots
+revealed letter-stacked mobile duplicate headers: the new320px regression reproduced
+“Source line” across nine visual lines in both engines. A6rem shared header minimum
+restores at most two lines while preserving exact IDs and contained horizontal
+scrolling; both targeted cases pass1.9s and corrected mobile screenshot inspected.
+Full final verification after CSS follows.
+
+Fresh31December read-only liveChromium09:53:45Z confirmsaa5fa66729fb,5rows/twoexact
+000123IDs/ambiguous date,4sameoriginGETs/no bodies,0storage/errors/no360overflow.
+CSPabsent;25days behind6Decemberdeployment. No deployment. Native recheck is open.
+
+Final unchanged program source passes check,150unit/worker tests,production build,
+all104Chromium/WebKit cases54.9s and both built-policy journeys8.6s. The built policy
+is locally emulated, not deployed enforcement. No current-head LinuxFirefox,manualAT,
+physical mobile,new scale measurement or stable-v1 claim. Tests used50b9340 build
+markers with this final patch; code is committed without further program changes,
+and the final rebuild will stamp the committed revision. A final affected screenshot
+recapture is pending because Playwright's shared output cleanup removed earlier
+artifacts; the corrected320px screenshot was already inspected before cleanup.
+
+Final affected duplicate journeys pass both engines3.4s; recaptured final WebKit
+desktop/360px screenshots inspected. Source line wraps as two readable words,
+values remain scroll-contained and the retain/exclude action is visible. No
+program source changed after final104/150/policy checks.

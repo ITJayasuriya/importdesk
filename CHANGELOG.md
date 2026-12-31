@@ -44,3 +44,8 @@ No stable release or deployment is implied.
 original rows, and require fresh source-replacement consent. Failed/cancelled imports
 preserve repairs/redo; a successful replacement leaves the saved copy intact.
 See [review and headerless compatibility notes](docs/review-2026-12-30.md).
+
+31 December local hardening commits duplicate-result/choice and export-receipt focus
+before returning interactive controls, closing reproduced late-focus windows. Shared
+table headers keep a readable minimum width on mobile without hiding exact values.
+See [review and verification](docs/review-2026-12-31.md). These fixes are not deployed.

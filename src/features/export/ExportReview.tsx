@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { DestinationRecipe, Recipe } from "../../domain/recipe";
 import type { ExportOptions, ReviewedExport } from "../../domain/export";
 import styles from "../../app/workbench.module.css";
@@ -22,6 +22,9 @@ function ExportDownloads({
 }) {
   const [urls, setUrls] = useState<string[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    heading.current?.focus();
+  }, [result]);
   useEffect(() => {
     const receipt = new Blob([JSON.stringify(result.receipt, null, 2) + "\n"], {
       type: "application/json",
@@ -30,7 +33,6 @@ function ExportDownloads({
       URL.createObjectURL(blob),
     );
     setUrls(next);
-    heading.current?.focus();
     return () => next.forEach((url) => URL.revokeObjectURL(url));
   }, [result]);
   const { receipt } = result;

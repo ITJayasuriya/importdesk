@@ -20,6 +20,62 @@ async function importRows(page: Page, name: string, count = 51) {
   await expect(page.locator("#source-heading")).toBeFocused();
 }
 
+test("mobile source and duplicate table headings wrap at words within a scrollable region", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await importRows(page, "inventory.csv", 2);
+  const source = page.locator('[aria-label="Scrollable source table"]');
+  const lineCount = (header: Locator) =>
+    header.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return [
+        ...new Set(
+          [...range.getClientRects()]
+            .filter((rect) => rect.width > 1)
+            .map((rect) => rect.top),
+        ),
+      ].length;
+    });
+  expect(
+    await lineCount(
+      source.getByRole("columnheader", { name: "Source line", exact: true }),
+    ),
+  ).toBeLessThanOrEqual(2);
+  await page.getByRole("checkbox", { name: "I confirm all inventory" }).check();
+  await page.getByRole("button", { name: "Check inventory values" }).click();
+  await page.getByRole("button", { name: "Review duplicate rows" }).click();
+  const duplicates = page.locator(
+    '[aria-label="Unresolved duplicate members"]',
+  );
+  expect(
+    await lineCount(
+      duplicates.getByRole("columnheader", {
+        name: "Source line",
+        exact: true,
+      }),
+    ),
+  ).toBeLessThanOrEqual(2);
+  for (const region of [source, duplicates]) {
+    expect(
+      await region.evaluate(
+        (element) => element.scrollWidth > element.clientWidth,
+      ),
+    ).toBe(true);
+    await expect(
+      region.getByRole("cell", { name: "000123", exact: true }),
+    ).toHaveCount(2);
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await duplicates.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "test-results/table-headings-mobile.png" });
+});
+
 test("source and duplicate pagination move focus to the updated results, including the final page", async ({
   page,
   browserName,
