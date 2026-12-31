@@ -332,3 +332,34 @@ This provenance is distinct from the clean exact-head combined measurement above
 Later harness reports list uncommitted program files. One sample perengine and
 Playwright walltime, including file transfer/scroll/assert/download overhead, is
 not processing-only latency, a distribution, isolated RSS or field performance.
+
+### Recovered exact30December UI evidence
+
+The interrupted run left uncommitted synthetic raw files now retained as
+`evidence/workbench-envelope-2026-12-30-chromium.json` and `-webkit.json`. Both
+identify exact `e8fd57d2d1d728867eb143bb64de42e17c14f275` and no dirty program files.
+They repeat the100k×20/13,389,122byte actual inventory UI contract above, including
+fresh replacement consent, all99999accepted cells, one full rejected original and
+byte-identical downloaded-recipe replay. Chromium45.5s/WebKit39.7s pass according
+to the interrupted checkpoint; raw action samples below are independently retained.
+No100k rerun was performed31December.
+
+| Action plus automation/assert/download time | Chromium | WebKit |
+| ------------------------------------------- | -------- | ------ |
+| First import + validation                   | 6327ms   | 4374ms |
+| Fill preview + apply                        | 2891ms   | 2805ms |
+| Date preview + apply                        | 2901ms   | 2790ms |
+| Duplicate review + apply                    | 5294ms   | 4614ms |
+| Undo + redo                                 | 2993ms   | 2772ms |
+| Cancel export UI acknowledgement            | 63ms     | 67ms   |
+| First reviewed CSV download                 | 4359ms   | 3871ms |
+| Offline reimport + validation               | 5927ms   | 3898ms |
+| Recipe preview + apply                      | 4769ms   | 4806ms |
+| Replayed reviewed CSV download              | 4240ms   | 3899ms |
+
+The Mac/Node/browser provenance is embedded in each raw record. Chromium shared
+part of its run with a read-only live browser, so wall times are not isolated lab
+comparisons. Neither record measures RSS, long tasks,50-column worst cases, smaller
+devices or field experience. The separate29December100k×100history/RSS evidence
+remains at1faef25. The31December b98485b domain/worker/storage tree matchese8fd57d;
+new focus timing and table-width changes are not a new performance measurement.

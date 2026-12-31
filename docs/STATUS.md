@@ -1,6 +1,6 @@
 # Status
 
-Stage: inventory/custom repair, recipe replay, saved-session recovery and keyboard workflows are implemented locally. Current product is based on `50b9340`; 31 December closes reproduced duplicate/export focus publication gaps, with final verification pending. The interrupted 30 December run's three commits and raw evidence are preserved. Current work has no integration PR/current-head Linux CI; live evidence dated 30 December remains `aa5fa66729fb` without CSP. V1 is not released. See the [release assessment](release-readiness-2026-12-29.md) and [31 December review](review-2026-12-31.md).
+Stage: local product `b98485b` passes check,150unit/worker tests,104Chromium/WebKit journeys and2built-policy journeys. Inventory/custom repair, recipe replay, saved recovery and keyboard workflows are implemented locally. Current work has no integration PR/current-head Linux CI. Live31December `aa5fa66729fb` remains unchanged without CSP,25days behind its6Decemberdeployment. V1 is not released. See [current release handoff](release-handoff-2026-12-31.md) and [review](review-2026-12-31.md).
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -2082,3 +2082,18 @@ Final affected duplicate journeys pass both engines3.4s; recaptured final WebKit
 desktop/360px screenshots inspected. Source line wraps as two readable words,
 values remain scroll-contained and the retain/exclude action is visible. No
 program source changed after final104/150/policy checks.
+
+UI hardening committed as `b98485b`. Final tests ran the identical program tree
+with precommit50b9340build markers; the postcommit build stampsb98485b. The domain,
+worker and storage tree is identical to exact e8fd57d100kUI evidence. Recovered
+30December raw records and a fresh31December live record are included in the
+separate release-handoff documentation commit; no new scale measurement is implied.
+
+Remaining mandatory gates: owner resolution of prior exact feature-branch push and
+Cloudflare authorization rejections; required current-head Linuxall3enginesCI and
+reviewed protected integration; one checked-main deployment plus actual liveCSP,
+repair/recipe/session verification; native focused-label/keyboard-scroll recheck,
+realOS/device/AT acceptance and final whole-project release audit/tag. No independent
+pilot exists; disclose that absence. PR43 safety/necessity review remains deferred
+while exact-version registry access approval is unanswered. The5January2027deadline
+is unchanged and at risk; six calendar days including today/deadline remain.

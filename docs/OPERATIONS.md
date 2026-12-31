@@ -2,6 +2,15 @@
 
 Live development URL: https://isuru-importdesk.pages.dev
 
+31 December handoff (local product `b98485b`, not deployed): check,150units,104local
+Chromium/WebKit journeys and2built-policy journeys pass. Fresh read-only live
+Chromium09:53:45Z confirms `aa5fa66729fb`,5synthetic rows/two exact000123IDs/date
+preserved,4same-originGETs/no bodies,0storage/errors/no360pxoverflow. CSP is absent;
+25days since6Decemberdeployment. Raw record: `evidence/live-2026-12-31.json`.
+Prior automatic approval blocks remain unresolved; do not retry by an alternate
+mutation route. Current-head LinuxCI/protected integration and checked deployment
+are still required. See [release handoff](release-handoff-2026-12-31.md).
+
 29 December read-only Chromium verification: live `aa5fa66729fb` imports the
 five-row synthetic sample, preserving both `000123` IDs and the ambiguous date.
 Four same-origin GETs without bodies, no page errors/storage writes or 360px
