@@ -1,66 +1,48 @@
 {
   "schema_version": 1,
   "local_date": "2027-01-01",
-  "state": "in_progress",
   "planned_daily_goal": "Close concrete release data-preservation gaps: strict UTF-8 schema/recipe import, accessible mapping of unnamed extra columns with identity compatibility, final release evidence",
   "commit_target": 5,
   "completed_unit_ids": [
     "strict-json-utf8-preservation",
-    "unnamed-column-mapping-with-identity-compatibility"
+    "unnamed-column-mapping-with-identity-compatibility",
+    "exact-product-envelope-and-contributor-handoff"
   ],
-  "actual_commit_shas": ["fa16698cd98ed50efdad764b730cef3a2d6da07a"],
+  "actual_commit_shas": [
+    "fa16698cd98ed50efdad764b730cef3a2d6da07a",
+    "ed24827f84f2a269a81d711818755f3087cb9b1e"
+  ],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
-  "last_tested_sha": "fa16698cd98ed50efdad764b730cef3a2d6da07a",
+  "state": "blocked_other",
+  "last_tested_sha": "ed24827f84f2a269a81d711818755f3087cb9b1e",
+  "last_built_sha": "ed24827f84f2a269a81d711818755f3087cb9b1e",
   "actual_test_results": {
-    "triage": "PR43 minimatch5953594 CI52769463873 green; actual lock-only patch changes minimatch/nonrecursive-glob-match/brace-expansion. Not yet reviewed for necessity or installation hook. Prior PR heads/checks unchanged;40 red, others green/deferred. No current feature PR/remote writes.",
-    "headerless": "150 units/build pass;6 affected Chromium/WebKit7.4s pass;late50columns beyond1000rows all3delimiters,repair/export/snapshot byte roundtrip. Initial localhost EPERM resolved through approved elevation. Check doc-format failure pending correction. Final check/diff whitespace pass after formatting.",
-    "replacement": "Missingconsent reproduced both engines. Final150units/check/build pass;92ChromiumWebKit1.7min pass after initial90/92diagnostics fixture consent correction. Failed/cancelled100kinput preserves exactrecipe/redo;success keepssavedoriginal/history. App872/SourceImport198. ActualfinalWebKitdesktop360pxscreenshots inspected,70ch/noreflow/axe/keyboards. Builtpolicy pending. Bothfinalbuiltpolicy8.1s pass inclreplacement/storage/restart/probes;localheadersemulation only.",
-    "scale": "Exacte8fd57d100k\u00d720UIjourneys Chromium45.5s/WebKit39.7spass;all99999acceptedcells+1rejected original,byteidenticalsafeCSV,reimport/replay/undo/redo/cancel,noIDB/payloaderrors. Rawreport pendingcopy;readonlylivebrowser concurrent earlyChromium so walltimes not isolatedbenchmark.",
-    "live": "30DecChromium aa5fa66729fb5rows/two000123/ambiguousdate,0errors/4sameoriginGETnoBodies/0storage/no360overflow;CSPabsent,24days behind6Decdeployment. Actualscreenshotsinspected.",
-    "native_safari": "27.0.1(22625.1.29.11.28),native1440ptwindow/2880pxretina. Observed175thenexplicit200/300settings. 5source/2exactIDs/date;1fillchanged4to3rejected;undo0active1redo/repeat1active;300partialreceipt5=2+3/1safetycell/925bytes/noactualdownload. UsedAX/pointer+keyboard,notAT/humanpilot/fullkeyboard;horizontalRightnotconfirmed. Labeloutlineoverlapobservedforfix. Original100restoredandtasktabclosed.",
-    "label_spacing": "NativeSafari27.0.1 inputfocuscrowding observed;geometryregression negativeChromium-0.20px/WebKit-1.09px at200%roottext. Canonical0.5remspacing coversnested/siblingtext+number;target2cases3.2spass acrossinventory/custom controls.150units/check/buildpass;full94pending. Full94initial93passed/1WebKitcustomeditfailed:inputremainedReady,notOther.6boundedrepeatspassed,but2newpublicationobservercasesbothfailoldsharedpassivefocus;rootfocuswindowconfirmed,fixunderverification. Final96suite green afterfocusfix; no remaininglabelgeometry failure.",
-    "preview_focus": "Bothpublicationobserver cases failoldpassivefocus (falsebeforeeditables). SharedRecipePreview usesoneuseLayoutEffect;12boundedcases33.4spass inclimmediateOthereditvalueassert,recipe/history/reload.150units/check/buildpass;96suite+policy pending. No newcontroller/replymodel/timeouts/engineremoval. Final96ChromiumWebKit1.0min and2builtpolicy9.9s pass on unchangedprogramsource,150units/check/build green.",
-    "triage_31Dec": "PR43 5953594 CI52769463873 green, PR42 e9e699b CI51984697749 green, PR29 head unchanged c8bd243 but workflow transport failed; PR40/28/1 metadata transport failed. Search confirms six same open dependency PRs; issues4-9 open. No reviewed ready implementation PR or remote writes.",
-    "focus_publication_31Dec": "Six new publication regressions failed old50b9340; corrected minimal focus-only patch passes24 repeated probes9.8s,150units/check/build,all102Chromium/WebKit58.5s and2built-policy5.4s. Actual final WebKitdesktop360pxscreenshots inspected, exposed mobile Source line letterstacking; new regression underway. Native Safari recheck deferred when user changed app.",
-    "live_31Dec": "Read-only installedChromiumaa5fa66729fb on31Dec09:53:45Z;5rows/2exact000123/ambiguousdate,4sameoriginGET/noBodies/0storage/errors/no360overflow,CSPabsent,25days behind6Decdeployment. RawJSONsaved, screenshots pendinginspection. No deployment.",
-    "mobile_heading_31Dec": "Both320pxregressions reproduced9visual lines for Source line; shared6remth minimum reduces to<=2lines, exactIDs/containedscroll.2affectedcases1.9spass and actualWebKit320pxscreenshotinspected. Finalcheck150unitsbuildpass afterCSS,104local/2policy running.",
-    "final_31Dec": "Finalprogramsource based50b9340 plus reviewedUIpatch:check150unitsbuildpass;all104Chromium/WebKit54.9s;2builtpolicy8.6s;24repeatedfocus9.8s;2heading1.9s. CorrectedWebKit320pxscreenshotinspected;desktop360recapturepending afterPlaywrightcleanup. NoLinuxFirefox/manualAT/physicalmobile/newscale. Bundle154.72kBgzip515.79rawadvisory. Locallyemulatedheaders. Finalaffectedduplicate2cases3.4spass; recapturedfinalWebKitdesktop360pxscreenshotsinspected. Committedb98485bprogramtreeidenticaltotestedworkingtree; source/domain/worker/storageidenticalto100kUIe8fd57d. Finaldocs-onlyb2ef34abuildpass;src/tests/production/performance/lockfileidenticaltob98485b. OnlyfinaloperationalRUNSTATEdirty.",
-    "recovery_31Dec": "2026-12-31T17:45:02.035431+00:00: Unchanged six dependency PR heads: #43 5953594 CI52769463873 green; #40 0be1e03 CI51984850111 red; #42 e9e699b CI51984697749 green; #29 c8bd243 CI51984691920 green; #28 b94255e CI47704562073 old green; #1 7aa2158 CI45011800329 old green. None is a necessary reviewed implementation PR awaiting CI. Dependency necessity/safety review remains deferred; #43 package/install-hook review and prior registry approval remain unresolved. Issues #4\u20139 remain open. HEAD b2ef34a has docs-only differences from tested b98485b; no product files changed. No new tests, live check, commits, remote mutation or deployment.",
-    "triage_01Jan": "All six unchanged open dependency heads/checks inspected:43 5953594 green52769463873;42 e9e699b green51984697749;40 0be1e03 red51984850111;29 c8bd243 green51984691920;28 b94255e old green47704562073;1 7aa2158 old green45011800329. No necessary reviewed implementation PR awaiting CI; prior metadata/remote approval blocks retained.",
-    "utf8_01Jan": "Four new Chromium/WebKit browser regressions fail old File.text code: schema labels become U+FFFD and recipe preview contains changed repair value. Shared strict readUtf8 decoder added;156units pass/checkbuild pass after formatting prior operational docs. First affected12cases10pass/2fail due test expecting whole-row JSON cell equal scalar; corrected selector then remaining2failed due unscoped exact-ID count (validation examples duplicate originals). Test scope corrected; final affected retest pending. No worker/protocol/storage/digest change.",
-    "utf8_01Jan_final": "156units/check/build pass;12affected Chromium/WebKit cases11.5s;all108localcases58.8s;2builtpolicy9.0s. ActualfinalWebKitdesktop360pxschema/recipeerror screenshotsinspected;axe/focus/validUnicodeBOM/literalU+FFFD/retainedactivehistory/exactdownload/IDBnondatabase checks pass. NoLinuxFirefox/nativeAT/newscaleclaim.",
-    "unnamed_columns_01Jan": "Oldfa16698 fails worker missing Extra-column6, duplicate-page invalid column, both browser missing quantity-column6 option. Derived sourceColumnNames fixes mapping/duplicate/repair/replay bounds and import/restore display only.164units/check/build pass;20affectedChromiumWebKit12.7s pass. Legacy snapshot test retains physical headers and SHA256 of old Source JSON. No new format/state/cache/dependency.",
-    "live_01Jan": "Read-only installedChromium2027-01-01T09:59:53.471Z, aa5fa66729fb,5rows/two000123/ambiguousdate,4sameoriginGETnoBodies,zeroerrors/storage/360overflow,CSPabsent. Actualdesktop360screenshotsinspected.26days since6Decdeployment;no mutation.",
-    "unnamed_columns_01Jan_final": "Final164units/check/buildpass;all110localChromiumWebKit58.7s;2builtpolicy8.1s. ActualfinalWebKitdesktop360pxunnamedcolumnscreenshotsinspected;complete labels,exactstrings,containedscroll. Raw source/recipe physical headers unchanged,legacy digest+redo snapshot regression passes. No currentheadLinuxCI/deployment."
+    "quality": "Exacted24827: check,164unit/worker cases across34files andbuild pass. Fresh detached samehead/distbytecomparisonpass. Main154.86kBgzip,516.17kBraw knownadvisory;worker149.87kBraw.",
+    "local_browsers": "Finaltree110Chromium/WebKit58.7s;fresh exacted24827 same110pass59.2s. LocalFirefox unrun;requiredcurrentheadLinuxall3enginesCI absent.",
+    "production_policy": "Finaltree2pass8.1s;fresh exacted24827 2pass5.6s. Header enforcement emulated locally,notdeployed. Consent/replacement/save/reload/reopen/restart/export/CSPprobes covered.",
+    "scale": "Exacted24827/no dirtyprogramfiles100k-by20/13389122B UIjourneys Chromium48.0s/WebKit47.1s sequentialpass;99999acceptedrows/cells and1rejected20celloriginal exact;byteidenticalsafeCSV/downloadedrecipe replay;50mountedrows,noIDB/errors/payloads. One walltimesample/engine,notRSS/longtask/field. Raw docs/evidence/workbench-envelope-2027-01-01-{chromium,webkit}.json.",
+    "clean_checkout": "Owned detachedworktree exacted24827: npmci --offline --no-audit --no-fund326packages7s;check164unitsbuild110local2policy allpass;clean and distbyteidentical. Removed normally/no force. Existingdeprecated/3unapprovedinstallhookwarningsretained;nohookapproval/registrynetwork/auditclaim.",
+    "regressions_review": "Oldcode4UTF8browserfailures,2unnamedcolumnbrowserfailures andworker/domainfailures reproduced. FatalUTF8 reader andderivedsourceColumnNames fix sharedboundaries. Legacyphysicalheaders/digest/redo snapshotpass. Finaldesktop360pxWebKiterror/table+live screenshotsinspected. Ponytail/Thermo selfreview;Interface/BetterTypography reusedstyles. App872/worker849lines,no newformat/dependency/cache/state.",
+    "live": "Read-only Chromium2027-01-01T09:59:53.471Z aa5fa66729fb;5rows,2exact000123,ambiguousdate,4sameoriginGET/noBodies,zeroerrors/storage/360overflow. CSPabsent,26days since6Decdeployment. Actualdesktop/mobile screenshotsinspected;raw docs/evidence/live-2027-01-01.json. No deployment.",
+    "pr_triage": "Six unchanged dependency PRs:43 5953594 green52769463873;42 e9e699b green51984697749;40 0be1e03 red51984850111;29 c8bd243 green51984691920;28 b94255e oldgreen47704562073;1 7aa2158 oldgreen45011800329. Issues4-9open. None is reviewed necessaryimplementationawaitingCI;dependencynecessity/compatibility/registryhookreviewdeferred."
   },
-  "next_action": "Commit reviewed unnamed-column fix and mapping guide; then run existing100k-by20UI repair/export/downloaded-recipe replay in both engines on the exact committed source without concurrent browser suites; preserve raw samples before cleanup.",
-  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
-  "blocker": "Prior automatic approval review rejected exact feature-branch push and Cloudflare mutation because trusted branch/destination authorization was not established. No retry or alternate route; owner resolution needed. CurrentheadLinuxCI/integration/deployment blocked. This run automatic approval review also rejected npm audit (dependency metadata payload to untrusted registry) and chained exact-version npm view requests (network authorization). Owner approval requested asynchronously; PR43 deferred pending package safety/necessity review. No workaround/retry.",
-  "updated_at": "2027-01-01T10:02:45.735088+00:00",
-  "current_run_commit_shas": ["fa16698cd98ed50efdad764b730cef3a2d6da07a"],
-  "daily_local_goal_completed": false,
-  "last_built_sha": "b2ef34a9cdca21dccfe063d78342d5246e862be7",
-  "recovery_checked_at": "2026-12-31T17:45:02.035431+00:00",
-  "prior_day_record": {
-    "local_date": "2026-12-31",
-    "planned_daily_goal": "Finish interrupted30Dec release hardening: duplicate/export focus publication, readable mobile table headings and exact release evidence handoff",
-    "commit_target": 5,
-    "actual_commit_shas": [
-      "a54145f8efa678b90c962cfd082a5cdde25c70db",
-      "e8fd57d2d1d728867eb143bb64de42e17c14f275",
-      "50b9340956b4df8e1a8216a794ac4d9d85ce4582",
-      "b98485be50721a130b56ba021131ea2736bc7c5e",
-      "b2ef34a9cdca21dccfe063d78342d5246e862be7"
-    ],
-    "completed_unit_ids": [
-      "headerless-late-column-mapping",
-      "confirmed-source-replacement-and-cohesive-form",
-      "native-zoom-label-focus-clearance",
-      "preview-focus-published-before-edit",
-      "duplicate-and-receipt-focus-publication",
-      "mobile-table-heading-readability",
-      "interrupted-release-evidence-handoff"
-    ]
-  }
+  "next_action": "Commit final preservation/performance/contributor/release evidence (docs only), then record that SHA without rerolling target. At recovery cheaply reconcile testeded24827 vs docs-onlyhead and PRs; skip duplicate localgoal unless exactdestination owner approval arrives or necessary reviewedPR finishesCI.2Janwholeprojectaudit/nativeOS/device/ATremain;afterapprovaluseexistingbranch/currentheadLinuxCI/protectedmerge/onecheckedmaindeploy/liveverification.",
+  "dirty_files": [
+    "docs/RUN-STATE.json",
+    "docs/STATUS.md",
+    "docs/OPERATIONS.md",
+    "docs/PERFORMANCE.md",
+    "docs/contributor-verification-2027-01-01.md",
+    "docs/release-handoff-2027-01-01.md",
+    "docs/evidence/workbench-envelope-2027-01-01-chromium.json",
+    "docs/evidence/workbench-envelope-2027-01-01-webkit.json"
+  ],
+  "blocker": "Prior automatic approval review rejected feature-branch push and Cloudflare writes because trusted branch/destination authorization was not established. Owner resolution requested asynchronously for exactexistingbranch/repository/Pagesproject;unanswered, no retry/alternatemutation. Priorregistryaudit/exact-versionmetadata authorization also unresolved. CurrentheadLinuxCI/integration/deployment remain blocked;realOS/device/AT/finalreleaseaudit/tag and missingindependentpilot remain disclosed.",
+  "updated_at": "2027-01-01T10:10:57.488750+00:00",
+  "daily_local_goal_completed": true,
+  "current_run_commit_shas": [
+    "fa16698cd98ed50efdad764b730cef3a2d6da07a",
+    "ed24827f84f2a269a81d711818755f3087cb9b1e"
+  ]
 }

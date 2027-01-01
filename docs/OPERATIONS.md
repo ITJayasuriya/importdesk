@@ -2,6 +2,19 @@
 
 Live development URL: https://isuru-importdesk.pages.dev
 
+1 January 2027 local product `ed24827` fixes strict JSON byte preservation and
+mapping of unnamed extra columns without changing recipe/storage identity.
+Check, 164 unit tests, 110 local browser journeys and two built-policy journeys pass;
+exact 100k-row × 20-column operator/replay samples pass in both engines. See the
+[current release handoff](release-handoff-2027-01-01.md). The live read-only check
+at 09:59:53Z still shows `aa5fa66729fb`, with exact sample data, no payload requests
+or storage writes, but no CSP and 26 days since the 6 December deployment.
+Screenshots were inspected. Prior automatic approval rejections remain unresolved;
+owner resolution for the exact destinations was requested asynchronously. No push,
+deployment or alternate mutation route. Required Linux CI, protected integration,
+checked-main deployment and actual live privacy/repair/replay/session checks remain
+open. Older entries below retain their original dates and limits.
+
 31 December handoff (local product `b98485b`, not deployed): check,150units,104local
 Chromium/WebKit journeys and2built-policy journeys pass. Fresh read-only live
 Chromium09:53:45Z confirms `aa5fa66729fb`,5synthetic rows/two exact000123IDs/date

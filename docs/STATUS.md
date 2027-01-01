@@ -1,6 +1,13 @@
 # Status
 
-Stage: local product `b98485b` passes check,150unit/worker tests,104Chromium/WebKit journeys and2built-policy journeys. Inventory/custom repair, recipe replay, saved recovery and keyboard workflows are implemented locally. Current work has no integration PR/current-head Linux CI. Live31December `aa5fa66729fb` remains unchanged without CSP,25days behind its6Decemberdeployment. V1 is not released. See [current release handoff](release-handoff-2026-12-31.md) and [review](review-2026-12-31.md).
+Stage: local product `ed24827` passes check, 164 unit/worker tests, 110 Chromium/WebKit
+journeys and two built-policy journeys, including a fresh detached checkout. Exact
+100k-row × 20-column operator/export/recipe replay passes both engines. Strict UTF-8
+JSON and unnamed-column mapping defects are fixed without changing original, recipe
+or storage identity. No integration PR/current-head Linux CI or new deployment exists.
+Live on 1 January remains `aa5fa66729fb`, without CSP, 26 days since the 6 December
+deployment. V1 is not released. See the [current release handoff](release-handoff-2027-01-01.md)
+and [review](review-2027-01-01.md).
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -2173,3 +2180,36 @@ desktop/360px source-table screenshots inspected: complete Extra-column labels,
 exact values and contained horizontal scroll. Self-review resolved the gap through
 one derived-column boundary; physical identity is unchanged. Next: exact-commit
 100k UI envelope/replay verification and final release evidence handoff.
+
+### 1 January final exact-product evidence
+
+Product ed24827/no dirty program files passes sequential100k×20 actualUIjourneys:
+Chromium48.0s/WebKit47.1s. All99999accepted rows/cells and one rejected20-cell
+original are exact; downloaded-recipe replay produces byte-identical safeCSV;
+50mounted rows,noIDB/pageerrors/external or payload requests. Raw samples retained
+in docs/evidence before cleanup; action wall times include automation,not newRSS/
+long-task/field measurements. See PERFORMANCE.md.
+
+Fresh detacheded24827 checkout: offline/noaudit/nofund npmci installs326packages7s;
+check,164units,build,110local browsers59.2s and2built-policy journeys5.6s pass.
+The worktree is clean and dist recursively matches the primary build byte-for-byte.
+Existing dependency hook/deprecation warnings retained; no package hook approvals
+or registry network/audit claim. Owned worktree removed normally; no force/cleanup
+of unrelated files. See contributor-verification-2027-01-01.md.
+
+Ponytail/Thermo self-review resolves silent JSON substitution and inaccessible
+unnamed columns through direct canonical boundaries. Existing Interface Design/
+Better Typography rules applied; no new visual pattern,extra state,dependency or
+storage migration. Source/workers/tests/production/performance/lockfile remain
+exactlyed24827 while final documentation is assembled.
+
+Two substantive implementation commits are fa16698 and ed24827; one final
+evidence/handoff commit follows. Target5 remains retained; no padding commits.
+Prior automatic approval blocks remain unresolved; a concrete asynchronous request
+now names this exact feature branch/repository and existing Cloudflare project.
+An unanswered question is not approval. No feature push,PR,merge,registry audit or deployment today.
+Next: owner resolution,required current-head LinuxCI/protected integration,one
+checked-main deployment/liveCSP+repair+recipe+saved recovery,2January weekly whole
+project audit and remaining realOS/device/AT gates. No pilot/newcomer success,
+LinuxFirefox/AT pass,stablev1 tag or completed release is claimed.5January deadline
+remains unchanged and at risk;26days of deployment/feedback lag are not erased.

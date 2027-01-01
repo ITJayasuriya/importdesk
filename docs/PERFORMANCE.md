@@ -1,5 +1,7 @@
 # Reproduce the worker envelope measurements
 
+Latest exact-commit operator evidence is [1 January 2027](#1-january-2027-exact-commit-operator-verification).
+
 Use Node24 and `npm ci`, then install Playwright browsers. Stop other local
 ImportDesk servers and heavy jobs. Run:
 
@@ -363,3 +365,37 @@ comparisons. Neither record measures RSS, long tasks,50-column worst cases, smal
 devices or field experience. The separate29December100k×100history/RSS evidence
 remains at1faef25. The31December b98485b domain/worker/storage tree matchese8fd57d;
 new focus timing and table-width changes are not a new performance measurement.
+
+## 1 January 2027 exact-commit operator verification
+
+Exact product `ed24827f84f2a269a81d711818755f3087cb9b1e`; no dirty program files.
+One sequential 100,000-row × 20-column sample (13,389,122 bytes) per engine on
+Apple M1 / 16 GiB, Darwin 27.0.0, Node 24.21.0, installed Chromium 156.0.8078.4
+and WebKit Safari 27.2.
+No concurrent browser workload. Chromium (48.0 s) and WebKit (47.1 s) pass the complete UI
+repair/history/cancel/export/downloaded-recipe/fresh-import/offline-replay contract.
+All 99,999 accepted rows/cells and one rejected 20-cell original are exact. Replayed
+safe CSV is byte-identical, 50 source rows are mounted, and no page errors, persistence
+or external/payload requests occur. Source-column derivation did not change recipe
+identity or the observed round trips. This is correctness at the documented sample
+envelope, not a speed comparison or unlimited-scale claim.
+
+| Action plus automation/assert/download time | Chromium | WebKit  |
+| ------------------------------------------- | -------- | ------- |
+| First import + validation                   | 6350 ms  | 4834 ms |
+| Fill preview + apply                        | 3409 ms  | 3416 ms |
+| Date preview + apply                        | 3390 ms  | 3323 ms |
+| Duplicate review + apply                    | 5351 ms  | 5752 ms |
+| Undo + redo                                 | 3906 ms  | 3817 ms |
+| Cancel export UI acknowledgement            | 59 ms    | 64 ms   |
+| First reviewed CSV download                 | 4394 ms  | 4493 ms |
+| Offline reimport + validation               | 5895 ms  | 4429 ms |
+| Recipe preview + apply                      | 4761 ms  | 5871 ms |
+| Replayed reviewed CSV download              | 4248 ms  | 4501 ms |
+
+Raw records: [Chromium](evidence/workbench-envelope-2027-01-01-chromium.json),
+[WebKit](evidence/workbench-envelope-2027-01-01-webkit.json). One sample per engine;
+Playwright wall times include scrolling, file transfer, assertions and downloads.
+No new RSS, long-task, 50-column/large-cell, low-memory-device or field Web Vitals
+measurement was made. Earlier combined 100k-row × 100-step history/RSS and worker latency
+results retain their own revisions and methods above.
