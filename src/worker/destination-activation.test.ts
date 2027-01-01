@@ -44,106 +44,114 @@ const commit = {
   previewId: "preview",
   replaceCurrent: true,
 };
-async function setup() {
+async function setup(namedHeaders = true) {
   const replies: Reply[] = [];
   const handle = createHandler((reply) => replies.push(reply));
   await handle({
     ...identity,
     type: "IMPORT",
-    file: new Blob(["serial,cost\n0001,1.234567890123456789\n0002,bad"]),
+    file: new Blob([
+      (namedHeaders ? "serial,cost" : "serial") +
+        "\n0001,1.234567890123456789\n0002,bad",
+    ]),
     options: { delimiter: ",", header: true },
   });
   return { handle, replies };
 }
 
-it("activates confirmed mappings as a source-bound empty recipe with exact exports and recoverable history", async () => {
-  const { handle, replies } = await setup();
-  await handle(preview);
-  expect(replies.at(-1)).toMatchObject({
-    type: "destination_recipe_preview",
-    origin: "PREVIEW_DESTINATION_SCHEMA",
-    destination,
-    mapping: preview.mapping,
-    stepCount: 0,
-    result: { total: 2, valid: 1, rejected: 1 },
-  });
-  await handle(commit);
-  expect(replies.at(-1)).toMatchObject({
-    type: "destination_recipe_committed",
-    newRevision: 1,
-    stepCount: 0,
-    redoCount: 0,
-  });
-  await handle({
-    ...identity,
-    revision: 1,
-    type: "PREVIEW_DESTINATION_STEP",
-    step: { operation: "set-cell", column: 1, rowId: "row:2", value: "2.50" },
-    discardRedo: false,
-  });
-  await handle({ ...commit, revision: 1 });
-  await handle({
-    ...identity,
-    revision: 2,
-    type: "MOVE_DESTINATION_HISTORY",
-    direction: "undo",
-  });
-  // Previewing a new destination must retain the active destination and redo branch.
-  await handle({ ...preview, revision: 3 });
-  await handle({
-    ...identity,
-    revision: 3,
-    type: "PREPARE_SESSION",
-    mapping: {
-      asset_id: null,
-      label: null,
-      category: null,
-      location: null,
-      inspection_date: null,
-      quantity: null,
-    },
-  });
-  const saved = replies.at(-1);
-  if (saved?.type !== "session_prepared") throw new Error("Expected snapshot");
-  expect(saved.snapshot).toMatchObject({
-    cursor: 0,
-    recipe: {
+it.each([true, false])(
+  "activates confirmed mappings with exact exports and recoverable history with namedHeaders=%j",
+  async (namedHeaders) => {
+    const { handle, replies } = await setup(namedHeaders);
+    await handle(preview);
+    expect(replies.at(-1)).toMatchObject({
+      type: "destination_recipe_preview",
+      origin: "PREVIEW_DESTINATION_SCHEMA",
       destination,
       mapping: preview.mapping,
-      steps: [{ value: "2.50" }],
-    },
-  });
-  expect(saved.snapshot.recipe.source.digest).toMatch(/^[a-f0-9]{64}$/);
-  expect(saved.snapshot.recipe.source.digest).not.toBe("0".repeat(64));
-  await handle({ ...commit, revision: 3 });
-  expect(replies.at(-1)?.type).toBe("error");
-  await handle({ ...preview, revision: 3 });
-  await handle({ ...commit, revision: 3 });
-  expect(replies.at(-1)).toMatchObject({
-    type: "destination_recipe_committed",
-    newRevision: 4,
-    stepCount: 0,
-    redoCount: 0,
-  });
-  await handle({
-    ...identity,
-    revision: 4,
-    type: "EXPORT_DESTINATION",
-    options: { mode: "raw", allowPartial: true },
-  });
-  const exported = replies.at(-1);
-  if (exported?.type !== "destination_exported")
-    throw new Error("Expected export");
-  expect(await exported.result.clean.text()).toBe(
-    '"serial","cost","notes"\r\n"0001","1.234567890123456789",""\r\n',
-  );
-  expect(exported.result.receipt).toMatchObject({
-    total: 2,
-    accepted: 1,
-    rejected: 1,
-    snapshot: { recipe: { steps: [] } },
-  });
-});
+      stepCount: 0,
+      result: { total: 2, valid: 1, rejected: 1 },
+    });
+    await handle(commit);
+    expect(replies.at(-1)).toMatchObject({
+      type: "destination_recipe_committed",
+      newRevision: 1,
+      stepCount: 0,
+      redoCount: 0,
+    });
+    await handle({
+      ...identity,
+      revision: 1,
+      type: "PREVIEW_DESTINATION_STEP",
+      step: { operation: "set-cell", column: 1, rowId: "row:2", value: "2.50" },
+      discardRedo: false,
+    });
+    await handle({ ...commit, revision: 1 });
+    await handle({
+      ...identity,
+      revision: 2,
+      type: "MOVE_DESTINATION_HISTORY",
+      direction: "undo",
+    });
+    // Previewing a new destination must retain the active destination and redo branch.
+    await handle({ ...preview, revision: 3 });
+    await handle({
+      ...identity,
+      revision: 3,
+      type: "PREPARE_SESSION",
+      mapping: {
+        asset_id: null,
+        label: null,
+        category: null,
+        location: null,
+        inspection_date: null,
+        quantity: null,
+      },
+    });
+    const saved = replies.at(-1);
+    if (saved?.type !== "session_prepared")
+      throw new Error("Expected snapshot");
+    expect(saved.snapshot).toMatchObject({
+      cursor: 0,
+      recipe: {
+        destination,
+        source: { headers: namedHeaders ? ["serial", "cost"] : ["serial"] },
+        mapping: preview.mapping,
+        steps: [{ value: "2.50" }],
+      },
+    });
+    expect(saved.snapshot.recipe.source.digest).toMatch(/^[a-f0-9]{64}$/);
+    expect(saved.snapshot.recipe.source.digest).not.toBe("0".repeat(64));
+    await handle({ ...commit, revision: 3 });
+    expect(replies.at(-1)?.type).toBe("error");
+    await handle({ ...preview, revision: 3 });
+    await handle({ ...commit, revision: 3 });
+    expect(replies.at(-1)).toMatchObject({
+      type: "destination_recipe_committed",
+      newRevision: 4,
+      stepCount: 0,
+      redoCount: 0,
+    });
+    await handle({
+      ...identity,
+      revision: 4,
+      type: "EXPORT_DESTINATION",
+      options: { mode: "raw", allowPartial: true },
+    });
+    const exported = replies.at(-1);
+    if (exported?.type !== "destination_exported")
+      throw new Error("Expected export");
+    expect(await exported.result.clean.text()).toBe(
+      '"serial","cost","notes"\r\n"0001","1.234567890123456789",""\r\n',
+    );
+    expect(exported.result.receipt).toMatchObject({
+      total: 2,
+      accepted: 1,
+      rejected: 1,
+      snapshot: { recipe: { steps: [] } },
+    });
+  },
+);
 
 it("rejects malformed mappings, absent replacement consent, stale revisions and consumed previews", async () => {
   const { handle, replies } = await setup();

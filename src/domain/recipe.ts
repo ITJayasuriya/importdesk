@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ImportError, LIMITS, type Source } from "./csv";
+import { ImportError, LIMITS, sourceColumnNames, type Source } from "./csv";
 import { selectDuplicate } from "./duplicates";
 import { INVENTORY_SCHEMA } from "./inventory";
 import { SCHEMA_BYTES, destinationSchema } from "./destination-schema";
@@ -209,7 +209,7 @@ export async function replayDestinationRecipe(
   const problems = destinationMappingProblems(
     fields,
     recipe.mapping,
-    source.headers,
+    sourceColumnNames(source),
   );
   if (problems.length) throw new Error(problems.join(" "));
   if (

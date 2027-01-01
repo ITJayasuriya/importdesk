@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+1 January 2027 local fixes reject malformed UTF-8 schema/recipe files before
+preview, preserving exact valid Unicode and existing repairs. Unnamed columns in
+ragged headered CSVs remain mappable across pages without changing physical headers,
+recipe identities or stored original bytes. See the
+[preservation review](docs/review-2027-01-01.md) for regressions and release limits.
+
 The local implementation includes configurable destination validation, exact string
 repairs, duplicate review, versioned recipe replay, undo/redo, opt-in saved sessions
 and quota/corruption recovery. These newer features have not all reached the live

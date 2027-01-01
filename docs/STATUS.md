@@ -2146,3 +2146,30 @@ built-policy journeys9.0s, plus156units/check/build. Reviewed decoder adds no
 structural regression; worker/domain/storage identity unchanged. Next concrete
 finding: headered records wider than their physical headers show extra cells but
 cannot map them. Reproduce and fix without changing original header/digest bytes.
+
+### 1 January — unnamed columns and compatibility
+
+Headered CSV records wider than their header row could display extra cells but
+could not map them. Both browser cases, the worker import fixture and domain
+duplicate review reproduced this on fa16698. Canonical sourceColumnNames now
+provides complete positional mapping/display names for all command boundaries.
+Physical headers, ragged originals, sourceDigest and recipe/storage formats stay
+unchanged; a legacy snapshot retains its original digest and full redo history.
+No cache or extra state was introduced. Existing UI labels/styles are reused.
+
+164units/check/build and20affected local cases12.7s pass. Full110local cases and
+2built-policy cases are running. Main154.86kBgzip/516.17kBraw retains the known
+chunk advisory; worker149.87kBraw. Updated mapping/architecture guides remove stale
+unfinished-feature statements and explain unnamed positional columns.
+
+Fresh read-only live2027-01-01T09:59:53.471Z remainsaa5fa66729fb,5rows/two000123IDs/
+ambiguous date,4sameoriginGET/no bodies,zeroerrors/storage/no360pxoverflow. Actual
+desktop/mobile screenshots inspected. CSP absent;26days since6Decemberdeployment.
+Raw evidence: evidence/live-2027-01-01.json. No deployment or remote write.
+
+Final unchanged unnamed-column program tree passes all110Chromium/WebKit journeys
+58.7s and2built-policy journeys8.1s, plus164units/check/build. Actual final WebKit
+desktop/360px source-table screenshots inspected: complete Extra-column labels,
+exact values and contained horizontal scroll. Self-review resolved the gap through
+one derived-column boundary; physical identity is unchanged. Next: exact-commit
+100k UI envelope/replay verification and final release evidence handoff.

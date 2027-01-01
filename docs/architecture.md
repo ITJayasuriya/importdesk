@@ -65,3 +65,10 @@ is keyed to selected file and source/revision. Workbench retains the candidate f
 for accepted-restore cleanup. New source installation needs explicit replacement
 consent in the UI; failed/cancelled parsing retains the previous confirmed worker
 session. Saved storage is never an import side effect.
+
+Physical `Source.headers` and ragged original cells remain the recipe identity.
+`sourceColumnNames` derives complete positional mapping/display names, extending
+short header rows with `Extra column N` only in presentation and column bounds.
+Import/restore replies use those names across every page; recipes, digests and
+stored original bytes keep physical headers. One bounded row-width pass at the
+command/validation boundary avoids another cached state or a snapshot migration.

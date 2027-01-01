@@ -1,6 +1,6 @@
 import type { DuplicateSelection } from "./duplicates";
 import { dateIssue } from "./scalar-validation";
-import { LIMITS, type Source, type SourceRow } from "./csv";
+import { LIMITS, sourceColumnNames, type Source, type SourceRow } from "./csv";
 import {
   mappingProblems,
   type InventoryField,
@@ -87,7 +87,7 @@ export function fillStep(
   field: InventoryField,
   value: string,
 ): FillStep {
-  const problems = mappingProblems(mapping, source.headers);
+  const problems = mappingProblems(mapping, sourceColumnNames(source));
   if (problems.length) throw new Error(problems.join(" "));
   if (!value.trim()) throw new Error("Choose a non-empty replacement value.");
   if (new TextEncoder().encode(value).length > LIMITS.cellBytes)

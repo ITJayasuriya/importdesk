@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { parseCsv, LIMITS } from "./csv";
+import { parseCsv, LIMITS, sourceColumnNames } from "./csv";
 const comma = { delimiter: ",", header: true } as const;
 const parse = (text: string, options = comma) =>
   parseCsv(new Blob([text]), options);
@@ -91,6 +91,35 @@ describe("bounded CSV source", () => {
           cells: [`000${index}`, note, ""],
         })),
       );
+    },
+  );
+  it.each([",", ";", "\t"] as const)(
+    "exposes late unnamed columns with %j without changing physical headers or source cells",
+    async (delimiter) => {
+      const records = [
+        ...Array.from({ length: 1000 }, (_, index) => [`000${index}`]),
+        Array.from({ length: 50 }, (_, index) => `exact-${index}`),
+      ];
+      const source = await parseCsv(
+        new Blob([
+          ["id", "id"].join(delimiter) +
+            "\r\n" +
+            records.map((cells) => cells.join(delimiter)).join("\r\n"),
+        ]),
+        { delimiter, header: true },
+      );
+      const before = JSON.stringify(source);
+      expect(sourceColumnNames(source)).toEqual([
+        "id",
+        "id",
+        ...Array.from(
+          { length: 48 },
+          (_, index) => `Extra column ${index + 3}`,
+        ),
+      ]);
+      expect(source.rows.map(({ cells }) => cells)).toEqual(records);
+      expect(JSON.stringify(source)).toBe(before);
+      expect(source.headers).toEqual(["id", "id"]);
     },
   );
   it("rejects malformed quotes followed by whitespace without publishing partial rows", async () => {

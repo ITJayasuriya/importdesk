@@ -31,7 +31,12 @@ import {
   repairedRow,
   type RepairStep,
 } from "../domain/repair";
-import { ImportError, parseCsv, type Source } from "../domain/csv";
+import {
+  ImportError,
+  parseCsv,
+  sourceColumnNames,
+  type Source,
+} from "../domain/csv";
 import { matchesReply, type Identity, type Reply } from "./protocol";
 import { requestSchema } from "./request-schema";
 
@@ -101,7 +106,7 @@ export function createHandler(send: (reply: Reply) => void) {
         send({
           ...identity,
           type: "imported",
-          headers: source.headers,
+          headers: sourceColumnNames(source),
           total: source.rows.length,
           rows: source.rows.slice(0, 50),
         });
@@ -151,7 +156,7 @@ export function createHandler(send: (reply: Reply) => void) {
           ...identity,
           type: "session_restored",
           snapshotName: snapshot.originalName,
-          headers: source.headers,
+          headers: sourceColumnNames(source),
           total: source.rows.length,
           rows: source.rows.slice(0, 50),
           destination: snapshot.recipe.destination,
@@ -419,7 +424,7 @@ export function createHandler(send: (reply: Reply) => void) {
         const problems = destinationMappingProblems(
           destination.fields,
           request.mapping,
-          session.source.headers,
+          sourceColumnNames(session.source),
         );
         if (problems.length) throw new Error(problems.join(" "));
         const issues = await destinationIssuePage(
@@ -664,7 +669,7 @@ export function createHandler(send: (reply: Reply) => void) {
       if (request.type === "GET_DUPLICATES") {
         const problems = mappingProblems(
           request.mapping,
-          session.source.headers,
+          sourceColumnNames(session.source),
         );
         if (problems.length) throw new Error(problems.join(" "));
         const result = await duplicatePage(
@@ -693,7 +698,7 @@ export function createHandler(send: (reply: Reply) => void) {
           );
         const problems = mappingProblems(
           request.mapping,
-          session.source.headers,
+          sourceColumnNames(session.source),
         );
         if (problems.length) throw new Error(problems.join(" "));
         if (request.type === "PREVIEW_DUPLICATE") {
@@ -783,7 +788,10 @@ export function createHandler(send: (reply: Reply) => void) {
         request.type === "COMMIT_REPAIR" ? pending?.mapping : request.mapping;
       if (!mapping)
         throw new Error("Preview this repair again before applying it.");
-      const problems = mappingProblems(mapping, session.source.headers);
+      const problems = mappingProblems(
+        mapping,
+        sourceColumnNames(session.source),
+      );
       if (problems.length) throw new Error(problems.join(" "));
       let steps = activeSteps;
       let cursor = session.cursor;

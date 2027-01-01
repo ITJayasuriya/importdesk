@@ -1,4 +1,4 @@
-import type { Source, SourceRow } from "./csv";
+import { sourceColumnNames, type Source, type SourceRow } from "./csv";
 import type { DestinationField } from "./destination-schema";
 import { countUniqueColumns } from "./duplicates";
 import { scalarIssue, type ScalarIssueCode } from "./scalar-validation";
@@ -38,7 +38,11 @@ export async function validateDestination<FieldId extends string>(
   ) => void,
   exclusions: ReadonlyMap<string, FieldId> = new Map(),
 ): Promise<DestinationResult<FieldId> | null> {
-  const problems = destinationMappingProblems(fields, mapping, source.headers);
+  const problems = destinationMappingProblems(
+    fields,
+    mapping,
+    sourceColumnNames(source),
+  );
   if (problems.length) throw new Error(problems.join(" "));
   const excludedFields = new Set(exclusions.values());
   if (

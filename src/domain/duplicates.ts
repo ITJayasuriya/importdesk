@@ -1,4 +1,4 @@
-import type { Source, SourceRow } from "./csv";
+import { sourceColumnNames, type Source, type SourceRow } from "./csv";
 
 export type DuplicatePage = {
   page: number;
@@ -45,7 +45,7 @@ export async function duplicatePage(
   if (
     !Number.isInteger(column) ||
     column < 0 ||
-    column >= source.headers.length
+    column >= sourceColumnNames(source).length
   )
     throw new Error("Choose a source identifier column.");
   if (!Number.isInteger(page) || page < 0 || page > 1999)
@@ -105,7 +105,7 @@ export async function selectDuplicate(
   if (
     !Number.isInteger(column) ||
     column < 0 ||
-    column >= source.headers.length
+    column >= sourceColumnNames(source).length
   )
     throw new Error("Choose a source identifier column.");
   const original = source.rows.find((row) => row.rowId === retainedRowId);

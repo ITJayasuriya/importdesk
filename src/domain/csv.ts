@@ -9,6 +9,17 @@ export const LIMITS = {
 export type ImportOptions = { delimiter: "," | ";" | "\t"; header: boolean };
 export type SourceRow = { rowId: string; sourceLine: number; cells: string[] };
 export type Source = { headers: string[]; rows: SourceRow[] };
+// Mapping/display names cover ragged records; physical headers and recipe identity stay unchanged.
+export function sourceColumnNames(source: Source): string[] {
+  const width = source.rows.reduce(
+    (width, row) => Math.max(width, row.cells.length),
+    source.headers.length,
+  );
+  return Array.from(
+    { length: width },
+    (_, index) => source.headers[index] ?? `Extra column ${index + 1}`,
+  );
+}
 export class ImportError extends Error {
   constructor(
     public code: "LIMIT" | "UTF8" | "CSV" | "EMPTY" | "CANCELLED",

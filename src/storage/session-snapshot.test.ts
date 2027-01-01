@@ -92,3 +92,30 @@ it("does no parsing for a pre-cancelled restore and stops replay on cancellation
   let calls = 0;
   expect(await validateSnapshot(value, () => ++calls > 4)).toBeNull();
 });
+
+it("restores pre-existing ragged-header snapshots with identical original header and digest bytes", async () => {
+  const value = await fixture();
+  value.original = new Blob(["id,note\n0001,A,0009\n0002,B,0009"]);
+  const legacySource = {
+    headers: ["id", "note"],
+    rows: [
+      { rowId: "row:1", sourceLine: 2, cells: ["0001", "A", "0009"] },
+      { rowId: "row:2", sourceLine: 3, cells: ["0002", "B", "0009"] },
+    ],
+  };
+  const hash = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(JSON.stringify(legacySource)),
+  );
+  const legacyDigest = Array.from(new Uint8Array(hash), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+  value.recipe.source = { headers: legacySource.headers, digest: legacyDigest };
+  const restored = await validateSnapshot(value);
+  expect(restored?.recipe.source).toEqual(value.recipe.source);
+  expect(restored?.recipe.steps).toEqual(value.recipe.steps);
+  expect(
+    await sourceDigest(await parseCsv(value.original, value.options)),
+  ).toBe(legacyDigest);
+  expect(await restored?.original.text()).toBe(await value.original.text());
+});
