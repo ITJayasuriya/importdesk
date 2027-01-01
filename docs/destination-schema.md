@@ -8,6 +8,11 @@ writing recipe JSON. Custom repair, history, CSV export and saved-session contro
 then use those rules. The deployed site may lag this branch; consult
 [STATUS.md](STATUS.md) for its tested revision.
 
+Schema files must contain valid UTF-8 JSON. A UTF-8 BOM is supported. Invalid
+byte sequences produce a focused error before any rules or mapping suggestions
+appear; the active workbench remains unchanged. Re-export the file as UTF-8 and
+choose it again. Valid Unicode labels and enum values retain their exact strings.
+
 ## Try the synthetic parts inspection
 
 1. Select the repository's `fixtures/parts.csv`, confirm comma and header settings,

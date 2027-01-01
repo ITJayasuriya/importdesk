@@ -4,6 +4,11 @@ The current branch exposes recipe download, import, bounded preview and explicit
 
 Recipes are UTF-8 JSON, at most 4 MiB, with exactly these properties:
 
+File import rejects malformed UTF-8 before JSON validation or repair preview.
+A UTF-8 BOM and valid Unicode (including a literal `�`) are supported; damaged
+bytes are never silently converted into replacement values. Export the file as
+UTF-8 and choose it again if decoding fails. Existing repairs remain available.
+
 ```json
 {
   "version": 1,

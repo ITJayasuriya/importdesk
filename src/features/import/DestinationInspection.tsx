@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { readUtf8 } from "../../domain/utf8";
 import {
   readDestinationSchema,
   SCHEMA_BYTES,
@@ -118,7 +119,7 @@ export function DestinationInspection({
             try {
               if (file.size > SCHEMA_BYTES)
                 throw new Error("Schema exceeds 256 KiB UTF-8.");
-              const next = readDestinationSchema(await file.text());
+              const next = readDestinationSchema(await readUtf8(file));
               if (id !== readId.current) return;
               setSchema(next);
               setMapping(suggestDestinationMapping(next.fields, headers));

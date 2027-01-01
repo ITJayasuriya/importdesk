@@ -2097,3 +2097,52 @@ realOS/device/AT acceptance and final whole-project release audit/tag. No indepe
 pilot exists; disclose that absence. PR43 safety/necessity review remains deferred
 while exact-version registry access approval is unanswered. The5January2027deadline
 is unchanged and at risk; six calendar days including today/deadline remain.
+
+## 31 December recovery reconciliation — 2026-12-31T17:45:02.035431+00:00
+
+Same-day local goal remains complete. Head `b2ef34a` differs from tested product
+`b98485b` only under docs; existing final RUN-STATE changes were preserved. No
+active writer lock existed at entry. Retained daily target5 and all five recorded
+commits across the interrupted30December goal; no reroll or extra delivery day.
+
+Unchanged six dependency PR heads: #43 5953594 CI52769463873 green; #40 0be1e03 CI51984850111 red; #42 e9e699b CI51984697749 green; #29 c8bd243 CI51984691920 green; #28 b94255e CI47704562073 old green; #1 7aa2158 CI45011800329 old green. None is a necessary reviewed implementation PR awaiting CI. Dependency necessity/safety review remains deferred; #43 package/install-hook review and prior registry approval remain unresolved. Issues #4–9 remain open.
+
+Skipped duplicate implementation, tests, commits and deployment. No new browser,
+review or live evidence is claimed. Prior exact feature-push/Cloudflare automatic
+approval rejections remain unresolved; no retry or alternate mutation route.
+Resume the recorded native/OS/device/AT gates independently at the next existing
+run; owner authorization resolution is needed before current-head Linux CI,
+protected integration and one checked deployment/live verification. Weekly audit
+is due2January; final release audit/tag remain open. Deadline5January2027 remains
+at risk; fullv1 is not released. Operational records remain uncommitted for the
+next meaningful change; the owned reconciliation lock is released on exit.
+
+## 1 January 2027 — strict JSON byte preservation
+
+Daily target 5 selected once. Resumed existing branch at b2ef34a; preserved prior
+operational notes and acquired the repository writer lock. Six dependency PR
+heads/checks are unchanged; no reviewed necessary implementation PR awaits CI.
+
+Schema and recipe file imports previously replaced malformed UTF-8 bytes with
+U+FFFD before JSON validation. Four browser regressions reproduced altered labels
+and proposed repairs in both engines. Shared fatal decoding now rejects damaged
+files with focused actionable errors and retains active repairs. Valid BOM and
+Unicode, including a literal replacement character, round-trip exactly. Existing
+byte limits, async guards and explicit replacement consent remain. No worker,
+source parser, recipe/digest/storage format or dependency changed.
+
+156 unit/worker tests pass; check/build pass after formatting the preserved
+operational records. Final affected 12 Chromium/WebKit journeys pass 11.5s. Both
+error states pass axe; actual final WebKit desktop/360px screenshots inspected.
+Full-suite and built-policy verification are next. See review-2027-01-01.md.
+Prior exact feature-push, Cloudflare and registry approval blocks remain unresolved;
+no remote mutation/deployment or v1 completion is claimed. Required Linux CI,
+protected integration, checked-main/live verification, real OS/device/AT evaluation
+and final release audit/tag remain open. Deadline 5 January 2027 is unchanged and
+at risk, with five calendar days inclusive of today and the deadline.
+
+Final strict-UTF8 tree passes all108 local Chromium/WebKit cases58.8s and both
+built-policy journeys9.0s, plus156units/check/build. Reviewed decoder adds no
+structural regression; worker/domain/storage identity unchanged. Next concrete
+finding: headered records wider than their physical headers show extra cells but
+cannot map them. Reproduce and fix without changing original header/digest bytes.

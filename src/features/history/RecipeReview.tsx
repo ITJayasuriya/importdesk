@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { readUtf8 } from "../../domain/utf8";
 import { RecipePreview } from "./RecipePreview";
 import { INVENTORY_FIELDS } from "../../domain/inventory";
 import type { Reply } from "../../worker/protocol";
@@ -123,11 +124,15 @@ export function RecipeReview({
           const current = ++generation.current;
           setReading(true);
           try {
-            const text = await selected.text();
+            const text = await readUtf8(selected);
             if (generation.current === current) onPreview(text);
-          } catch {
+          } catch (cause) {
             if (generation.current === current)
-              setError("Recipe could not be read. Select the file again.");
+              setError(
+                cause instanceof Error
+                  ? cause.message
+                  : "Recipe could not be read. Select the file again.",
+              );
           } finally {
             if (generation.current === current) setReading(false);
           }

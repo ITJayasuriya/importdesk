@@ -1,24 +1,11 @@
 {
   "schema_version": 1,
-  "local_date": "2026-12-31",
-  "state": "blocked_other",
-  "planned_daily_goal": "Finish interrupted30Dec release hardening: duplicate/export focus publication, readable mobile table headings and exact release evidence handoff",
+  "local_date": "2027-01-01",
+  "state": "in_progress",
+  "planned_daily_goal": "Audit release-critical data preservation and recovery; fix concrete findings with regression coverage, then refresh release evidence",
   "commit_target": 5,
-  "completed_unit_ids": [
-    "headerless-late-column-mapping",
-    "confirmed-source-replacement-and-cohesive-form",
-    "native-zoom-label-focus-clearance",
-    "preview-focus-published-before-edit",
-    "duplicate-and-receipt-focus-publication",
-    "mobile-table-heading-readability",
-    "interrupted-release-evidence-handoff"
-  ],
-  "actual_commit_shas": [
-    "a54145f8efa678b90c962cfd082a5cdde25c70db",
-    "e8fd57d2d1d728867eb143bb64de42e17c14f275",
-    "50b9340956b4df8e1a8216a794ac4d9d85ce4582",
-    "b98485be50721a130b56ba021131ea2736bc7c5e"
-  ],
+  "completed_unit_ids": ["strict-json-utf8-preservation"],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
   "last_tested_sha": "b98485be50721a130b56ba021131ea2736bc7c5e",
@@ -35,24 +22,39 @@
     "focus_publication_31Dec": "Six new publication regressions failed old50b9340; corrected minimal focus-only patch passes24 repeated probes9.8s,150units/check/build,all102Chromium/WebKit58.5s and2built-policy5.4s. Actual final WebKitdesktop360pxscreenshots inspected, exposed mobile Source line letterstacking; new regression underway. Native Safari recheck deferred when user changed app.",
     "live_31Dec": "Read-only installedChromiumaa5fa66729fb on31Dec09:53:45Z;5rows/2exact000123/ambiguousdate,4sameoriginGET/noBodies/0storage/errors/no360overflow,CSPabsent,25days behind6Decdeployment. RawJSONsaved, screenshots pendinginspection. No deployment.",
     "mobile_heading_31Dec": "Both320pxregressions reproduced9visual lines for Source line; shared6remth minimum reduces to<=2lines, exactIDs/containedscroll.2affectedcases1.9spass and actualWebKit320pxscreenshotinspected. Finalcheck150unitsbuildpass afterCSS,104local/2policy running.",
-    "final_31Dec": "Finalprogramsource based50b9340 plus reviewedUIpatch:check150unitsbuildpass;all104Chromium/WebKit54.9s;2builtpolicy8.6s;24repeatedfocus9.8s;2heading1.9s. CorrectedWebKit320pxscreenshotinspected;desktop360recapturepending afterPlaywrightcleanup. NoLinuxFirefox/manualAT/physicalmobile/newscale. Bundle154.72kBgzip515.79rawadvisory. Locallyemulatedheaders. Finalaffectedduplicate2cases3.4spass; recapturedfinalWebKitdesktop360pxscreenshotsinspected. Committedb98485bprogramtreeidenticaltotestedworkingtree; source/domain/worker/storageidenticalto100kUIe8fd57d."
+    "final_31Dec": "Finalprogramsource based50b9340 plus reviewedUIpatch:check150unitsbuildpass;all104Chromium/WebKit54.9s;2builtpolicy8.6s;24repeatedfocus9.8s;2heading1.9s. CorrectedWebKit320pxscreenshotinspected;desktop360recapturepending afterPlaywrightcleanup. NoLinuxFirefox/manualAT/physicalmobile/newscale. Bundle154.72kBgzip515.79rawadvisory. Locallyemulatedheaders. Finalaffectedduplicate2cases3.4spass; recapturedfinalWebKitdesktop360pxscreenshotsinspected. Committedb98485bprogramtreeidenticaltotestedworkingtree; source/domain/worker/storageidenticalto100kUIe8fd57d. Finaldocs-onlyb2ef34abuildpass;src/tests/production/performance/lockfileidenticaltob98485b. OnlyfinaloperationalRUNSTATEdirty.",
+    "recovery_31Dec": "2026-12-31T17:45:02.035431+00:00: Unchanged six dependency PR heads: #43 5953594 CI52769463873 green; #40 0be1e03 CI51984850111 red; #42 e9e699b CI51984697749 green; #29 c8bd243 CI51984691920 green; #28 b94255e CI47704562073 old green; #1 7aa2158 CI45011800329 old green. None is a necessary reviewed implementation PR awaiting CI. Dependency necessity/safety review remains deferred; #43 package/install-hook review and prior registry approval remain unresolved. Issues #4\u20139 remain open. HEAD b2ef34a has docs-only differences from tested b98485b; no product files changed. No new tests, live check, commits, remote mutation or deployment.",
+    "triage_01Jan": "All six unchanged open dependency heads/checks inspected:43 5953594 green52769463873;42 e9e699b green51984697749;40 0be1e03 red51984850111;29 c8bd243 green51984691920;28 b94255e old green47704562073;1 7aa2158 old green45011800329. No necessary reviewed implementation PR awaiting CI; prior metadata/remote approval blocks retained.",
+    "utf8_01Jan": "Four new Chromium/WebKit browser regressions fail old File.text code: schema labels become U+FFFD and recipe preview contains changed repair value. Shared strict readUtf8 decoder added;156units pass/checkbuild pass after formatting prior operational docs. First affected12cases10pass/2fail due test expecting whole-row JSON cell equal scalar; corrected selector then remaining2failed due unscoped exact-ID count (validation examples duplicate originals). Test scope corrected; final affected retest pending. No worker/protocol/storage/digest change.",
+    "utf8_01Jan_final": "156units/check/build pass;12affected Chromium/WebKit cases11.5s;all108localcases58.8s;2builtpolicy9.0s. ActualfinalWebKitdesktop360pxschema/recipeerror screenshotsinspected;axe/focus/validUnicodeBOM/literalU+FFFD/retainedactivehistory/exactdownload/IDBnondatabase checks pass. NoLinuxFirefox/nativeAT/newscaleclaim."
   },
-  "next_action": "Commit preserved30Decscale/live and31Declive/readiness/operations evidence; rebuild unchanged finalhead; record handoffSHA and release own lock. Integration still requires ownerresolution of priorautomaticapprovalrejections, then currentheadLinuxCI/protectedmerge/onecheckeddeployment. NativeOS/deviceAT gates remain.",
-  "dirty_files": [
-    "docs/OPERATIONS.md",
-    "docs/PERFORMANCE.md",
-    "docs/RUN-STATE.json",
-    "docs/STATUS.md",
-    "docs/evidence/live-2026-12-30.json",
-    "docs/evidence/live-2026-12-31.json",
-    "docs/evidence/workbench-envelope-2026-12-30-chromium.json",
-    "docs/evidence/workbench-envelope-2026-12-30-webkit.json",
-    "docs/release-handoff-2026-12-31.md"
-  ],
+  "next_action": "Commit reviewed strict JSON UTF-8 fix and evidence; then reproduce/fix inaccessible headered extra columns using display/mapping columns while retaining physical headers and existing digest/recipe/snapshot bytes.",
+  "dirty_files": ["docs/RUN-STATE.json", "docs/STATUS.md"],
   "blocker": "Prior automatic approval review rejected exact feature-branch push and Cloudflare mutation because trusted branch/destination authorization was not established. No retry or alternate route; owner resolution needed. CurrentheadLinuxCI/integration/deployment blocked. This run automatic approval review also rejected npm audit (dependency metadata payload to untrusted registry) and chained exact-version npm view requests (network authorization). Owner approval requested asynchronously; PR43 deferred pending package safety/necessity review. No workaround/retry.",
-  "updated_at": "2026-12-31T10:00:43.830101+00:00",
-  "previous_daily_goal_completed": true,
-  "resumed_from_local_date": "2026-12-30",
-  "current_run_commit_shas": ["b98485be50721a130b56ba021131ea2736bc7c5e"],
-  "daily_local_goal_completed": true
+  "updated_at": "2027-01-01T09:56:44.179050+00:00",
+  "current_run_commit_shas": [],
+  "daily_local_goal_completed": false,
+  "last_built_sha": "b2ef34a9cdca21dccfe063d78342d5246e862be7",
+  "recovery_checked_at": "2026-12-31T17:45:02.035431+00:00",
+  "prior_day_record": {
+    "local_date": "2026-12-31",
+    "planned_daily_goal": "Finish interrupted30Dec release hardening: duplicate/export focus publication, readable mobile table headings and exact release evidence handoff",
+    "commit_target": 5,
+    "actual_commit_shas": [
+      "a54145f8efa678b90c962cfd082a5cdde25c70db",
+      "e8fd57d2d1d728867eb143bb64de42e17c14f275",
+      "50b9340956b4df8e1a8216a794ac4d9d85ce4582",
+      "b98485be50721a130b56ba021131ea2736bc7c5e",
+      "b2ef34a9cdca21dccfe063d78342d5246e862be7"
+    ],
+    "completed_unit_ids": [
+      "headerless-late-column-mapping",
+      "confirmed-source-replacement-and-cohesive-form",
+      "native-zoom-label-focus-clearance",
+      "preview-focus-published-before-edit",
+      "duplicate-and-receipt-focus-publication",
+      "mobile-table-heading-readability",
+      "interrupted-release-evidence-handoff"
+    ]
+  }
 }
