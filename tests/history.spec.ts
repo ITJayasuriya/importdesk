@@ -94,6 +94,7 @@ test("operator reverses repairs offline and explicitly discards redo without cha
   await expect(page.locator('[role="status"]')).toContainText(
     "1 active steps; 0 redo steps. 3 rows",
   );
+  await expect(history).toBeFocused();
   await undo.click();
   await expect(page.locator('[role="status"]')).toContainText(
     "0 active steps; 1 redo steps",

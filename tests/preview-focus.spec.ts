@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-for (const result of ["members", "duplicate", "export"] as const) {
+for (const result of [
+  "validation",
+  "members",
+  "duplicate",
+  "export",
+] as const) {
   test(`${result} result publishes focus before returning interactive controls`, async ({
     page,
   }) => {
@@ -8,11 +13,13 @@ for (const result of ["members", "duplicate", "export"] as const) {
       const observations: boolean[] = [];
       Object.assign(window, { resultPublicationFocus: observations });
       const selector =
-        result === "members"
-          ? '[aria-label="Unresolved duplicate members"]'
-          : result === "duplicate"
-            ? "#duplicates-preview-heading"
-            : "#receipt-heading";
+        result === "validation"
+          ? "#required-heading"
+          : result === "members"
+            ? '[aria-label="Unresolved duplicate members"]'
+            : result === "duplicate"
+              ? "#duplicates-preview-heading"
+              : "#receipt-heading";
       const target =
         result === "members" ? "duplicates-heading" : selector.slice(1);
       const seen = new WeakSet<Element>();
@@ -38,7 +45,9 @@ for (const result of ["members", "duplicate", "export"] as const) {
       "4 rows need attention",
     );
     await page.context().setOffline(true);
-    if (result === "export") {
+    if (result === "validation") {
+      await expect(page.locator("#required-heading")).toBeFocused();
+    } else if (result === "export") {
       await page
         .getByRole("checkbox", { name: "Export accepted rows" })
         .check();

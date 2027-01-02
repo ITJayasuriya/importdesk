@@ -98,6 +98,7 @@ test("source and duplicate pagination move focus to the updated results, includi
   await expect(page.getByRole("status")).toContainText(
     "51 rows need attention",
   );
+  await expect(page.locator("#required-heading")).toBeFocused();
   await page.getByRole("button", { name: "Review duplicate rows" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#duplicates-heading")).toBeFocused();
