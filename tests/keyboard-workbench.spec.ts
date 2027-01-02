@@ -21,11 +21,34 @@ test("sequential keyboard repairs the inventory fixture and replays its download
       : "Tab";
   async function reach(target: Locator) {
     await target.waitFor();
+    // Navigate toward the target without relying on browser-chrome wraparound.
+    const backwards = await target.evaluate(
+      (el) =>
+        ((document.activeElement?.compareDocumentPosition(el) ?? 0) &
+          Node.DOCUMENT_POSITION_PRECEDING) !==
+        0,
+    );
+    const key = backwards ? `Shift+${tab}` : tab;
+    const visited = new Set<string>();
     for (let i = 0; i < 160; i++) {
-      if (await target.evaluate((el) => el === document.activeElement)) return;
-      await page.keyboard.press(tab);
+      const focus = await target.evaluate((el) => {
+        const active = document.activeElement;
+        return {
+          reached: el === active,
+          label:
+            active?.id ||
+            active?.getAttribute("href") ||
+            active?.tagName ||
+            "none",
+        };
+      });
+      if (focus.reached) return;
+      if (visited.size < 24) visited.add(focus.label);
+      await page.keyboard.press(key);
     }
-    throw new Error(`Sequential keyboard could not reach ${target}`);
+    throw new Error(
+      `Sequential keyboard (${key}) could not reach ${target}; visited ${[...visited].join(", ")}`,
+    );
   }
   async function activate(target: Locator) {
     await reach(target);
