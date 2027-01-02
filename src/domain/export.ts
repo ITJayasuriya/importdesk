@@ -116,10 +116,11 @@ export async function exportDestination<FieldId extends string>(
   const clean = [serialize(fields)];
   const rejected = [
     serialize([
-      "row_id",
-      "source_line",
-      "reason_codes",
-      "original_cells_json",
+      // Destination IDs start with a lowercase letter, so a leading underscore
+      // distinguishes colliding metadata without changing accepted field names.
+      ...["row_id", "source_line", "reason_codes", "original_cells_json"].map(
+        (name) => (fields.some((id) => id === name) ? `_${name}` : name),
+      ),
       ...fields,
     ]),
   ];

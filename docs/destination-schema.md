@@ -152,7 +152,10 @@ each row's reviewed key. Final cancellation discards the aggregate.
 `exportDestination` revalidates these same definitions before returning clean and
 rejected Blobs. It writes fields in destination order; unmapped optional cells
 become empty CSV cells. A rejected report retains original cells as JSON plus
-stable record ID, physical source line and field-specific reason codes. Complete
+stable record ID, physical source line and field-specific reason codes. If a
+destination field ID matches a metadata heading (`row_id`, `source_line`,
+`reason_codes`, or `original_cells_json`), the metadata heading gains a leading
+underscore; destination field names and values stay unchanged. Complete
 exports block on any rejected row unless partial export consent is explicit.
 Spreadsheet safety, the 40 MiB combined byte bound, bounded safety examples and
 cancellation use the stock export path. Scalar precision is never converted to a
