@@ -329,6 +329,7 @@ function WorkbenchSession({
         return;
       }
       if (reply.type === "validated") {
+        commitFocus.current = "required-heading";
         setValidation(reply.result);
         setStatus(
           `Inventory check complete: ${reply.result.rejected} rows need attention.`,
@@ -384,7 +385,7 @@ function WorkbenchSession({
       document.getElementById(commitFocus.current)?.focus();
       commitFocus.current = null;
     }
-  }, [source]);
+  }, [source, validation]);
 
   function send(request: Request) {
     setDiagnosticCode("NONE");

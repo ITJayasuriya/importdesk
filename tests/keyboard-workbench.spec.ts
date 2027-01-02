@@ -79,6 +79,7 @@ test("sequential keyboard repairs the inventory fixture and replays its download
     await expect(page.getByRole("status")).toContainText(
       "4 rows need attention",
     );
+    await expect(page.locator("#required-heading")).toBeFocused();
   }
   async function exportCsv() {
     await jump("export-heading");

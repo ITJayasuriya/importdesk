@@ -112,7 +112,9 @@ export function InventoryMapping({
       </form>
       {result && (
         <section aria-labelledby="required-heading">
-          <h3 id="required-heading">Inventory validation results</h3>
+          <h3 id="required-heading" tabIndex={-1}>
+            Inventory validation results
+          </h3>
           <p>
             {result.total} source rows = {result.valid} passing inventory rules
             + {result.rejected} needing attention. {result.issueCount} inventory
