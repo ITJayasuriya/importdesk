@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-12-29T15:57:13.405Z",
+  "url": "https://isuru-importdesk.pages.dev/",
+  "footer": "In development · Local processing, explicit choices, unchanged originals. Revision aa5fa66729fb.",
+  "csp": null,
+  "sourceRows": 5,
+  "leadingZeroIdMatches": 2,
+  "ambiguousDatePreserved": true,
+  "errors": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://isuru-importdesk.pages.dev/",
+      "hasBody": false
+    },
+    {
+      "method": "GET",
+      "url": "https://isuru-importdesk.pages.dev/assets/index-CeEGxBml.js",
+      "hasBody": false
+    },
+    {
+      "method": "GET",
+      "url": "https://isuru-importdesk.pages.dev/assets/index-NYfX6BsF.css",
+      "hasBody": false
+    },
+    {
+      "method": "GET",
+      "url": "https://isuru-importdesk.pages.dev/assets/import.worker-B7fouFvp.js",
+      "hasBody": false
+    }
+  ],
+  "storage": {
+    "indexedDBCount": 0,
+    "localStorageCount": 0,
+    "overflow": false
+  },
+  "method": "Fresh Playwright Chromium context; read-only live sample journey; desktop and360pxscreenshots. No deployment or saved data."
+}

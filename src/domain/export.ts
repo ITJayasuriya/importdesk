@@ -1,6 +1,6 @@
 import type { Source, SourceRow } from "./csv";
 import { INVENTORY_FIELDS, type Mapping } from "./inventory";
-import type { Recipe } from "./recipe";
+import type { DestinationRecipe, Recipe } from "./recipe";
 import type { DestinationSchema } from "./destination-schema";
 import type { DestinationField } from "./destination-schema";
 import type { DestinationMapping } from "./schema-mapping";
@@ -28,17 +28,18 @@ export type InventoryExport = {
   receipt: ExportReceipt;
 };
 // Worker downloads carry the exact schema and replayable active recipe behind the CSVs.
-export type ReviewedExport = InventoryExport & {
-  receipt: ExportReceipt & {
-    snapshot: {
-      version: 1;
-      revision: number;
-      exportedAt: string;
-      destination: DestinationSchema;
-      recipe: Recipe;
+export type ReviewedExport<Replay extends Recipe | DestinationRecipe = Recipe> =
+  InventoryExport & {
+    receipt: ExportReceipt & {
+      snapshot: {
+        version: 1;
+        revision: number;
+        exportedAt: string;
+        destination: DestinationSchema;
+        recipe: Replay;
+      };
     };
   };
-};
 export const EXPORT_BYTE_LIMIT = 40 * 1024 * 1024;
 
 // Quoting alone cannot prevent formulas. Include control/whitespace and locale variants.
@@ -64,7 +65,7 @@ export function exportInventory(
     options,
     cancelled,
     viewRow,
-    { field: "asset_id", rowIds: excluded },
+    new Map([...excluded].map((rowId) => [rowId, "asset_id"] as const)),
   );
 }
 
@@ -75,7 +76,7 @@ export async function exportDestination<FieldId extends string>(
   options: ExportOptions,
   cancelled: () => boolean,
   viewRow: (row: SourceRow) => SourceRow = (row) => row,
-  exclusion?: { field: FieldId; rowIds: ReadonlySet<string> },
+  exclusions: ReadonlyMap<string, FieldId> = new Map(),
 ): Promise<InventoryExport | null> {
   const receipt: ExportReceipt = {
     version: 1,
@@ -115,10 +116,11 @@ export async function exportDestination<FieldId extends string>(
   const clean = [serialize(fields)];
   const rejected = [
     serialize([
-      "row_id",
-      "source_line",
-      "reason_codes",
-      "original_cells_json",
+      // Destination IDs start with a lowercase letter, so a leading underscore
+      // distinguishes colliding metadata without changing accepted field names.
+      ...["row_id", "source_line", "reason_codes", "original_cells_json"].map(
+        (name) => (fields.some((id) => id === name) ? `_${name}` : name),
+      ),
       ...fields,
     ]),
   ];
@@ -145,7 +147,7 @@ export async function exportDestination<FieldId extends string>(
           ]),
         );
     },
-    exclusion,
+    exclusions,
   );
   if (!result || cancelled()) return null;
   if (result.rejected && !options.allowPartial)

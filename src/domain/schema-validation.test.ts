@@ -128,7 +128,7 @@ it("validates repaired values and removes excluded rows from all unique constrai
           ? { ...row, cells: ["01", ...row.cells.slice(1)] }
           : row,
       undefined,
-      { field: "id", rowIds: new Set(["row:2"]) },
+      new Map([["row:2", "id"]]),
     ),
   ).toMatchObject({
     valid: 1,
@@ -146,7 +146,7 @@ it("validates repaired values and removes excluded rows from all unique constrai
       () => false,
       undefined,
       undefined,
-      { field: "cost", rowIds: new Set(["row:2"]) },
+      new Map([["row:2", "cost"]]),
     ),
   ).rejects.toThrow("unique destination");
 });

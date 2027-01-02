@@ -1,8 +1,12 @@
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import type { SourceRow } from "../../domain/csv";
 import type { DuplicatePage, DuplicatePreview } from "../../domain/duplicates";
 import styles from "../../app/workbench.module.css";
 
 type Props = {
+  idPrefix?: string;
+  controls?: ReactNode;
+  selectionBlocked?: boolean;
   headers: string[];
   busy: boolean;
   stepCount: number;
@@ -14,6 +18,9 @@ type Props = {
 };
 
 export function DuplicateReview({
+  idPrefix = "duplicates",
+  controls,
+  selectionBlocked = false,
   headers,
   busy,
   stepCount,
@@ -23,6 +30,14 @@ export function DuplicateReview({
   onPreview,
   onApply,
 }: Props) {
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    if (result) resultsHeading.current?.focus();
+  }, [result]);
+  const focus = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    if (preview) focus.current?.focus();
+  }, [preview]);
   function table(rows: SourceRow[], caption: string, selectable = false) {
     const width = rows.reduce(
       (count, row) => Math.max(count, row.cells.length),
@@ -67,7 +82,8 @@ export function DuplicateReview({
                 {selectable && (
                   <td>
                     <button
-                      disabled={busy || stepCount >= 100}
+                      className={styles.duplicateChoice}
+                      disabled={busy || stepCount >= 100 || selectionBlocked}
                       onClick={() => onPreview(row.rowId)}
                     >
                       Preview retaining line {row.sourceLine}
@@ -82,8 +98,13 @@ export function DuplicateReview({
     );
   }
   return (
-    <section aria-labelledby="duplicates-heading" className={styles.panel}>
-      <h2 id="duplicates-heading">5. Review duplicate identifiers</h2>
+    <section
+      aria-labelledby={`${idPrefix}-heading`}
+      className={`${styles.panel} ${styles.repairReview}`}
+    >
+      <h2 id={`${idPrefix}-heading`} tabIndex={-1} ref={resultsHeading}>
+        5. Review duplicate identifiers
+      </h2>
       <p>
         Compare current repaired values in source order. Identifiers match
         exactly, including whitespace and leading zeroes. No row is selected
@@ -95,14 +116,16 @@ export function DuplicateReview({
         DUPLICATE_EXCLUDED. They cannot enter the clean CSV. Retained rows still
         have to pass every validation rule.
       </p>
+      {controls}
       <button disabled={busy} onClick={() => onPage(0)}>
         Review duplicate rows
       </button>
       {result && (
         <>
           <p>
-            {result.total} unresolved members across {result.groups} groups.
-            Showing at most 50 rows per page.
+            {result.total} unresolved members across {result.groups}{" "}
+            {result.groups === 1 ? "group" : "groups"}. Showing at most 50 rows
+            per page.
           </p>
           {result.total === 0 ? (
             <p>No unresolved duplicate identifiers.</p>
@@ -131,8 +154,8 @@ export function DuplicateReview({
         </>
       )}
       {preview && (
-        <section aria-labelledby="duplicate-preview-heading">
-          <h3 id="duplicate-preview-heading">
+        <section aria-labelledby={`${idPrefix}-preview-heading`}>
+          <h3 id={`${idPrefix}-preview-heading`} tabIndex={-1} ref={focus}>
             Inspect retained and excluded rows
           </h3>
           {table([preview.retained], "Row to retain")}
@@ -147,7 +170,7 @@ export function DuplicateReview({
           {table(preview.examples, "Rows to exclude")}
           <button
             className={styles.primary}
-            disabled={busy || stepCount >= 100}
+            disabled={busy || stepCount >= 100 || selectionBlocked}
             onClick={onApply}
           >
             Retain line {preview.retained.sourceLine} and exclude{" "}

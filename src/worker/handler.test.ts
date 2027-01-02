@@ -8,6 +8,16 @@ const request = (text: string) => ({
   file: new Blob([text]),
   options: { delimiter: ",", header: true },
 });
+it("returns stable diagnostic codes while keeping private validation messages separate", async () => {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  await handle(request(""));
+  expect(replies.at(-1)).toMatchObject({ type: "error", code: "EMPTY" });
+  await handle(request('id\n"unclosed'));
+  expect(replies.at(-1)).toMatchObject({ type: "error", code: "CSV" });
+  await handle({ ...identity, type: "GET_ROWS", page: 0 });
+  expect(replies.at(-1)).toMatchObject({ type: "error", code: "REQUEST" });
+});
 it("returns only current page and refuses a different session or revision", async () => {
   const replies: Reply[] = [];
   const handle = createHandler((reply) => replies.push(reply));
@@ -46,7 +56,8 @@ it("a failed replacement keeps the confirmed source and validates request bounda
   });
   const count = replies.length;
   await handle({ ...identity, type: "GET_ROWS", page: -1 });
-  expect(replies).toHaveLength(count);
+  expect(replies).toHaveLength(count + 1);
+  expect(replies.at(-1)).toMatchObject({ type: "error", code: "REQUEST" });
 });
 it("UI rejects obsolete request, session and revision replies", () => {
   expect(matchesReply(identity, identity)).toBe(true);
@@ -315,7 +326,8 @@ it("date repair uses confirmed mapping, invalidates stale previews, and rechecks
   expect(replies.at(-1)?.type).toBe("error");
   const count = replies.length;
   await handle({ ...preview, format: "guess" });
-  expect(replies).toHaveLength(count);
+  expect(replies).toHaveLength(count + 1);
+  expect(replies.at(-1)).toMatchObject({ type: "error", code: "REQUEST" });
   await handle(preview);
   expect(replies.at(-1)).toMatchObject({
     type: "repair_preview",
@@ -438,7 +450,12 @@ it("exports only the current repaired revision with explicit partial/safety opti
     { mode: "raw", allowPartial: "yes" },
   ])
     await handle({ ...command, revision: 1, options });
-  expect(replies).toHaveLength(count);
+  expect(replies).toHaveLength(count + 3);
+  expect(
+    replies
+      .slice(count)
+      .every((reply) => reply.type === "error" && reply.code === "REQUEST"),
+  ).toBe(true);
 });
 
 it("cancelled and superseded exports publish no artifacts or stale receipt", async () => {

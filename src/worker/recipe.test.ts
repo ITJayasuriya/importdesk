@@ -136,6 +136,54 @@ it("rejects bad or stale recipes and suppresses cancelled, superseded and replac
   expect(replies.some((r) => r.type === "repair_committed")).toBe(false);
 });
 
+it("suppresses cancelled and superseded downloads while large source serialization yields", async () => {
+  const replies: Reply[] = [];
+  const handle = createHandler((reply) => replies.push(reply));
+  await handle({
+    ...identity,
+    type: "IMPORT",
+    file: new Blob([
+      "asset_id,label,category,location,inspection_date,quantity\n" +
+        Array.from(
+          { length: 2001 },
+          (_, i) => `000${i},Label,gear,Hall,2026-02-01,1`,
+        ).join("\n"),
+    ]),
+    options: { delimiter: ",", header: true },
+  });
+  const download = {
+    ...identity,
+    requestId: "download",
+    type: "DOWNLOAD_RECIPE",
+    mapping,
+  };
+  let pending = handle(download);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  await handle({ ...download, type: "CANCEL" });
+  await pending;
+  expect(replies.at(-1)).toMatchObject({
+    type: "cancelled",
+    requestId: "download",
+  });
+  pending = handle(download);
+  await handle({ ...identity, requestId: "page", type: "GET_ROWS", page: 40 });
+  await pending;
+  expect(replies.at(-1)).toMatchObject({
+    type: "page",
+    rows: [
+      {
+        rowId: "row:2001",
+        cells: ["0002000", "Label", "gear", "Hall", "2026-02-01", "1"],
+      },
+    ],
+  });
+  expect(
+    replies.some(
+      (reply) => reply.type === "recipe_downloaded" || reply.type === "error",
+    ),
+  ).toBe(false);
+});
+
 it("applies explicit transforms through atomic recipe history and revalidates exports", async () => {
   const { replies, handle, empty, preview, commit } = await setup();
   const steps = [
@@ -276,3 +324,77 @@ it("receipts include only the active history and remain tied to their original r
   await handle({ ...command, revision: 1 });
   expect(replies.at(-1)?.type).toBe("error");
 });
+
+it.each([0, 1])(
+  "can explicitly replace an unchanged active recipe while discarding redo from cursor %i",
+  async (cursor) => {
+    const { replies, handle, preview, commit, empty, text } = await setup();
+    const allSteps = JSON.parse(text).steps.slice(0, cursor + 1);
+    await handle({
+      ...preview,
+      text: JSON.stringify({ ...empty, steps: allSteps }),
+    });
+    await handle(commit);
+    await handle({
+      ...identity,
+      revision: 1,
+      type: "MOVE_HISTORY",
+      mapping,
+      direction: "undo",
+    });
+    await handle({
+      ...preview,
+      revision: 2,
+      text: JSON.stringify({ ...empty, steps: allSteps }),
+    });
+    expect(replies.at(-1)).toMatchObject({
+      type: "recipe_preview",
+      stepCount: cursor + 1,
+      canCommit: true,
+    });
+    const replacement = JSON.stringify({
+      ...empty,
+      steps: allSteps.slice(0, cursor),
+    });
+    await handle({ ...preview, revision: 2, text: replacement });
+    expect(replies.at(-1)).toMatchObject({
+      type: "recipe_preview",
+      stepCount: cursor,
+      canCommit: true,
+    });
+    await handle({ ...commit, revision: 2, discardRedo: false });
+    expect(replies.at(-1)).toMatchObject({
+      type: "error",
+      message: expect.stringContaining("Confirm discarding redo"),
+    });
+    await handle({ ...preview, revision: 2, text: replacement });
+    await handle({ ...commit, revision: 2, discardRedo: true });
+    expect(replies.at(-1)).toMatchObject({
+      type: "repair_committed",
+      newRevision: 3,
+      stepCount: cursor,
+      redoCount: 0,
+    });
+    await handle({
+      ...identity,
+      revision: 3,
+      type: "MOVE_HISTORY",
+      mapping,
+      direction: "redo",
+    });
+    expect(replies.at(-1)).toMatchObject({
+      type: "error",
+      message: "No recipe step to redo.",
+    });
+    await handle({ ...preview, revision: 3, text: replacement });
+    expect(replies.at(-1)).toMatchObject({
+      type: "recipe_preview",
+      canCommit: false,
+    });
+    await handle({ ...identity, revision: 3, type: "GET_ROWS", page: 0 });
+    expect(replies.at(-1)).toMatchObject({
+      type: "page",
+      rows: [{ cells: ["0001", "", "x", "x", "01/02/2026", "1"] }, {}, {}],
+    });
+  },
+);

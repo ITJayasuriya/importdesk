@@ -9,6 +9,17 @@ export const LIMITS = {
 export type ImportOptions = { delimiter: "," | ";" | "\t"; header: boolean };
 export type SourceRow = { rowId: string; sourceLine: number; cells: string[] };
 export type Source = { headers: string[]; rows: SourceRow[] };
+// Mapping/display names cover ragged records; physical headers and recipe identity stay unchanged.
+export function sourceColumnNames(source: Source): string[] {
+  const width = source.rows.reduce(
+    (width, row) => Math.max(width, row.cells.length),
+    source.headers.length,
+  );
+  return Array.from(
+    { length: width },
+    (_, index) => source.headers[index] ?? `Extra column ${index + 1}`,
+  );
+}
 export class ImportError extends Error {
   constructor(
     public code: "LIMIT" | "UTF8" | "CSV" | "EMPTY" | "CANCELLED",
@@ -46,6 +57,7 @@ export async function parseCsv(
   return new Promise((resolve, reject) => {
     const rows: SourceRow[] = [];
     let headers: string[] | undefined;
+    let width = 0;
     let record = 0;
     let cursor = 0;
     let baseOffset = 0;
@@ -109,6 +121,7 @@ export async function parseCsv(
             sourceLine,
             cells: result.data,
           });
+          width = Math.max(width, result.data.length);
         }
         const consumed = text.slice(cursor, baseOffset + result.meta.cursor);
         sourceLine += (consumed.match(/\r\n|\r|\n/g) ?? []).length;
@@ -128,10 +141,6 @@ export async function parseCsv(
           reject(new ImportError("EMPTY", "No data rows found."));
           return;
         }
-        const width = Math.max(
-          headers?.length ?? 0,
-          ...rows.slice(0, 1).map((row) => row.cells.length),
-        );
         resolve({
           headers:
             headers ??

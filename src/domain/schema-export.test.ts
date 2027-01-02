@@ -83,6 +83,16 @@ it("exports declared schema order, optional empty cells, lexical decimals and re
     ["=1", "0.00", "Used", ""],
   ]);
   const rejected = await read(result!.rejected);
+  expect(rejected[0]).toEqual([
+    "row_id",
+    "source_line",
+    "reason_codes",
+    "original_cells_json",
+    "sku",
+    "price",
+    "condition",
+    "note",
+  ]);
   expect(rejected[1]).toEqual([
     "row:2",
     "3",
@@ -117,4 +127,47 @@ it("applies the same explicit formula safety choice and discards cancelled custo
       () => true,
     ),
   ).toBeNull();
+});
+
+it("keeps rejected report metadata distinct from custom destination IDs", async () => {
+  const ids = ["row_id", "source_line", "reason_codes", "original_cells_json"];
+  const { fields } = readDestinationSchema(
+    JSON.stringify({
+      version: 1,
+      id: "metadata-collision",
+      label: "Metadata collision",
+      fields: ids.map((id) => ({
+        id,
+        label: id,
+        type: "integer",
+        required: true,
+        unique: false,
+      })),
+    }),
+  );
+  const original = ["bad", "2", "3", "4"];
+  const result = await exportDestination(
+    {
+      headers: ids,
+      rows: [
+        { rowId: "row:1", sourceLine: 2, cells: ["1", "2", "3", "4"] },
+        { rowId: "row:2", sourceLine: 3, cells: original },
+      ],
+    },
+    fields,
+    Object.fromEntries(ids.map((id, index) => [id, index])),
+    { mode: "raw", allowPartial: true },
+    () => false,
+  );
+  expect(await read(result!.clean)).toEqual([ids, ["1", "2", "3", "4"]]);
+  expect(await read(result!.rejected)).toEqual([
+    [...ids.map((id) => `_${id}`), ...ids],
+    [
+      "row:2",
+      "3",
+      "row_id:INTEGER_FORMAT",
+      JSON.stringify(original),
+      ...original,
+    ],
+  ]);
 });

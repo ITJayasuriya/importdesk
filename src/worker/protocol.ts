@@ -9,12 +9,64 @@ export type Request = z.infer<typeof requestSchema>;
 export type Identity = Pick<Request, "requestId" | "sessionId" | "revision">;
 export type Reply = Identity &
   (
+    | {
+        type: "destination_recipe_inspected" | "destination_schema_inspected";
+        destination: import("../domain/destination-schema").DestinationSchema;
+        mapping: import("../domain/recipe").DestinationRecipe["mapping"];
+        stepCount: number;
+        issues: import("../domain/issues").IssuePage<string>;
+      }
+    | {
+        type: "destination_recipe_preview";
+        origin:
+          | "PREVIEW_DESTINATION_SCHEMA"
+          | "PREVIEW_DESTINATION_RECIPE"
+          | "PREVIEW_DESTINATION_STEP"
+          | "PREVIEW_DESTINATION_DUPLICATE";
+        duplicate?: DuplicatePreview;
+        destination: import("../domain/destination-schema").DestinationSchema;
+        mapping: import("../domain/recipe").DestinationRecipe["mapping"];
+        result: import("../domain/schema-validation").DestinationResult;
+        stepCount: number;
+        examples: {
+          original: SourceRow;
+          repaired: SourceRow;
+          excluded: boolean;
+        }[];
+      }
+    | {
+        type: "destination_recipe_committed";
+        destination: import("../domain/destination-schema").DestinationSchema;
+        mapping: import("../domain/recipe").DestinationRecipe["mapping"];
+        newRevision: number;
+        result: import("../domain/schema-validation").DestinationResult;
+        stepCount: number;
+        redoCount: number;
+      }
+    | {
+        type: "session_prepared";
+        snapshot: import("../storage/session-snapshot").SessionSnapshot;
+      }
+    | {
+        type: "session_restored";
+        snapshotName: string;
+        headers: string[];
+        total: number;
+        rows: SourceRow[];
+        destination: import("../domain/destination-schema").DestinationSchema;
+        mapping: import("../domain/recipe").DestinationRecipe["mapping"];
+        newRevision: number;
+        stepCount: number;
+        redoCount: number;
+        result: import("../domain/schema-validation").DestinationResult;
+      }
     | { type: "progress"; rows: number }
     | { type: "imported"; total: number; headers: string[]; rows: SourceRow[] }
     | { type: "page"; page: number; rows: SourceRow[] }
     | { type: "validated"; result: InventoryResult }
     | { type: "issues"; result: import("../domain/issues").IssuePage }
     | { type: "duplicates"; result: DuplicatePage }
+    | { type: "destination_duplicates"; result: DuplicatePage }
     | { type: "duplicate_preview"; preview: DuplicatePreview }
     | { type: "repair_preview"; preview: RepairPreview }
     | {
@@ -38,8 +90,21 @@ export type Reply = Identity &
         }[];
       }
     | { type: "exported"; result: ReviewedExport }
+    | {
+        type: "destination_exported";
+        result: ReviewedExport<import("../domain/recipe").DestinationRecipe>;
+      }
+    | { type: "destination_recipe_downloaded"; file: Blob }
+    | {
+        type: "destination_issues";
+        result: import("../domain/issues").IssuePage<string>;
+      }
     | { type: "cancelled" }
-    | { type: "error"; message: string }
+    | {
+        type: "error";
+        message: string;
+        code: import("../domain/diagnostics").DiagnosticErrorCode;
+      }
   );
 export function matchesReply(reply: Identity, active: Identity): boolean {
   return (

@@ -4,40 +4,50 @@ import {
   type IssueFilter,
   type IssuePage,
 } from "../../domain/issues";
-import { INVENTORY_FIELDS } from "../../domain/inventory";
+import type { DestinationField } from "../../domain/destination-schema";
 import styles from "../../app/workbench.module.css";
 
-type Props = {
+type Props<FieldId extends string> = {
+  fields: readonly (DestinationField & { id: FieldId })[];
+  destinationLabel?: string;
+  idPrefix?: string;
   busy: boolean;
-  result: IssuePage | null;
-  onPage: (page: number, filter: IssueFilter) => void;
+  result: IssuePage<FieldId> | null;
+  onPage: (page: number, filter: IssueFilter<FieldId>) => void;
   onChange: () => void;
 };
 const value = (text: string | null) =>
   text === null ? "(missing)" : text === "" ? "(empty)" : text;
-export function IssueReview({ busy, result, onPage, onChange }: Props) {
+export function IssueReview<FieldId extends string>({
+  fields,
+  destinationLabel = "inventory",
+  idPrefix = "issue",
+  busy,
+  result,
+  onPage,
+  onChange,
+}: Props<FieldId>) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (result) heading.current?.focus();
   }, [result]);
-  const [filter, setFilter] = useState<IssueFilter>({
+  const [filter, setFilter] = useState<IssueFilter<FieldId>>({
     field: null,
     code: null,
   });
   const pages = result ? Math.max(1, Math.ceil(result.total / 50)) : 1;
   return (
     <section
-      aria-labelledby="issues-heading"
+      aria-labelledby={`${idPrefix}s-heading`}
       className={`${styles.panel} ${styles.repairReview}`}
     >
-      <h2 id="issues-heading" ref={heading} tabIndex={-1}>
-        Browse every inventory issue
+      <h2 id={`${idPrefix}s-heading`} ref={heading} tabIndex={-1}>
+        Browse every {destinationLabel} issue
       </h2>
       <p>
         Inspect current values in source order, 50 issues per page. Record IDs
-        identify logical CSV records; source lines include quoted newlines. Use
-        the record number and destination field in Repair mapped values for a
-        targeted edit.
+        identify logical CSV records; source lines include quoted newlines.
+        Original values remain unchanged.
       </p>
       <form
         onSubmit={(event) => {
@@ -49,20 +59,20 @@ export function IssueReview({ busy, result, onPage, onChange }: Props) {
           <legend>Filter issues</legend>
           <div className={styles.mappingGrid}>
             <div>
-              <label htmlFor="issue-field">Issue destination</label>
+              <label htmlFor={`${idPrefix}-field`}>Issue destination</label>
               <select
-                id="issue-field"
+                id={`${idPrefix}-field`}
                 value={filter.field ?? ""}
                 onChange={(event) => {
                   const field =
-                    INVENTORY_FIELDS.find(({ id }) => id === event.target.value)
-                      ?.id ?? null;
+                    fields.find(({ id }) => id === event.target.value)?.id ??
+                    null;
                   setFilter({ ...filter, field });
                   onChange();
                 }}
               >
                 <option value="">All destinations</option>
-                {INVENTORY_FIELDS.map(({ id, label }) => (
+                {fields.map(({ id, label }) => (
                   <option key={id} value={id}>
                     {label}
                   </option>
@@ -70,9 +80,9 @@ export function IssueReview({ busy, result, onPage, onChange }: Props) {
               </select>
             </div>
             <div>
-              <label htmlFor="issue-code">Issue reason</label>
+              <label htmlFor={`${idPrefix}-code`}>Issue reason</label>
               <select
-                id="issue-code"
+                id={`${idPrefix}-code`}
                 value={filter.code ?? ""}
                 onChange={(event) => {
                   const code =
@@ -116,11 +126,13 @@ export function IssueReview({ busy, result, onPage, onChange }: Props) {
               <div
                 className={styles.tableScroll}
                 role="region"
-                aria-label="All inventory issues"
+                aria-label={`All ${destinationLabel} issues`}
                 tabIndex={0}
               >
                 <table>
-                  <caption>Inventory issues · original → current</caption>
+                  <caption>
+                    {destinationLabel} issues · original → current
+                  </caption>
                   <thead>
                     <tr>
                       <th scope="col">Record ID</th>

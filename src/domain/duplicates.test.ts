@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { duplicatePage } from "./duplicates";
+import { duplicatePage, selectDuplicate } from "./duplicates";
 import { repairedRow } from "./repair";
 const source = (ids: (string | undefined)[]) => ({
   headers: ["asset_id", "label"],
@@ -73,4 +73,23 @@ it("cancels both passes and refuses invalid page or column bounds", async () => 
     await expect(duplicatePage(data, column, 0, () => false)).rejects.toThrow(
       "column",
     );
+});
+
+it("reviews and explicitly selects exact duplicates in an unnamed source column", async () => {
+  const data = {
+    headers: ["label"],
+    rows: [
+      { rowId: "row:1", sourceLine: 2, cells: ["A", "0001"] },
+      { rowId: "row:2", sourceLine: 3, cells: ["B", "0001"] },
+      { rowId: "row:3", sourceLine: 4, cells: ["C", "1"] },
+    ],
+  };
+  expect(await duplicatePage(data, 1, 0, () => false)).toMatchObject({
+    groups: 1,
+    total: 2,
+  });
+  expect(await selectDuplicate(data, 1, "row:2", () => false)).toMatchObject({
+    step: { column: 1, retainedRowId: "row:2", excludedRowIds: ["row:1"] },
+  });
+  expect(data.headers).toEqual(["label"]);
 });

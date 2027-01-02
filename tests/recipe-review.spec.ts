@@ -2,13 +2,20 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 
-async function openSample(page: import("@playwright/test").Page) {
+async function openSample(
+  page: import("@playwright/test").Page,
+  replacing = false,
+) {
   await page.getByText("Try inventory sample", { exact: true }).click();
   await page
     .locator("label")
     .filter({ hasText: "I confirm the delimiter" })
     .locator("input")
     .check();
+  if (replacing)
+    await page
+      .getByRole("checkbox", { name: "I understand importing replaces" })
+      .check();
   await page.getByText("Import source preview", { exact: true }).click();
   await expect(page.locator('[role="status"]')).toContainText(
     "5 source rows ready",
@@ -46,7 +53,7 @@ test("operator downloads, reopens and explicitly replaces recipe offline without
   const text = await readFile((await download.path())!, "utf8");
   const recipe = JSON.parse(text);
   expect(recipe.steps).toEqual([{ column: 1, value: "Spare stool" }]);
-  await openSample(page);
+  await openSample(page, true);
   expect(
     await page.evaluate(async (url) => {
       try {
@@ -57,9 +64,7 @@ test("operator downloads, reopens and explicitly replaces recipe offline without
       }
     }, oldUrl),
   ).toBe(true);
-  const file = page.locator(
-    'input[type="file"][accept=".json,application/json"]',
-  );
+  const file = page.getByLabel("Choose recipe JSON", { exact: true });
   await file.setInputFiles({
     name: "recipe.json",
     mimeType: "application/json",
@@ -129,9 +134,7 @@ test("recipe input rejects oversized and malformed files and blocks mapping mism
 }) => {
   await page.goto("/");
   await openSample(page);
-  const file = page.locator(
-    'input[type="file"][accept=".json,application/json"]',
-  );
+  const file = page.getByLabel("Choose recipe JSON", { exact: true });
   const preview = page.getByText("Preview recipe replacement", { exact: true });
   const consent = page
     .locator("label")
@@ -177,4 +180,80 @@ test("recipe input rejects oversized and malformed files and blocks mapping mism
   await expect(
     page.getByText("Replace with 1 recipe steps", { exact: true }),
   ).toBeDisabled();
+});
+
+test("replacing the active recipe can discard redo even when no active values change", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/");
+  await openSample(page);
+  await page.context().setOffline(true);
+  await page.locator("#repair-value").fill("Spare stool");
+  await page.getByText("Preview replacement", { exact: true }).click();
+  await page.getByText("Apply 1 replacements", { exact: true }).click();
+  await page.getByText("Undo last step", { exact: true }).click();
+  await expect(page.locator('[role="status"]')).toContainText(
+    "0 active steps; 1 redo steps",
+  );
+  await page.getByText("Prepare recipe download", { exact: true }).click();
+  const event = page.waitForEvent("download");
+  await page.getByText("Download recipe JSON", { exact: true }).click();
+  const text = await readFile((await (await event).path())!, "utf8");
+  expect(JSON.parse(text).steps).toEqual([]);
+  await page.getByLabel("Choose recipe JSON", { exact: true }).setInputFiles({
+    name: "active.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(text),
+  });
+  await page
+    .locator("label")
+    .filter({ hasText: "I understand this replaces" })
+    .locator("input")
+    .check();
+  await page.getByText("Preview recipe replacement", { exact: true }).click();
+  const apply = page.getByText("Replace with 0 recipe steps", { exact: true });
+  await expect(apply).toBeDisabled();
+  await page
+    .locator("label")
+    .filter({ hasText: "I confirm the next applied repair discards" })
+    .locator("input")
+    .check();
+  await expect(apply).toBeEnabled();
+  await page.locator("#recipe-preview-heading").scrollIntoViewIfNeeded();
+  await page.screenshot({
+    path: `test-results/recipe-redo-${browserName}-desktop.png`,
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.locator("#recipe-preview-heading").scrollIntoViewIfNeeded();
+  await page.screenshot({
+    path: `test-results/recipe-redo-${browserName}-mobile.png`,
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await apply.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#recipe-heading")).toBeFocused();
+  await expect(
+    page.getByText("Redo next step", { exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.locator('[aria-label="Scrollable source table"]'),
+  ).not.toContainText("Spare stool");
+  await page.getByLabel("Choose recipe JSON", { exact: true }).setInputFiles({
+    name: "same.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(text),
+  });
+  await page
+    .locator("label")
+    .filter({ hasText: "I understand this replaces" })
+    .locator("input")
+    .check();
+  await page.getByText("Preview recipe replacement", { exact: true }).click();
+  await expect(apply).toBeDisabled();
 });

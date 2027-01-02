@@ -1,11 +1,14 @@
+import { snapshotSchema } from "../storage/session-snapshot";
+import { SCHEMA_BYTES } from "../domain/destination-schema";
 import { ISSUE_CODES } from "../domain/issues";
 import { z } from "zod";
-import { cellValue, RECIPE_BYTES } from "../domain/recipe";
+import { cellValue, RECIPE_BYTES, stepSchema } from "../domain/recipe";
 const identity = {
   requestId: z.string().min(1),
   sessionId: z.string().min(1),
   revision: z.number().int().nonnegative(),
 };
+export const requestIdentitySchema = z.object(identity);
 const inventoryField = z.enum([
   "asset_id",
   "label",
@@ -25,7 +28,130 @@ const mapping = z
     quantity: column,
   })
   .strict();
+const exportOptions = z
+  .object({ mode: z.enum(["spreadsheet", "raw"]), allowPartial: z.boolean() })
+  .strict();
 export const requestSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      ...identity,
+      type: z.literal("GET_DESTINATION_DUPLICATES"),
+      column: z.number().int().min(0).max(49),
+      page: z.number().int().min(0).max(1999),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("PREVIEW_DESTINATION_DUPLICATE"),
+      column: z.number().int().min(0).max(49),
+      retainedRowId: z.string().regex(/^row:[1-9][0-9]*$/),
+      discardRedo: z.boolean(),
+    })
+    .strict(),
+
+  z
+    .object({
+      ...identity,
+      type: z.literal("PREVIEW_DESTINATION_STEP"),
+      step: stepSchema,
+      discardRedo: z.boolean(),
+    })
+    .strict(),
+  z
+    .object({ ...identity, type: z.literal("PREPARE_SESSION"), mapping })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("RESTORE_SESSION"),
+      snapshot: snapshotSchema,
+      replaceCurrent: z.boolean(),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("EXPORT_DESTINATION"),
+      options: exportOptions,
+    })
+    .strict(),
+  z
+    .object({ ...identity, type: z.literal("DOWNLOAD_DESTINATION_RECIPE") })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("GET_DESTINATION_ISSUES"),
+      page: z.number().int().min(0).max(99999),
+      filter: z
+        .object({
+          field: z.string().min(1).max(64).nullable(),
+          code: z.enum(ISSUE_CODES).nullable(),
+        })
+        .strict(),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("PREVIEW_DESTINATION_SCHEMA"),
+      text: z.string().max(SCHEMA_BYTES),
+      mapping: z.record(z.string().min(1).max(64), column),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("PREVIEW_DESTINATION_RECIPE"),
+      text: z.string().max(RECIPE_BYTES),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("COMMIT_DESTINATION_RECIPE"),
+      previewId: z.string().min(1),
+      replaceCurrent: z.boolean(),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("MOVE_DESTINATION_HISTORY"),
+      direction: z.enum(["undo", "redo"]),
+    })
+    .strict(),
+
+  z
+    .object({
+      ...identity,
+      type: z.literal("INSPECT_DESTINATION_SCHEMA"),
+      text: z.string().max(SCHEMA_BYTES),
+      mapping: z.record(z.string().min(1).max(64), column),
+      page: z.number().int().min(0).max(99999),
+      filter: z
+        .object({
+          field: z.string().min(1).max(64).nullable(),
+          code: z.enum(ISSUE_CODES).nullable(),
+        })
+        .strict(),
+    })
+    .strict(),
+  z
+    .object({
+      ...identity,
+      type: z.literal("INSPECT_DESTINATION_RECIPE"),
+      text: z.string().max(RECIPE_BYTES),
+      page: z.number().int().min(0).max(99999),
+      filter: z
+        .object({
+          field: z.string().min(1).max(64).nullable(),
+          code: z.enum(ISSUE_CODES).nullable(),
+        })
+        .strict(),
+    })
+    .strict(),
   z.object({
     ...identity,
     type: z.literal("IMPORT"),
@@ -110,12 +236,7 @@ export const requestSchema = z.discriminatedUnion("type", [
     ...identity,
     type: z.literal("EXPORT"),
     mapping,
-    options: z
-      .object({
-        mode: z.enum(["spreadsheet", "raw"]),
-        allowPartial: z.boolean(),
-      })
-      .strict(),
+    options: exportOptions,
   }),
   z.object({ ...identity, type: z.literal("DOWNLOAD_RECIPE"), mapping }),
   z.object({

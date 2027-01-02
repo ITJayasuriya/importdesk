@@ -1,6 +1,15 @@
 import type { Source, SourceRow } from "./csv";
-import type { InventoryField, Mapping } from "./inventory";
-import { validateInventory, type InventoryIssue } from "./validation";
+import {
+  INVENTORY_FIELDS,
+  type InventoryField,
+  type Mapping,
+} from "./inventory";
+import type { DestinationField } from "./destination-schema";
+import type { DestinationMapping } from "./schema-mapping";
+import {
+  validateDestination,
+  type DestinationIssue,
+} from "./schema-validation";
 
 export const ISSUE_CODES = [
   "REQUIRED_EMPTY",
@@ -12,17 +21,17 @@ export const ISSUE_CODES = [
   "ENUM_VALUE",
   "DUPLICATE_ID",
   "DUPLICATE_EXCLUDED",
-] as const satisfies readonly InventoryIssue["code"][];
-export type IssueFilter = {
-  field: InventoryField | null;
-  code: InventoryIssue["code"] | null;
+] as const satisfies readonly DestinationIssue["code"][];
+export type IssueFilter<FieldId extends string = InventoryField> = {
+  field: FieldId | null;
+  code: DestinationIssue["code"] | null;
 };
-export type IssuePage = {
+export type IssuePage<FieldId extends string = InventoryField> = {
   page: number;
-  filter: IssueFilter;
+  filter: IssueFilter<FieldId>;
   total: number;
-  byCode: Record<InventoryIssue["code"], number>;
-  issues: (InventoryIssue & { originalValue: string | null })[];
+  byCode: Record<DestinationIssue["code"], number>;
+  issues: (DestinationIssue<FieldId> & { originalValue: string | null })[];
 };
 
 // Keep only one page; the canonical validator owns every rule and exclusion.
@@ -35,7 +44,33 @@ export async function issuePage(
   viewRow: (row: SourceRow) => SourceRow = (row) => row,
   excluded: ReadonlySet<string> = new Set(),
 ): Promise<IssuePage | null> {
-  const result: IssuePage = {
+  return destinationIssuePage(
+    source,
+    INVENTORY_FIELDS,
+    mapping,
+    page,
+    filter,
+    cancelled,
+    viewRow,
+    new Map([...excluded].map((rowId) => [rowId, "asset_id"] as const)),
+  );
+}
+
+export async function destinationIssuePage<FieldId extends string>(
+  source: Source,
+  fields: readonly (DestinationField & { id: FieldId })[],
+  mapping: DestinationMapping,
+  page: number,
+  filter: IssueFilter<FieldId>,
+  cancelled: () => boolean,
+  viewRow: (row: SourceRow) => SourceRow = (row) => row,
+  exclusions: ReadonlyMap<string, FieldId> = new Map(),
+): Promise<IssuePage<FieldId> | null> {
+  if (!Number.isInteger(page) || page < 0)
+    throw new Error("Issue page must be a nonnegative integer.");
+  if (filter.field !== null && !fields.some(({ id }) => id === filter.field))
+    throw new Error("Issue filter must name a destination field.");
+  const result: IssuePage<FieldId> = {
     page,
     filter,
     total: 0,
@@ -52,8 +87,9 @@ export async function issuePage(
     },
     issues: [],
   };
-  const validation = await validateInventory(
+  const validation = await validateDestination(
     source,
+    fields,
     mapping,
     cancelled,
     viewRow,
@@ -74,7 +110,7 @@ export async function issuePage(
         result.total++;
       }
     },
-    excluded,
+    exclusions,
   );
   return validation && !cancelled() ? result : null;
 }

@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-31T09:53:45.647Z",
+  "url": "https://isuru-importdesk.pages.dev/",
+  "browser": "installed Chromium",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+  "footer": "In development · Local processing, explicit choices, unchanged originals. Revision aa5fa66729fb.",
+  "headers": {
+    "contentSecurityPolicy": null
+  },
+  "sourceRows": 5,
+  "exactIdentifiers": 2,
+  "ambiguousDates": 1,
+  "overflowAt360": false,
+  "storage": {
+    "localStorage": 0,
+    "databases": 0
+  },
+  "requests": [
+    {
+      "url": "https://isuru-importdesk.pages.dev/",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "url": "https://isuru-importdesk.pages.dev/assets/index-CeEGxBml.js",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "url": "https://isuru-importdesk.pages.dev/assets/index-NYfX6BsF.css",
+      "method": "GET",
+      "hasBody": false
+    },
+    {
+      "url": "https://isuru-importdesk.pages.dev/assets/import.worker-B7fouFvp.js",
+      "method": "GET",
+      "hasBody": false
+    }
+  ],
+  "errors": [],
+  "method": "Read-only actual live synthetic sample. No deployment or owner file. Desktop/mobile screenshots recorded separately."
+}

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { DestinationRecipe, Recipe } from "../../domain/recipe";
 import type { ExportOptions, ReviewedExport } from "../../domain/export";
 import styles from "../../app/workbench.module.css";
 
@@ -6,7 +7,7 @@ type Props = {
   busy: boolean;
   rejected: number;
   revision: number;
-  result: ReviewedExport | null;
+  result: ReviewedExport<Recipe | DestinationRecipe> | null;
   onChange: () => void;
   onPrepare: (options: ExportOptions) => void;
 };
@@ -16,11 +17,14 @@ function ExportDownloads({
   result,
   revision,
 }: {
-  result: ReviewedExport;
+  result: ReviewedExport<Recipe | DestinationRecipe>;
   revision: number;
 }) {
   const [urls, setUrls] = useState<string[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    heading.current?.focus();
+  }, [result]);
   useEffect(() => {
     const receipt = new Blob([JSON.stringify(result.receipt, null, 2) + "\n"], {
       type: "application/json",
@@ -29,7 +33,6 @@ function ExportDownloads({
       URL.createObjectURL(blob),
     );
     setUrls(next);
-    heading.current?.focus();
     return () => next.forEach((url) => URL.revokeObjectURL(url));
   }, [result]);
   const { receipt } = result;
@@ -82,16 +85,16 @@ function ExportDownloads({
         </div>
       )}
       <p>
-        Accepted CSV contains the six destination fields. The rejected report
-        includes reason codes, current mapped values and original cells as JSON.
-        Extra source columns remain in originals, but are omitted from accepted
-        CSV.
+        Accepted CSV contains the confirmed destination fields. The rejected
+        report includes reason codes, current mapped values and original cells
+        as JSON. Extra source columns remain in originals, but are omitted from
+        accepted CSV.
       </p>
       <div className={styles.actions}>
         {urls[0] && (
           <a
             href={urls[0]}
-            download={`inventory-r${revision}-${receipt.mode}.csv`}
+            download={`${receipt.snapshot.recipe.version === 1 ? "inventory" : receipt.snapshot.destination.id}-r${revision}-${receipt.mode}.csv`}
           >
             Download accepted CSV ({receipt.accepted}{" "}
             {receipt.accepted === 1 ? "row" : "rows"})
@@ -132,7 +135,9 @@ export function ExportReview({
       className={`${styles.panel} ${styles.exportReview}`}
       aria-labelledby="export-heading"
     >
-      <h2 id="export-heading">6. Review export</h2>
+      <h2 id="export-heading" tabIndex={-1}>
+        6. Review export
+      </h2>
       <p>
         Exports are generated locally and revalidated before download. Complete
         export is blocked while issues remain. Nothing downloads until you

@@ -2,6 +2,7 @@
   max-width: 80rem;
   margin: 0 auto;
   padding: 2rem;
+  overflow-wrap: anywhere;
 }
 .header {
   display: flex;
@@ -10,6 +11,10 @@
   gap: 1rem;
   flex-wrap: wrap;
 }
+.header > * {
+  min-width: 0;
+  max-width: 100%;
+}
 .eyebrow {
   color: var(--muted);
   font-size: 0.8125rem;
@@ -17,6 +22,17 @@
 .intro {
   max-width: 70ch;
   margin-block: 1.5rem 2rem;
+}
+.sectionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.sectionLinks a {
+  display: inline-block;
+  padding-block: 0.25rem;
 }
 .panel {
   background: var(--surface);
@@ -86,6 +102,9 @@
 .tableScroll thead {
   background: var(--paper);
 }
+.tableScroll th {
+  min-width: 6rem;
+}
 .tableScroll td {
   font-family: ui-monospace, monospace;
   white-space: pre-wrap;
@@ -114,6 +133,7 @@
   min-width: 0;
 }
 .mappingGrid select {
+  height: 2.75rem;
   margin-block-start: 0.5rem;
   width: 100%;
 }
@@ -124,7 +144,25 @@
   line-height: 1.5;
 }
 
+.sourceImport p,
 .exportReview p,
 .repairReview p {
+  max-width: 70ch;
+}
+
+.repairControls label + label {
+  margin-block-start: 1rem;
+}
+.repairControls select {
+  height: 2.75rem;
+  width: 100%;
+}
+
+.duplicateChoice {
+  white-space: nowrap;
+}
+.diagnosticJson {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   max-width: 70ch;
 }

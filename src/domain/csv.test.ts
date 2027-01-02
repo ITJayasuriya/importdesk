@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { parseCsv, LIMITS } from "./csv";
+import { parseCsv, LIMITS, sourceColumnNames } from "./csv";
 const comma = { delimiter: ",", header: true } as const;
 const parse = (text: string, options = comma) =>
   parseCsv(new Blob([text]), options);
@@ -42,6 +42,93 @@ describe("bounded CSV source", () => {
       ["1"],
       [""],
       ["2"],
+    ]);
+  });
+  it.each([",", ";", "\t"] as const)(
+    "names every headerless column even when the widest record appears after a parser batch with %j",
+    async (delimiter) => {
+      const records = [
+        ...Array.from({ length: 1000 }, (_, index) => [`000${index}`]),
+        Array.from({ length: 50 }, (_, index) => `exact-${index}`),
+        ["tail", ""],
+      ];
+      const source = await parseCsv(
+        new Blob([records.map((cells) => cells.join(delimiter)).join("\r\n")]),
+        { delimiter, header: false },
+      );
+      expect(source.headers).toEqual(
+        Array.from({ length: 50 }, (_, index) => `Column ${index + 1}`),
+      );
+      expect(source.rows.map(({ cells }) => cells)).toEqual(records);
+      expect(source.rows.at(-1)).toMatchObject({
+        rowId: "row:1002",
+        sourceLine: 1002,
+        cells: ["tail", ""],
+      });
+    },
+  );
+  it.each([",", ";", "\t"] as const)(
+    "preserves quoted delimiters, multiline records and duplicate headers across parser batches with %j",
+    async (delimiter) => {
+      const note = `quoted${delimiter}value\n"tail"`;
+      const text = [
+        ["id", "id", "note"].join(delimiter),
+        ...Array.from({ length: 1001 }, (_, index) =>
+          [`"000${index}"`, `"${note.replaceAll('"', '""')}"`, '""'].join(
+            delimiter,
+          ),
+        ),
+      ].join("\r\n");
+      const source = await parseCsv(new Blob([text]), {
+        delimiter,
+        header: true,
+      });
+      expect(source.headers).toEqual(["id", "id", "note"]);
+      expect(source.rows).toEqual(
+        Array.from({ length: 1001 }, (_, index) => ({
+          rowId: `row:${index + 1}`,
+          sourceLine: 2 + index * 2,
+          cells: [`000${index}`, note, ""],
+        })),
+      );
+    },
+  );
+  it.each([",", ";", "\t"] as const)(
+    "exposes late unnamed columns with %j without changing physical headers or source cells",
+    async (delimiter) => {
+      const records = [
+        ...Array.from({ length: 1000 }, (_, index) => [`000${index}`]),
+        Array.from({ length: 50 }, (_, index) => `exact-${index}`),
+      ];
+      const source = await parseCsv(
+        new Blob([
+          ["id", "id"].join(delimiter) +
+            "\r\n" +
+            records.map((cells) => cells.join(delimiter)).join("\r\n"),
+        ]),
+        { delimiter, header: true },
+      );
+      const before = JSON.stringify(source);
+      expect(sourceColumnNames(source)).toEqual([
+        "id",
+        "id",
+        ...Array.from(
+          { length: 48 },
+          (_, index) => `Extra column ${index + 3}`,
+        ),
+      ]);
+      expect(source.rows.map(({ cells }) => cells)).toEqual(records);
+      expect(JSON.stringify(source)).toBe(before);
+      expect(source.headers).toEqual(["id", "id"]);
+    },
+  );
+  it("rejects malformed quotes followed by whitespace without publishing partial rows", async () => {
+    await expect(
+      parse(`id,note\n0001,"${'a" '.repeat(1000)}${" ".repeat(1000)},tail`),
+    ).rejects.toMatchObject({ code: "CSV" });
+    expect((await parse('id,note\n0001,"valid"')).rows[0]?.cells).toEqual([
+      "0001",
+      "valid",
     ]);
   });
   it.each(["", "id\n", 'id\n"unterminated'])(

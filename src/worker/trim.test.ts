@@ -31,7 +31,12 @@ it("previews mapped trimming, invalidates stale previews and revalidates duplica
   };
   const replyCount = replies.length;
   await handle({ ...preview, field: "invalid" });
-  expect(replies).toHaveLength(replyCount);
+  expect(replies).toHaveLength(replyCount + 1);
+  expect(
+    replies
+      .slice(replyCount)
+      .every((reply) => reply.type === "error" && reply.code === "REQUEST"),
+  ).toBe(true);
   await handle(preview);
   expect(replies.at(-1)).toMatchObject({
     type: "repair_preview",

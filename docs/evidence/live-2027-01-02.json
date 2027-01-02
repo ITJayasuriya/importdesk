@@ -1,0 +1,35 @@
+{
+  "observed_at": "2027-01-02T09:55:53.581Z",
+  "url": "https://isuru-importdesk.pages.dev/",
+  "revision": "aa5fa66729fb",
+  "csp": null,
+  "rows": 5,
+  "leading_zero_id_count": 2,
+  "ambiguous_date_preserved": true,
+  "requests": [
+    {
+      "url": "https://isuru-importdesk.pages.dev/",
+      "method": "GET",
+      "body": false
+    },
+    {
+      "url": "https://isuru-importdesk.pages.dev/assets/index-CeEGxBml.js",
+      "method": "GET",
+      "body": false
+    },
+    {
+      "url": "https://isuru-importdesk.pages.dev/assets/index-NYfX6BsF.css",
+      "method": "GET",
+      "body": false
+    },
+    {
+      "url": "https://isuru-importdesk.pages.dev/assets/import.worker-B7fouFvp.js",
+      "method": "GET",
+      "body": false
+    }
+  ],
+  "errors": [],
+  "databases": [],
+  "local_storage_keys": [],
+  "document_overflow": false
+}

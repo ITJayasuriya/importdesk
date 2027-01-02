@@ -34,7 +34,12 @@ it("edits one stable record with bounded inputs, single-use previews, history an
   const count = replies.length;
   await handle({ ...preview, value: "界".repeat(22000) });
   await handle({ ...preview, field: "invalid" });
-  expect(replies).toHaveLength(count);
+  expect(replies).toHaveLength(count + 2);
+  expect(
+    replies
+      .slice(count)
+      .every((reply) => reply.type === "error" && reply.code === "REQUEST"),
+  ).toBe(true);
   await handle({ ...preview, rowId: "row:999" });
   expect(replies.at(-1)).toMatchObject({ type: "error" });
   await handle(preview);

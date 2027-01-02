@@ -33,6 +33,6 @@ export function validateInventory(
     cancelled,
     viewRow,
     visit,
-    { field: "asset_id", rowIds: excluded },
+    new Map([...excluded].map((rowId) => [rowId, "asset_id"] as const)),
   );
 }
