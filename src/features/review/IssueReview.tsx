@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   ISSUE_CODES,
   type IssueFilter,
@@ -28,7 +28,7 @@ export function IssueReview<FieldId extends string>({
   onChange,
 }: Props<FieldId>) {
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (result) heading.current?.focus();
   }, [result]);
   const [filter, setFilter] = useState<IssueFilter<FieldId>>({
