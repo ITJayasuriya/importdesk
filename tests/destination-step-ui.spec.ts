@@ -150,6 +150,8 @@ test("custom scalar authoring previews exact values, branches with consent and s
     .fill("ready");
   await value.fill("Ready");
   await preview.click();
+  await expect(page.locator("#custom-step-preview-heading")).toBeFocused();
+  await expect(apply).toBeVisible();
   await value.fill("Other");
   await expect(value).toHaveValue("Other");
   await expect(apply).toHaveCount(0);

@@ -7,7 +7,13 @@ import { DestinationInspection } from "../features/import/DestinationInspection"
 import { INVENTORY_FIELDS } from "../domain/inventory";
 import { IssueReview } from "../features/review/IssueReview";
 import type { IssuePage } from "../domain/issues";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   SourcePreview,
   type SourcePreviewData,
@@ -303,6 +309,7 @@ function WorkbenchSession({
         return;
       }
       if (reply.type === "repair_committed") {
+        commitFocus.current ??= "repair-heading";
         setCustomSession(null);
         setSource(
           (previous) =>
@@ -380,7 +387,7 @@ function WorkbenchSession({
     };
   }, [failWorker, restarted]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (commitFocus.current) {
       document.getElementById(commitFocus.current)?.focus();
       commitFocus.current = null;

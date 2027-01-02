@@ -35,7 +35,6 @@ export function MappedValueRepair({
   const [record, setRecord] = useState("1");
   const [from, setFrom] = useState("");
   const [value, setValue] = useState("");
-  const heading = useRef<HTMLHeadingElement>(null);
   const valueInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     valueInput.current?.setCustomValidity(
@@ -44,15 +43,12 @@ export function MappedValueRepair({
         : "",
     );
   }, [value, operation]);
-  useEffect(() => {
-    if (stepCount > 0) heading.current?.focus();
-  }, [stepCount]);
   return (
     <section
       aria-labelledby="repair-heading"
       className={`${styles.panel} ${styles.repairReview}`}
     >
-      <h2 id="repair-heading" ref={heading} tabIndex={-1}>
+      <h2 id="repair-heading" tabIndex={-1}>
         4. Repair mapped values
       </h2>
       <p>

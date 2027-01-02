@@ -51,6 +51,7 @@ test("every filtered issue is reachable offline with stable identity and repair 
   await expect(page.locator('[role="status"]')).toContainText(
     "101 matching issues",
   );
+  await expect(page.locator("#issues-heading")).toBeFocused();
   const next = page.getByText("Next issue page", { exact: true });
   await next.focus();
   await page.keyboard.press("Enter");

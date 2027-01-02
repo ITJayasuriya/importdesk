@@ -1,6 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-for (const result of ["members", "duplicate", "export"] as const) {
+for (const result of [
+  "validation",
+  "members",
+  "issues",
+  "diagnostic",
+  "duplicate",
+  "export",
+] as const) {
   test(`${result} result publishes focus before returning interactive controls`, async ({
     page,
   }) => {
@@ -8,19 +15,33 @@ for (const result of ["members", "duplicate", "export"] as const) {
       const observations: boolean[] = [];
       Object.assign(window, { resultPublicationFocus: observations });
       const selector =
-        result === "members"
-          ? '[aria-label="Unresolved duplicate members"]'
-          : result === "duplicate"
-            ? "#duplicates-preview-heading"
-            : "#receipt-heading";
+        result === "validation"
+          ? "#required-heading"
+          : result === "members"
+            ? '[aria-label="Unresolved duplicate members"]'
+            : result === "duplicate"
+              ? "#duplicates-preview-heading"
+              : result === "issues"
+                ? '[aria-label="All inventory issues"]'
+                : result === "diagnostic"
+                  ? "#diagnostics-heading ~ h3"
+                  : "#receipt-heading";
       const target =
-        result === "members" ? "duplicates-heading" : selector.slice(1);
+        result === "members"
+          ? "duplicates-heading"
+          : result === "issues"
+            ? "issues-heading"
+            : selector.slice(1);
       const seen = new WeakSet<Element>();
       new MutationObserver(() => {
         const published = document.querySelector(selector);
         if (published && !seen.has(published)) {
           seen.add(published);
-          observations.push(document.activeElement?.id === target);
+          observations.push(
+            result === "diagnostic"
+              ? document.activeElement === published
+              : document.activeElement?.id === target,
+          );
         }
       }).observe(document, { childList: true, subtree: true });
     }, result);
@@ -38,7 +59,21 @@ for (const result of ["members", "duplicate", "export"] as const) {
       "4 rows need attention",
     );
     await page.context().setOffline(true);
-    if (result === "export") {
+    if (result === "validation") {
+      await expect(page.locator("#required-heading")).toBeFocused();
+    } else if (result === "issues") {
+      await page
+        .getByRole("button", { name: "Browse matching issues" })
+        .click();
+      await expect(page.locator("#issues-heading")).toBeFocused();
+    } else if (result === "diagnostic") {
+      await page
+        .getByRole("button", { name: "Prepare diagnostic report" })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Inspect diagnostic JSON" }),
+      ).toBeFocused();
+    } else if (result === "export") {
       await page
         .getByRole("checkbox", { name: "Export accepted rows" })
         .check();
