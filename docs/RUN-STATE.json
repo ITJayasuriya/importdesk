@@ -5,20 +5,29 @@
   "commit_target": 5,
   "completed_unit_ids": [
     "redo-only-recipe-replacement",
-    "correlated-worker-validation-errors"
+    "correlated-worker-validation-errors",
+    "weekly-whole-project-audit-and-release-evidence"
   ],
-  "actual_commit_shas": ["da39c02"],
+  "actual_commit_shas": [
+    "da39c02a21d1d956eca22fb8c459651264b1b085",
+    "f0a5e4067b6e038323cbe775d508b3ee319266c7"
+  ],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
   "state": "in_progress",
-  "last_tested_sha": "ed24827f84f2a269a81d711818755f3087cb9b1e",
-  "last_built_sha": "ed24827f84f2a269a81d711818755f3087cb9b1e",
+  "last_tested_sha": "f0a5e4067b6e038323cbe775d508b3ee319266c7",
+  "last_built_sha": "f0a5e4067b6e038323cbe775d508b3ee319266c7",
   "actual_test_results": {
     "recipe_history": "Old code failed2worker+2browser cases;fix passes166units/check/build and10affected Chromium/WebKit10.5s;finalWebKitdesktop360screenshots inspected,axe/offline/keyboard/focus pass. LinuxFirefox unrun.",
     "pr_triage": "Six unchanged dependency heads/checks:43/42/29/28/1green40red. No necessary reviewed implementation awaitingCI;issues4-9open.",
-    "worker_boundary": "Old1worker+2browserfailures reproduced;shared identity-validated REQUESTerrorfix passes168units/35files/check. Initialbroader20cases18pass/twotimeouts foundredo-full-historyregression;correctedfinal12cases13.1spass. FinalWebKiterror screenshots inspected."
+    "worker_boundary": "Old1worker+2browserfailures reproduced;shared identity-validated REQUESTerrorfix passes168units/35files/check. Initialbroader20cases18pass/twotimeouts foundredo-full-historyregression;correctedfinal12cases13.1spass. FinalWebKiterror screenshots inspected.",
+    "live": "Read-only2027-01-02T09:55:53.581Z remainsaa5fa66729fb;5rows/twoexact000123/datepreserved/4sameoriginGET/noBodies,zeroerrors/storage/360overflow. CSPabsent;27days since6Dec deployment. Raw docs/evidence/live-2027-01-02.json.",
+    "quality": "Exactf0a5e40programtree:check/168units35files/buildpass;main154.86kBgzip516.17rawadvisory,worker150.07raw.",
+    "local_browsers": "Exactf0a5e40/no dirtyprogramfiles:114ChromiumWebKitpass1.1m;localFirefoxunrun;requiredLinuxcurrentheadall3CIabsent.",
+    "production_policy": "Exactf0a5e40dist:2ChromiumWebKitbuiltpolicycasespass5.3s. Localheaderemulation,notCloudflareenforcement.",
+    "weekly_audit": "Selfreview allparser/worker/repair/replay/validation/export/storage/UI/privacy/CIboundaries. Bothhighconfidencefindingsresolved;no unnecessaryrefactor/newstate/format/dependency. App872worker863lines. FinalWebKitrecipe/error/live screenshotsinspected. NativeSafari busyunrelatedsessionleftuntouched;nogateclaimed."
   },
-  "next_action": "Commit validation boundary and corrected cursor-aware recipe replacement; run full Chromium/WebKit and built-policy journeys, then native Safari focused-label/table scroll evaluation and finish weekly audit/release handoff",
+  "next_action": "Commit whole-project audit/evidence and human STATUS/OPERATIONS; verify docs-only delta from testedf0a5e40; record finalSHA and blocked_other checkpoint/memory, release owned writer. Recovery cheaplyreconcile/triage then skip completedlocalwork unless priorpublicationapprovalresolved or necessaryreviewedPRaction.",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -27,7 +36,10 @@
     "tests/recipe-review.spec.ts"
   ],
   "blocker": "Prior automatic approval rejection of exact feature publication/Cloudflare writes and registry requests remains unresolved; no retry or alternate mutation route. Required Linux current-head CI, protected integration, live CSP and remaining OS/device/AT release gates remain open.",
-  "updated_at": "2027-01-02T09:54:56.884393+00:00",
+  "updated_at": "2027-01-02T09:58:27.316366+00:00",
   "daily_local_goal_completed": false,
-  "current_run_commit_shas": ["da39c02"]
+  "current_run_commit_shas": [
+    "da39c02a21d1d956eca22fb8c459651264b1b085",
+    "f0a5e4067b6e038323cbe775d508b3ee319266c7"
+  ]
 }

@@ -2,6 +2,15 @@
 
 Live development URL: https://isuru-importdesk.pages.dev
 
+2 January2027:local product `f0a5e40` passes168units/check/build,114localbrowser
+journeys and2built-policy journeys;weekly audit fixes recipe/redo replacement and
+worker validation silence. See [weekly review](review-2027-01-02.md). Live read-only
+09:55:53Z remains `aa5fa66729fb`,CSP absent,27days since6Decemberdeployment.
+No new deployment/remote mutation. Prior publication/deployment automatic approval
+rejection remains unresolved; no alternate route attempted. Required current-head
+LinuxCI/protectedintegration/checkedmaindeployment/livechecks and manualreleasegates
+remain open. Older dated records follow.
+
 1 January 2027 local product `ed24827` fixes strict JSON byte preservation and
 mapping of unnamed extra columns without changing recipe/storage identity.
 Check, 164 unit tests, 110 local browser journeys and two built-policy journeys pass;

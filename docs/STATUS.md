@@ -1,13 +1,12 @@
 # Status
 
-Stage: local product `ed24827` passes check, 164 unit/worker tests, 110 Chromium/WebKit
-journeys and two built-policy journeys, including a fresh detached checkout. Exact
-100k-row × 20-column operator/export/recipe replay passes both engines. Strict UTF-8
-JSON and unnamed-column mapping defects are fixed without changing original, recipe
-or storage identity. No integration PR/current-head Linux CI or new deployment exists.
-Live on 1 January remains `aa5fa66729fb`, without CSP, 26 days since the 6 December
-deployment. V1 is not released. See the [current release handoff](release-handoff-2027-01-01.md)
-and [review](review-2027-01-01.md).
+Stage: local product `f0a5e40` passes check,168unit/worker tests,114Chromium/WebKit
+journeys and2built-policy journeys. Today's weekly whole-project audit fixes
+redo-only recipe replacement and correlated worker-validation errors; the broader
+full-history regression is also resolved. No new integration PR/current-head LinuxCI
+or deployment exists. Live2January remains `aa5fa66729fb`,withoutCSP,27days since
+6Decemberdeployment. V1 remains unreleased; deadline5January is at risk.
+See [weekly audit and release gates](review-2027-01-02.md).
 
 ## Current implementation — 25 November 2026 (day 1)
 
@@ -2283,3 +2282,31 @@ The first failed20case browser run had18passes/two timeout failures at the disab
 recipe button; corrected final12value-map/recipe/history cases pass13.1s. Final
 168units/35files/check pass. Full local and built-policy verification follows before
 release evidence; no LinuxCI/merge/deployment/AT pass is claimed.
+
+### 2 January final local verification and weekly review
+
+Exact product f0a5e40/no dirty program files:168units/check/build pass;
+114Chromium/WebKit journeys pass1.1m;2built-policy journeys pass5.3s.
+Final build main154.86kBgzip/516.17kBraw,worker150.07kBraw;knownchunkadvisory remains.
+Whole-project Ponytail/Thermo self-review covers parser/identity,worker atomicity,
+closed replay/undo/duplicates,canonical validation/export,saved-session trust and
+privacy/CI boundaries. App872/worker863lines; no structural blocker/new dependency/
+state/controller/format. See review-2027-01-02.md. Final WebKit recipe/error and
+live desktop/360px screenshots actually inspected. Existing Interface/BetterTypography
+rules reused; no new UI pattern. LocalFirefox/currentheadLinuxCI/AT unrun.
+
+Fresh read-only live09:55:53Z:aa5fa66729fb,5rows/twoexact000123/datepreserved,
+4sameoriginGETs/noBodies,zeroerrors/storage/360overflow;CSP absent. Raw record retained.
+27calendar days since6Decdeployment is material lost integration/feedback time.
+NativeSafari had an unrelatedactivefullscreen session; left untouched. Native label/
+scroll,VoiceOver/NVDA,400%zoom/OScontrast/physicalmobile and independentpilot/newcomer
+remain open. Yesterday's exacted24827fresh-checkout/100kenvelope evidence keeps its
+revision;no new scale/registryaudit claim. No remote mutation,PR,CIrun,merge,deploy/tag.
+
+Prior automatic approval rejection of exact branch/Cloudflare publication and registry
+requests remains unresolved; existing owner-resolution request unanswered. Next after
+resolution: currentheadLinuxall3CI,review/protectedmerge,onecheckedmaindeploy/liveCSP+
+repair+replay+savedrecovery,remainingmanualgates/finalreleaseaudit/tag. Fourcalendar days
+inclusive remain before5January; no fullv1/completeddelivery guarantee. Target5retained;
+two implementation commitsda39c02/f0a5e40 plus this meaningful audit/evidence commit;
+no padding. Final operational checkpoint will remain dirty for recovery reconciliation.
