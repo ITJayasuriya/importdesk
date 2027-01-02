@@ -91,7 +91,12 @@ it("returns bounded duplicate pages for repaired keys, with revision and mapping
   const count = replies.length;
   for (const page of [-1, 0.5, 2000])
     await handle({ ...query, revision: 1, page });
-  expect(replies).toHaveLength(count);
+  expect(replies).toHaveLength(count + 3);
+  expect(
+    replies
+      .slice(count)
+      .every((reply) => reply.type === "error" && reply.code === "REQUEST"),
+  ).toBe(true);
 });
 it("suppresses cancelled, superseded and replaced duplicate queries", async () => {
   const replies: Reply[] = [];

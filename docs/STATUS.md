@@ -2261,3 +2261,25 @@ actually inspected,axe/keyboard/focus/offline checks pass. Worker849lines,app872
 Ponytail/Thermo self-review found the direct one-line history comparison sufficient.
 No independent approval claimed. Next: reproduce valid-envelope/invalid-payload
 worker silence, fix the shared request boundary, then full-suite/policy audit evidence.
+
+### 2 January — worker validation errors and history regression review
+
+An exact match of22,000three-byte characters fits the input character limit but
+exceeds64KiB UTF-8. Old worker validation silently ignored it; both browser cases
+reproduced indefinite processing/no alert. Valid identity plus invalid payload now
+returns correlated REQUEST/path errors through the existing focused alert. Invalid
+identities stay ignored. Rejected payloads execute no command and do not disturb
+valid in-flight work; tests cover obsolete malformed cancellation, retained repairs,
+exact original cells and absence of private values in the validation reply.
+Updated prior silence assertions to require REQUEST failures; no safety test removed.
+No new UI/state/controller/dependency/format. Error desktop/360pxWebKit screenshots
+inspected: readable existing amber error and original table,axe/focus/offline pass.
+
+Broader value-map testing caught a regression in the first redo fix: comparing only
+against full history disabled restoring that same full recipe after undo. Resolved
+by including the cursor: any retained redo makes replacement meaningful; otherwise
+compare active steps. Added both prefix-replacement and full-history-preview checks.
+The first failed20case browser run had18passes/two timeout failures at the disabled
+recipe button; corrected final12value-map/recipe/history cases pass13.1s. Final
+168units/35files/check pass. Full local and built-policy verification follows before
+release evidence; no LinuxCI/merge/deployment/AT pass is claimed.

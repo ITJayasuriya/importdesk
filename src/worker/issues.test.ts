@@ -50,7 +50,12 @@ it("binds issue pages to revision, validates filters and rejects cancelled or su
     { filter: { field: null, code: "bogus" } },
   ])
     await handle({ ...request, ...invalid });
-  expect(replies).toHaveLength(before);
+  expect(replies).toHaveLength(before + 4);
+  expect(
+    replies
+      .slice(before)
+      .every((reply) => reply.type === "error" && reply.code === "REQUEST"),
+  ).toBe(true);
   let pending = handle(request);
   await handle({ ...identity, requestId: "issues", type: "CANCEL" });
   await pending;

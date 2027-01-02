@@ -131,7 +131,12 @@ it("rejects malformed contracts, field filters, stale revisions and source-bound
     { text: "x".repeat(4 * 1024 * 1024 + 1) },
   ])
     await handle({ ...request, ...changes });
-  expect(replies).toHaveLength(before);
+  expect(replies).toHaveLength(before + 4);
+  expect(
+    replies
+      .slice(before)
+      .every((reply) => reply.type === "error" && reply.code === "REQUEST"),
+  ).toBe(true);
 });
 it("suppresses obsolete inspection replies after cancellation, supersession and source replacement", async () => {
   const { replies, handle, request } = await setup();

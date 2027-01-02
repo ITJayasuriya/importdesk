@@ -38,7 +38,7 @@ import {
   type Source,
 } from "../domain/csv";
 import { matchesReply, type Identity, type Reply } from "./protocol";
-import { requestSchema } from "./request-schema";
+import { requestIdentitySchema, requestSchema } from "./request-schema";
 
 export function createHandler(send: (reply: Reply) => void) {
   let job = 0;
@@ -61,7 +61,19 @@ export function createHandler(send: (reply: Reply) => void) {
     | undefined;
   return async (input: unknown) => {
     const checked = requestSchema.safeParse(input);
-    if (!checked.success) return;
+    if (!checked.success) {
+      const identified = requestIdentitySchema.safeParse(input);
+      if (identified.success) {
+        const issue = checked.error.issues[0]!;
+        send({
+          ...identified.data,
+          type: "error",
+          code: "REQUEST",
+          message: `Request ${issue.path.join(".") || "root"}: ${issue.message}`,
+        });
+      }
+      return;
+    }
     const request = checked.data;
     const identity: Identity = {
       requestId: request.requestId,
@@ -634,7 +646,9 @@ export function createHandler(send: (reply: Reply) => void) {
           id: request.requestId,
           steps,
           mapping: recipe.mapping,
-          canCommit: JSON.stringify(steps) !== JSON.stringify(session.steps),
+          canCommit:
+            session.cursor < session.steps.length ||
+            JSON.stringify(steps) !== JSON.stringify(activeSteps),
         };
         send({
           ...identity,

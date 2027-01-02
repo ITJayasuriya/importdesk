@@ -147,3 +147,62 @@ test("exact value mapping revalidates keys and roundtrips through history and re
   ).toBeDisabled();
   expect(payloads).toEqual([]);
 });
+
+test("an oversized UTF-8 match reports an error and leaves the workbench usable", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/");
+  await page.getByText("Try inventory sample", { exact: true }).click();
+  await page
+    .locator("label")
+    .filter({ hasText: "I confirm the delimiter" })
+    .locator("input")
+    .check();
+  await page.getByText("Import source preview", { exact: true }).click();
+  await page
+    .locator("label")
+    .filter({ hasText: "I confirm all inventory" })
+    .locator("input")
+    .check();
+  await page.getByText("Check inventory values", { exact: true }).click();
+  await expect(page.locator("#repair-operation")).toBeVisible();
+  await page.context().setOffline(true);
+  await page.locator("#repair-operation").selectOption("map-value");
+  await page.locator("#repair-from").fill("秘".repeat(22000));
+  await page.locator("#repair-value").fill("Replacement");
+  await page.getByText("Preview value mapping", { exact: true }).click();
+  const error = page.locator('[role="alert"]');
+  await expect(error).toContainText("64 KiB UTF-8");
+  await expect(error).toBeFocused();
+  await expect(
+    page.getByText("Preview value mapping", { exact: true }),
+  ).toBeEnabled();
+  await page.screenshot({
+    path: `test-results/request-error-${browserName}-desktop.png`,
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await error.scrollIntoViewIfNeeded();
+  await page.screenshot({
+    path: `test-results/request-error-${browserName}-mobile.png`,
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.locator("#repair-from").fill("");
+  await page.getByText("Preview value mapping", { exact: true }).click();
+  await expect(page.locator('[role="status"]')).toContainText(
+    "1 cells will change",
+  );
+  await page.getByText("Apply 1 replacements", { exact: true }).click();
+  await expect(page.locator('[role="status"]')).toContainText(
+    "3 rows still need attention",
+  );
+  const table = page.locator('[aria-label="Scrollable source table"]');
+  await expect(table).not.toContainText("Replacement");
+  await expect(table.getByText("000123", { exact: true })).toHaveCount(2);
+  expect(await page.evaluate(() => indexedDB.databases())).toEqual([]);
+});

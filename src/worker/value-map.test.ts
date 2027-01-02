@@ -34,7 +34,12 @@ it("maps exact current strings with bounded inputs, single-use previews, history
   const count = replies.length;
   await handle({ ...preview, to: "界".repeat(22000) });
   await handle({ ...preview, field: "invalid" });
-  expect(replies).toHaveLength(count);
+  expect(replies).toHaveLength(count + 2);
+  expect(
+    replies
+      .slice(count)
+      .every((reply) => reply.type === "error" && reply.code === "REQUEST"),
+  ).toBe(true);
   await handle(preview);
   expect(replies.at(-1)).toMatchObject({
     type: "repair_preview",

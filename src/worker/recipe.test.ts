@@ -342,6 +342,16 @@ it.each([0, 1])(
       mapping,
       direction: "undo",
     });
+    await handle({
+      ...preview,
+      revision: 2,
+      text: JSON.stringify({ ...empty, steps: allSteps }),
+    });
+    expect(replies.at(-1)).toMatchObject({
+      type: "recipe_preview",
+      stepCount: cursor + 1,
+      canCommit: true,
+    });
     const replacement = JSON.stringify({
       ...empty,
       steps: allSteps.slice(0, cursor),

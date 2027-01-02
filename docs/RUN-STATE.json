@@ -3,8 +3,11 @@
   "local_date": "2027-01-02",
   "planned_daily_goal": "Weekly whole-project audit: close confirmed data-integrity/concurrency findings, strengthen regression coverage and record release gates",
   "commit_target": 5,
-  "completed_unit_ids": ["redo-only-recipe-replacement"],
-  "actual_commit_shas": [],
+  "completed_unit_ids": [
+    "redo-only-recipe-replacement",
+    "correlated-worker-validation-errors"
+  ],
+  "actual_commit_shas": ["da39c02"],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
   "state": "in_progress",
@@ -12,9 +15,10 @@
   "last_built_sha": "ed24827f84f2a269a81d711818755f3087cb9b1e",
   "actual_test_results": {
     "recipe_history": "Old code failed2worker+2browser cases;fix passes166units/check/build and10affected Chromium/WebKit10.5s;finalWebKitdesktop360screenshots inspected,axe/offline/keyboard/focus pass. LinuxFirefox unrun.",
-    "pr_triage": "Six unchanged dependency heads/checks:43/42/29/28/1green40red. No necessary reviewed implementation awaitingCI;issues4-9open."
+    "pr_triage": "Six unchanged dependency heads/checks:43/42/29/28/1green40red. No necessary reviewed implementation awaitingCI;issues4-9open.",
+    "worker_boundary": "Old1worker+2browserfailures reproduced;shared identity-validated REQUESTerrorfix passes168units/35files/check. Initialbroader20cases18pass/twotimeouts foundredo-full-historyregression;correctedfinal12cases13.1spass. FinalWebKiterror screenshots inspected."
   },
-  "next_action": "Commit coherent redo-only replacement fix with status/checkpoint; reproduce and correct shared worker request validation silence; complete weekly audit and full local/policy verification",
+  "next_action": "Commit validation boundary and corrected cursor-aware recipe replacement; run full Chromium/WebKit and built-policy journeys, then native Safari focused-label/table scroll evaluation and finish weekly audit/release handoff",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
@@ -23,7 +27,7 @@
     "tests/recipe-review.spec.ts"
   ],
   "blocker": "Prior automatic approval rejection of exact feature publication/Cloudflare writes and registry requests remains unresolved; no retry or alternate mutation route. Required Linux current-head CI, protected integration, live CSP and remaining OS/device/AT release gates remain open.",
-  "updated_at": "2027-01-02T09:51:41.035334+00:00",
+  "updated_at": "2027-01-02T09:54:56.884393+00:00",
   "daily_local_goal_completed": false,
-  "current_run_commit_shas": []
+  "current_run_commit_shas": ["da39c02"]
 }

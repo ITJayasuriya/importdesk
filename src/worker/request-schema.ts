@@ -8,6 +8,7 @@ const identity = {
   sessionId: z.string().min(1),
   revision: z.number().int().nonnegative(),
 };
+export const requestIdentitySchema = z.object(identity);
 const inventoryField = z.enum([
   "asset_id",
   "label",
