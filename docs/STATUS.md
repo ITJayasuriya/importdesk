@@ -2213,3 +2213,51 @@ checked-main deployment/liveCSP+repair+recipe+saved recovery,2January weekly who
 project audit and remaining realOS/device/AT gates. No pilot/newcomer success,
 LinuxFirefox/AT pass,stablev1 tag or completed release is claimed.5January deadline
 remains unchanged and at risk;26days of deployment/feedback lag are not erased.
+
+Final operational checkpoint — 2027-01-01T10:11:55.472767+00:00: three meaningful commits against retained
+target 5: `fa16698`, `ed24827`, `8dec5bd`. The last commit contains documentation
+only; program/tests/production/performance/lockfile match tested `ed24827`. Final
+check and whitespace checks pass. No padding, quota failure, PR, remote mutation
+or deployment. Owner approval for the exact publication/deployment destinations
+remains unanswered; prior automatic-review blocks remain unresolved. Local daily
+goal is complete; release state remains blocked_other. Recovery should reconcile
+and skip duplicate local work unless approval arrives or a necessary reviewed PR
+needs integration. The final operational records are preserved for the next
+meaningful commit. The owned writer lock is released at exit.
+
+### 1 January recovery — 2027-01-01T17:44:00.681738+00:00
+
+Confirmed local daily goal already complete: three retained commits `fa16698`,
+`ed24827`, `8dec5bd` against target 5. HEAD `8dec5bd` differs from tested product
+`ed24827` only under docs; existing operational changes are preserved. No active
+writer was present. Read-only PR triage found six unchanged dependency heads/checks:
+#43/#42/#29/#28/#1 green, #40 red. None is a necessary previously reviewed
+implementation PR waiting for merge; issues #4–9 remain open. No new implementation,
+tests, commits, deployment, quota failure or completed delivery day claimed.
+
+Checkpoint remains `blocked_other`: prior automatic approval rejection of branch
+publication/Cloudflare writes is unresolved. No retry or alternate mutation route.
+Next: owner resolution, current-head Linux CI/protected integration/checked-main
+deployment and live verification; 2 January weekly audit and outstanding OS/device/AT
+acceptance. Deadline remains 5 January and at risk. This recovery preserves the
+daily target and prior evidence; the short-lived writer lock releases on exit.
+
+## 2 January 2027 — weekly audit and redo replacement
+
+Retained existing branch and operational notes; no writer at entry. Daily target5
+selected once. Current six dependency PR heads/checks remain unchanged:43/42/29/28/1
+green,40red; no reviewed necessary implementation PR awaits merge. Issues4–9open.
+Prior exact publication/deployment/registry approval blocks remain unresolved.
+
+Weekly audit reproduced two worker and two browser failures: a replacement recipe
+identical to active steps could not discard retained redo history. Compare proposed
+steps to the full stored history instead of its active prefix. Explicit redo discard
+and replacement consent remain mandatory; actual no-op replacements remain disabled.
+No format/state/dependency/UI layout change. Original cells remain unchanged.
+
+Tested tree on base8dec5bd: check,166unit/worker cases,build and10affected local
+Chromium/WebKit cases10.5s pass; localFirefox unrun. WebKit desktop/360px screenshots
+actually inspected,axe/keyboard/focus/offline checks pass. Worker849lines,app872;
+Ponytail/Thermo self-review found the direct one-line history comparison sufficient.
+No independent approval claimed. Next: reproduce valid-envelope/invalid-payload
+worker silence, fix the shared request boundary, then full-suite/policy audit evidence.

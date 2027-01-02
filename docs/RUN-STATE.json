@@ -1,48 +1,29 @@
 {
   "schema_version": 1,
-  "local_date": "2027-01-01",
-  "planned_daily_goal": "Close concrete release data-preservation gaps: strict UTF-8 schema/recipe import, accessible mapping of unnamed extra columns with identity compatibility, final release evidence",
+  "local_date": "2027-01-02",
+  "planned_daily_goal": "Weekly whole-project audit: close confirmed data-integrity/concurrency findings, strengthen regression coverage and record release gates",
   "commit_target": 5,
-  "completed_unit_ids": [
-    "strict-json-utf8-preservation",
-    "unnamed-column-mapping-with-identity-compatibility",
-    "exact-product-envelope-and-contributor-handoff"
-  ],
-  "actual_commit_shas": [
-    "fa16698cd98ed50efdad764b730cef3a2d6da07a",
-    "ed24827f84f2a269a81d711818755f3087cb9b1e"
-  ],
+  "completed_unit_ids": ["redo-only-recipe-replacement"],
+  "actual_commit_shas": [],
   "branch": "feat/schema-driven-validation",
   "open_pr": null,
-  "state": "blocked_other",
+  "state": "in_progress",
   "last_tested_sha": "ed24827f84f2a269a81d711818755f3087cb9b1e",
   "last_built_sha": "ed24827f84f2a269a81d711818755f3087cb9b1e",
   "actual_test_results": {
-    "quality": "Exacted24827: check,164unit/worker cases across34files andbuild pass. Fresh detached samehead/distbytecomparisonpass. Main154.86kBgzip,516.17kBraw knownadvisory;worker149.87kBraw.",
-    "local_browsers": "Finaltree110Chromium/WebKit58.7s;fresh exacted24827 same110pass59.2s. LocalFirefox unrun;requiredcurrentheadLinuxall3enginesCI absent.",
-    "production_policy": "Finaltree2pass8.1s;fresh exacted24827 2pass5.6s. Header enforcement emulated locally,notdeployed. Consent/replacement/save/reload/reopen/restart/export/CSPprobes covered.",
-    "scale": "Exacted24827/no dirtyprogramfiles100k-by20/13389122B UIjourneys Chromium48.0s/WebKit47.1s sequentialpass;99999acceptedrows/cells and1rejected20celloriginal exact;byteidenticalsafeCSV/downloadedrecipe replay;50mountedrows,noIDB/errors/payloads. One walltimesample/engine,notRSS/longtask/field. Raw docs/evidence/workbench-envelope-2027-01-01-{chromium,webkit}.json.",
-    "clean_checkout": "Owned detachedworktree exacted24827: npmci --offline --no-audit --no-fund326packages7s;check164unitsbuild110local2policy allpass;clean and distbyteidentical. Removed normally/no force. Existingdeprecated/3unapprovedinstallhookwarningsretained;nohookapproval/registrynetwork/auditclaim.",
-    "regressions_review": "Oldcode4UTF8browserfailures,2unnamedcolumnbrowserfailures andworker/domainfailures reproduced. FatalUTF8 reader andderivedsourceColumnNames fix sharedboundaries. Legacyphysicalheaders/digest/redo snapshotpass. Finaldesktop360pxWebKiterror/table+live screenshotsinspected. Ponytail/Thermo selfreview;Interface/BetterTypography reusedstyles. App872/worker849lines,no newformat/dependency/cache/state.",
-    "live": "Read-only Chromium2027-01-01T09:59:53.471Z aa5fa66729fb;5rows,2exact000123,ambiguousdate,4sameoriginGET/noBodies,zeroerrors/storage/360overflow. CSPabsent,26days since6Decdeployment. Actualdesktop/mobile screenshotsinspected;raw docs/evidence/live-2027-01-01.json. No deployment.",
-    "pr_triage": "Six unchanged dependency PRs:43 5953594 green52769463873;42 e9e699b green51984697749;40 0be1e03 red51984850111;29 c8bd243 green51984691920;28 b94255e oldgreen47704562073;1 7aa2158 oldgreen45011800329. Issues4-9open. None is reviewed necessaryimplementationawaitingCI;dependencynecessity/compatibility/registryhookreviewdeferred."
+    "recipe_history": "Old code failed2worker+2browser cases;fix passes166units/check/build and10affected Chromium/WebKit10.5s;finalWebKitdesktop360screenshots inspected,axe/offline/keyboard/focus pass. LinuxFirefox unrun.",
+    "pr_triage": "Six unchanged dependency heads/checks:43/42/29/28/1green40red. No necessary reviewed implementation awaitingCI;issues4-9open."
   },
-  "next_action": "Commit final preservation/performance/contributor/release evidence (docs only), then record that SHA without rerolling target. At recovery cheaply reconcile testeded24827 vs docs-onlyhead and PRs; skip duplicate localgoal unless exactdestination owner approval arrives or necessary reviewedPR finishesCI.2Janwholeprojectaudit/nativeOS/device/ATremain;afterapprovaluseexistingbranch/currentheadLinuxCI/protectedmerge/onecheckedmaindeploy/liveverification.",
+  "next_action": "Commit coherent redo-only replacement fix with status/checkpoint; reproduce and correct shared worker request validation silence; complete weekly audit and full local/policy verification",
   "dirty_files": [
     "docs/RUN-STATE.json",
     "docs/STATUS.md",
-    "docs/OPERATIONS.md",
-    "docs/PERFORMANCE.md",
-    "docs/contributor-verification-2027-01-01.md",
-    "docs/release-handoff-2027-01-01.md",
-    "docs/evidence/workbench-envelope-2027-01-01-chromium.json",
-    "docs/evidence/workbench-envelope-2027-01-01-webkit.json"
+    "src/worker/handler.ts",
+    "src/worker/recipe.test.ts",
+    "tests/recipe-review.spec.ts"
   ],
-  "blocker": "Prior automatic approval review rejected feature-branch push and Cloudflare writes because trusted branch/destination authorization was not established. Owner resolution requested asynchronously for exactexistingbranch/repository/Pagesproject;unanswered, no retry/alternatemutation. Priorregistryaudit/exact-versionmetadata authorization also unresolved. CurrentheadLinuxCI/integration/deployment remain blocked;realOS/device/AT/finalreleaseaudit/tag and missingindependentpilot remain disclosed.",
-  "updated_at": "2027-01-01T10:10:57.488750+00:00",
-  "daily_local_goal_completed": true,
-  "current_run_commit_shas": [
-    "fa16698cd98ed50efdad764b730cef3a2d6da07a",
-    "ed24827f84f2a269a81d711818755f3087cb9b1e"
-  ]
+  "blocker": "Prior automatic approval rejection of exact feature publication/Cloudflare writes and registry requests remains unresolved; no retry or alternate mutation route. Required Linux current-head CI, protected integration, live CSP and remaining OS/device/AT release gates remain open.",
+  "updated_at": "2027-01-02T09:51:41.035334+00:00",
+  "daily_local_goal_completed": false,
+  "current_run_commit_shas": []
 }

@@ -634,7 +634,7 @@ export function createHandler(send: (reply: Reply) => void) {
           id: request.requestId,
           steps,
           mapping: recipe.mapping,
-          canCommit: JSON.stringify(steps) !== JSON.stringify(activeSteps),
+          canCommit: JSON.stringify(steps) !== JSON.stringify(session.steps),
         };
         send({
           ...identity,
